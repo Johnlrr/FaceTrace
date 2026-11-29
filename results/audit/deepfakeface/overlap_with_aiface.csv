@@ -1,0 +1,7 @@
+manifest,aiface_generator,images,wiki_keyed,person_in_deepfakeface
+main,StableDiffusion1.5,2000,2000,2000
+main,StableDiffusion_Inpainting,1869,1869,1869
+main,imdb_wiki,15832,2024,1093
+pilot_v1,StableDiffusion1.5,2000,2000,2000
+pilot_v1,StableDiffusion_Inpainting,2000,2000,2000
+pilot_v1,imdb_wiki,16000,2192,1261

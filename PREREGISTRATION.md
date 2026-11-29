@@ -12,7 +12,7 @@ Proposal không ghi các chi tiết dưới đây. Bản nháp điền giá tr�
 - Bootstrap 10.000 lần, seed 2026, khoảng phân vị. p-value lấy từ cùng phân phối bootstrap.
 - Có 3 seed thì lấy trung bình theo generator trước khi làm thống kê.
 - Phân tích độ nhạy: chạy lại khi bỏ hai generator đã xem ở v1.
-- Baseline metadata tốt nhất chọn theo trung vị AUROC trên val.
+- Baseline metadata tốt nhất chọn theo trung vị AUROC trên val. Nếu hòa, chọn baseline có trung bình AUROC trên val cao hơn, rồi đến baseline đơn giản hơn (đuôi file, dung lượng, cây kích thước, cây toàn bộ metadata).
 
 ## Quy ước chung
 

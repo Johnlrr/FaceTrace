@@ -1,0 +1,13 @@
+dataset_left,source_left,dataset_right,source_right,crosses_fold_groups,crosses_datasets,pairs
+deepfakeface,insight,deepfakeface,wiki,False,False,19242
+deepfakeface,inpainting,deepfakeface,wiki,False,False,13569
+deepfakeface,inpainting,deepfakeface,insight,False,False,9685
+deepfakeface,wiki,deepfakeface,wiki,False,False,237
+aiface,AttGAN,aiface,AttGAN,False,False,236
+deepfakeface,insight,deepfakeface,insight,False,False,214
+deepfakeface,inpainting,deepfakeface,inpainting,False,False,111
+aiface,STARGAN,aiface,STARGAN,False,False,92
+aiface,MMD_GAN,aiface,MMD_GAN,False,False,3
+aiface,DCFACe,aiface,DCFACe,False,False,2
+aiface,commercial_tools,aiface,commercial_tools,False,False,2
+aiface,imdb_wiki,aiface,imdb_wiki,False,False,1
