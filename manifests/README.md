@@ -24,7 +24,7 @@ Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng mộ
 | `label` | 0 là ảnh thật, 1 là ảnh AI |
 | `true_format`, `extension`, `width`, `height`, `file_bytes`, `bytes_per_pixel`, `jpeg_quality`, `jpeg_subsampling`, `has_exif` | Metadata đo từ file gốc (`src/audit/metadata.py`). `true_format` lấy từ byte đầu file, `extension` lấy từ tên file |
 | `identity` | Khóa danh tính: `imdb:nm...`, `wiki:<mã ảnh>`, `ffhq:<số>`. Để trống nếu nguồn không có thông tin danh tính |
-| `fold_group` | Nhóm 1–6. Ảnh AI: theo generator (cả generator chung một nhóm). Ảnh thật: theo danh tính (mọi ảnh của một người chung một nhóm) |
+| `fold_group` | Nhóm 1–6. Ảnh AI: theo generator (cả generator chung một nhóm). Ảnh thật: theo danh tính (mọi ảnh của một người chung một nhóm). Không người nào có mặt ở hai nhóm: ảnh thật của người đã có trong ảnh AI bị bỏ (168 ảnh); StableDiffusion1.5 và StableDiffusion_Inpainting dựng từ cùng ảnh wiki nên 131 ảnh Inpainting trùng người với SD1.5 cũng bị bỏ |
 | `seen_in_v1_test` | `True` cho STARGAN và StableDiffusion_Inpainting, hai generator nhóm đã xem kết quả test ở v1. Báo cáo tách riêng |
 | `design` | Chỉ có trong `aiface_main.csv`: cách lấy ảnh thật (`imdb_wiki_real`; sau này thêm thiết kế cân bằng định dạng khi có FFHQ) |
 | `v1_split` | Chỉ có trong `aiface_pilot_v1.csv`: tập train/val/test của v1 |

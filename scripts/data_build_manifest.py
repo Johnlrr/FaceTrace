@@ -101,6 +101,14 @@ def main() -> int:
     fakes = sample_fakes(pool, args.per_generator, args.min_images, args.seed)
     groups = assign_generator_groups(fakes)
     fakes["fold_group"] = fakes["generator"].map(groups)
+    # Some generators start from the same source photo (StableDiffusion1.5 and
+    # StableDiffusion_Inpainting both use wiki photos). Keep such a person only in the
+    # lowest group that has them, so no person is in two groups.
+    first_group = fakes.dropna(subset=["identity"]).groupby("identity")["fold_group"].min()
+    shared = fakes["identity"].notna() & (fakes["fold_group"] != fakes["identity"].map(first_group))
+    print(f"AI images whose person is already in an AI image of a lower group (removed): {int(shared.sum())}")
+    print(fakes[shared].groupby("generator").size().to_string())
+    fakes = fakes[~shared].copy()
 
     reals = finalize_manifest(pool[pool["label"] == 0].assign(fold_group=pd.NA))
     fake_identities = set(fakes["identity"].dropna())
@@ -124,7 +132,9 @@ def main() -> int:
     real_groups = with_identity[with_identity["label"] == 0].groupby("identity")["fold_group"].nunique()
     print(f"real identities spanning more than one group (must be 0): {int((real_groups > 1).sum())}")
     fake_groups = with_identity[with_identity["label"] == 1].groupby("identity")["fold_group"].nunique()
-    print(f"identities shared by AI images of generators in different groups: {int((fake_groups > 1).sum())}")
+    print(f"AI identities spanning more than one group (must be 0): {int((fake_groups > 1).sum())}")
+    any_groups = with_identity.groupby("identity")["fold_group"].nunique()
+    print(f"identities spanning more than one group, real or AI (must be 0): {int((any_groups > 1).sum())}")
     return 0
 
 
