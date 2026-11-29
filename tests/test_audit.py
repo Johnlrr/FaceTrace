@@ -135,3 +135,20 @@ def test_near_duplicates_accepts_hex_strings_above_int64():
         pd.DataFrame({"image_id": ["b"], "phash": [big ^ 1]}),
     )
     assert pairs["distance"].tolist() == [1]
+
+
+def test_format_balanced_reals_matches_format_counts_per_group():
+    from src.audit.manifest import format_balanced_reals
+
+    fakes = pd.DataFrame({
+        "fold_group": [1] * 6 + [2] * 4,
+        "generator": ["a"] * 4 + ["b"] * 2 + ["c"] * 4,
+        "true_format": ["png"] * 4 + ["jpeg"] * 2 + ["png"] * 4,
+    })
+    reals = pd.DataFrame({
+        "fold_group": [1] * 10 + [2] * 2,
+        "true_format": ["jpeg"] * 5 + ["png"] * 5 + ["png"] * 2,
+    })
+    kept_fakes, kept_reals = format_balanced_reals(fakes, reals)
+    count = lambda frame: frame.groupby(["fold_group", "true_format"]).size().to_dict()  # noqa: E731
+    assert count(kept_fakes) == count(kept_reals) == {(1, "jpeg"): 2, (1, "png"): 4, (2, "png"): 2}

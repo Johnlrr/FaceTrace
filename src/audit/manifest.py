@@ -63,3 +63,26 @@ def split_for_fold(manifest: pd.DataFrame, fold: int, n_groups: int = N_GROUPS) 
     roles = fold_roles(n_groups)
     mapping = roles[roles["fold"] == fold].set_index("fold_group")["role"]
     return manifest["fold_group"].map(mapping)
+
+
+def format_balanced_reals(fakes: pd.DataFrame, reals: pd.DataFrame, seed: int = 42) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Format-balanced design: inside every fold group, real images have the same
+    JPEG/PNG counts as the AI images of that group, so format says nothing about the label.
+
+    `reals` must already carry `fold_group`. When a group lacks enough real images of a
+    format, the AI images of that format in the group are subsampled to match.
+    Returns (fakes, reals) of the design.
+    """
+    kept_fakes, kept_reals = [], []
+    for group, group_fakes in fakes.groupby("fold_group", sort=True):
+        group_reals = reals[reals["fold_group"] == group]
+        for fmt, fmt_fakes in group_fakes.groupby("true_format", sort=True):
+            pool = group_reals[group_reals["true_format"] == fmt]
+            n = min(len(fmt_fakes), len(pool))
+            if n == 0:
+                continue
+            # Shuffle, then take n: each generator keeps about the same share.
+            picked = fmt_fakes.sample(frac=1.0, random_state=seed).head(n)
+            kept_fakes.append(picked)
+            kept_reals.append(pool.sample(n=len(picked), random_state=seed))
+    return pd.concat(kept_fakes, ignore_index=True), pd.concat(kept_reals, ignore_index=True)

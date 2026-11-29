@@ -7,6 +7,11 @@ Per generator up to --per-generator AI images; generators below --min-images are
 diffusion model per group, spreading JPEG sources over different groups. Real images
 are grouped by identity hash, so a person never appears in two splits of a fold.
 
+Design `imdb_wiki_real` (manifests/aiface_main.csv): real images are imdb_wiki only.
+Design `format_balanced` (manifests/aiface_balanced.csv, only when FFHQ real images are
+available): same fold groups, real images drawn from imdb_wiki (JPEG) and FFHQ (PNG) so
+that in every group real and AI images have the same JPEG/PNG counts.
+
     python scripts/data_build_manifest.py --raw .work/kaggle/aiface_raw \
         --file-metadata outputs/audit/aiface_file_metadata.csv.gz \
         --pilot-manifest manifests/aiface_pilot_v1.csv
@@ -25,7 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.audit.aiface import ArchiveReader  # noqa: E402
-from src.audit.manifest import N_GROUPS, finalize_manifest, fold_roles  # noqa: E402
+from src.audit.manifest import N_GROUPS, finalize_manifest, fold_roles, format_balanced_reals  # noqa: E402
 from src.audit.packages import raw_member_path  # noqa: E402
 
 
@@ -85,6 +90,8 @@ def main() -> int:
     parser.add_argument("--pilot-manifest", type=Path, required=True)
     parser.add_argument("--per-generator", type=int, default=2000)
     parser.add_argument("--min-images", type=int, default=800)
+    parser.add_argument("--reals-per-group", type=int, default=3000,
+                        help="Cap on imdb_wiki real images per fold group in the main design")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "manifests/aiface_main.csv")
     args = parser.parse_args()
@@ -118,13 +125,28 @@ def main() -> int:
     keys = reals["identity"].fillna(reals["image_id"])
     reals["fold_group"] = keys.map(identity_group)
 
-    manifest = pd.concat([fakes, reals], ignore_index=True)
+    imdb = reals[reals["generator"] == "imdb_wiki"]
+    imdb = imdb.sample(frac=1.0, random_state=args.seed).groupby("fold_group").head(args.reals_per_group)
+    manifest = pd.concat([fakes, imdb], ignore_index=True)
     manifest["fold_group"] = manifest["fold_group"].astype(int)
     manifest["design"] = "imdb_wiki_real"
     manifest = finalize_manifest(manifest).sort_values(["label", "fold_group", "generator", "image_id"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     manifest.to_csv(args.out, index=False)
     fold_roles().to_csv(args.out.parent / "folds.csv", index=False)
+
+    if (reals["generator"] == "ffhq").any():
+        balanced_fakes, balanced_reals = format_balanced_reals(fakes, reals, seed=args.seed)
+        balanced = pd.concat([balanced_fakes, balanced_reals], ignore_index=True)
+        balanced["fold_group"] = balanced["fold_group"].astype(int)
+        balanced["design"] = "format_balanced"
+        balanced = finalize_manifest(balanced).sort_values(["label", "fold_group", "generator", "image_id"])
+        balanced_path = args.out.parent / "aiface_balanced.csv"
+        balanced.to_csv(balanced_path, index=False)
+        print(f"\nformat-balanced design: {len(balanced):,} images -> {balanced_path}")
+        print(balanced.groupby(["fold_group", "label", "true_format"]).size().unstack("true_format").to_string())
+    else:
+        print("\nno FFHQ real images available: format-balanced design not built")
 
     print(f"\n{len(manifest):,} images -> {args.out}")
     print(manifest.groupby(["fold_group", "label", "generator", "true_format"]).size().to_string())
