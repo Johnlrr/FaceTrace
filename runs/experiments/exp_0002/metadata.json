@@ -1,0 +1,65 @@
+{
+  "run_id": "exp_0002",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-artifact-audit",
+  "git_commit": "9a42a5de51a2de84547a73eb130aa099fd7cb7f1",
+  "requested_hardware": null,
+  "internet": false,
+  "started_at": "2026-11-29T18:14:10.771479+00:00",
+  "finished_at": "2026-11-29T23:57:09.416710+00:00",
+  "git_dirty": false,
+  "submitted_code_sha256": "132df744c5629560d050a5bd039c098742f980c5e8e18a527fb03df6ac58cc31",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_artifact",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_artifact/run.py",
+  "source_sha256": "132df744c5629560d050a5bd039c098742f980c5e8e18a527fb03df6ac58cc31",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-artifact-audit",
+    "title": "FaceTrace ArtiFact Audit",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": null,
+    "expected_hardware_contains": null,
+    "dataset_sources": [
+      "awsaf49/artifact-dataset",
+      "dinhbaobao/facetrace-code"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "timeout_seconds": 7200,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 60,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "artifact_files.csv.gz",
+      "artifact_by_source.csv",
+      "artifact_baselines.csv"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "sources",
+        "op": "gt",
+        "value": 0
+      }
+    ],
+    "parameters": {}
+  },
+  "error": null,
+  "kernel_version": 2,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": null,
+  "expected_hardware_contains": null,
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}

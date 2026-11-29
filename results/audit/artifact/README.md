@@ -1,6 +1,6 @@
 # ArtiFact: kiểm toán metadata (đối chứng âm)
 
-Nguồn: kernel `dinhbaobao/facetrace-artifact-audit` (`kaggle_jobs/data_artifact/`), gắn dataset `awsaf49/artifact-dataset`. Bản ghi chạy: xem mục "Bản ghi" bên dưới. Bảng từng ảnh nằm ở `outputs/audit/artifact_files.csv.gz` (không commit).
+Nguồn: kernel `dinhbaobao/facetrace-artifact-audit` (`kaggle_jobs/data_artifact/`), gắn dataset `awsaf49/artifact-dataset`. Bản ghi chạy: `runs/experiments/exp_0002`. Bảng từng ảnh nằm ở `outputs/audit/artifact_files.csv.gz` (không commit).
 
 | File | Nội dung |
 |---|---|
@@ -12,4 +12,4 @@ Ghi chú kiểm tra:
 - AUROC test theo nguồn: đuôi file và cây kích thước đều 0,500; dung lượng trung vị 0,480 (0,311–0,692); cây toàn bộ metadata trung vị 0,458 (0,342–0,729).
 - Palette và taming_transformer_VQGAN của AI-Face trùng với ArtiFact: 2.000/2.000 và 2.000/2.000 ảnh có pHash cách 0 bit, 4.000/4.000 cặp cùng dung lượng file và cùng chất lượng JPEG (`results/audit/dedup_aiface_artifact/`).
 
-Bản ghi: `runs/smoke/smoke_0005` (smoke, không commit); bản chạy experiment ghi ở dưới khi xong.
+Bản ghi: `runs/experiments/exp_0002` (kết quả trùng từng byte với lần chạy thử `runs/smoke/smoke_0005`).

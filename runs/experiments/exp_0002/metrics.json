@@ -1,0 +1,17 @@
+{
+  "sources": 33,
+  "images_audited": 171232,
+  "read_errors": 0,
+  "test_auroc_mean": {
+    "extension": 0.5,
+    "file_size": 0.4682,
+    "metadata_tree": 0.4722,
+    "size_tree": 0.5
+  },
+  "test_bacc_mean": {
+    "extension": 0.5,
+    "file_size": 0.4844,
+    "metadata_tree": 0.486,
+    "size_tree": 0.5
+  }
+}
