@@ -107,8 +107,8 @@ def main() -> dict:
     data = ok.assign(generator=ok["source"], group=ok["source"].map(group_of))
     results = []
     for fold in (1, 2, 3):
-        val_group = fold % 3 + 1
-        split = data["group"].map(lambda g: "test" if g == fold else "val" if g == val_group else "train")
+        roles = {fold: "test", fold % 3 + 1: "val"}
+        split = data["group"].map(lambda g, roles=roles: roles.get(g, "train"))
         table, _ = run_baselines(data.assign(split=split))
         table.insert(0, "fold", fold)
         results.append(table)

@@ -3,6 +3,10 @@
 pHash: grayscale, resize to 32x32, 2-D DCT, keep the 8x8 lowest frequencies (without
 the DC term's influence on the median), threshold at the median -> 64 bits. Two copies of
 one photo that differ only in format, JPEG quality or mild resizing stay within a few bits.
+
+Aligned face crops look alike at this resolution: on AI-Face, pairs at 4-6 bits were
+different people when checked by eye, pairs at 0-2 bits were the same photo or an
+attribute edit of it. The default threshold is therefore 2 bits.
 """
 
 from __future__ import annotations
@@ -31,13 +35,12 @@ def hamming(a: int, b: int) -> int:
     return int(bin(a ^ b).count("1"))
 
 
-def near_duplicates(left: pd.DataFrame, right: pd.DataFrame, max_distance: int = 6) -> pd.DataFrame:
+def near_duplicates(left: pd.DataFrame, right: pd.DataFrame, max_distance: int = 2) -> pd.DataFrame:
     """Pairs (left row, right row) whose pHash differ in at most `max_distance` bits.
 
     Both frames need `image_id` and `phash` (int, or the 16-digit hex string stored in
     CSVs). Candidates share one of 4 bands of 16 bits exactly: by pigeonhole every pair
-    within 3 bits is found; pairs at 4-6 bits are found when one band agrees. Exact
-    distances are then checked.
+    within 3 bits is found. Exact distances are then checked.
     """
     def as_int(value) -> int:
         return int(value, 16) if isinstance(value, str) else int(value)

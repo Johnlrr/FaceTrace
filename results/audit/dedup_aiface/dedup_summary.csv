@@ -1,0 +1,7 @@
+dataset_left,source_left,dataset_right,source_right,crosses_fold_groups,crosses_datasets,pairs
+aiface,AttGAN,aiface,AttGAN,False,False,236
+aiface,STARGAN,aiface,STARGAN,False,False,92
+aiface,MMD_GAN,aiface,MMD_GAN,False,False,3
+aiface,DCFACe,aiface,DCFACe,False,False,2
+aiface,commercial_tools,aiface,commercial_tools,False,False,2
+aiface,imdb_wiki,aiface,imdb_wiki,False,False,1

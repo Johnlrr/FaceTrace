@@ -117,7 +117,7 @@ def test_phash_survives_reencoding_but_separates_different_images():
     original = phash(save(face, "PNG"))
     recompressed = phash(save(face.resize((200, 200)), "JPEG", quality=70))
     different = phash(save(other, "PNG"))
-    assert hamming(original, recompressed) <= 6
+    assert hamming(original, recompressed) <= 2
     assert hamming(original, different) > 12
     pairs = near_duplicates(
         pd.DataFrame({"image_id": ["a", "b"], "phash": [original, different]}),
