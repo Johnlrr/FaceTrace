@@ -4,8 +4,8 @@
         --raw .work/kaggle/aiface_raw --pilot data/aiface_pilot \
         [--other deepfakeface=outputs/audit/deepfakeface_files.csv.gz ...] --out results/audit
 
-Writes <out>/dedup_pairs.csv (every pair within --max-distance bits) and
-<out>/dedup_summary.csv (pair counts by source pair, and whether a pair crosses fold groups).
+Writes <out>/dedup_summary.csv (committed) and the full pair list to
+outputs/audit/<out folder name>/dedup_pairs.csv (can be large, not committed); also (pair counts by source pair, and whether a pair crosses fold groups).
 Hashes of the manifest are cached in outputs/audit/<manifest stem>_phash.csv.gz.
 """
 
@@ -76,7 +76,7 @@ def main() -> int:
     tables = [main_table[["image_id", "dataset", "source", "label", "fold_group", "phash"]]]
     for spec in args.other:
         name, path = spec.split("=", 1)
-        other = pd.read_csv(path, dtype={"phash": "string"}).dropna(subset=["phash"])
+        other = pd.read_csv(path, dtype={"phash": "string"}, low_memory=False).dropna(subset=["phash"])
         tables.append(other.assign(dataset=name, fold_group=pd.NA)[
             ["image_id", "dataset", "source", "label", "fold_group", "phash"]])
     everything = pd.concat(tables, ignore_index=True)
@@ -92,7 +92,9 @@ def main() -> int:
     pairs["crosses_datasets"] = pairs["dataset_left"] != pairs["dataset_right"]
 
     args.out.mkdir(parents=True, exist_ok=True)
-    pairs.to_csv(args.out / "dedup_pairs.csv", index=False)
+    pairs_dir = REPO_ROOT / "outputs/audit" / args.out.name
+    pairs_dir.mkdir(parents=True, exist_ok=True)
+    pairs.to_csv(pairs_dir / "dedup_pairs.csv", index=False)
     summary = (
         pairs.groupby(["dataset_left", "source_left", "dataset_right", "source_right",
                        "crosses_fold_groups", "crosses_datasets"])
