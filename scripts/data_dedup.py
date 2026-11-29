@@ -5,7 +5,8 @@
         [--other deepfakeface=outputs/audit/deepfakeface_files.csv.gz ...] --out results/audit
 
 Writes <out>/dedup_summary.csv (committed) and the full pair list to
-outputs/audit/<out folder name>/dedup_pairs.csv (can be large, not committed); also (pair counts by source pair, and whether a pair crosses fold groups).
+outputs/audit/<out folder name>/dedup_pairs.csv (can be large, not committed). The summary
+counts pairs by source pair and says whether a pair crosses fold groups or datasets.
 Hashes of the manifest are cached in outputs/audit/<manifest stem>_phash.csv.gz.
 """
 
