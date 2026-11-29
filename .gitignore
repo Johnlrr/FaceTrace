@@ -37,3 +37,8 @@ mlruns/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Kaggle harness (tools/kaggle): staging copies and downloaded run outputs
+.work/
+runs/**/artifacts/
+runs/smoke/

@@ -1,0 +1,26 @@
+# Template GPU job: confirms the RTX Pro 6000 path and records the Kaggle image
+# (Python version, preinstalled packages) so offline wheels can be planned.
+#
+#   python -m tools.kaggle kernel run --account auto --kind smoke \
+#       --config kaggle_jobs/rtx_probe/kernel.yaml --source kaggle_jobs/rtx_probe
+#
+# The owner part of `id` is replaced by the selected --account.
+kernel:
+  id: dinhbaobao/facetrace-rtx-probe
+  title: FaceTrace RTX Probe
+  code_file: probe.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false            # RTX Pro 6000 is only offered with internet off
+  machine_shape: NvidiaRtxPro6000   # default GPU is NvidiaTeslaT4 (T4 x2)
+  competition_sources:
+    - generalist-gaming-agent       # attaching this competition unlocks the RTX Pro 6000
+  dataset_sources: []
+  kernel_sources: []
+  timeout_seconds: 900
+  poll_interval_seconds: 30
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, pip_freeze.txt]
+  metrics_file: result.json
+  json_checks:
+    - {path: cuda_available, op: eq, value: true}
