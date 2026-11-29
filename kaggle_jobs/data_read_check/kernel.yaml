@@ -1,0 +1,23 @@
+# Reads every image of manifests/aiface_main.csv on Kaggle through src.audit.packages,
+# decodes it, and checks the stored metadata. Proves the manifest is usable by kernels.
+#
+#   python -m tools.kaggle kernel run --account dinhbaobao --kind smoke \
+#       --config kaggle_jobs/data_read_check/kernel.yaml --source kaggle_jobs/data_read_check
+kernel:
+  id: dinhbaobao/facetrace-data-read-check
+  title: FaceTrace Data Read Check
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - nguyentrann0703/aiface-pilot-32k-single-bin
+    - dinhbaobao/facetrace-code
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  required_outputs: [result.json, mismatches.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: read_errors, op: eq, value: 0}
+    - {path: metadata_mismatches, op: eq, value: 0}

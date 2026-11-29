@@ -99,3 +99,39 @@ def test_per_generator_metrics_separate_generators():
     assert metrics.loc["b", "fake_detected"] == 0.0
     threshold = select_threshold(np.array([0, 1]), np.array([0.2, 0.8]))
     assert 0.2 < threshold <= 0.8
+
+
+def test_phash_survives_reencoding_but_separates_different_images():
+    from src.audit.dedup import hamming, near_duplicates, phash
+
+    rng = np.random.default_rng(3)
+    base = (rng.random((8, 8, 3)) * 255).astype("uint8")
+    face = Image.fromarray(base).resize((256, 256), Image.Resampling.BICUBIC)
+    other = Image.fromarray((rng.random((8, 8, 3)) * 255).astype("uint8")).resize((256, 256))
+
+    def save(image, fmt, **kwargs):
+        buffer = io.BytesIO()
+        image.save(buffer, fmt, **kwargs)
+        return buffer.getvalue()
+
+    original = phash(save(face, "PNG"))
+    recompressed = phash(save(face.resize((200, 200)), "JPEG", quality=70))
+    different = phash(save(other, "PNG"))
+    assert hamming(original, recompressed) <= 6
+    assert hamming(original, different) > 12
+    pairs = near_duplicates(
+        pd.DataFrame({"image_id": ["a", "b"], "phash": [original, different]}),
+        pd.DataFrame({"image_id": ["c"], "phash": [recompressed]}),
+    )
+    assert pairs[["image_id_left", "image_id_right"]].values.tolist() == [["a", "c"]]
+
+
+def test_near_duplicates_accepts_hex_strings_above_int64():
+    from src.audit.dedup import near_duplicates
+
+    big = (1 << 63) + 5
+    pairs = near_duplicates(
+        pd.DataFrame({"image_id": ["a"], "phash": [format(big, "016x")]}),
+        pd.DataFrame({"image_id": ["b"], "phash": [big ^ 1]}),
+    )
+    assert pairs["distance"].tolist() == [1]

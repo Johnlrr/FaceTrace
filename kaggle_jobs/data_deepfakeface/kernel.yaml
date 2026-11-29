@@ -1,0 +1,22 @@
+# Packaging kernel: downloads DeepFakeFace (OpenRL/DeepFakeFace on Hugging Face, 4 zips,
+# 4.7 GB), keeps the zips as output for other kernels (attach via kernel_sources), and
+# writes file metadata + perceptual hash of every image.
+#
+#   python -m tools.kaggle kernel run --account dinhbaobao --kind smoke \
+#       --config kaggle_jobs/data_deepfakeface/kernel.yaml --source kaggle_jobs/data_deepfakeface
+kernel:
+  id: dinhbaobao/facetrace-deepfakeface-package
+  title: FaceTrace DeepFakeFace Package
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: true
+  dataset_sources:
+    - dinhbaobao/facetrace-code
+  timeout_seconds: 7200
+  poll_interval_seconds: 60
+  required_outputs: [result.json, deepfakeface_files.csv.gz]
+  fetch_files: [result.json, deepfakeface_files.csv.gz, deepfakeface_by_source.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: read_errors, op: eq, value: 0}
