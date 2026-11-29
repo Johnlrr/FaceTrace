@@ -58,6 +58,7 @@ Kernel cần gắn cả hai dataset `dinhbaobao/aiface-v2-raw` và `nguyentrann0
 
 - Dataset `aiface-v2-raw` có 11 nguồn tải được từ link chính thức: DCFace, Palette, StableDiffusion1.5, StableDiffusion_Inpainting, latent_diffusion, ba công cụ thương mại, AttGAN, MMD_GAN, MSG_STYLE_GAN.
 - Gói pilot bổ sung STARGAN, stylegan3, VQGAN (2.000 ảnh mỗi nguồn) và 16.000 ảnh thật imdb_wiki.
+- StableDiffusion1.5 và StableDiffusion_Inpainting của AI-Face là vùng mặt cắt từ ảnh text2img và inpainting của DeepFakeFace (trùng 100% mã wiki, xem `results/audit/deepfakeface/`). Khi test chéo trên DeepFakeFace, hai nguồn này không còn là dữ liệu chưa gặp; chỉ nguồn `insight` là mới.
 - Còn thiếu ProGAN, STGAN, STYLEGAN, StyleGAN2 và toàn bộ thư mục ảnh thật (imdb_wiki đầy đủ, FFHQ) vì SharePoint từ chối tải thư mục quá lớn. Khi tải được, chạy lại `scripts/data_build_manifest.py`.
 
 Kết quả theo generator ghi vào `results/<mảng>/<thí nghiệm>/per_generator.csv` với các cột `fold, condition, detector, seed, generator, auroc, bacc, n_real, n_fake` (xem `PLAN.md`).
