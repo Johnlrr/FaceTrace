@@ -1,0 +1,101 @@
+"""Tests for src/audit: path parsing, identity keys, metadata, metadata-only baselines."""
+
+from __future__ import annotations
+
+import io
+
+import numpy as np
+import pandas as pd
+import pytest
+from PIL import Image
+
+from src.audit.aiface import identity_key, parse_image_path
+from src.audit.baselines import per_generator_metrics, run_baselines, select_threshold
+from src.audit.metadata import estimate_jpeg_quality, image_metadata, sniff_format
+
+
+def encode(fmt: str, size=(64, 48), **kwargs) -> bytes:
+    rng = np.random.default_rng(0)
+    image = Image.fromarray((rng.random((size[1], size[0], 3)) * 255).astype("uint8"))
+    buffer = io.BytesIO()
+    image.save(buffer, fmt, **kwargs)
+    return buffer.getvalue()
+
+
+def test_parse_image_path_handles_commercial_tools_and_renames():
+    parsed = parse_image_path("/AI_Face_imagesV2/DMs/CommercialTools/if/331_face1.png")
+    assert parsed == {
+        "family": "diffusion",
+        "archive": "DMs__CommercialTools",
+        "generator": "if",
+        "inner_path": "if/331_face1.png",
+    }
+    assert parse_image_path("/AI_Face_imagesV2/GANs/ProGAN images/zip001000/001524.png")["generator"] == "ProGAN"
+    assert parse_image_path("/AI_Face_imagesV2/Real/FFHQ/52497.png")["generator"] == "ffhq"
+
+
+def test_identity_keys_link_wiki_sources_to_generated_faces():
+    assert identity_key("imdb_wiki", "imdb/50/nm1113550_rm2296575744_1996-4-14_2015_face1.jpg") == "imdb:nm1113550"
+    assert identity_key("imdb_wiki", "wiki/66/19166_1959-10-05_2007_face1.jpg") == "wiki:19166"
+    assert identity_key("StableDiffusion1.5", "66/19166_1959-10-05_2007_face1.png") == "wiki:19166"
+    assert identity_key("ffhq", "52497.png") == "ffhq:52497"
+    assert identity_key("AttGAN", "9033.png") is None
+
+
+def test_metadata_reads_format_from_bytes_not_name():
+    png = image_metadata(encode("PNG"), "disguised.jpg")
+    assert png["true_format"] == "png" and png["extension"] == "jpeg" and png["extension_matches"] is False
+    assert (png["width"], png["height"]) == (64, 48)
+    jpeg = image_metadata(encode("JPEG", quality=70), "x.jpg")
+    assert jpeg["true_format"] == "jpeg" and jpeg["jpeg_quality"] == pytest.approx(70, abs=0.5)
+    assert sniff_format(b"garbage") == "other"
+    assert estimate_jpeg_quality(None) is None
+
+
+def _synthetic_metadata(n: int = 200) -> pd.DataFrame:
+    rng = np.random.default_rng(1)
+    rows = []
+    for split in ("train", "val", "test"):
+        for i in range(n):
+            label = i % 2
+            rows.append(
+                {
+                    "split": split,
+                    "label": label,
+                    "generator": "real" if label == 0 else f"gen_{split}",
+                    "extension": "png" if label else "jpeg",
+                    "true_format": "png" if label else "jpeg",
+                    "width": 256 if label else 244,
+                    "height": 256 if label else 244,
+                    "file_bytes": float(rng.integers(5000, 9000) * (10 if label else 1)),
+                    "bytes_per_pixel": 1.0,
+                    "jpeg_quality": None if label else 90.0,
+                    "jpeg_subsampling": None if label else "4:2:0",
+                    "has_exif": False,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def test_metadata_baselines_solve_a_confounded_design():
+    results, descriptions = run_baselines(_synthetic_metadata())
+    test = results[(results["split"] == "test") & (results["generator"] == "ALL")].set_index("baseline")
+    assert set(test.index) == {"extension", "file_size", "size_tree", "metadata_tree"}
+    assert (test["auroc"] > 0.99).all() and (test["bacc"] > 0.99).all()
+    assert "threshold" in descriptions["extension"]
+
+
+def test_per_generator_metrics_separate_generators():
+    frame = pd.DataFrame(
+        {
+            "label": [0, 0, 1, 1, 1, 1],
+            "generator": ["real", "real", "a", "a", "b", "b"],
+            "score": [0.1, 0.2, 0.9, 0.8, 0.05, 0.15],
+        }
+    )
+    metrics = per_generator_metrics(frame, "score", 0.5).set_index("generator")
+    assert metrics.loc["a", "auroc"] == 1.0
+    assert metrics.loc["b", "auroc"] == 0.25
+    assert metrics.loc["b", "fake_detected"] == 0.0
+    threshold = select_threshold(np.array([0, 1]), np.array([0.2, 0.8]))
+    assert 0.2 < threshold <= 0.8

@@ -1,0 +1,21 @@
+family,generator,label,extension,images,archive,with_identity,in_local_archives,in_pilot_package
+diffusion,DCFACe,1,jpeg,529981,DMs__DCFACe,0.0,True,False
+diffusion,Palette,1,jpeg,6000,DMs__Palette,0.0,True,True
+diffusion,StableDiffusion1.5,1,png,18111,DMs__StableDiffusion1.5,0.9998895698746618,True,True
+diffusion,StableDiffusion_Inpainting,1,png,20989,DMs__StableDiffusion_Inpainting,0.9999523559959979,True,True
+diffusion,dalle2,1,png,204,DMs__CommercialTools,0.0,True,False
+diffusion,if,1,png,505,DMs__CommercialTools,0.0,True,False
+diffusion,latent_diffusion,1,png,20000,DMs__latent_diffusion,0.0,True,True
+diffusion,midjourney,1,png,100,DMs__CommercialTools,0.0,True,False
+gan,AttGAN,1,png,6005,GANs__AttGAN,0.0,True,True
+gan,MMD_GAN,1,png,1000,GANs__MMD_GAN,0.0,True,False
+gan,MSG_STYLE_GAN,1,png,1000,GANs__MSG_STYLE_GAN,0.0,True,False
+gan,ProGAN,1,png,100000,GANs__ProGAN images,0.0,False,False
+gan,STARGAN,1,png,5648,GANs__STARGAN,0.0,False,True
+gan,STGAN,1,png,1000,GANs__STGAN,0.0,False,False
+gan,STYLEGAN,1,jpeg,9999,GANs__STYLEGAN,0.0,False,False
+gan,StyleGAN2,1,jpeg,118358,GANs__StyleGAN2,0.0,False,False
+gan,stylegan3,1,png,26770,GANs__stylegan3,0.0,False,True
+gan,taming_transformer_VQGAN,1,jpeg,50000,GANs__taming_transformer_VQGAN,0.0,False,True
+real,ffhq,0,png,70000,Real__FFHQ,1.0,False,False
+real,imdb_wiki,0,jpeg,238955,Real__imdb_wiki,0.9999874453348957,False,True

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import uuid
 from collections.abc import Sequence
@@ -52,8 +53,14 @@ def _emit(**values: Any) -> None:
 # --------------------------------------------------------------------------- parser
 
 
+def default_kaggle_bin() -> str:
+    """Prefer `kaggle` on PATH, else the one installed next to this interpreter (unactivated venv)."""
+    sibling = Path(sys.executable).parent / "kaggle"
+    return shutil.which("kaggle") or (str(sibling) if sibling.is_file() else "kaggle")
+
+
 def _add_runtime_options(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--kaggle-bin", default="kaggle", help="Kaggle CLI executable")
+    parser.add_argument("--kaggle-bin", default=default_kaggle_bin(), help="Kaggle CLI executable")
     parser.add_argument(
         "--command-timeout",
         type=float,
