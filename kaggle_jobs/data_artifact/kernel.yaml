@@ -1,0 +1,21 @@
+# ArtiFact metadata audit (negative control: every image was resized to 200x200 and
+# JPEG-compressed at random quality, so metadata-only rules should fail).
+#
+#   python -m tools.kaggle kernel run --account dinhbaobao --kind smoke \
+#       --config kaggle_jobs/data_artifact/kernel.yaml --source kaggle_jobs/data_artifact
+kernel:
+  id: dinhbaobao/facetrace-artifact-audit
+  title: FaceTrace ArtiFact Audit
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - awsaf49/artifact-dataset
+    - dinhbaobao/facetrace-code
+  timeout_seconds: 7200
+  poll_interval_seconds: 60
+  required_outputs: [result.json, artifact_files.csv.gz, artifact_by_source.csv, artifact_baselines.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: sources, op: gt, value: 0}
