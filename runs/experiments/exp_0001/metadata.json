@@ -1,0 +1,66 @@
+{
+  "run_id": "exp_0001",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-deepfakeface-package",
+  "git_commit": "ea1f92d62acdaf345ff7febd3a5b269e7a70b1cf",
+  "requested_hardware": null,
+  "internet": true,
+  "started_at": "2026-11-29T17:19:09.150159+00:00",
+  "finished_at": "2026-11-29T17:27:08.781329+00:00",
+  "git_dirty": false,
+  "submitted_code_sha256": "cf3b9fcdd4275881bccbd3e5e895ba0cedc400ae2fa46f52550be400ebc60c27",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_deepfakeface",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_deepfakeface/run.py",
+  "source_sha256": "cf3b9fcdd4275881bccbd3e5e895ba0cedc400ae2fa46f52550be400ebc60c27",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-deepfakeface-package",
+    "title": "FaceTrace DeepFakeFace Package",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "machine_shape": null,
+    "expected_hardware_contains": null,
+    "dataset_sources": [
+      "dinhbaobao/facetrace-code"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "timeout_seconds": 7200,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 60,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [],
+    "fetch_files": [
+      "result.json",
+      "deepfakeface_files.csv.gz",
+      "deepfakeface_by_source.csv"
+    ],
+    "required_outputs": [
+      "result.json",
+      "deepfakeface_files.csv.gz"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "read_errors",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "parameters": {}
+  },
+  "error": null,
+  "kernel_version": 2,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": null,
+  "expected_hardware_contains": null,
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}

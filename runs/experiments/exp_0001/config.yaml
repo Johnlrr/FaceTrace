@@ -1,0 +1,33 @@
+id: dinhbaobao/facetrace-deepfakeface-package
+title: FaceTrace DeepFakeFace Package
+code_file: run.py
+kernel_type: script
+language: python
+is_private: true
+enable_gpu: false
+enable_internet: true
+machine_shape: null
+expected_hardware_contains: null
+dataset_sources:
+- dinhbaobao/facetrace-code
+competition_sources: []
+kernel_sources: []
+model_sources: []
+timeout_seconds: 7200
+wait_timeout_seconds: null
+poll_interval_seconds: 60
+immutable_kernel: false
+kernel_source_expectations: []
+fetch_files:
+- result.json
+- deepfakeface_files.csv.gz
+- deepfakeface_by_source.csv
+required_outputs:
+- result.json
+- deepfakeface_files.csv.gz
+metrics_file: result.json
+json_checks:
+- path: read_errors
+  op: eq
+  value: 0
+parameters: {}

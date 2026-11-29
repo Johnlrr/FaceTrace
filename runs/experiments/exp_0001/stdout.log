@@ -1,0 +1,29 @@
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/dinhbaobao/facetrace-deepfakeface-package
+dinhbaobao/facetrace-deepfakeface-package has status "KernelWorkerStatus.COMPLETE"
+[{"stream_name":"stderr","time":5.140908574,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":15.75495928,"data":"downloaded inpainting.zip 1.01 GiB in 11s\n"}
+,{"stream_name":"stdout","time":25.237905643,"data":"downloaded insight.zip 1.01 GiB in 9s\n"}
+,{"stream_name":"stdout","time":34.868340518,"data":"downloaded text2img.zip 1.06 GiB in 10s\n"}
+,{"stream_name":"stdout","time":54.067902216,"data":"downloaded wiki.zip 1.65 GiB in 19s\n"}
+,{"stream_name":"stdout","time":54.279915568,"data":"inpainting.zip.bin: 30,000 images; first ['inpainting/61/19242061_1982-08-16_2009.jpg', 'inpainting/61/2399661_1977-09-02_2008.jpg']\n"}
+,{"stream_name":"stdout","time":54.553934568,"data":"insight.zip.bin: 30,000 images; first ['insight/61/19242061_1982-08-16_2009.jpg', 'insight/61/2399661_1977-09-02_2008.jpg']\n"}
+,{"stream_name":"stdout","time":54.760972812,"data":"text2img.zip.bin: 30,000 images; first ['text2img/61/19242061_1982-08-16_2009.jpg', 'text2img/61/2399661_1977-09-02_2008.jpg']\n"}
+,{"stream_name":"stdout","time":54.96921244,"data":"wiki.zip.bin: 30,000 images; first ['wiki/61/19242061_1982-08-16_2009.jpg', 'wiki/61/2399661_1977-09-02_2008.jpg']\n"}
+,{"stream_name":"stdout","time":97.902157821,"data":"20,000 images audited, 466/s\n"}
+,{"stream_name":"stdout","time":139.113460287,"data":"40,000 images audited, 475/s\n"}
+,{"stream_name":"stdout","time":180.223577011,"data":"60,000 images audited, 479/s\n"}
+,{"stream_name":"stdout","time":221.654635161,"data":"80,000 images audited, 480/s\n"}
+,{"stream_name":"stdout","time":263.088717883,"data":"100,000 images audited, 480/s\n"}
+,{"stream_name":"stdout","time":304.216863584,"data":"120,000 images audited, 481/s\n"}
+,{"stream_name":"stdout","time":308.329325668,"data":"    source  label  images                         format   extension                                     size  median_kib                     jpeg_quality     exif  with_identity\n"}
+,{"stream_name":"stdout","time":308.329362974,"data":"inpainting      1   30000                    jpeg 100.0% jpeg 100.0%                           512x512 100.0%   34.285156                      74.8 100.0% 0.000000       0.999867\n"}
+,{"stream_name":"stdout","time":308.329370898,"data":"   insight      1   30000                    jpeg 100.0% jpeg 100.0%                           512x512 100.0%   34.012207                      74.8 100.0% 0.000000       0.999867\n"}
+,{"stream_name":"stdout","time":308.32937732,"data":"  text2img      1   30000                    jpeg 100.0% jpeg 100.0%                           512x512 100.0%   35.570312                      74.8 100.0% 0.000000       0.999867\n"}
+,{"stream_name":"stdout","time":308.329381462,"data":"      wiki      0   30000 jpeg 96.5%; png 3.4%; gif 0.1% jpeg 100.0% 440x660 4.9%; 440x587 3.2%; 440x293 2.3%   46.387207 80.0 78.0%; 74.8 2.3%; 98.7 2.2% 0.115433       0.999867\n"}
+,{"stream_name":"stderr","time":311.673334146,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":311.673373241,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":312.051741712,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":312.051775289,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":313.872163748,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":315.141153037,"data":"[NbConvertApp] Writing 302577 bytes to __results__.html\n"}
+]

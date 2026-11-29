@@ -1,0 +1,18 @@
+{
+  "repo": "OpenRL/DeepFakeFace",
+  "zips": [
+    "inpainting.zip",
+    "insight.zip",
+    "text2img.zip",
+    "wiki.zip"
+  ],
+  "images": 120000,
+  "read_errors": 0,
+  "by_source": {
+    "inpainting": 30000,
+    "insight": 30000,
+    "text2img": 30000,
+    "wiki": 30000
+  },
+  "seconds": 253.4
+}

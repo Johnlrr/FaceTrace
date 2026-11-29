@@ -1,6 +1,6 @@
 # DeepFakeFace: kiểm toán metadata
 
-Nguồn: kernel `dinhbaobao/facetrace-deepfakeface-package` (`kaggle_jobs/data_deepfakeface/`), bản ghi `runs/smoke/smoke_0004`. Bảng từng ảnh nằm ở `outputs/audit/deepfakeface_files.csv.gz` (không commit). Bốn file zip gốc nằm trong output của kernel, các kernel khác gắn qua `kernel_sources`.
+Nguồn: kernel `dinhbaobao/facetrace-deepfakeface-package` (`kaggle_jobs/data_deepfakeface/`), bản ghi `runs/experiments/exp_0001`. Bảng từng ảnh nằm ở `outputs/audit/deepfakeface_files.csv.gz` (không commit). Bốn file zip gốc nằm trong output của kernel, các kernel khác gắn qua `kernel_sources`.
 
 | File | Nội dung |
 |---|---|
