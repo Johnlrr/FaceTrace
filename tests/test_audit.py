@@ -172,3 +172,17 @@ def test_ffhq_package_reads_original_release_layout(tmp_path):
     assert ffhq_path("42.png") == "images1024x1024/00042.png"
     reader = PackageReader({"ffhq": tmp_path / "input"})
     assert reader.read("ffhq", ffhq_path("42.png")) == b"png-bytes"
+
+
+def test_reading_order_follows_zip_layout(tmp_path):
+    import zipfile
+
+    from src.audit.packages import PackageReader
+
+    archive = tmp_path / "GANs__X.zip.bin"
+    with zipfile.ZipFile(archive, "w") as handle:
+        for name in ("X/c.png", "X/a.png", "X/b.png"):
+            handle.writestr(name, name)
+    manifest = pd.DataFrame({"package": "raw", "path": [f"GANs__X.zip.bin::X/{n}.png" for n in "abc"]})
+    ordered = PackageReader({"raw": tmp_path}).reading_order(manifest)
+    assert ordered["path"].str[-5:].tolist() == ["c.png", "a.png", "b.png"]

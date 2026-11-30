@@ -62,6 +62,8 @@ reader = PackageReader(
 data = reader.read(row.package, row.path)   # bytes gốc của file, chưa giải mã
 ```
 
+**Đọc nhiều ảnh trên Kaggle: phải đọc theo thứ tự trong archive.** Ổ input của Kaggle đọc ngẫu nhiên rất chậm: đọc theo thứ tự manifest chỉ được khoảng 6 ảnh/giây. Dùng `reader.reading_order(manifest)` để sắp các dòng theo vị trí trong từng file zip, rồi chia việc theo từng archive cho nhiều process (xem `kaggle_jobs/data_read_check/run.py`).
+
 - `manifests/aiface_main.csv`: gắn `dinhbaobao/aiface-v2-raw` và `dinhbaobao/aiface-v2-raw-extra`.
 - `manifests/aiface_balanced.csv`: gắn thêm `rahulbhalley/ffhq-1024x1024` (dataset công khai).
 - `manifests/aiface_pilot_v1.csv`: gắn `nguyentrann0703/aiface-pilot-32k-single-bin`.

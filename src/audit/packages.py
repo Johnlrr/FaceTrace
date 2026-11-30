@@ -79,6 +79,23 @@ class PackageReader:
             return (self._ffhq_root() / path).read_bytes()
         raise ValueError(f"unknown package: {package}")
 
+    def reading_order(self, manifest: pd.DataFrame) -> pd.DataFrame:
+        """Rows sorted so archives are read front to back (Kaggle inputs are slow at random
+        access: about 6 images/s in manifest order on a 5 GB zip). Adds `archive_file`
+        and `offset`; keep rows of one archive together when splitting work."""
+        archive_file = manifest["path"].where(manifest["package"] != "raw", manifest["path"].str.split("::").str[0])
+        offsets = []
+        for package, path, archive in zip(manifest["package"], manifest["path"], archive_file, strict=True):
+            if package == "raw":
+                if archive not in self._zips:
+                    self._zips[archive] = zipfile.ZipFile(_find(self.roots["raw"], archive))
+                offsets.append(self._zips[archive].getinfo(path.split("::", 1)[1]).header_offset)
+            else:
+                offsets.append(0)
+        ordered = manifest.assign(archive_file=archive_file.where(manifest["package"] == "raw", manifest["package"]),
+                                  offset=offsets)
+        return ordered.sort_values(["archive_file", "offset", "path"], kind="stable")
+
     def close(self) -> None:
         for handle in self._zips.values():
             handle.close()
