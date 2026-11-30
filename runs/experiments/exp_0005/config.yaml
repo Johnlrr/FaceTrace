@@ -1,0 +1,35 @@
+id: dinhbaobao/facetrace-data-read-check
+title: FaceTrace Data Read Check
+code_file: run.py
+kernel_type: script
+language: python
+is_private: true
+enable_gpu: false
+enable_internet: false
+machine_shape: null
+expected_hardware_contains: null
+dataset_sources:
+- dinhbaobao/aiface-v2-raw
+- dinhbaobao/aiface-v2-raw-extra
+- dinhbaobao/facetrace-code
+competition_sources: []
+kernel_sources: []
+model_sources: []
+timeout_seconds: 7200
+wait_timeout_seconds: null
+poll_interval_seconds: 30
+immutable_kernel: false
+kernel_source_expectations: []
+fetch_files: []
+required_outputs:
+- result.json
+- mismatches.csv
+metrics_file: result.json
+json_checks:
+- path: read_errors
+  op: eq
+  value: 0
+- path: metadata_mismatches
+  op: eq
+  value: 0
+parameters: {}

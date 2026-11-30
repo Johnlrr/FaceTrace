@@ -1,0 +1,13 @@
+{
+  "manifests": [
+    "aiface_main.csv"
+  ],
+  "images": 47356,
+  "read_errors": 0,
+  "metadata_mismatches": 0,
+  "by_package": {
+    "raw": 47356
+  },
+  "seconds": 1124.2,
+  "cpus": 4
+}

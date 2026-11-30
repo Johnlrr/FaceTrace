@@ -1,0 +1,69 @@
+{
+  "run_id": "exp_0004",
+  "status": "ERROR",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-data-read-check",
+  "git_commit": "cbf58e0a8949b95b2d0bce7d70b2d6edacba6269",
+  "requested_hardware": null,
+  "internet": false,
+  "started_at": "2026-11-30T07:31:23.913686+00:00",
+  "finished_at": "2026-11-30T08:31:59.984532+00:00",
+  "git_dirty": true,
+  "submitted_code_sha256": "204a3923065b46e2aec1311f4508afc85ffaa97ec11a628dc5c47cf93ea92345",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_read_check",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_read_check/run.py",
+  "source_sha256": "204a3923065b46e2aec1311f4508afc85ffaa97ec11a628dc5c47cf93ea92345",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-data-read-check",
+    "title": "FaceTrace Data Read Check",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": null,
+    "expected_hardware_contains": null,
+    "dataset_sources": [
+      "dinhbaobao/aiface-v2-raw",
+      "dinhbaobao/aiface-v2-raw-extra",
+      "dinhbaobao/facetrace-code"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "timeout_seconds": 3600,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 30,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "mismatches.csv"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "read_errors",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "path": "metadata_mismatches",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "parameters": {}
+  },
+  "error": "Kaggle run finished with status ERROR; inspect stdout.log and stderr.log",
+  "kernel_version": 2,
+  "remote_status": "KernelWorkerStatus.CANCEL_ACKNOWLEDGED",
+  "remote_failure_message": null,
+  "observed_hardware": null,
+  "expected_hardware_contains": null,
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}
