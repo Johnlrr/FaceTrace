@@ -94,9 +94,10 @@ Bốn baseline chỉ dùng metadata, AUROC trung vị trên các generator test 
 
 ### Việc cần làm trước tiên
 
-1. **Kéo `main` mới nhất về nhánh của mình:** `git pull origin main`.
+1. **Đổi remote rồi kéo `main` mới nhất về nhánh của mình.** GitHub đã chuyển repo sang địa chỉ mới:
+   `git remote set-url origin https://github.com/Johnlrr/FaceTrace.git && git pull origin main`.
 2. **Đọc `manifests/README.md`**: ý nghĩa từng cột, ba thiết kế, cách chia nhóm, cách đọc ảnh.
-3. **Quyền đọc dataset trên Kaggle:** các dataset `dinhbaobao/*` là private. Bảo sẽ chia sẻ cho tài khoản Kaggle của hai bạn. Nếu kernel báo không tìm thấy dataset, nhắn Bảo. FFHQ là dataset công khai, gắn trực tiếp được.
+3. **Quyền đọc dataset trên Kaggle:** các dataset `dinhbaobao/*` là private và đã được chia sẻ cho tài khoản Kaggle của hai bạn. Nếu kernel vẫn báo không tìm thấy dataset, nhắn Bảo. FFHQ là dataset công khai, gắn trực tiếp được.
 4. **Duyệt `PREREGISTRATION.md` trước 21:00 thứ Ba 01/12.** Linh điền kích thước và chất lượng nén đã chọn, Nguyên điền ngưỡng ArcFace. Ai thấy giá trị đề xuất nào chưa ổn thì nói trong nhóm trước giờ khóa.
 
 ### Cách đọc ảnh trong kernel
@@ -155,10 +156,9 @@ data = reader.read(row.package, row.path)       # bytes gốc của file
 
 | Việc | Ai | Hạn |
 |---|---|---|
-| Chia sẻ các dataset `dinhbaobao/*` cho tài khoản Kaggle của Linh và Nguyên | Bảo | Ngay |
 | Duyệt và khóa `PREREGISTRATION.md` | Cả nhóm | 21:00 thứ Ba 01/12 |
 | Test chéo trên DeepFakeFace (cần mô hình của Linh) | Bảo | Thứ Tư đến thứ Năm |
 | Introduction và mục kiểm toán | Bảo | Thứ Bảy 05/12 |
-| Đổi remote về `https://github.com/Johnlrr/FaceTrace.git` (GitHub báo repo đã chuyển) | Mỗi người trên máy mình | Khi tiện |
+| Đổi remote về `https://github.com/Johnlrr/FaceTrace.git` | Linh, Nguyên (Bảo đã đổi) | Trước lần pull tới |
 
 Bằng chứng cho mọi con số ở trên: `results/audit/` và các bản ghi chạy Kaggle `runs/experiments/exp_0001` đến `exp_0006`.
