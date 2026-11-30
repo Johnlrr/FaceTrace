@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.audit.baselines import run_baselines  # noqa: E402
-from src.audit.manifest import N_GROUPS, split_for_fold  # noqa: E402
+from src.audit.manifest import split_for_fold  # noqa: E402
 
 
 def main() -> int:
@@ -45,8 +45,9 @@ def main() -> int:
         for name, text in descriptions.items():
             print(f"{name:14s} {text}")
     else:
-        for fold in range(1, N_GROUPS + 1):
-            data = manifest.assign(split=split_for_fold(manifest, fold))
+        n_groups = int(manifest["fold_group"].max())  # 6 for the main designs, fewer for jpeg_only
+        for fold in range(1, n_groups + 1):
+            data = manifest.assign(split=split_for_fold(manifest, fold, n_groups))
             results, _ = run_baselines(data)
             results.insert(0, "fold", fold)
             runs.append(results)

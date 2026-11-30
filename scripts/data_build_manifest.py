@@ -9,6 +9,10 @@ are grouped by identity hash, so a person never appears in two splits of a fold.
 
 Design `imdb_wiki_real` (manifests/aiface_main.csv): real images are imdb_wiki only, as many
 as the AI images of each group (1:1 in every split).
+Design `jpeg_only` (manifests/aiface_jpeg_only.csv): the JPEG AI generators of the main
+design against the main design's real images, original files, so file format carries no
+label information. Each JPEG generator gets its own group (renumbered 1..k); real images
+keep their person-based group mapping and are subsampled 1:1.
 Design `format_balanced` (manifests/aiface_balanced.csv, only when FFHQ real images are
 available): same fold groups, real images drawn from imdb_wiki (JPEG) and FFHQ (PNG) so
 that in every group real and AI images have the same JPEG/PNG counts.
@@ -118,6 +122,8 @@ def main() -> int:
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--file-metadata", type=Path, required=True)
     parser.add_argument("--pilot-manifest", type=Path, required=True)
+    parser.add_argument("--ffhq-metadata", type=Path, default=None,
+                        help="ffhq_file_metadata.csv.gz from kaggle_jobs/data_ffhq (FFHQ real images, package ffhq)")
     parser.add_argument("--pilot-package", type=Path, default=REPO_ROOT / "data/aiface_pilot",
                         help="Folder with aiface_pilot_32k.bin (only read if the pilot fills a source)")
     parser.add_argument("--pilot-cache", type=Path, default=REPO_ROOT / "data/aiface_pilot/unpacked")
@@ -134,6 +140,17 @@ def main() -> int:
     missing_sources = set(pilot["source_generator"]) - set(raw["source_generator"])
     pilot = pilot[pilot["source_generator"].isin(missing_sources)]
     pool = pd.concat([raw, pilot], ignore_index=True, sort=False)
+    if args.ffhq_metadata:
+        ffhq = pd.read_csv(args.ffhq_metadata, dtype={"identity": "string", "phash": "string"}, low_memory=False)
+        if "error" in ffhq:
+            ffhq = ffhq[ffhq["error"].isna()]
+        # Hashes were computed on Kaggle (the images are not local): seed the cache with them.
+        cache = REPO_ROOT / "outputs/audit/aiface_real_phash.csv.gz"
+        known = pd.read_csv(cache, dtype={"phash": "string"}) if cache.exists() else pd.DataFrame(columns=["image_id", "phash"])
+        known = pd.concat([known[~known["image_id"].isin(ffhq["image_id"])], ffhq[["image_id", "phash"]]])
+        known.to_csv(cache, index=False)
+        pool = pd.concat([pool, ffhq.drop(columns=["generator", "phash"])], ignore_index=True, sort=False)
+        print(f"FFHQ real images from the Kaggle copy: {len(ffhq):,}")
     print("sources from pilot package:", ", ".join(sorted(missing_sources)))
 
     fakes = sample_fakes(pool, args.per_generator, args.min_images, args.seed)
@@ -186,6 +203,20 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     manifest.to_csv(args.out, index=False)
     fold_roles().to_csv(args.out.parent / "folds.csv", index=False)
+
+    jpeg_fakes = manifest[(manifest["label"] == 1) & (manifest["true_format"] == "jpeg")]
+    renumber = {old: new for new, old in enumerate(sorted(jpeg_fakes["fold_group"].unique()), start=1)}
+    jpeg_reals = manifest[(manifest["label"] == 0) & manifest["fold_group"].isin(renumber)]
+    wanted = jpeg_fakes.groupby("fold_group").size()
+    jpeg_reals = pd.concat([
+        jpeg_reals[jpeg_reals["fold_group"] == group].sample(n=n, random_state=args.seed) for group, n in wanted.items()
+    ])
+    jpeg_only = pd.concat([jpeg_fakes, jpeg_reals], ignore_index=True)
+    jpeg_only = jpeg_only.assign(fold_group=jpeg_only["fold_group"].map(renumber), design="jpeg_only")
+    jpeg_path = args.out.parent / "aiface_jpeg_only.csv"
+    jpeg_only.sort_values(["label", "fold_group", "generator", "image_id"]).to_csv(jpeg_path, index=False)
+    print(f"\nJPEG-only design: {len(jpeg_only):,} images -> {jpeg_path}")
+    print(jpeg_only.groupby(["fold_group", "label", "generator"]).size().to_string())
 
     if (reals["generator"] == "ffhq").any():
         balanced_fakes, balanced_reals = format_balanced_reals(fakes, reals, seed=args.seed)

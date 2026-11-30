@@ -7,6 +7,10 @@ AI-Face pilot v1 split,size_tree,True,1.0,2,0.75,0.5,0.75,0.5
 "AI-Face generator groups, imdb_wiki real",file_size,False,1.0,14,1.0,0.0,0.999,0.5
 "AI-Face generator groups, imdb_wiki real",metadata_tree,True,1.0,14,1.0,0.5,1.0,0.5
 "AI-Face generator groups, imdb_wiki real",size_tree,False,1.0,14,1.0,0.5,1.0,0.5
+AI-Face JPEG-only design,extension,False,0.5,4,0.5,0.5,0.5,0.5
+AI-Face JPEG-only design,file_size,False,0.039,4,0.06,0.0,0.487,0.407
+AI-Face JPEG-only design,metadata_tree,False,1.0,4,1.0,0.5,0.75,0.5
+AI-Face JPEG-only design,size_tree,True,1.0,4,1.0,0.5,0.75,0.5
 DeepFakeFace,extension,False,0.5,3,0.5,0.5,0.5,0.5
 DeepFakeFace,file_size,False,0.706,3,0.706,0.684,0.688,0.685
 DeepFakeFace,metadata_tree,True,1.0,3,1.0,1.0,1.0,1.0
