@@ -1,0 +1,75 @@
+{
+  "run_id": "exp_0006",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-data-read-check",
+  "git_commit": "2f071d0469197ed791a0d8e2e2c892327bfb33b4",
+  "requested_hardware": null,
+  "internet": false,
+  "started_at": "2026-11-30T08:56:01.817747+00:00",
+  "finished_at": "2026-11-30T09:14:05.905963+00:00",
+  "git_dirty": false,
+  "submitted_code_sha256": "ec724a4ebaa316b69a5f88636217c2eac80fd3af1700cfa2bc86bb11a9ca59db",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_read_check",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_read_check/run.py",
+  "source_sha256": "8c1af3dab06a3681653b3b767899be0e7542e62d76025a3bdc2d3686d9d14862",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-data-read-check",
+    "title": "FaceTrace Data Read Check",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": null,
+    "expected_hardware_contains": null,
+    "dataset_sources": [
+      "dinhbaobao/aiface-v2-raw",
+      "dinhbaobao/aiface-v2-raw-extra",
+      "rahulbhalley/ffhq-1024x1024",
+      "dinhbaobao/facetrace-code"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "timeout_seconds": 7200,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 60,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "mismatches.csv"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "read_errors",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "path": "metadata_mismatches",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "parameters": {
+      "manifests": [
+        "aiface_balanced.csv",
+        "aiface_jpeg_only.csv"
+      ]
+    }
+  },
+  "error": null,
+  "kernel_version": 4,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": null,
+  "expected_hardware_contains": null,
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}

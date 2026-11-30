@@ -1,0 +1,15 @@
+{
+  "manifests": [
+    "aiface_balanced.csv",
+    "aiface_jpeg_only.csv"
+  ],
+  "images": 55005,
+  "read_errors": 0,
+  "metadata_mismatches": 0,
+  "by_package": {
+    "raw": 39327,
+    "ffhq": 15678
+  },
+  "seconds": 868.4,
+  "cpus": 4
+}

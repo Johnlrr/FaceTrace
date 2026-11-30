@@ -1,0 +1,37 @@
+Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/dinhbaobao/facetrace-data-read-check
+dinhbaobao/facetrace-data-read-check has status "KernelWorkerStatus.COMPLETE"
+[{"stream_name":"stdout","time":25.313283794,"data":"55,005 images from ['aiface_balanced.csv', 'aiface_jpeg_only.csv']; 56 chunks\n"}
+,{"stream_name":"stdout","time":84.656240476,"data":"5/56 chunks  ETA 10.1 min\n"}
+,{"stream_name":"stdout","time":123.143403077,"data":"10/56 chunks  ETA 7.5 min\n"}
+,{"stream_name":"stdout","time":138.970630892,"data":"15/56 chunks  ETA 5.2 min\n"}
+,{"stream_name":"stdout","time":231.031178614,"data":"20/56 chunks  ETA 6.2 min\n"}
+,{"stream_name":"stdout","time":231.031231063,"data":"25/56 chunks  ETA 4.3 min\n"}
+,{"stream_name":"stdout","time":231.031252838,"data":"30/56 chunks  ETA 3.0 min\n"}
+,{"stream_name":"stdout","time":245.56497069,"data":"35/56 chunks  ETA 2.2 min\n"}
+,{"stream_name":"stdout","time":264.231748508,"data":"40/56 chunks  ETA 1.6 min\n"}
+,{"stream_name":"stdout","time":577.24667687,"data":"45/56 chunks  ETA 2.2 min\n"}
+,{"stream_name":"stdout","time":741.144082067,"data":"50/56 chunks  ETA 1.4 min\n"}
+,{"stream_name":"stdout","time":893.65284,"data":"55/56 chunks  ETA 0.3 min\n"}
+,{"stream_name":"stdout","time":893.652950583,"data":"56/56 chunks  ETA 0.0 min\n"}
+,{"stream_name":"stdout","time":893.837625561,"data":"{\n"}
+,{"stream_name":"stdout","time":893.837665407,"data":"  \"manifests\": [\n"}
+,{"stream_name":"stdout","time":893.837754438,"data":"    \"aiface_balanced.csv\",\n"}
+,{"stream_name":"stdout","time":893.837763154,"data":"    \"aiface_jpeg_only.csv\"\n"}
+,{"stream_name":"stdout","time":893.837768709,"data":"  ],\n"}
+,{"stream_name":"stdout","time":893.837774252,"data":"  \"images\": 55005,\n"}
+,{"stream_name":"stdout","time":893.837779405,"data":"  \"read_errors\": 0,\n"}
+,{"stream_name":"stdout","time":893.837784289,"data":"  \"metadata_mismatches\": 0,\n"}
+,{"stream_name":"stdout","time":893.837789248,"data":"  \"by_package\": {\n"}
+,{"stream_name":"stdout","time":893.837801145,"data":"    \"raw\": 39327,\n"}
+,{"stream_name":"stdout","time":893.83780657,"data":"    \"ffhq\": 15678\n"}
+,{"stream_name":"stdout","time":893.837811634,"data":"  },\n"}
+,{"stream_name":"stdout","time":893.837816403,"data":"  \"seconds\": 868.4,\n"}
+,{"stream_name":"stdout","time":893.837821189,"data":"  \"cpus\": 4\n"}
+,{"stream_name":"stdout","time":893.837826556,"data":"}\n"}
+,{"stream_name":"stderr","time":897.585855331,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":897.585905375,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":897.998259045,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":897.998296335,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":900.368147033,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":901.87161164,"data":"[NbConvertApp] Writing 280597 bytes to __results__.html\n"}
+]
