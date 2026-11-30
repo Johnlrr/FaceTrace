@@ -7,7 +7,8 @@ Per generator up to --per-generator AI images; generators below --min-images are
 diffusion model per group, spreading JPEG sources over different groups. Real images
 are grouped by identity hash, so a person never appears in two splits of a fold.
 
-Design `imdb_wiki_real` (manifests/aiface_main.csv): real images are imdb_wiki only.
+Design `imdb_wiki_real` (manifests/aiface_main.csv): real images are imdb_wiki only, as many
+as the AI images of each group (1:1 in every split).
 Design `format_balanced` (manifests/aiface_balanced.csv, only when FFHQ real images are
 available): same fold groups, real images drawn from imdb_wiki (JPEG) and FFHQ (PNG) so
 that in every group real and AI images have the same JPEG/PNG counts.
@@ -31,7 +32,36 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from src.audit.aiface import ArchiveReader  # noqa: E402
 from src.audit.manifest import N_GROUPS, finalize_manifest, fold_roles, format_balanced_reals  # noqa: E402
-from src.audit.packages import raw_member_path  # noqa: E402
+from src.audit.dedup import merge_linked_keys, near_duplicates, phash  # noqa: E402
+from src.audit.packages import PackageReader, raw_member_path  # noqa: E402
+
+_ROOTS: dict[str, str] = {}
+
+
+def _hash_chunk(items: list[tuple[str, str]]) -> list[str]:
+    reader = PackageReader(_ROOTS, cache_dir=_ROOTS.get("cache"))
+    try:
+        return [format(phash(reader.read(package, path)), "016x") for package, path in items]
+    finally:
+        reader.close()
+
+
+def real_phashes(reals: pd.DataFrame, roots: dict[str, str], cache: Path, workers: int = 8) -> pd.Series:
+    """pHash of every real image in the pool (cached; about a minute for 240k images)."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    known = pd.read_csv(cache, dtype={"phash": "string"}) if cache.exists() else pd.DataFrame(columns=["image_id", "phash"])
+    todo = reals[~reals["image_id"].isin(known["image_id"])]
+    if len(todo):
+        items = list(zip(todo["package"], todo["path"], strict=True))
+        chunks = [items[i : i + 2000] for i in range(0, len(items), 2000)]
+        _ROOTS.update(roots)
+        with ProcessPoolExecutor(workers, initializer=_ROOTS.update, initargs=(roots,)) as pool:
+            hashes = [value for chunk in pool.map(_hash_chunk, chunks) for value in chunk]
+        known = pd.concat([known, pd.DataFrame({"image_id": todo["image_id"].to_numpy(), "phash": hashes})])
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        known.to_csv(cache, index=False)
+    return known.set_index("image_id")["phash"]
 
 
 def raw_pool(raw_dir: Path, file_metadata: Path) -> pd.DataFrame:
@@ -88,10 +118,11 @@ def main() -> int:
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--file-metadata", type=Path, required=True)
     parser.add_argument("--pilot-manifest", type=Path, required=True)
+    parser.add_argument("--pilot-package", type=Path, default=REPO_ROOT / "data/aiface_pilot",
+                        help="Folder with aiface_pilot_32k.bin (only read if the pilot fills a source)")
+    parser.add_argument("--pilot-cache", type=Path, default=REPO_ROOT / "data/aiface_pilot/unpacked")
     parser.add_argument("--per-generator", type=int, default=2000)
     parser.add_argument("--min-images", type=int, default=800)
-    parser.add_argument("--reals-per-group", type=int, default=3000,
-                        help="Cap on imdb_wiki real images per fold group in the main design")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "manifests/aiface_main.csv")
     args = parser.parse_args()
@@ -118,15 +149,36 @@ def main() -> int:
     fakes = fakes[~shared].copy()
 
     reals = finalize_manifest(pool[pool["label"] == 0].assign(fold_group=pd.NA))
+    # IMDB-WIKI files some photos under two people (group photos, duplicate pages). Join
+    # people that share a near-identical photo (pHash within 2 bits) into one key.
+    roots = {"raw": str(args.raw), "pilot": str(args.pilot_package or args.raw), "cache": str(args.pilot_cache)}
+    hashes = real_phashes(reals, roots, REPO_ROOT / "outputs/audit/aiface_real_phash.csv.gz")
+    hashed = reals[["image_id"]].assign(phash=reals["image_id"].map(hashes))
+    pairs = near_duplicates(hashed, hashed)
+    pairs = pairs[pairs["image_id_left"] < pairs["image_id_right"]]
+    keys = reals.set_index("image_id")["identity"].fillna(pd.Series(reals["image_id"].to_numpy(), index=reals["image_id"]))
+    merged = merge_linked_keys(keys, pairs)
+    joined = int((merged != keys.astype(str)).sum())
+    print(f"real near-duplicate photo pairs: {len(pairs)}; images whose key was joined to another person: {joined}")
+    reals["person"] = reals["image_id"].map(merged)
+
     fake_identities = set(fakes["identity"].dropna())
-    linked = reals["identity"].isin(fake_identities)
+    linked_people = set(reals.loc[reals["identity"].isin(fake_identities), "person"])
+    linked = reals["person"].isin(linked_people)
     print(f"real images whose person also appears in an AI image (removed): {int(linked.sum())}")
     reals = reals[~linked].copy()
-    keys = reals["identity"].fillna(reals["image_id"])
-    reals["fold_group"] = keys.map(identity_group)
+    reals["fold_group"] = reals["person"].map(identity_group)
+    reals = reals.drop(columns=["person"])
 
     imdb = reals[reals["generator"] == "imdb_wiki"]
-    imdb = imdb.sample(frac=1.0, random_state=args.seed).groupby("fold_group").head(args.reals_per_group)
+    # 1:1 real to AI inside every group (hence inside every split of every fold).
+    wanted = fakes.groupby("fold_group").size()
+    imdb = imdb.sample(frac=1.0, random_state=args.seed)
+    imdb = pd.concat([imdb[imdb["fold_group"] == group].head(n) for group, n in wanted.items()])
+    short = {group: n - int((imdb["fold_group"] == group).sum()) for group, n in wanted.items()}
+    short = {group: missing for group, missing in short.items() if missing > 0}
+    if short:
+        print("WARNING: not enough real images for 1:1 in groups:", short)
     manifest = pd.concat([fakes, imdb], ignore_index=True)
     manifest["fold_group"] = manifest["fold_group"].astype(int)
     manifest["design"] = "imdb_wiki_real"

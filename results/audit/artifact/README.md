@@ -10,6 +10,6 @@ Nguồn: kernel `dinhbaobao/facetrace-artifact-audit` (`kaggle_jobs/data_artifac
 Ghi chú kiểm tra:
 - Mọi nguồn đều là JPEG 200×200, chất lượng ngẫu nhiên.
 - AUROC test theo nguồn: đuôi file và cây kích thước đều 0,500; dung lượng trung vị 0,480 (0,311–0,692); cây toàn bộ metadata trung vị 0,458 (0,342–0,729).
-- Palette và taming_transformer_VQGAN của AI-Face trùng với ArtiFact: 2.000/2.000 và 2.000/2.000 ảnh có pHash cách 0 bit, 4.000/4.000 cặp cùng dung lượng file và cùng chất lượng JPEG (`results/audit/dedup_aiface_artifact/`).
+- Palette và taming_transformer_VQGAN của AI-Face trùng với ArtiFact: 2.000/2.000 và 2.000/2.000 ảnh có pHash cách 0 bit, 4.000/4.000 cặp cùng dung lượng file và cùng chất lượng JPEG (`results/audit/dedup_cross_dataset/`).
 
 Bản ghi: `runs/experiments/exp_0002` (kết quả trùng từng byte với lần chạy thử `runs/smoke/smoke_0005`).

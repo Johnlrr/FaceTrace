@@ -15,7 +15,7 @@ Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng mộ
 | Cột | Ý nghĩa |
 |---|---|
 | `image_id` | Mã ảnh duy nhất, dạng `<archive>/<đường dẫn trong archive>`, ví dụ `GANs__AttGAN/9033.png` |
-| `package` | Ảnh nằm trong gói nào trên Kaggle: `raw` (dataset `dinhbaobao/aiface-v2-raw`) hoặc `pilot` (dataset `nguyentrann0703/aiface-pilot-32k-single-bin`) |
+| `package` | Ảnh nằm trong gói nào trên Kaggle: `raw` (archive gốc, nằm ở hai dataset `dinhbaobao/aiface-v2-raw` và `dinhbaobao/aiface-v2-raw-extra`) hoặc `pilot` (dataset `nguyentrann0703/aiface-pilot-32k-single-bin`, chỉ manifest pilot dùng) |
 | `path` | Đường dẫn để đọc ảnh trong gói đó. Với `raw`: tên file archive và đường dẫn bên trong, cách nhau bởi `::`. Với `pilot`: đường dẫn bên trong file tar |
 | `dataset` | `aiface`, `deepfakeface` hoặc `artifact` |
 | `generator` | Tên generator, hoặc nguồn ảnh thật (`imdb_wiki`, `ffhq`). Ba công cụ thương mại (DALL-E 2, IF, Midjourney) gộp thành `commercial_tools` vì mỗi công cụ có dưới 1.000 ảnh |
@@ -46,20 +46,24 @@ m["split"] = m["fold_group"].map(role)        # train / val / test cho lượt c
 ```python
 from src.audit.packages import PackageReader
 reader = PackageReader(
-    roots={"raw": "/kaggle/input/aiface-v2-raw", "pilot": "/kaggle/input/aiface-pilot-32k-single-bin"},
-    cache_dir="/kaggle/tmp/pilot",   # gói pilot là tar gzip: giải nén tuần tự một lần (khoảng 20 giây) rồi đọc từ đĩa
+    roots={"raw": "/kaggle/input", "pilot": "/kaggle/input"},   # tìm archive theo tên trong mọi dataset đã gắn
+    cache_dir="/kaggle/tmp/pilot",   # chỉ cho manifest pilot: tar gzip, giải nén tuần tự một lần (khoảng 20 giây)
 )
 data = reader.read(row.package, row.path)   # bytes gốc của file, chưa giải mã
 ```
 
-Kernel cần gắn cả hai dataset `dinhbaobao/aiface-v2-raw` và `nguyentrann0703/aiface-pilot-32k-single-bin`. Hai dataset đều private; tài khoản chạy kernel phải được chia sẻ quyền đọc.
+- `manifests/aiface_main.csv`: gắn `dinhbaobao/aiface-v2-raw` và `dinhbaobao/aiface-v2-raw-extra`.
+- `manifests/aiface_pilot_v1.csv`: gắn `nguyentrann0703/aiface-pilot-32k-single-bin`.
 
-## Hiện trạng dữ liệu (30/11)
+Các dataset đều private; tài khoản chạy kernel phải được chia sẻ quyền đọc.
 
-- Dataset `aiface-v2-raw` có 11 nguồn tải được từ link chính thức: DCFace, Palette, StableDiffusion1.5, StableDiffusion_Inpainting, latent_diffusion, ba công cụ thương mại, AttGAN, MMD_GAN, MSG_STYLE_GAN.
-- Gói pilot bổ sung STARGAN, stylegan3, VQGAN (2.000 ảnh mỗi nguồn) và 16.000 ảnh thật imdb_wiki.
+## Hiện trạng dữ liệu (30/11 chiều)
+
+- Hai dataset `aiface-v2-raw` và `aiface-v2-raw-extra` có 16 nguồn AI và toàn bộ 238.955 ảnh thật imdb_wiki, tải từ link chính thức. Manifest chính chỉ dùng hai dataset này, không dùng gói pilot.
+- 14 generator trong manifest chính (ba công cụ thương mại gộp làm một), chia 6 nhóm. Ảnh thật lấy bằng đúng số ảnh AI của từng nhóm (tỷ lệ 1:1 ở mọi tập).
+- IMDB-WIKI có ảnh bị gán cho hai người (ảnh chụp chung, trang trùng). Những người có chung một ảnh gần như y hệt (pHash cách nhau tối đa 2 bit) được coi là một khi chia nhóm, để cùng một bức ảnh không nằm ở hai nhóm.
 - StableDiffusion1.5 và StableDiffusion_Inpainting của AI-Face là vùng mặt cắt từ ảnh text2img và inpainting của DeepFakeFace (trùng 100% mã wiki, xem `results/audit/deepfakeface/`). Khi test chéo trên DeepFakeFace, hai nguồn này không còn là dữ liệu chưa gặp; chỉ nguồn `insight` là mới.
 - Palette và taming_transformer_VQGAN của AI-Face là bản sao file của ArtiFact (đã thu về 200×200 và nén JPEG ngẫu nhiên), xem `results/audit/artifact/`. Hai nguồn này không mang lối tắt định dạng của AI-Face, và không độc lập với ArtiFact.
-- Còn thiếu ProGAN, STGAN, STYLEGAN, StyleGAN2 và toàn bộ thư mục ảnh thật (imdb_wiki đầy đủ, FFHQ) vì SharePoint từ chối tải thư mục quá lớn. Khi tải được, chạy lại `scripts/data_build_manifest.py`.
+- Còn thiếu ProGAN, StyleGAN2 và ảnh thật FFHQ (không có trong bản tải ngày 30/11). Chưa có FFHQ thì chưa dựng được thiết kế cân bằng định dạng. Khi tải được, thêm archive vào dataset rồi chạy lại `scripts/data_build_manifest.py`.
 
 Kết quả theo generator ghi vào `results/<mảng>/<thí nghiệm>/per_generator.csv` với các cột `fold, condition, detector, seed, generator, auroc, bacc, n_real, n_fake` (xem `PLAN.md`).

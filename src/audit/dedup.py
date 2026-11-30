@@ -66,3 +66,27 @@ def near_duplicates(left: pd.DataFrame, right: pd.DataFrame, max_distance: int =
         for a, b in zip(candidates["image_id_left"], candidates["image_id_right"], strict=True)
     ]
     return candidates[candidates["distance"] <= max_distance].reset_index(drop=True)
+
+
+def merge_linked_keys(keys: pd.Series, pairs: pd.DataFrame) -> pd.Series:
+    """Union keys (e.g. identities) that are joined by a duplicate photo.
+
+    `keys` maps image_id (index) to a key; `pairs` has image_id_left / image_id_right.
+    Returns image_id -> representative key (the smallest key of its connected set), so a
+    photo filed under two people puts both people in the same fold group.
+    """
+    parent: dict[str, str] = {}
+
+    def find(key: str) -> str:
+        parent.setdefault(key, key)
+        while parent[key] != key:
+            parent[key] = parent[parent[key]]
+            key = parent[key]
+        return key
+
+    for left, right in zip(pairs["image_id_left"], pairs["image_id_right"], strict=True):
+        if left in keys.index and right in keys.index:
+            a, b = find(str(keys[left])), find(str(keys[right]))
+            if a != b:
+                parent[max(a, b)] = min(a, b)
+    return keys.astype(str).map(find)

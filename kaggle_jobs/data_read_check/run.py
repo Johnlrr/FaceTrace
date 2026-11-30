@@ -32,10 +32,7 @@ try:
     from src.audit.packages import PackageReader
 
     manifest = pd.read_csv(repo / "manifests/aiface_main.csv", dtype={"identity": "string"})
-    roots = {
-        "raw": one_match("DMs__Palette.zip.bin").parent,
-        "pilot": one_match("aiface_pilot_32k.bin").parent,
-    }
+    roots = {"raw": Path("/kaggle/input"), "pilot": Path("/kaggle/input")}
     print("roots:", roots, flush=True)
     reader = PackageReader(roots, cache_dir="/kaggle/tmp/pilot")
 

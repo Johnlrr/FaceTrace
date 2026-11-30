@@ -12,7 +12,7 @@ kernel:
   enable_internet: false
   dataset_sources:
     - dinhbaobao/aiface-v2-raw
-    - nguyentrann0703/aiface-pilot-32k-single-bin
+    - dinhbaobao/aiface-v2-raw-extra
     - dinhbaobao/facetrace-code
   timeout_seconds: 3600
   poll_interval_seconds: 30

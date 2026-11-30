@@ -152,3 +152,12 @@ def test_format_balanced_reals_matches_format_counts_per_group():
     kept_fakes, kept_reals = format_balanced_reals(fakes, reals)
     count = lambda frame: frame.groupby(["fold_group", "true_format"]).size().to_dict()  # noqa: E731
     assert count(kept_fakes) == count(kept_reals) == {(1, "jpeg"): 2, (1, "png"): 4, (2, "png"): 2}
+
+
+def test_merge_linked_keys_joins_people_sharing_a_photo():
+    from src.audit.dedup import merge_linked_keys
+
+    keys = pd.Series({"p1": "imdb:b", "p2": "imdb:a", "p3": "imdb:c", "p4": "imdb:c", "p5": "imdb:d"})
+    pairs = pd.DataFrame({"image_id_left": ["p1", "p4"], "image_id_right": ["p2", "p5"]})
+    merged = merge_linked_keys(keys, pairs)
+    assert merged.to_dict() == {"p1": "imdb:a", "p2": "imdb:a", "p3": "imdb:c", "p4": "imdb:c", "p5": "imdb:c"}
