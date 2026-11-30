@@ -29,6 +29,16 @@ Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng mộ
 | `design` | Chỉ có trong `aiface_main.csv`: cách lấy ảnh thật (`imdb_wiki_real`; sau này thêm thiết kế cân bằng định dạng khi có FFHQ) |
 | `v1_split` | Chỉ có trong `aiface_pilot_v1.csv`: tập train/val/test của v1 |
 
+## Ba thiết kế lấy mẫu
+
+| File | Thiết kế | Ảnh thật | Ghi chú |
+|---|---|---|---|
+| `aiface_main.csv` | `imdb_wiki_real` | imdb_wiki (JPEG) | Thiết kế chính, 14 generator, 6 nhóm |
+| `aiface_balanced.csv` | `format_balanced` | imdb_wiki (JPEG) và FFHQ (PNG) | Trong mỗi nhóm, số ảnh thật JPEG/PNG bằng số ảnh AI JPEG/PNG. Dựng khi có metadata FFHQ |
+| `aiface_jpeg_only.csv` | `jpeg_only` | imdb_wiki (JPEG) | Chỉ 4 generator JPEG (STYLEGAN, VQGAN, DCFace, Palette), mỗi generator một nhóm, đánh số lại 1–4. Kiểm tra phụ |
+
+FFHQ không tải từ SharePoint (89,2 GB) mà đọc từ dataset Kaggle `rahulbhalley/ffhq-1024x1024`, là bản FFHQ gốc 1024×1024: cùng 70.000 ảnh, cùng tổng dung lượng 89,2 GiB với thư mục `Real/FFHQ` của AI-Face. Ảnh FFHQ có `package` là `ffhq`, `path` dạng `images1024x1024/52497.png` (đệm 5 chữ số), giữ `image_id` và khóa danh tính theo cách đặt tên của AI-Face (`Real__FFHQ/52497.png`, `ffhq:52497`).
+
 ## Cách chia theo nhóm generator
 
 Lượt chia `k` (1–6): nhóm `k` làm test, nhóm `k+1` làm val (nhóm 6 thì val là nhóm 1), bốn nhóm còn lại làm train. Mỗi generator làm test đúng một lần. Ảnh thật đi theo cùng quy tắc nên một người không bao giờ nằm ở hai tập.
@@ -46,13 +56,14 @@ m["split"] = m["fold_group"].map(role)        # train / val / test cho lượt c
 ```python
 from src.audit.packages import PackageReader
 reader = PackageReader(
-    roots={"raw": "/kaggle/input", "pilot": "/kaggle/input"},   # tìm archive theo tên trong mọi dataset đã gắn
+    roots={"raw": "/kaggle/input", "pilot": "/kaggle/input", "ffhq": "/kaggle/input"},  # tìm theo tên trong mọi dataset đã gắn
     cache_dir="/kaggle/tmp/pilot",   # chỉ cho manifest pilot: tar gzip, giải nén tuần tự một lần (khoảng 20 giây)
 )
 data = reader.read(row.package, row.path)   # bytes gốc của file, chưa giải mã
 ```
 
 - `manifests/aiface_main.csv`: gắn `dinhbaobao/aiface-v2-raw` và `dinhbaobao/aiface-v2-raw-extra`.
+- `manifests/aiface_balanced.csv`: gắn thêm `rahulbhalley/ffhq-1024x1024` (dataset công khai).
 - `manifests/aiface_pilot_v1.csv`: gắn `nguyentrann0703/aiface-pilot-32k-single-bin`.
 
 Các dataset đều private; tài khoản chạy kernel phải được chia sẻ quyền đọc.
@@ -64,6 +75,6 @@ Các dataset đều private; tài khoản chạy kernel phải được chia s�
 - IMDB-WIKI có ảnh bị gán cho hai người (ảnh chụp chung, trang trùng). Những người có chung một ảnh gần như y hệt (pHash cách nhau tối đa 2 bit) được coi là một khi chia nhóm, để cùng một bức ảnh không nằm ở hai nhóm.
 - StableDiffusion1.5 và StableDiffusion_Inpainting của AI-Face là vùng mặt cắt từ ảnh text2img và inpainting của DeepFakeFace (trùng 100% mã wiki, xem `results/audit/deepfakeface/`). Khi test chéo trên DeepFakeFace, hai nguồn này không còn là dữ liệu chưa gặp; chỉ nguồn `insight` là mới.
 - Palette và taming_transformer_VQGAN của AI-Face là bản sao file của ArtiFact (đã thu về 200×200 và nén JPEG ngẫu nhiên), xem `results/audit/artifact/`. Hai nguồn này không mang lối tắt định dạng của AI-Face, và không độc lập với ArtiFact.
-- Còn thiếu ProGAN, StyleGAN2 và ảnh thật FFHQ (không có trong bản tải ngày 30/11). Chưa có FFHQ thì chưa dựng được thiết kế cân bằng định dạng. Khi tải được, thêm archive vào dataset rồi chạy lại `scripts/data_build_manifest.py`.
+- Nhóm quyết định không dùng ProGAN (97,8 GB), StyleGAN2 (18,4 GB) và phần video deepfake vì quá nặng. FFHQ lấy từ bản trên Kaggle như trên.
 
 Kết quả theo generator ghi vào `results/<mảng>/<thí nghiệm>/per_generator.csv` với các cột `fold, condition, detector, seed, generator, auroc, bacc, n_real, n_fake` (xem `PLAN.md`).
