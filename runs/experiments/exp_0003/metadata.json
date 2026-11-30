@@ -1,0 +1,67 @@
+{
+  "run_id": "exp_0003",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-ffhq-audit",
+  "git_commit": "91babd2f3f256e4ff66f45c631539f9f5ccd8df2",
+  "requested_hardware": null,
+  "internet": false,
+  "started_at": "2026-11-30T07:20:39.806688+00:00",
+  "finished_at": "2026-11-30T08:04:54.153418+00:00",
+  "git_dirty": false,
+  "submitted_code_sha256": "d3dda147d9ab41454bb785abecb657203da099ea4c112aefb1784e2313c0fb38",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_ffhq",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/data_ffhq/run.py",
+  "source_sha256": "8fe499cd44ed7b881cc1c9468912828acfadb37c1cc515e891df7a7af95455ae",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-ffhq-audit",
+    "title": "FaceTrace FFHQ Audit",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": null,
+    "expected_hardware_contains": null,
+    "dataset_sources": [
+      "rahulbhalley/ffhq-1024x1024",
+      "dinhbaobao/aiface-v2-raw",
+      "dinhbaobao/facetrace-code"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "timeout_seconds": 14400,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 60,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "ffhq_file_metadata.csv.gz",
+      "ffhq_by_source.csv"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "read_errors",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "parameters": {
+      "limit": 0
+    }
+  },
+  "error": null,
+  "kernel_version": 2,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": null,
+  "expected_hardware_contains": null,
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}

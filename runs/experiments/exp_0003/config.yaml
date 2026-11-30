@@ -1,0 +1,34 @@
+id: dinhbaobao/facetrace-ffhq-audit
+title: FaceTrace FFHQ Audit
+code_file: run.py
+kernel_type: script
+language: python
+is_private: true
+enable_gpu: false
+enable_internet: false
+machine_shape: null
+expected_hardware_contains: null
+dataset_sources:
+- rahulbhalley/ffhq-1024x1024
+- dinhbaobao/aiface-v2-raw
+- dinhbaobao/facetrace-code
+competition_sources: []
+kernel_sources: []
+model_sources: []
+timeout_seconds: 14400
+wait_timeout_seconds: null
+poll_interval_seconds: 60
+immutable_kernel: false
+kernel_source_expectations: []
+fetch_files: []
+required_outputs:
+- result.json
+- ffhq_file_metadata.csv.gz
+- ffhq_by_source.csv
+metrics_file: result.json
+json_checks:
+- path: read_errors
+  op: eq
+  value: 0
+parameters:
+  limit: 0
