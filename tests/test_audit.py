@@ -161,3 +161,14 @@ def test_merge_linked_keys_joins_people_sharing_a_photo():
     pairs = pd.DataFrame({"image_id_left": ["p1", "p4"], "image_id_right": ["p2", "p5"]})
     merged = merge_linked_keys(keys, pairs)
     assert merged.to_dict() == {"p1": "imdb:a", "p2": "imdb:a", "p3": "imdb:c", "p4": "imdb:c", "p5": "imdb:c"}
+
+
+def test_ffhq_package_reads_original_release_layout(tmp_path):
+    from src.audit.packages import PackageReader, ffhq_path
+
+    folder = tmp_path / "input" / "ffhq-1024x1024" / "images1024x1024"
+    folder.mkdir(parents=True)
+    (folder / "00042.png").write_bytes(b"png-bytes")
+    assert ffhq_path("42.png") == "images1024x1024/00042.png"
+    reader = PackageReader({"ffhq": tmp_path / "input"})
+    assert reader.read("ffhq", ffhq_path("42.png")) == b"png-bytes"

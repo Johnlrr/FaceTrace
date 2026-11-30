@@ -4,6 +4,9 @@
          manifest `path` = "<archive file>::<member name inside the zip>"
   pilot  nguyentrann0703/aiface-pilot-32k-single-bin: one gzip tar `aiface_pilot_32k.bin`
          with train/val/test folders; manifest `path` = "<member name inside the tar>"
+  ffhq   rahulbhalley/ffhq-1024x1024: the original FFHQ 1024x1024 PNGs, used in place of
+         AI-Face's Real/FFHQ archive (same 70,000 images, same total size: 89.2 GiB);
+         manifest `path` = "images1024x1024/<5-digit number>.png"
 
 ZIP archives allow random access and stay open. A gzip tar does not (every seek would
 decompress from the start), so the pilot is unpacked once, sequentially, into a cache
@@ -26,6 +29,7 @@ import pandas as pd
 from .aiface import identity_key, parse_image_path
 
 PILOT_ARCHIVE = "aiface_pilot_32k.bin"
+FFHQ_FOLDER = "images1024x1024"
 
 
 def _find(root: Path, pattern: str) -> Path:
@@ -45,6 +49,18 @@ class PackageReader:
         self.cache_dir = Path(cache_dir) if cache_dir else None
         self._zips: dict[str, zipfile.ZipFile] = {}
         self._pilot_dir: Path | None = None
+        self._ffhq_dir: Path | None = None
+
+    def _ffhq_root(self) -> Path:
+        """Folder that holds images1024x1024/ (searched a few levels down, not recursively)."""
+        if self._ffhq_dir is None:
+            root = self.roots["ffhq"]
+            hits = [c.parent for depth in range(4)
+                    for c in sorted(root.glob("/".join(["*"] * depth + [FFHQ_FOLDER]))) if c.is_dir()]
+            if len(hits) != 1:
+                raise FileNotFoundError(f"expected one {FFHQ_FOLDER}/ under {root}, found {hits}")
+            self._ffhq_dir = hits[0]
+        return self._ffhq_dir
 
     def _pilot_files(self) -> Path:
         if self._pilot_dir is None:
@@ -59,6 +75,8 @@ class PackageReader:
             return self._zips[archive].read(member)
         if package == "pilot":
             return (self._pilot_files() / path).read_bytes()
+        if package == "ffhq":
+            return (self._ffhq_root() / path).read_bytes()
         raise ValueError(f"unknown package: {package}")
 
     def close(self) -> None:
@@ -91,6 +109,11 @@ def open_image_bytes(package: str, path: str, roots: dict[str, str | Path]) -> b
         return reader.read(package, path)
     finally:
         reader.close()
+
+
+def ffhq_path(inner_path: str) -> str:
+    """AI-Face names FFHQ images `52497.png`; the original release uses `52497` zero-padded."""
+    return f"{FFHQ_FOLDER}/{int(Path(inner_path).stem):05d}.png"
 
 
 def raw_member_path(archive: str, top_folder: str, inner_path: str) -> str:
