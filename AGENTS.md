@@ -2,7 +2,12 @@
 
 ## Tóm tắt nhanh
 
-- FaceTrace phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face (DINOv3 đóng băng, Radial FFT, fusion). Mục tiêu hiện tại là bài ngắn 8 trang nộp WISTP 2027, hạn 09/12/2026 23:59 AoE. Thiết kế nghiên cứu nằm trong `PROPOSAL.md`, phân công và lịch làm việc nằm trong `PLAN.md`.
+- FaceTrace phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face. Bản v2 kiểm tra xem detector dựa trên DINOv3 đóng băng có học lối tắt kiểu lưu file (định dạng, kích thước, mức nén) hay không, và thử một cách sửa tuyến tính. Mục tiêu hiện tại là bài ngắn 8 trang nộp WISTP 2027, hạn 09/12/2026 23:59 AoE.
+- Tài liệu cần đọc:
+  - `EXPERIMENTAL_DESIGN.md`: thiết kế thí nghiệm v2 đầy đủ và lý do của từng lựa chọn. Đọc mục 6 trước.
+  - `PREREGISTRATION.md`: những gì được khóa (dữ liệu, cách đo, quy tắc kết luận). Khi khác với tài liệu thiết kế ở một điểm đã khóa, file này là chuẩn.
+  - `PLAN.md`: phân công và quy trình nhánh. Lịch thí nghiệm mới nhất nằm ở mục 14 của `EXPERIMENTAL_DESIGN.md`.
+  - `PROPOSAL.md`: proposal ban đầu (mô hình ba nhánh). Chỉ còn giá trị lịch sử; các thay đổi so với nó ở mục 19.3 của `EXPERIMENTAL_DESIGN.md`.
 - **Cần GPU thì chạy trên Kaggle**, không chạy trên máy local.
 - **Việc CPU nặng ước lượng trên 10 phút cũng đẩy lên Kaggle** (chạy CPU). Push một version rồi để nó chạy, đừng làm nặng máy local.
 - Mặc định GPU Kaggle là T4 x2. Muốn dùng **RTX Pro 6000**, phải gắn competition `generalist-gaming-agent` và **tắt internet**. Vì vậy dependencies, trọng số model và dữ liệu phải được chuẩn bị sẵn thành input offline.
@@ -15,6 +20,8 @@
 - Tài liệu cho người đọc (báo cáo, proposal, kế hoạch) phải dễ đọc: gọi tên bằng lời, không dùng mã viết tắt nội bộ kiểu R1, P1, C3. Chỉ giữ thuật ngữ chuẩn của ngành (AUROC, JPEG).
 - Không commit dữ liệu khuôn mặt, checkpoint, feature cache hay output lớn (xem `.gitignore`).
 - Không dùng nguồn test để chọn ngưỡng, checkpoint hay cấu hình.
+- Trước khi khóa bước hai trong `PREREGISTRATION.md`, không tính điểm, AUROC, APCER hay BPCER của bất kỳ detector nào trên ảnh test hay trên tập FFHQ đăng ký trước. Trích đặc trưng thì được. Việc chỉnh bằng tay chỉ được nhìn val của lượt phát triển (lượt 5) và tập FFHQ phát triển.
+- Sau khi khóa, không sửa phần đã khóa của `PREREGISTRATION.md`; mọi thay đổi ghi vào bảng "Thay đổi sau khi khóa" ở cuối file.
 - Chính sách của WISTP chỉ cho dùng GenAI để sửa ngôn ngữ và hỗ trợ code thông thường. Agent không tự viết nội dung nghiên cứu, kết quả hay trích dẫn cho bài. Chỉ chạy thí nghiệm và báo lại số liệu kèm đường dẫn bằng chứng.
 - Giấy phép dữ liệu: AI-Face là CC BY-NC-ND 4.0, IMDB-WIKI chỉ dùng cho nghiên cứu học thuật. Mọi dataset và kernel trên Kaggle phải để **private**. Không bao giờ thêm `-u` hoặc `--public` khi tạo dataset.
 
