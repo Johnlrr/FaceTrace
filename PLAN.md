@@ -19,12 +19,21 @@ Thiết kế nghiên cứu nằm trong `EXPERIMENTAL_DESIGN.md`; những gì đ�
   | Thời điểm | Mốc |
   |---|---|
   | 16:26 thứ Sáu 04/12 | Bảo đã khóa bước một của `PREREGISTRATION.md` |
+  | Sau khóa bước một, trước lần chấm chính thức | Bảo nộp một đăng ký OSF cho các phân tích chính của v2 nếu nhóm chọn dùng OSF |
   | Trưa thứ Bảy 05/12 | Khóa bước hai (mã commit script, kiểm tra kỹ thuật), rồi chấm điểm một lần |
   | 23:59 Chủ nhật 06/12 | Dừng thí nghiệm |
   | Tối thứ Hai 07/12 | Gửi bản nháp cho mentor |
   | 12:00 thứ Tư 09/12 | Nộp bài lên EDAS |
 
 - Khối lượng: khoảng 122.000 lượt ảnh qua DINOv3 và 24 lần fit hồi quy logistic (`EXPERIMENTAL_DESIGN.md` mục 13). GPU: Kaggle RTX Pro 6000, mỗi tài khoản 30 giờ mỗi tuần.
+
+## Đăng ký OSF (tùy chọn)
+
+Bảo có thể nộp ngay sau khóa bước một, song song với chạy thử và trích đặc trưng. Mốc cuối để đăng ký trước là **trước khi tính điểm chính thức cho các phân tích v2 được đăng ký**. Hai bước khóa nội bộ vẫn theo `PREREGISTRATION.md`.
+
+- Dùng mẫu **Secondary Data Preregistration** và chọn **embargo** để giữ ẩn danh khi phản biện. Nộp một hồ sơ cho phép thử hoán đổi và can thiệp khi huấn luyện. [Hướng dẫn OSF](https://help.osf.io/article/330-create-a-preregistration)
+- Đính kèm bản protocol đã khóa, đã rà ẩn danh. Ghi rõ phần kiểm toán metadata đã xong, kết quả pilot v1 nhóm từng xem và số ảnh dùng lại. Giữ ảnh khuôn mặt, manifest có khóa định danh và điểm từng ảnh trong hạ tầng của nhóm.
+- Lưu thời điểm nộp và mã đăng ký OSF trong hồ sơ nội bộ cùng commit khóa bước một. Nếu nộp sau khi đã chấm, ghi rõ phần nào đã chạy và thời điểm nộp thực tế.
 
 ## Quy trình làm việc với Git
 

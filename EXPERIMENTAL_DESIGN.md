@@ -602,6 +602,7 @@ Lưu ý: ảnh giả gốc 160 hay 200 px khi lên bản 244 vẫn là ảnh ph�
 
 - Cả hai bước ghi vào `PREREGISTRATION.md`, kèm giờ khóa và mã commit. Khi khóa, commit cả tài liệu này.
 - Nếu phải đổi gì sau khi khóa, ghi rõ thay đổi, lý do và thời điểm vào `PREREGISTRATION.md`. Phần bị đổi chuyển thành khám phá.
+- Nếu nhóm chọn đăng ký trên OSF, Bảo nộp một hồ sơ cho các phân tích chính của v2 sau khóa bước một và trước lần chấm chính thức. Xem mục đăng ký OSF trong `PLAN.md` để biết cách nộp và ghi nhận thời điểm.
 
 ---
 

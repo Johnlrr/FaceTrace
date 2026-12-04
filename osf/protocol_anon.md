@@ -1,6 +1,6 @@
 # Face or file? A swap test of storage cues in frozen-backbone AI-generated face detection
 
-**Preregistration protocol (anonymized for double-blind review).** Template: OSF Secondary Data Preregistration. This document is an English rendering of the internal preregistration whose first part was frozen on 4 December 2026, 16:26 (UTC+7); nothing below was changed after that freeze. The second part (code commits, library versions, technical checks) is frozen before any detector score is computed on the evaluation data and is attached as an addendum.
+**Preregistration protocol (anonymized for double-blind review).** This English version documents the study design frozen internally on 4 December 2026 at 16:26 (UTC+7). OSF records the submission date separately. This registration covers the planned swap test and training intervention. Section 9 discloses the completed metadata audit and prior use of the data. The implementation record is kept separately and will be frozen internally before official scoring.
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Question | Content | Type of analysis |
 |---|---|---|
-| Q1 | With generators held out of training, which associations between storage format and label carry over to the evaluation set? | Already completed (metadata audit, see section 9). No further confirmatory test |
+| Q1 | With generators held out of training, which associations between file characteristics and label carry over to the evaluation set? | Already completed (metadata audit, see section 9). No further confirmatory test |
 | Q2 | On the same images from unseen generators, how much does the AUROC of a detector trained on original files change when we swap which class is JPEG-compressed or downscaled, and how much remains when both classes undergo the same processing? | **Swap test** (section 6) |
 | Q3 | If only the size–label association is changed during training, does the detector become less sensitive to the swap while keeping its AUROC in same-size cells? | **Training intervention** (section 7) |
 
@@ -18,7 +18,7 @@ Only the decision rules in sections 6.3 and 7.2 are confirmatory. Every other an
 
 ## 2. Data
 
-**Source data.** AI-Face (public AI-generated face benchmark, CC BY-NC-ND 4.0), restricted to 14 generator groups (DALL-E 2, IF and Midjourney merged into `commercial_tools`); real images from IMDB-WIKI (inside AI-Face) and FFHQ (original 1024×1024 PNG release).
+**Source data.** The AI-Face benchmark (CC BY-NC-ND 4.0) contributes 14 analysis sources assigned to six fold groups. DALL-E 2, IF and Midjourney are pooled as `commercial_tools`. Real images come from IMDB-WIKI within AI-Face and from the original 1024×1024 PNG release of FFHQ.
 
 **Main design.** A manifest of 47,356 images (sha256 of the manifest file: `4ffd695db2a7c3390dfb63ac9e9f0b5cfb27dd403af1cf9f9745be5469b0637d`). It contains a `person_cluster` column that reproduces the group assignment of all 23,678 real images: 8,095 person keys merged into 7,973 clusters, 107 clusters built from two or more keys. Real images come only from IMDB-WIKI; each group has as many real images as fake images.
 
@@ -199,7 +199,7 @@ On FFHQ (IMDB-WIKI runs the same rules, reported as replication):
 **What has already been done or seen** (disclosed in full):
 - **Metadata audit (Q1) is complete.** All files of the 16 AI sources and IMDB-WIKI were read: each source has exactly one format and one size. Metadata-only classifiers (file extension, file size, decision trees on size and on all metadata) were evaluated on every held-out generator of the six folds; a depth-3 tree on all metadata reaches AUROC 1.0 on 13 of 14 held-out generators. These results motivated the present design.
 - **Earlier pilot.** An earlier pilot (32,000 images, a different split) trained and evaluated detectors on AI-Face. The authors saw its validation and test results, including those of STARGAN and StableDiffusion_Inpainting as test generators. **4,451 images** of the main design appear in that pilot (real: 805 train, 393 val, 391 test; fake: 660 train, 1,306 val, 896 test). The present design was built after seeing the audit and pilot results. No set in this study is called a "fully independent test".
-- **No detector of the present study has been scored** on any test image, on validation images of folds 1–4 and 6, or on the preregistered FFHQ list.
+- **At the first internal freeze, no detector of the present study had been scored** on any test image, on validation images of folds 1–4 and 6, or on the preregistered FFHQ list.
 
 **Rules:**
 - Any manual work only looks at the validation set of fold 5 (group 6) and the development FFHQ list. Dry runs of the swap test on this fold use STARGAN (PNG 256) as the trial fake source.
@@ -219,10 +219,10 @@ If time runs short, analyses 2 and 4 are dropped first, then the IMDB-WIKI repli
 
 ## 11. Freezes and deviations
 
-| Freeze | Time (UTC+7) | Content |
+| Internal freeze | Time (UTC+7) | Content |
 |---|---|---|
-| One | 4 Dec 2026, 16:26 | Sections 1–8 and 10 |
-| Two | Before the first official scoring | Code commits and script paths, library versions (Pillow, libjpeg, torch, transformers), sha256 of the DINOv3 weights, technical checks on the development fold, measured run time |
+| Study design | 4 Dec 2026, 16:26 | Research questions, data, image processing, features, detectors, outcome quantities, decision rules and statistics (sections 1–8), and the data-use rules in section 9 |
+| Implementation | Planned for before the first official scoring | Code commits and script paths, library versions (Pillow, libjpeg, torch, transformers), sha256 of the DINOv3 weights, technical checks on the development fold, and measured run time |
 
 After a freeze, frozen content is not edited. Any change is logged with its reason and time; the affected part becomes exploratory.
 
