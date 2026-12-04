@@ -1,5 +1,7 @@
 # Proposal FaceTrace v2 — bản sửa đổi ngày 29/11/2026 (bài ngắn 8 trang)
 
+> **Lưu ý (04/12/2026): file này chỉ còn giá trị lịch sử.** Ngày 02/12 nhóm thay proposal này bằng thiết kế năm bước, và ngày 04/12 đổi tiếp sang câu hỏi "khuôn mặt hay cái file?". Thiết kế hiện tại ở `EXPERIMENTAL_DESIGN.md`, phần đã khóa ở `PREREGISTRATION.md`, phân công ở `PLAN.md`. Không dùng các phép so sánh, detector hay lịch trong file này.
+
 **Tên bài dự kiến (tiếng Anh):** *Saved as JPEG, Passed as Real: Metadata Shortcuts and Cheap Laundering Evasion in AI-Generated Face Detection*
 
 **Thông tin chung**

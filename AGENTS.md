@@ -2,12 +2,14 @@
 
 ## Tóm tắt nhanh
 
-- FaceTrace phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face. Bản v2 kiểm tra xem detector dựa trên DINOv3 đóng băng có học lối tắt kiểu lưu file (định dạng, kích thước, mức nén) hay không, và thử một cách sửa tuyến tính. Mục tiêu hiện tại là bài ngắn 8 trang nộp WISTP 2027, hạn 09/12/2026 23:59 AoE.
+- FaceTrace phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face. Bản v2 hỏi: khi detector DINOv3 đóng băng nhận ra ảnh từ generator chưa gặp, nó nhận ra khuôn mặt hay nhận ra kiểu lưu của file? Bài trả lời bằng phép thử hoán đổi kiểu lưu (JPEG, kích thước) giữa ảnh thật và ảnh giả trên cùng ảnh, và bằng can thiệp vào liên hệ kích thước–nhãn khi huấn luyện. Mục tiêu hiện tại là bài ngắn 8 trang nộp WISTP 2027, hạn 09/12/2026 23:59 AoE.
 - Tài liệu cần đọc:
-  - `EXPERIMENTAL_DESIGN.md`: thiết kế thí nghiệm v2 đầy đủ và lý do của từng lựa chọn. Đọc mục 6 trước.
+  - `EXPERIMENTAL_DESIGN.md`: thiết kế thí nghiệm v2 đầy đủ và lý do của từng lựa chọn. Đọc mục 6 trước, rồi mục 7–8.
   - `PREREGISTRATION.md`: những gì được khóa (dữ liệu, cách đo, quy tắc kết luận). Khi khác với tài liệu thiết kế ở một điểm đã khóa, file này là chuẩn.
-  - `PLAN.md`: phân công và quy trình nhánh. Lịch thí nghiệm mới nhất nằm ở mục 14 của `EXPERIMENTAL_DESIGN.md`.
-  - `PROPOSAL.md`: proposal ban đầu (mô hình ba nhánh). Chỉ còn giá trị lịch sử; các thay đổi so với nó ở mục 19.3 của `EXPERIMENTAL_DESIGN.md`.
+  - `PLAN.md`: phân công, quy ước tên file và cột kết quả, quy trình nhánh. Lịch khớp với mục 14 của `EXPERIMENTAL_DESIGN.md`.
+  - `PROPOSAL.md`: proposal ngày 29/11 (lối tắt metadata và né tránh bằng lưu lại JPEG). Chỉ còn giá trị lịch sử. So sánh với nó nằm ở mục 19.3 của bản thiết kế 02/12 (commit `4ad21d0`); thay đổi từ bản 02/12 sang bản hiện tại ở mục 19 của `EXPERIMENTAL_DESIGN.md`.
+  - `docs/aiface-*.md` và `paper_draft/`: báo cáo v1 của khóa học (ba nhánh Global, Local, Forensic). Không dùng làm nguồn phương pháp cho v2.
+- Bootstrap luôn lấy mẫu lại theo cột `person_cluster` của manifest, không theo `identity`.
 - **Cần GPU thì chạy trên Kaggle**, không chạy trên máy local.
 - **Việc CPU nặng ước lượng trên 10 phút cũng đẩy lên Kaggle** (chạy CPU). Push một version rồi để nó chạy, đừng làm nặng máy local.
 - Mặc định GPU Kaggle là T4 x2. Muốn dùng **RTX Pro 6000**, phải gắn competition `generalist-gaming-agent` và **tắt internet**. Vì vậy dependencies, trọng số model và dữ liệu phải được chuẩn bị sẵn thành input offline.

@@ -1,8 +1,35 @@
 # Tiến độ phần dữ liệu và kiểm toán (Bảo)
 
-Cập nhật: thứ Hai 30/11/2026. Mọi thứ dưới đây đã nằm trên `main`.
+## Cập nhật thứ Sáu 04/12/2026: đổi hướng bài
 
-Phần 1 tóm tắt những gì đã xong. Phần 2 là lời nhắn cho Linh và Nguyên: dùng dữ liệu thế nào, cần chú ý gì.
+**Hướng mới.** Bài hỏi: khi detector DINOv3 đóng băng nhận ra ảnh từ một generator chưa gặp, nó nhận ra khuôn mặt hay nhận ra kiểu lưu của file? Thiết kế đầy đủ ở `EXPERIMENTAL_DESIGN.md` (đọc mục 6–8), phần khóa ở `PREREGISTRATION.md`, phân công và lịch mới ở `PLAN.md`. Bảo chịu trách nhiệm và đã chốt các giá trị ngày 04/12; Linh và mentor đọc lại sau, mọi thay đổi sau khóa ghi vào bảng cuối `PREREGISTRATION.md`.
+
+Tóm tắt thí nghiệm:
+- **Phép thử hoán đổi:** bốn nguồn ảnh giả vốn là PNG 244 px (commercial_tools, stylegan3, StableDiffusion1.5, StableDiffusion_Inpainting), mỗi nguồn chấm bằng detector của lượt mà nó là test. Ảnh thật chính là 1.000 ảnh FFHQ. Hai yếu tố, mỗi yếu tố bốn ô: PNG hay JPEG 95 ở 244 px; 244 hay 112 px. Đo AUROC khi đổi lớp nào nhận kiểu lưu nào.
+- **Can thiệp khi huấn luyện:** hai đầu học trên cùng ảnh (bản 244 và bản 112), chỉ khác trọng số: một đầu tạo liên hệ "ảnh nhỏ là ảnh giả" (0,9/0,1), một đầu cân bằng (0,5/0,5).
+- Khoảng 122.000 lượt ảnh qua DINOv3, 24 lần fit. Không còn tăng cường ngẫu nhiên, nhiều seed, CLIP-L hay phép chiếu.
+
+**Đã xong hôm nay:**
+- Cột `person_cluster` trong `manifests/aiface_main.csv`: khóa người sau khi gộp ảnh gần trùng, tái tạo đúng `fold_group` của cả 23.678 ảnh thật. **Bootstrap theo cột này, không theo `identity`.** Các cột khác không đổi.
+- `manifests/ffhq_prereg.csv` (1.000 ảnh) và `manifests/ffhq_dev.csv` (300 ảnh). Chỉ được thử pipeline trên `ffhq_dev.csv`.
+- Đọc lại bài liên quan: Grommelt có can thiệp kích thước, BIAS-ID đã có bảng hai lớp cho JPEG, "Real Images, Fake Verdicts" không trùng thiết kế. Phần nhận đóng góp đã thu hẹp (mục 1.4 và 5 của tài liệu thiết kế).
+
+**Những gì trong bản 30/11 dưới đây không còn dùng:**
+- `aiface_balanced.csv` và `aiface_jpeg_only.csv` không dùng cho thí nghiệm v2 (vẫn dùng cho kiểm toán).
+- Đoạn "File đăng ký trước" (năm phép so sánh) đã bị thay.
+- Mục "Riêng cho Linh" về chuẩn hóa và chọn kích thước, chất lượng nén; mục "Riêng cho Nguyên" về ngụy trang định dạng, ArcFace và detector công khai.
+- Bảng "Việc còn lại" ở cuối; việc mới ở `PLAN.md`.
+- File kết quả `per_generator.csv`: thay bằng `scores.csv` và `results/swap/swap_cells.csv` (`PLAN.md`).
+
+**Vẫn đúng:** dữ liệu trên Kaggle, cách đọc ảnh theo `reading_order`, quy ước cột manifest, các con số kiểm toán.
+
+**Gửi Linh và Nguyên:** kéo `main` mới nhất, đọc `PLAN.md` (phần việc của mình và các mốc 04–06/12). Trước khi khóa bước hai (trưa 05/12), không tính điểm detector trên test, val của lượt 1–4 và 6, hay `ffhq_prereg.csv`.
+
+---
+
+## Bản ngày thứ Hai 30/11/2026
+
+Mọi thứ dưới đây đã nằm trên `main` từ 30/11. Phần 1 tóm tắt những gì đã xong. Phần 2 là lời nhắn cho Linh và Nguyên: dùng dữ liệu thế nào, cần chú ý gì. Xem phần cập nhật 04/12 ở trên để biết những gì không còn dùng.
 
 ---
 

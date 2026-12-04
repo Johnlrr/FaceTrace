@@ -1,6 +1,6 @@
 # Quy ước manifest
 
-Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng một ảnh. File chỉ chứa mã ảnh và metadata, không chứa ảnh, nên được commit. Code của cả ba mảng (dữ liệu, mô hình, né tránh) chỉ đọc ảnh qua manifest.
+Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng một ảnh. File chỉ chứa mã ảnh và metadata, không chứa ảnh, nên được commit. Code của cả ba mảng chỉ đọc ảnh qua manifest. Thí nghiệm v2 chỉ dùng `aiface_main.csv` và hai danh sách FFHQ; các manifest khác giữ lại cho kiểm toán và so sánh với v1.
 
 ## Các file
 
@@ -8,8 +8,8 @@ Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng mộ
 |---|---|
 | `aiface_main.csv` | **Bộ dữ liệu chính của bài.** 14 generator, khoảng 2.000 ảnh mỗi generator, chia 6 nhóm (cột `fold_group`). Ảnh thật chỉ lấy từ imdb_wiki, số ảnh thật bằng số ảnh AI trong mỗi nhóm |
 | `ffhq_prereg.csv`, `ffhq_dev.csv` | Hai danh sách FFHQ cố định của v2 (1.000 ảnh seed 0, 300 ảnh seed 2), rời nhau, không có cặp gần trùng giữa hai danh sách. Chỉ chứa tên file. Tạo bằng `scripts/data_ffhq_lists.py`. Không bao giờ dùng để huấn luyện |
-| `aiface_balanced.csv` | Thiết kế cân bằng định dạng: cùng ảnh AI và cùng 6 nhóm với `aiface_main.csv`, ảnh thật trộn imdb_wiki (JPEG) và FFHQ (PNG) |
-| `aiface_jpeg_only.csv` | Kiểm tra phụ: 4 generator JPEG với ảnh thật imdb_wiki, mỗi generator một nhóm (4 nhóm) |
+| `aiface_balanced.csv` | Thiết kế cân bằng định dạng: cùng ảnh AI và cùng 6 nhóm với `aiface_main.csv`, ảnh thật trộn imdb_wiki (JPEG) và FFHQ (PNG). Chỉ dùng cho kiểm toán metadata; thí nghiệm v2 không dùng |
+| `aiface_jpeg_only.csv` | Kiểm tra phụ của kiểm toán: 4 generator JPEG với ảnh thật imdb_wiki, mỗi generator một nhóm (4 nhóm). Thí nghiệm v2 không dùng |
 | `aiface_pilot_v1.csv` | Gói pilot 32.000 ảnh của báo cáo v1, giữ cách chia cũ (cột `v1_split`). Chỉ dùng để so với v1 |
 | `folds.csv` | Với mỗi lượt chia: nhóm nào làm train, val, test (6 nhóm) |
 

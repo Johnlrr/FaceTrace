@@ -1,5 +1,7 @@
 # AI-Face Documentation Index
 
+> **Lưu ý (04/12/2026):** các tài liệu trong thư mục này thuộc **v1** (báo cáo cuối kỳ AIO2026 Module 4: ba nhánh Global, Local, Forensic và fusion). Thiết kế v2 cho WISTP 2027 nằm ở `EXPERIMENTAL_DESIGN.md` và `PREREGISTRATION.md` ở thư mục gốc. Không dùng các file dưới đây làm nguồn phương pháp cho v2.
+
 Đây là nhóm tài liệu đang được dùng cho nghiên cứu AI-Face pilot và Phase E/F.
 
 Đọc [báo cáo end-to-end](aiface-end-to-end-report.md) trước để theo dõi RQ, hypothesis,

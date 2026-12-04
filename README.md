@@ -1,8 +1,12 @@
 # FaceTrace
 
-Nghiên cứu khả năng bổ sung giữa đặc trưng toàn ảnh, đặc trưng cục bộ và dấu vết forensic trong phát hiện khuôn mặt thật và khuôn mặt do AI tạo hoặc chỉnh sửa.
+Phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face.
 
-Trọng tâm đánh giá là **generalization sang nguồn/generator chưa xuất hiện trong huấn luyện**. Repo triển khai theo thứ tự từ baseline Frozen DINOv3 với đặc trưng global, đến local patch feature và image residual. Mỗi thành phần được đánh giá riêng; chỉ kết hợp khi có bằng chứng thực nghiệm cho thấy thông tin bổ sung.
+**Bản v2 (bài ngắn nộp WISTP 2027):** khi detector DINOv3 đóng băng nhận ra ảnh từ một generator chưa gặp, nó nhận ra dấu vết sinh ảnh trên khuôn mặt hay nhận ra kiểu lưu của file? Trong AI-Face, mỗi nguồn ảnh có đúng một định dạng và một kích thước, và một cây quyết định chỉ đọc metadata đã đoán đúng nhãn ở 13/14 generator chưa gặp. Bài đo điều đó bằng phép thử hoán đổi kiểu lưu giữa hai lớp trên cùng ảnh, rồi can thiệp vào liên hệ kích thước–nhãn khi huấn luyện.
+
+Tài liệu cần đọc: `EXPERIMENTAL_DESIGN.md` (thiết kế), `PREREGISTRATION.md` (phần đã khóa), `PLAN.md` (phân công và lịch), `AGENTS.md` (cách chạy trên Kaggle).
+
+**Bản v1 (báo cáo cuối kỳ AIO2026 Module 4):** nghiên cứu khả năng bổ sung giữa đặc trưng toàn ảnh, đặc trưng cục bộ và dấu vết forensic. Tài liệu ở `docs/aiface-*.md` và `paper_draft/`. Phần dưới đây là hướng dẫn của v1.
 
 ## Cấu trúc
 

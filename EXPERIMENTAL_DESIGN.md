@@ -16,7 +16,7 @@
 - Mục 18–19: bài cần đọc, nhật ký thay đổi.
 
 **Lưu ý chính sách:** CFP của WISTP chỉ cho dùng GenAI để sửa ngôn ngữ và hỗ trợ code thông thường, không cho tạo nội dung nghiên cứu, kết quả hay trích dẫn, và yêu cầu khai báo. Tài liệu này là kế hoạch nội bộ, không phải nội dung bài.
-- Hướng nghiên cứu do nhóm (Linh và mentor) chọn và đứng tên.
+- Hướng nghiên cứu do nhóm chọn và đứng tên; Bảo chốt ngày 04/12, Linh và mentor đọc lại sau.
 - Phần lập kế hoạch có trợ giúp của AI cần khai báo theo hướng dẫn của mentor.
 - Danh sách bài báo ở mục 18 chỉ là chỉ dẫn; nhóm phải tự đọc và xác minh trước khi trích dẫn.
 
