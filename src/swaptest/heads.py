@@ -5,7 +5,7 @@
   link_head      CLS of the 244 and 112 versions (section 3.3); real 0.9 / 0.1, fake 0.1 / 0.9
   balanced_head  CLS of the 244 and 112 versions; 0.5 / 0.5 for every image
 
-Common: logistic regression, L2, C = 1 fixed, lbfgs. Features are standardized with the
+Common: logistic regression, L2, C = 1 fixed, lbfgs (tol 1e-8, see TOL). Features are standardized with the
 mean and (population) standard deviation of the head's training rows; for the two
 intervention heads both versions of every training image count equally in those
 statistics. Nothing is chosen on validation data.
@@ -31,6 +31,9 @@ from .variants import extraction_plan
 
 C = 1.0
 MAX_ITER = 10_000  # cap only; convergence (n_iter < cap, no warning) is checked and reported
+# Tight stopping tolerance (sklearn default 1e-4): the Fourier problem is ill-conditioned and
+# at 1e-4 lbfgs stops at points that differ across BLAS builds (logits up to 0.16 apart).
+TOL = 1e-8
 INTERVENTION_WEIGHTS = {
     # head: {label: (weight of the 244 version, weight of the 112 version)}
     "link_head": {0: (0.9, 0.1), 1: (0.1, 0.9)},
@@ -109,7 +112,7 @@ def fit_head(head: str, fold: int, train: pd.DataFrame, store: FeatureStore) -> 
     ids, variants, labels, weights = training_rows(head, train)
     features = store.features(FEATURE_OF_HEAD[head], ids, variants)
     mean, scale = standardization(features)
-    model = LogisticRegression(C=C, solver="lbfgs", max_iter=MAX_ITER)
+    model = LogisticRegression(C=C, solver="lbfgs", max_iter=MAX_ITER, tol=TOL)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always", ConvergenceWarning)
         model.fit((features - mean) / scale, labels, sample_weight=weights)
