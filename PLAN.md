@@ -6,19 +6,19 @@ Thiết kế nghiên cứu nằm trong `EXPERIMENTAL_DESIGN.md`; những gì đ�
 
 ## Tóm tắt nhanh
 
-- Ba người làm ba mảng song song, mỗi người một nhánh riêng tách từ `main`:
+- Tỷ trọng công việc dự kiến tính trên cả triển khai, thí nghiệm và viết bài. Mỗi người làm trên nhánh riêng tách từ `main`. Bảo điều phối và trực tiếp chạy thí nghiệm chính.
 
-  | Người | Nhánh | Mảng phụ trách | Phần trong bài |
-  |---|---|---|---|
-  | **Bảo** | `bao` | Dữ liệu, các bản xử lý ảnh (PNG/JPEG 244, 244/112), thống kê bootstrap, bảng kiểm toán | Bảng 1, mở bài, mục kiểm toán, mục thiết lập |
-  | **Linh** | `linh` | Trích đặc trưng DINOv3 và Phổ Fourier trên RTX, ba đầu hồi quy logistic, script chấm điểm | Hình 2, Bảng 2, mục phép thử hoán đổi và mục can thiệp |
-  | **Nguyên** | `nguyen` | Ngưỡng, APCER và BPCER ở các ô, độ dịch điểm và số ảnh đổi quyết định, mô hình đe dọa | Phần điểm vận hành trong Hình 2 và Bảng 2, mục mô hình đe dọa, bài liên quan |
+  | Người | Tỷ trọng | Nhánh | Mảng phụ trách | Phần trong bài |
+  |---|---:|---|---|---|
+  | **Bảo** | **40%** | `bao` | Dữ liệu, xử lý ảnh, trích đặc trưng, fit và chấm trên Kaggle, khóa bước hai, tích hợp kết quả | Bảng 1, mở bài, kiểm toán, thiết lập, bản nháp tích hợp và nộp bài |
+  | **Linh** | **30%** | `linh` | AUROC, bootstrap ghép cặp, khoảng hoán đổi, hiệu phía ảnh thật, phân tích can thiệp và độ nhạy | Hình 1, Hình 2 và Bảng 2 phần AUROC, mục hoán đổi và can thiệp |
+  | **Nguyên** | **30%** | `nguyen` | Ngưỡng và điểm vận hành, kiểm tra độ đầy đủ của điểm số, script ghép kết quả và hướng dẫn tái lập | Điểm vận hành trong hình và bảng, mô hình đe dọa, bài liên quan, rà ẩn danh |
 
 - Các mốc chung:
 
   | Thời điểm | Mốc |
   |---|---|
-  | Tối thứ Sáu 04/12 | Khóa bước một của `PREREGISTRATION.md` |
+  | 16:26 thứ Sáu 04/12 | Bảo đã khóa bước một của `PREREGISTRATION.md` |
   | Trưa thứ Bảy 05/12 | Khóa bước hai (mã commit script, kiểm tra kỹ thuật), rồi chấm điểm một lần |
   | 23:59 Chủ nhật 06/12 | Dừng thí nghiệm |
   | Tối thứ Hai 07/12 | Gửi bản nháp cho mentor |
@@ -45,16 +45,16 @@ git checkout main && git pull && git merge bao && git push   # đưa vào main
 git checkout bao                 # quay lại nhánh của mình làm tiếp
 ```
 
-Để ít conflict nhất, **mỗi người chỉ sửa thư mục của mình**:
+Phân quyền theo đầu ra để các phần việc có thể tiến hành song song.
 
-| Người | Được sửa | Không sửa |
-|---|---|---|
-| Bảo | `src/audit/`, `src/swaptest/variants.py`, `src/swaptest/stats.py`, `scripts/data_*.py`, `kaggle_jobs/data_*/`, `manifests/`, `results/audit/`, `paper/sections/intro.tex`, `paper/sections/audit.tex`, `paper/sections/setup.tex` | Code của Linh và Nguyên |
-| Linh | `src/models/`, `src/swaptest/heads.py`, `scripts/model_*.py`, `kaggle_jobs/model_*/`, `results/swap/`, `paper/sections/swap.tex`, `paper/sections/intervention.tex` | Code của Bảo và Nguyên |
-| Nguyên | `src/swaptest/operating.py`, `scripts/operating_*.py`, `results/operating/`, `paper/sections/threat.tex`, `paper/sections/related.tex` | Code của Bảo và Linh |
+| Người | Phạm vi phụ trách |
+|---|---|
+| Bảo | `src/audit/`, `src/models/`, `src/swaptest/variants.py`, `src/swaptest/heads.py`, `scripts/data_*.py`, `scripts/model_*.py`, `kaggle_jobs/data_*/`, `kaggle_jobs/model_*/`, `manifests/`, `results/audit/`, `paper/sections/intro.tex`, `paper/sections/audit.tex`, `paper/sections/setup.tex` |
+| Linh | `src/swaptest/stats.py`, script thống kê và sinh Hình 1, Hình 2, Bảng 2, kết quả thống kê trong `results/swap/`, `paper/sections/swap.tex`, `paper/sections/intervention.tex` |
+| Nguyên | `src/swaptest/operating.py`, `scripts/operating_*.py`, `results/operating/`, script kiểm tra điểm và ghép bảng, hướng dẫn tái lập, `paper/sections/threat.tex`, `paper/sections/related.tex` |
 
-- File dùng chung (`requirements.txt`, `paper/main.tex`, `paper/references.bib`, `AGENTS.md`, `PLAN.md`, `EXPERIMENTAL_DESIGN.md`): sửa nhỏ, merge sớm, báo trong nhóm chat trước khi sửa. `PREREGISTRATION.md` sau khi khóa chỉ được thêm dòng vào bảng "Thay đổi sau khi khóa".
-- Cần đổi code của người khác thì nhắn người đó sửa, không tự sửa.
+- File dùng chung (`requirements.txt`, `paper/main.tex`, `paper/references.bib`, `AGENTS.md`, `PLAN.md`, `EXPERIMENTAL_DESIGN.md`) được merge sớm. Báo nhóm trước khi sửa. Việc điền và sửa `PREREGISTRATION.md` theo thủ tục khóa trong chính tài liệu đó.
+- Khi phần việc trên đường chạy chính đến hạn mà còn thiếu, Bảo báo nhóm rồi tiếp quản phần cần thiết trên nhánh `bao` và chạy kiểm tra theo cùng đặc tả. Quyền tiếp quản tuân theo quy tắc khóa và ghi nhận thay đổi trong `PREREGISTRATION.md`.
 - Commit message không ghi AI là đồng tác giả (xem `AGENTS.md`).
 
 ## Quy ước dữ liệu chung
@@ -76,56 +76,53 @@ git checkout bao                 # quay lại nhánh của mình làm tiếp
 
 **Kết quả theo ô** (`results/swap/swap_cells.csv`, commit): `head, factor, cell, fake_source, real_source, fold_group, auroc, ci_low, ci_high, apcer, bpcer, threshold, n_real, n_fake`. `factor` là `jpeg` hoặc `size`; `cell` là `same_R`, `same_F`, `benchmark`, `reversed`.
 
-Script sinh bảng và hình của bài chỉ đọc `swap_cells.csv` và `scores.csv`. Mọi con số trong bài sinh tự động, không chép tay.
+Linh và Nguyên xuất kết quả thống kê và điểm vận hành riêng. Script ghép kiểm tra khóa theo đầu, yếu tố, ô, nguồn và nhóm, rồi ghi `swap_cells.csv` từ hai đầu ra này. Bảo chạy script ghép trong lần tổng hợp chính. Script báo cáo sinh số liệu từ các đầu ra thống kê và vận hành, kể cả các đại lượng tính qua nhiều ô.
 
 ## Việc của từng người
 
 Quy tắc chung: trước khi khóa bước hai, không ai tính điểm, AUROC, APCER hay BPCER trên test, trên val của lượt 1–4 và 6, hay trên `ffhq_prereg.csv`. Thử pipeline chỉ trên val của lượt 5 (nhóm 6) và `ffhq_dev.csv`.
 
-### Bảo: dữ liệu, các bản xử lý, thống kê
+### Bảo (40%) — dữ liệu, đường chạy và tích hợp
 
-| Khi nào | Việc | Bàn giao |
+| Khi nào | Việc | Đầu ra |
 |---|---|---|
 | T6 04/12 (đã xong) | Cột `person_cluster`, hai danh sách FFHQ, sha256 trong `PREREGISTRATION.md` | Manifest đã commit |
-| T6 04/12 tối | `src/swaptest/variants.py`: sinh `png244`, `jpeg244`, `png112` theo đặc tả mục 3 của `PREREGISTRATION.md`; kiểm tra bảng lượng tử và kích thước. **Khóa bước một** | **22:00: `variants.py`** cho Linh |
-| T7 05/12 sáng | `src/swaptest/stats.py`: AUROC, bootstrap ghép cặp theo `person_cluster`, khoảng hoán đổi, hiệu phía ảnh thật, quy tắc kết luận mục 6.3 và 7.2. Thử trên dữ liệu giả lập | Script thống kê |
-| T7 05/12 trưa | Điền bước hai của `PREREGISTRATION.md` cùng Linh, khóa | **Khóa bước hai** |
-| CN 06/12 | Chạy thống kê một lần trên `scores.csv`, sinh `swap_cells.csv`, Bảng 1 | `results/swap/` |
+| T6 04/12 tối | Chốt giao diện `scores.csv` và mẫu giả lập để cả nhóm dùng. Viết `variants.py` và chạy thử kernel RTX offline trên 1–2% dữ liệu. Trích CLS lớp cuối DINOv3 và Phổ Fourier theo `reading_order`. | Mẫu đầu vào dùng chung và kết quả chạy thử |
+| T7 05/12 sáng | Trích đặc trưng toàn bộ. Hoàn tất `heads.py` và script chấm điểm cho bốn đầu trên sáu lượt theo mục 5 của `PREREGISTRATION.md`. Kiểm tra kỹ thuật trên lượt phát triển. | Cache đặc trưng, code chấm và bằng chứng kiểm tra |
+| T7 05/12 trưa | Khi kiểm tra đạt và các script liên quan đã được ghi nhận, duyệt khóa bước hai. Sau khóa, chạy chấm chính thức và ghi `scores.csv`. | **Khóa bước hai**, mã lần chạy và `scores.csv` |
+| CN 06/12 | Chạy script đã chốt để tổng hợp bảng kết quả. Đối chiếu Bảng 1 với đầu ra kiểm toán và tích hợp hình, bảng vào bản nháp. | `swap_cells.csv`, Bảng 1 và bản nháp tích hợp |
 
-### Linh: đặc trưng, ba đầu, chấm điểm
+### Linh (30%) — thống kê và kết quả chính
 
-| Khi nào | Việc | Bàn giao |
+| Khi nào | Việc | Đầu ra |
 |---|---|---|
-| T6 04/12 tối | Kernel RTX offline: đọc manifest theo `reading_order`, gọi `variants.py`, trích CLS lớp cuối DINOv3 và Phổ Fourier. Chạy thử 1–2% để đo thời gian | Đường chạy RTX |
-| T7 05/12 sáng | Trích đặc trưng toàn bộ (mục 13 của tài liệu thiết kế). Kiểm tra kỹ thuật trên lượt 5 và `ffhq_dev.csv` | Đặc trưng trên Kaggle |
-| T7 05/12 | `src/swaptest/heads.py`: fit bốn đầu cho sáu lượt (C = 1, trọng số theo mục 5 của `PREREGISTRATION.md`), chốt ngưỡng trên val. Script chấm điểm ghi `scores.csv` | **Sau khóa bước hai: `scores.csv`** cho Bảo và Nguyên |
-| CN 06/12 | Hình 2, Bảng 2 từ `swap_cells.csv` | Hình, bảng |
+| T6 04/12 tối – T7 05/12 sáng | Viết `stats.py` theo mục 6–8 của `PREREGISTRATION.md`. Tính AUROC, bootstrap ghép cặp, khoảng hoán đổi, hiệu phía ảnh thật, kết quả can thiệp và dòng độ nhạy. Dùng `person_cluster` cho các ảnh trong manifest AI-Face và thử trước trên điểm giả lập. | Script thống kê đã kiểm tra, sẵn sàng để khóa bước hai |
+| T7 05/12 sau khóa – CN 06/12 | Tạo kết quả thống kê từ `scores.csv`. Rà kết quả từng nhóm và các quy tắc kết luận. Sinh Hình 1 và phần AUROC của Hình 2, Bảng 2 theo kế hoạch báo cáo. | Bảng thống kê riêng, đại lượng so sánh và hình, bảng |
 
-### Nguyên: điểm vận hành và mô hình đe dọa
+### Nguyên (30%) — điểm vận hành và khả năng tái lập
 
-| Khi nào | Việc | Bàn giao |
+| Khi nào | Việc | Đầu ra |
 |---|---|---|
-| T6 04/12 – T7 05/12 | `src/swaptest/operating.py`: APCER, BPCER ở ngưỡng đã chốt cho từng ô; độ dịch điểm trên ảnh thật và ảnh giả; số ảnh đổi quyết định theo từng chiều. Thử trên `ffhq_dev.csv` và val của lượt 5 | Script điểm vận hành |
-| CN 06/12 | Chạy một lần trên `scores.csv`, ghi vào `swap_cells.csv` | Cột `apcer`, `bpcer`, `threshold` |
-| T6–CN | Bản nháp mục mô hình đe dọa (`EXPERIMENTAL_DESIGN.md` mục 6.3) và bài liên quan (mục 5) | Hai mục bài |
+| T6 04/12 – T7 05/12 sáng | Viết `operating.py` để tính ngưỡng theo mục 5 của `PREREGISTRATION.md`, APCER, BPCER, độ dịch điểm và số ảnh đổi quyết định. Kiểm tra tính duy nhất và độ đầy đủ của điểm theo ảnh, bản xử lý, đầu và lượt. Thử script ghép trên bảng giả lập và đối chiếu chỉ số trên tập phát triển. | Script điểm vận hành, kiểm tra đầu vào và ghép bảng, sẵn sàng để khóa bước hai |
+| T7 05/12 sau khóa – CN 06/12 | Xuất bảng điểm vận hành riêng. Đối chiếu bảng đã ghép với các đầu ra thành phần. Viết hướng dẫn chạy lại từ code, manifest và đầu ra đã lưu. | Bảng điểm vận hành, kết quả đối chiếu và hướng dẫn tái lập |
 
 ## Các điểm bàn giao
 
-| Mốc | Từ | Đến | Nội dung | Nếu trễ |
-|---|---|---|---|---|
-| 22:00 T6 04/12 | Bảo | Linh | `variants.py` | Linh viết tạm theo đặc tả và đối chiếu sau |
-| Trưa T7 05/12 | Linh | Bảo | Kết quả kiểm tra kỹ thuật, thời gian chạy, mã commit script | Lùi khóa bước hai, không chấm trước khi khóa |
-| Sau khóa bước hai | Linh | Bảo, Nguyên | `scores.csv` | Bảo và Nguyên chạy thử trên dữ liệu của lượt 5 |
-| 23:59 CN 06/12 | Cả ba | Cả nhóm | `swap_cells.csv` và mọi hình, bảng đã ở trên `main` | Phần nào thiếu thì ghi vào giới hạn; cắt theo thứ tự ở mục 14 của tài liệu thiết kế |
+| Mốc | Đầu ra | Cách phối hợp |
+|---|---|---|
+| Tối T6 04/12 | Giao diện điểm theo ảnh và mẫu giả lập | Linh và Nguyên bắt đầu từ schema trong kế hoạch. Bảo triển khai kernel song song. |
+| Trưa T7 05/12 | Kết quả kiểm tra, thời gian chạy và mã commit cần để khóa bước hai | Bảo tập hợp và tự chạy các kiểm tra cần thiết. Nếu một phần code còn thiếu, Bảo tiếp quản phần đó. Khóa bước hai khi đủ bằng chứng. |
+| Sau khóa bước hai | `scores.csv` từ lần chấm chính thức | Bảo chạy và chia sẻ đầu ra. Linh và Nguyên dùng cùng bản điểm đã kiểm tra để sinh hai bảng thành phần. |
+| Trước 23:59 CN 06/12 | `swap_cells.csv` và hình, bảng trên `main` | Bảo chạy ghép và tích hợp đầu ra. Nếu thiếu thời gian, áp dụng thứ tự ưu tiên ở mục 14 của tài liệu thiết kế. |
 
 ## Viết bài (thứ Bảy 05/12 – thứ Tư 09/12)
 
 | Ngày | Bảo | Linh | Nguyên |
 |---|---|---|---|
-| T7 05/12 | Mở bài, mục kiểm toán, thiết lập; dựng `paper/main.tex` | (đang chạy thí nghiệm) | Mô hình đe dọa, bài liên quan |
-| CN 06/12 | Đọc chéo bài của Nguyên | Mục phép thử hoán đổi, mục can thiệp | Đọc chéo bài của Bảo |
-| T2 07/12 | Thảo luận, giới hạn, kết luận; **gửi mentor tối** | Đưa mọi con số vào macro sinh từ file kết quả | Đọc chéo bài của Linh |
-| T3 08/12 | Sửa theo góp ý mentor; kiểm tra ẩn danh, đúng 8 trang, khai báo dùng AI | Rà lại số liệu trong bài | Rà lại tài liệu tham khảo |
+| T7 05/12 | Dựng `paper/main.tex`, viết mở bài, kiểm toán và thiết lập | Viết phần phương pháp hoán đổi và can thiệp | Viết mô hình đe dọa và bài liên quan |
+| CN 06/12 | Tích hợp các mục và đầu ra vào bản nháp | Viết phần kết quả hoán đổi và can thiệp, sinh macro cho số liệu chính | Tích hợp phần điểm vận hành, sinh macro và chuẩn bị hướng dẫn tái lập |
+| T2 07/12 | Viết thảo luận, giới hạn, kết luận và **gửi mentor tối** | Đọc chéo phần phương pháp và rà số liệu trong bản nháp | Đọc chéo phần thiết lập, rà tài liệu tham khảo và link ẩn danh |
+| T3 08/12 | Tích hợp góp ý mentor, kiểm tra đủ nội dung trong 8 trang và khai báo dùng AI | Đối chiếu số liệu bản cuối với đầu ra đã khóa | Rà ẩn danh, tài liệu tham khảo và hướng dẫn tái lập bản cuối |
 | T4 09/12 | **Nộp lên EDAS trước 12:00** | | |
 
 Tác giả tự viết bài và tự kiểm tra từng trích dẫn. Theo CFP của WISTP, AI chỉ được dùng để sửa ngôn ngữ và hỗ trợ code. Phần bài liên quan phải dùng mô tả đã kiểm tra lại ở mục 5 của `EXPERIMENTAL_DESIGN.md` (Grommelt có can thiệp kích thước; BIAS-ID đã có bảng hai lớp cho JPEG).

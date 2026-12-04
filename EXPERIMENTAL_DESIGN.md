@@ -655,12 +655,14 @@ Lưu ý: ảnh giả gốc 160 hay 200 px khi lên bản 244 vẫn là ảnh ph�
 
 ## 14. Phân công và lịch
 
-| Người | Phụ trách |
-|---|---|
-| Bảo | Dữ liệu (cột cụm người, hai tập FFHQ), các bản xử lý ảnh, thống kê, bảng kiểm toán |
-| Linh | Trích đặc trưng, ba đầu và Phổ Fourier, script chấm điểm |
-| Nguyên | Phân tích điểm vận hành (APCER, BPCER ở các ô), phần mô hình đe dọa |
-| Mentor | Duyệt thiết kế, đọc bản nháp |
+Tỷ trọng dự kiến tính trên cả triển khai, thí nghiệm và viết bài. Xem `PLAN.md` để theo dõi đầu ra và bàn giao.
+
+| Người | Tỷ trọng | Phụ trách |
+|---|---:|---|
+| Bảo | 40% | Dữ liệu, các bản xử lý ảnh, trích đặc trưng, fit và chấm, khóa bước hai, bảng kiểm toán và tích hợp bản nháp |
+| Linh | 30% | Thống kê AUROC và bootstrap ghép cặp, phân tích phép hoán đổi và can thiệp, hình và bảng kết quả chính |
+| Nguyên | 30% | Điểm vận hành, kiểm tra điểm và ghép kết quả, hướng dẫn tái lập, mô hình đe dọa và bài liên quan |
+| Mentor | | Duyệt thiết kế, đọc bản nháp |
 
 | Ngày | Việc |
 |---|---|
