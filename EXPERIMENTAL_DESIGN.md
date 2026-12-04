@@ -338,14 +338,15 @@ Nhóm cần tự đọc và xác minh trước khi trích dẫn (mã arXiv ở m
   - Khác bài v2: bảng hai lớp chỉ có ở ví dụ với liên hệ JPEG–nhãn tự cấy và test cùng generator; không có ảnh khuôn mặt; không có bảng hai lớp cho kích thước; không đo trên lối tắt có sẵn của một benchmark.
   - Bài này cũng dẫn Rajan và cộng sự (ICLR 2025): khi ảnh thật và ảnh giả khác độ phân giải, resize về cỡ đầu vào gây thiên lệch theo phóng to hay thu nhỏ.
   - Nhóm đã đọc mục liên quan, phần "Illustrative Example" và phần dữ liệu ngày 04/12.
-- **"Real Images, Fake Verdicts: When Detectors Fail on Fake-Looking Photos" (bản nộp ICLR 2027, OpenReview `mOTHJE79Be`).** **Chưa đọc được toàn văn:** OpenReview chặn truy cập tự động. Ngày 04/12 chỉ đọc được abstract, ba phản biện và phản hồi của tác giả ngày 10/11/2026 qua bản sao trên AcceptOdds (`acceptodds.com/papers/iclr2027-3299`). Những gì đọc được:
-  - ảnh thật là 795 ảnh "trông giả" (FLORIDA) và ảnh COCO; ảnh giả từ Stable Diffusion 1.x và DALL·E 3, kiểm tra thêm trên SDXL; không thấy ảnh khuôn mặt hay AI-Face;
-  - 10 detector (gồm UnivFD, CLIPDet, Corvi-2023) và một probe DINOv2; FPR trên ảnh thật ở ngưỡng hiệu chỉnh;
-  - phép thử trên 500 ảnh COCO xử lý **chỉ ảnh thật** (nén hai lần, thu nhỏ rồi phóng lại, làm sắc rồi nén lại) và FPR tăng mạnh; ví dụ CLIPDet từ 14,6% lên 49,8% chỉ với thu nhỏ rồi phóng lại;
-  - một phép đo khác: probe DINOv2 huấn luyện lại có FPR 31,8% trên ảnh FLORIDA (tập test của họ), thấp hơn các probe CLIP (55,9–68,2%);
-  - thêm ảnh thật khó vào huấn luyện đầu CLIP và Corvi làm giảm FPR mà vẫn giữ TPR trên SDXL;
-  - không thấy phép thử xử lý ảnh giả theo cùng cách, không thấy thiết kế hai lớp, không thấy can thiệp giữ nguyên ảnh mà chỉ đổi liên hệ định dạng hay kích thước–nhãn. Do chưa đọc toàn văn, các điểm "không thấy" này chưa chắc chắn.
-  - Trước khi nộp, nhóm cần mở OpenReview bằng trình duyệt và đọc PDF để xác nhận.
+- **"Real Images, Fake Verdicts: When Detectors Fail on Fake-Looking Photos" (bản nộp ICLR 2027, OpenReview `mOTHJE79Be`, đang phản biện: 2 weak reject, 1 weak accept).** Ngày 04/12 nhóm đọc trực tiếp trang OpenReview: abstract, ba phản biện và toàn bộ phản hồi của tác giả. **Chưa đọc PDF toàn văn.**
+  - Câu hỏi: ảnh chụp thật nhưng "trông giả" (FLORIDA, 795 ảnh: ánh sáng cực đoan, bố cục khó tin, hậu kỳ lạ) có bị detector gắn nhãn giả không. Đối chứng là ảnh COCO thường. Ảnh giả dùng để hiệu chỉnh ngưỡng: Stable Diffusion 1.x và DALL·E 3; kiểm tra thêm 250 ảnh SDXL. Không có ảnh khuôn mặt, không dùng AI-Face.
+  - Mười detector công khai (2020–2024), bảy qua kiểm tra trên tập đối chứng; sáu trong bảy có FPR trên FLORIDA cao gấp 1,8–33 lần.
+  - Phân tích lịch sử xử lý, **chỉ trên ảnh thật**: khớp chất lượng JPEG và diện tích với COCO; rồi tạo ba lịch sử xử lý mạnh hơn cho cùng 500 ảnh COCO (nén JPEG hai lần, thu nhỏ rồi phóng lại, làm sắc rồi nén thấp hơn). Riêng thu nhỏ rồi phóng lại làm FPR của CLIPDet trên ảnh thường tăng từ 14,6% lên 49,8%. Với Corvi, UnivFD, Organika và AEROBLADE, lịch sử xử lý đủ giải thích mức báo giả trên FLORIDA. Họ còn phát hiện 189/795 file là WebP mang đuôi `.jpg`.
+  - Probe huấn luyện lại trên cùng dữ liệu: probe DINOv2 có FPR 31,8% trên FLORIDA-test, thấp hơn các probe CLIP (55,9–68,2%).
+  - Thêm 396 ảnh FLORIDA làm mẫu âm khó khi huấn luyện probe CLIP làm FPR giảm từ 55,9% xuống 1,0%, giữ TPR trên SDXL. Thêm cùng số ảnh COCO (khớp hoặc không khớp xử lý) không cho kết quả tương tự.
+  - **Không có:** xử lý ảnh giả, thiết kế hai lớp, lối tắt có sẵn của benchmark, can thiệp vào liên hệ định dạng hay kích thước–nhãn, ảnh khuôn mặt.
+  - Bài v2 dẫn bài này cho: lịch sử xử lý của ảnh thật đủ làm nhiều detector báo giả (phía ảnh thật trong phép thử của bài v2 đo đúng hiện tượng này trên ảnh khuôn mặt, với nguyên nhân là liên hệ kiểu lưu–nhãn của benchmark).
+- **Rajan và Lee, "Stay-Positive: A Case for Ignoring Real Image Features in Fake Image Detection" (arXiv 2502.07778, 2025)**, được một phản biện của bài trên nêu: detector học cả đặc trưng của ảnh thật, dù các liên hệ đó thường giả tạo; khi thiếu đặc trưng "thật", ảnh bị đẩy về phía "giả". Liên hệ "có dấu nén JPEG là ảnh thật" là đúng một đặc trưng như vậy, nên đây là khung lý thuyết hợp cho phía ảnh thật của phép thử. **Nhóm chưa đọc bài này.**
 
 → Bài v2 **không** nhận "phát hiện thiên lệch JPEG hay kích thước", "xử lý riêng từng lớp" hay "xử lý ảnh thật làm tăng báo giả" là đóng góp. Bài dùng lại cách đo độ dịch điểm và ý tưởng xét mọi tổ hợp hai lớp của BIAS-ID, và ý tưởng ảnh thật FFHQ của Grommelt.
 
@@ -704,7 +705,7 @@ Lưu ý: ảnh giả gốc 160 hay 200 px khi lên bản 244 vẫn là ảnh ph�
 | Can thiệp khi huấn luyện chỉ bỏ liên hệ ở kích thước đầu ra | Viết đúng phạm vi; lịch sử resize trước đó vẫn còn |
 | Bootstrap theo `identity` có thể tách các ảnh đã gộp bằng pHash | Đã sửa: cột `person_cluster` trong manifest (mục 3.3) |
 | Phải trích đặc trưng lại vì lỗi pipeline hay codec trên Kaggle | Chạy thử 1–2% từ đầu đến cuối, kiểm tra kỹ thuật ở mục 13 |
-| Tính mới bị trùng với BIAS-ID, Grommelt hay "Real Images, Fake Verdicts" | Đã thu hẹp phần nhận đóng góp (mục 1.4, 5). Còn phải đọc toàn văn "Real Images, Fake Verdicts" bằng trình duyệt trước khi nộp |
+| Tính mới bị trùng với BIAS-ID, Grommelt hay "Real Images, Fake Verdicts" | Đã thu hẹp phần nhận đóng góp (mục 1.4, 5). Đã đọc trang OpenReview của "Real Images, Fake Verdicts": không trùng thiết kế; nên đọc thêm PDF trước khi nộp |
 | Chỉ một backbone cỡ ViT-B | Câu hỏi là về cách đánh giá, không đua cỡ model; ghi vào giới hạn |
 
 ---
@@ -713,7 +714,7 @@ Lưu ý: ảnh giả gốc 160 hay 200 px khi lên bản 244 vẫn là ảnh ph�
 
 Bảo chịu trách nhiệm thiết kế và đã quyết ngày 04/12: chọn hướng "khuôn mặt hay cái file?", giữ nguyên mọi giá trị đề xuất, lấy lý do về độ chính xác đo cho ngưỡng 0,05, khóa bước một tối 04/12. Chi tiết ở `PREREGISTRATION.md`, mục "Quyết định trước khi khóa bước một". Dữ liệu (cột `person_cluster`, hai danh sách FFHQ) đã xong.
 
-Còn lại trước khi nộp, không chặn việc khóa: đọc toàn văn "Real Images, Fake Verdicts" bằng trình duyệt (mục 5).
+Còn lại trước khi nộp, không chặn việc khóa: đã đọc trang OpenReview của "Real Images, Fake Verdicts" ngày 04/12 và không thấy trùng thiết kế; nên đọc thêm PDF toàn văn và bài Stay-Positive (mục 5).
 
 ---
 
@@ -724,7 +725,8 @@ Còn lại trước khi nộp, không chặn việc khóa: đọc toàn văn "Re
 | Grommelt và cộng sự, "Fake or JPEG? Revealing Common Biases in Generated Image Detection Datasets" | 2403.17608 | Thiên lệch JPEG và kích thước; FFHQ làm ảnh thật chưa nén; huấn luyện lại có ràng buộc |
 | "BIAS-ID: A Framework for Analyzing Transformation Biases in AI-Generated Image Detectors" | 2605.31153 | Độ dịch điểm; liên hệ JPEG–nhãn theo hai chiều |
 | Muñoz-Haro và cộng sự, "Forensic Twins" | 2609.31514 | Phụ lục 7: kích thước ảnh là lối tắt; cắt giữa không resize |
-| "Real Images, Fake Verdicts: When Detectors Fail on Fake-Looking Photos" | OpenReview `mOTHJE79Be` | Xử lý ảnh thật làm tăng báo giả; thêm ảnh thật khó khi huấn luyện; **chưa đọc toàn văn**, mới đọc abstract, phản biện và phản hồi tác giả |
+| "Real Images, Fake Verdicts: When Detectors Fail on Fake-Looking Photos" | OpenReview `mOTHJE79Be` | Lịch sử xử lý của ảnh thật làm tăng báo giả; mẫu âm khó khi huấn luyện; đã đọc trang OpenReview, **chưa đọc PDF** |
+| Rajan, Lee, "Stay-Positive: A Case for Ignoring Real Image Features in Fake Image Detection" | 2502.07778 | Detector học đặc trưng của ảnh thật; khung cho phía ảnh thật của phép thử. **Chưa đọc** |
 | Rajan và cộng sự, "Aligned Datasets Improve Detection of Latent Diffusion-Generated Images" (ICLR 2025) | — | Thiên lệch do khác độ phân giải giữa hai lớp |
 | Guillaro và cộng sự, "A Bias-Free Training Paradigm for More General AI-Generated Image Detection" (CVPR 2025) | — | Căn chỉnh ảnh thật–giả khi huấn luyện |
 | Huang và cộng sự, "Rethinking Cross-Generator Image Forgery Detection through DINOv3" | 2511.22471 | DINOv3 đóng băng tổng quát tốt |
@@ -775,4 +777,4 @@ Còn lại trước khi nộp, không chặn việc khóa: đọc toàn văn "Re
 |---|---|---|
 | Grommelt, "Fake or JPEG?" | Mục 4.2 có can thiệp kích thước (chọn ảnh thật cùng cỡ); tài liệu ghi sai là "không can thiệp" | Sửa mục 5; nêu khác biệt: bài v2 giữ nguyên ảnh, chỉ đổi trọng số |
 | BIAS-ID | Hình 1 đã có bảng độ chính xác theo mọi tổ hợp mức JPEG của hai lớp | Bỏ việc nhận phép thử hoán đổi là cách đánh giá mới (mục 1.4, 6.2) |
-| "Real Images, Fake Verdicts" | Xử lý chỉ ảnh thật trên COCO làm tăng báo giả; probe DINOv2 cũng báo giả nhiều trên ảnh FLORIDA (phép đo riêng); chưa đọc được toàn văn | Bỏ việc nhận phát hiện này; thêm vào việc cần làm trước khi nộp |
+| "Real Images, Fake Verdicts" | Xử lý chỉ ảnh thật trên COCO làm tăng báo giả; probe DINOv2 cũng báo giả nhiều trên ảnh FLORIDA (phép đo riêng); đã đọc trang OpenReview, không có thiết kế hai lớp hay can thiệp vào liên hệ kiểu lưu–nhãn | Bỏ việc nhận phát hiện này; thêm vào việc cần làm trước khi nộp |
