@@ -4,7 +4,7 @@
 
 **Hạn nộp:** 23:59 ngày 09/12/2026 giờ AoE (18:59 ngày 10/12 giờ Việt Nam). Nhóm định nộp trước 12:00 ngày 09/12.
 
-**Trạng thái:** bản ngày 04/12/2026, **chưa khóa**. Ngày 04/12 nhóm chọn hướng "khuôn mặt hay cái file?" thay cho thiết kế năm bước có phép chiếu xóa hướng (bản 02/12, xem commit `4ad21d0`). Những gì đổi so với bản 02/12 nằm ở mục 19. Các giá trị đề xuất đã được Bảo chốt ngày 04/12 (mục 17).
+**Trạng thái:** bản ngày 04/12/2026. **Bước một của `PREREGISTRATION.md` đã khóa lúc 16:26 ngày 04/12 (commit `6a161f8`)**; bước hai chưa khóa. Ngày 04/12 nhóm chọn hướng "khuôn mặt hay cái file?" thay cho thiết kế năm bước có phép chiếu xóa hướng (bản 02/12, xem commit `4ad21d0`). Những gì đổi so với bản 02/12 nằm ở mục 19. Các giá trị đề xuất đã được Bảo chốt ngày 04/12 (mục 17).
 
 **Quan hệ với `PREREGISTRATION.md`:** phần đặc tả của tài liệu này (dữ liệu, phép xử lý, detector, đại lượng, quy tắc kết luận, quy tắc dùng dữ liệu) được chép sang `PREREGISTRATION.md` để khóa. Sau khi khóa, ở mọi điểm đã khóa thì `PREREGISTRATION.md` là chuẩn; tài liệu này giữ phần lý do, bối cảnh, rủi ro và lịch.
 

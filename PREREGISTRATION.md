@@ -1,6 +1,6 @@
 # Đăng ký trước: FaceTrace v2 — khuôn mặt hay cái file?
 
-> **Trạng thái: bản nháp bước một, ngày 04/12/2026, chưa khóa.**
+> **Trạng thái: bước một đã khóa lúc 16:26 ngày 04/12/2026 (giờ Việt Nam), commit `6a161f8`. Bước hai chưa khóa.**
 >
 > Bản này thay cho bản nháp ba kiểm định (kiểm định ảnh thật, kiểm định ngụy trang, kiểm định phép chiếu), xem commit `4ad21d0`. Bản đó chưa từng được khóa và không còn hiệu lực. Lý do đổi nằm ở mục 15 và 19 của tài liệu thiết kế.
 
@@ -247,7 +247,7 @@ Trên FFHQ (imdb_wiki chạy cùng quy tắc, báo như kiểm tra lặp lại):
 
 | Bước | Giờ khóa (giờ Việt Nam) | Mã commit | Người duyệt |
 |---|---|---|---|
-| Một | | | |
+| Một | 16:26 ngày 04/12/2026 | `6a161f8` | Bảo |
 | Hai | | | |
 
 ## 12. Thay đổi sau khi khóa
