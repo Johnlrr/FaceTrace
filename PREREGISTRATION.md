@@ -250,6 +250,8 @@ Trên FFHQ (imdb_wiki chạy cùng quy tắc, báo như kiểm tra lặp lại):
 | Một | 16:26 ngày 04/12/2026 | `6a161f8` | Bảo |
 | Hai | | | |
 
+**Đăng ký OSF:** mã `fb4kx`, đăng ký lúc 21:25 ngày 04/12/2026 (giờ hiển thị trên OSF), mẫu Secondary Data Preregistration, có embargo. Bản đã nộp là `osf/protocol_anon.md` ở commit `61638f2`. Lúc nộp, đặc trưng đã được trích (`runs/experiments/exp_0007`), nhưng chưa có detector nào được fit hay chấm điểm.
+
 ## 12. Thay đổi sau khi khóa
 
 | Thời điểm | Thay đổi | Lý do | Phần chuyển thành khám phá |
