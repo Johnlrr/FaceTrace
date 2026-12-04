@@ -185,6 +185,9 @@ def main() -> int:
     print(f"real images whose person also appears in an AI image (removed): {int(linked.sum())}")
     reals = reals[~linked].copy()
     reals["fold_group"] = reals["person"].map(identity_group)
+    # The merged key is dropped here; scripts/data_add_person_cluster.py rebuilds it from
+    # the pHash cache, checks it reproduces fold_group, and adds it as `person_cluster`.
+    # Run it after this script: bootstrap must resample by that key, not by `identity`.
     reals = reals.drop(columns=["person"])
 
     imdb = reals[reals["generator"] == "imdb_wiki"]

@@ -1,24 +1,22 @@
-# FaceTrace v2 — Thiết kế thí nghiệm và phương pháp
+# FaceTrace v2 — Thiết kế thí nghiệm: khuôn mặt hay cái file?
 
 **Đích:** hội nghị WISTP 2027, bài ngắn tối đa 8 trang (định dạng Springer LNCS, không tính tài liệu tham khảo). Phản biện ẩn danh hai chiều, nộp qua EDAS.
 
 **Hạn nộp:** 23:59 ngày 09/12/2026 giờ AoE (18:59 ngày 10/12 giờ Việt Nam). Nhóm định nộp trước 12:00 ngày 09/12.
 
-**Trạng thái:** bản kế hoạch ngày 01/12/2026, cập nhật ngày 02/12/2026 sau ba lượt nhận xét thiết kế, **chưa khóa**. Ba lựa chọn về trích đặc trưng đã chốt ngày 02/12 (mục 17). Các mục ghi "chờ chốt" cần nhóm quyết trước khi khóa (mục 17). Những gì đổi so với bản 01/12 và so với PROPOSAL nằm ở mục 19.
+**Trạng thái:** bản ngày 04/12/2026, **chưa khóa**. Ngày 04/12 nhóm chọn hướng "khuôn mặt hay cái file?" thay cho thiết kế năm bước có phép chiếu xóa hướng (bản 02/12, xem commit `4ad21d0`). Những gì đổi so với bản 02/12 nằm ở mục 19. Các điểm ghi "đề xuất" cần nhóm xác nhận trước khi khóa (mục 17).
 
-**Quan hệ với `PREREGISTRATION.md`:** phần đặc tả của tài liệu này (dữ liệu, phép xử lý, detector, phương pháp, kiểm định, quy tắc dùng dữ liệu) được chép sang `PREREGISTRATION.md` để khóa. Sau khi khóa, ở mọi điểm đã khóa thì `PREREGISTRATION.md` là chuẩn; tài liệu này giữ phần lý do, bối cảnh, rủi ro và lịch, và vẫn được cập nhật.
+**Quan hệ với `PREREGISTRATION.md`:** phần đặc tả của tài liệu này (dữ liệu, phép xử lý, detector, đại lượng, quy tắc kết luận, quy tắc dùng dữ liệu) được chép sang `PREREGISTRATION.md` để khóa. Sau khi khóa, ở mọi điểm đã khóa thì `PREREGISTRATION.md` là chuẩn; tài liệu này giữ phần lý do, bối cảnh, rủi ro và lịch.
 
-**Cách đọc:** tài liệu này viết để đọc một mình là đủ hiểu toàn bộ vấn đề.
-- Mục 1–5: bối cảnh, dữ liệu, những gì đã biết.
-- Mục 6: câu hỏi nghiên cứu và kịch bản thí nghiệm, **đọc mục này trước nếu chỉ có ít thời gian**.
-- Mục 7–10: phương pháp, cách đánh giá, kiểm định.
-- Mục 11–17: quy tắc, hạ tầng, phân công, rủi ro, việc cần chốt.
-- Mục 18–19: bài liên quan, nhật ký thay đổi.
-
-Đường dẫn file trong repo chỉ để biết dữ liệu nằm ở đâu, không cần mở ra mới hiểu.
+**Cách đọc:** tài liệu này viết để đọc một mình là đủ hiểu.
+- Mục 1–5: bối cảnh, dữ liệu, những gì đã biết, bài liên quan.
+- Mục 6: câu hỏi nghiên cứu, **đọc mục này trước nếu chỉ có ít thời gian**.
+- Mục 7–10: thí nghiệm, thống kê, phân tích mô tả.
+- Mục 11–17: quy tắc dùng dữ liệu, đầu ra, hạ tầng, lịch, phương án đã bỏ, rủi ro, việc cần chốt.
+- Mục 18–19: bài cần đọc, nhật ký thay đổi.
 
 **Lưu ý chính sách:** CFP của WISTP chỉ cho dùng GenAI để sửa ngôn ngữ và hỗ trợ code thông thường, không cho tạo nội dung nghiên cứu, kết quả hay trích dẫn, và yêu cầu khai báo. Tài liệu này là kế hoạch nội bộ, không phải nội dung bài.
-- Hướng phương pháp ở mục 8 phải do nhóm (Linh và mentor) chọn và đứng tên.
+- Hướng nghiên cứu do nhóm (Linh và mentor) chọn và đứng tên.
 - Phần lập kế hoạch có trợ giúp của AI cần khai báo theo hướng dẫn của mentor.
 - Danh sách bài báo ở mục 18 chỉ là chỉ dẫn; nhóm phải tự đọc và xác minh trước khi trích dẫn.
 
@@ -83,21 +81,32 @@ Vì vậy cần phân biệt:
 
 "Metadata đoán được nhãn" chưa chứng minh "mô hình điểm ảnh dùng lối tắt". Điều đó phải kiểm tra bằng thí nghiệm riêng (mục 7).
 
-### 1.4. Định vị của bài v2 (đề xuất, chờ chốt ở mục 17)
+### 1.4. Định vị của bài v2
 
-Xương sống của bài là **một quy trình đánh giá** detector ảnh khuôn mặt do AI tạo, khi dữ liệu huấn luyện để lộ nhãn qua kiểu lưu file. Quy trình gồm ba phần:
-1. kiểm toán: file có lộ nhãn không (đã làm xong, mục 4);
-2. xác nhận: detector nhìn điểm ảnh có dùng lối tắt đó không, và kẻ tấn công lợi dụng được bao nhiêu (mục 7);
-3. đánh giá lại: khi mọi file, thật lẫn giả, qua cùng một phép xử lý chưa gặp, các detector còn phát hiện được bao nhiêu, và còn sót bao nhiêu lối tắt (mục 9).
+Kiểm toán (mục 4) cho thấy trên AI-Face, một quy tắc chỉ đọc kiểu lưu file đã "tổng quát hoàn hảo" sang generator chưa gặp. Trong khi đó, nhiều bài năm 2025–2026 khẳng định detector dựa trên foundation model đóng băng (DINOv3, CLIP) cộng bộ phân loại tuyến tính tổng quát tốt sang generator mới và bền với nén, kể cả khi học trên dữ liệu lệch (mục 5). Hai điều này đặt ra một câu hỏi mà các bài nhóm đã đọc chưa trả lời trên ảnh khuôn mặt:
 
-Phương pháp xóa hướng xử lý (mục 8) là phần thứ hai: một cách sửa tuyến tính, có kiểm định riêng. Bài được viết sẵn cho cả hai kết quả của kiểm định đó, nên không cần "lùi về" giữa chừng.
+> **Khi detector nhận ra ảnh từ một generator chưa gặp, nó nhận ra dấu vết sinh ảnh trên khuôn mặt, hay nhận ra kiểu lưu của cái file?**
 
-Lý do: phần kiểm toán và phần xác nhận gần như chắc chắn ra kết quả. Phần phương pháp chỉ có 6 nhóm để kiểm định (mục 9.4), nên khả năng ra "chưa kết luận" cao.
+Bài trả lời bằng **phép thử hoán đổi**: giữ nguyên ảnh và generator, chỉ đổi lớp nào nhận kiểu lưu nào, rồi xem AUROC thay đổi bao nhiêu (mục 7). Sau đó bài can thiệp vào dữ liệu huấn luyện để xem bỏ liên hệ giữa kiểu lưu và nhãn thì còn lại bao nhiêu khả năng phát hiện (mục 8).
+
+Kết quả theo chiều nào cũng có giá trị:
+- nếu AUROC dao động mạnh khi hoán đổi, con số "tổng quát sang generator chưa gặp" trên một benchmark ảnh khuôn mặt đang được dùng rộng rãi phụ thuộc vào cách lưu file, và benchmark này nên báo kèm phép thử theo cả hai lớp;
+- nếu AUROC giữ nguyên, đó là bằng chứng mạnh hơn cho các khẳng định về độ bền của foundation model, vì được kiểm tra trên một lối tắt có sẵn trong dữ liệu chứ không phải lối tắt tự tạo.
+
+Góc an ninh nằm ngay trong phép thử: ô "ảnh giả được lưu như ảnh thật" là kịch bản kẻ tấn công lưu lại file trước khi nộp; ô "ảnh thật được lưu như ảnh giả" là kịch bản người thật bị từ chối nhầm vì ảnh của họ đi qua một đường xử lý khác (mục 6.3).
 
 Bài **không** nhận các điều sau là đóng góp mới:
-- phát hiện thiên lệch JPEG hay kích thước (đã có bài trước, mục 5);
-- đổi backbone;
-- ghép các kỹ thuật có sẵn.
+- phát hiện thiên lệch JPEG hay kích thước trong dataset (Grommelt 2024, Forensic Twins, mục 5);
+- ý tưởng xử lý riêng từng lớp rồi xem độ chính xác theo mọi tổ hợp (BIAS-ID đã có bảng theo mọi tổ hợp mức JPEG của ảnh thật và ảnh giả, mục 5);
+- việc xử lý ảnh thật làm detector, kể cả đầu tuyến tính trên foundation model, gắn nhãn giả cho ảnh thật ("Real Images, Fake Verdicts", mục 5);
+- can thiệp vào kích thước trong dữ liệu huấn luyện nói chung (Grommelt mục 4.2 đã làm bằng cách chọn ảnh thật cùng cỡ);
+- một phương pháp detector mới;
+- đổi backbone.
+
+Phần bài nhận là của mình nằm ở **nơi đo, cái được đo và cách can thiệp**:
+- lối tắt có sẵn trong một benchmark ảnh khuôn mặt (AI-Face), còn nguyên sau khi giữ generator ngoài train, chứ không phải lối tắt tự cấy;
+- định lượng trên cùng ảnh của bốn nguồn ảnh giả chưa gặp của AI-Face, với detector DINOv3 đóng băng học từ chính benchmark đó, cho cả JPEG và kích thước (ý tưởng dùng ảnh thật chưa nén để loại cách giải thích mất dấu vết là của Grommelt; đo riêng theo lớp là của BIAS-ID);
+- can thiệp giữ nguyên từng ảnh huấn luyện và chỉ đổi trọng số giữa hai bản kích thước, nên không lẫn với việc đổi tập ảnh hay giảm cỡ dữ liệu như cách chọn ảnh của Grommelt.
 
 ---
 
@@ -107,29 +116,28 @@ Bài **không** nhận các điều sau là đóng góp mới:
 |---|---|
 | Generator | Mô hình hay công cụ tạo ảnh AI (StyleGAN, Stable Diffusion…) |
 | Generator chưa gặp | Generator không có ảnh nào trong tập huấn luyện của detector |
-| Nhóm, lượt chia | 14 generator chia thành 6 nhóm. Mỗi lượt chia lấy một nhóm làm test, một nhóm làm val, bốn nhóm còn lại làm train (mục 3.3) |
+| Nhóm, lượt chia | 14 generator chia thành 6 nhóm. Mỗi lượt chia lấy một nhóm làm test, nhóm kế tiếp làm val, bốn nhóm còn lại làm train (mục 3.3) |
 | Backbone đóng băng | Mô hình đã huấn luyện sẵn, giữ nguyên trọng số, chỉ dùng để trích đặc trưng |
-| DINOv3 ViT-B/16 | Bản cỡ vừa của DINOv3 (12 lớp transformer, vector 768 chiều, mỗi patch 16×16 điểm ảnh). Ảnh 224×224 cho 196 patch |
-| Token CLS, token patch, token register | CLS là vector tóm tắt cả ảnh. Patch là vector của từng ô ảnh. Register là vài vector phụ DINOv3 dùng nội bộ, không ứng với vùng ảnh nào |
-| Lớp (của backbone) | DINOv3 ViT-B/16 có 12 khối transformer xếp nối tiếp. Sau mỗi khối đều có đủ một token CLS và 196 token patch, nên có 12 "phiên bản" đặc trưng của cùng một ảnh. "Lớp 6" là đầu ra của khối thứ 6. Lớp giữa giữ nhiều chi tiết cấp điểm ảnh hơn lớp cuối |
-| Gộp patch (pooling) | Cách biến 196 token patch thành một vector, làm riêng cho từng chiều trong 768 chiều. Gộp trung bình (mean pooling) lấy trung bình của 196 ô. Gộp lớn nhất (max pooling) lấy giá trị lớn nhất, tức chỉ nhìn ô nổi bật nhất. Gộp top-k lấy trung bình của k giá trị lớn nhất, nằm giữa hai cách trên: k = 1 là gộp lớn nhất, k = 196 là gộp trung bình |
-| Phổ Fourier theo bán kính | Đặc trưng của nhánh Forensic ở v1: nhân ảnh 224×224 với cửa sổ Hann, lấy biến đổi Fourier, rồi lấy trung bình log biên độ trong từng vành tần số. 64 vành cho mỗi kênh màu, tổng 192 số (`src/models/spectral.py`) |
-| Đối chứng dương | Một trường hợp biết chắc có hiệu ứng, chạy cùng phép thử để chứng tỏ phép thử đủ nhạy. Nếu phép thử không bắt được hiệu ứng ở đối chứng dương, kết quả "không có hiệu ứng" ở chỗ khác không có giá trị |
-| Kiểu file | Tổ hợp định dạng, kích thước và thông số nén của một nguồn ảnh. 14 generator chỉ có 6 kiểu file khác nhau (mục 8.5) |
-| Lượt phát triển | Lượt chia duy nhất mà nhóm được xem số liệu val khi phát triển và chỉnh thiết kế bằng tay (mục 11) |
-| Hồi quy logistic | Bộ phân loại tuyến tính đơn giản, cho kết quả tất định. Huấn luyện bộ phân loại tuyến tính trên đặc trưng đóng băng là cách UnivFD và nhiều bài gần đây dùng |
+| DINOv3 ViT-B/16 | Bản cỡ vừa của DINOv3 (12 lớp transformer, vector 768 chiều). Ảnh vào 224×224 |
+| Token CLS | Vector tóm tắt cả ảnh ở đầu ra của backbone |
+| Kiểu lưu | Cách một ảnh được lưu thành file: định dạng và mức nén (JPEG hay PNG, chất lượng, lấy mẫu màu), kích thước điểm ảnh, và lịch sử resize trước đó. Detector không đọc đuôi file, nhưng nén và resize để lại dấu vết trong điểm ảnh |
+| Yếu tố kiểu lưu | Một thành phần của kiểu lưu được thay đổi trong thí nghiệm. Bài dùng hai yếu tố: **JPEG** (lưu PNG hay JPEG chất lượng 95 ở cùng kích thước 244 px) và **kích thước** (giữ 244 px hay thu về 112 px) |
+| Phép thử hoán đổi | Với một yếu tố, tạo bốn ô từ cùng một bộ ảnh: hai ô mà ảnh thật và ảnh giả có cùng kiểu lưu, và hai ô mà chỉ một lớp được xử lý (mục 7.3) |
+| Ô cùng kiểu | Ảnh thật và ảnh giả có cùng kiểu lưu. File không mang thông tin về nhãn; AUROC ở đây đo khả năng phát hiện khi yếu tố đó được kiểm soát |
+| Ô theo chiều benchmark | Chỉ một lớp được xử lý, theo đúng chiều liên hệ có trong dữ liệu huấn luyện (ví dụ ảnh thật JPEG, ảnh giả PNG). Lối tắt, nếu detector dùng, giúp detector |
+| Ô ngược chiều benchmark | Chỉ một lớp được xử lý, ngược chiều liên hệ trong dữ liệu huấn luyện (ví dụ ảnh thật PNG, ảnh giả JPEG). Lối tắt, nếu detector dùng, đánh lừa detector |
+| Khoảng hoán đổi | AUROC ở ô theo chiều benchmark trừ AUROC ở ô ngược chiều benchmark. Đại lượng chính của câu hỏi 2 (mục 7.4) |
+| Độ dịch điểm | Logit "giả" của detector trên một bản ảnh trừ logit trên bản tham chiếu của chính ảnh đó. Tính theo từng ảnh, như bài BIAS-ID |
+| Phổ Fourier theo bán kính | Đặc trưng của nhánh Forensic ở v1: 192 số, trung bình log biên độ Fourier theo vành tần số (`src/models/spectral.py`). Gần như đọc thẳng kích thước gốc của ảnh |
+| Hồi quy logistic | Bộ phân loại tuyến tính, cho kết quả tất định. Cách UnivFD và nhiều bài gần đây dùng trên đặc trưng đóng băng |
 | AUROC | Xác suất một ảnh AI ngẫu nhiên được chấm "giả" cao hơn một ảnh thật ngẫu nhiên. 0,5 là đoán bừa, 1,0 là tách hoàn hảo. Không phụ thuộc ngưỡng |
-| Balanced Accuracy | Trung bình của tỷ lệ bắt đúng ảnh AI và tỷ lệ nhận đúng ảnh thật, ở một ngưỡng cụ thể |
-| APCER | Tỷ lệ ảnh AI bị nhận nhầm là ảnh thật, tức tỷ lệ tấn công lọt qua (tên theo chuẩn ISO/IEC 30107-3) |
+| APCER | Tỷ lệ ảnh AI bị nhận nhầm là ảnh thật, tức tỷ lệ tấn công lọt qua (tên theo ISO/IEC 30107-3) |
 | BPCER | Tỷ lệ ảnh thật bị nhận nhầm là ảnh AI, tức tỷ lệ người thật bị từ chối |
 | Ngưỡng BPCER 5% | Ngưỡng chọn sao cho 5% ảnh thật của tập val bị từ chối. Chốt trên val rồi giữ nguyên khi test |
-| Chất lượng JPEG, lấy mẫu màu | Chất lượng 1–100 quyết định mức nén. Lấy mẫu màu 4:2:0 giảm độ phân giải kênh màu, 4:4:4 giữ nguyên |
-| Nén hai lần | Ảnh đã là JPEG bị lưu JPEG thêm lần nữa. Để lại dấu vết khác với nén một lần |
-| Độ dịch điểm | Điểm "giả" của detector trên ảnh đã biến đổi trừ điểm trên chính ảnh đó trước biến đổi. Tính theo từng cặp ảnh, như bài BIAS-ID |
-| SVD không trừ trung bình, phép chiếu | Với một tập vector độ dịch (đặc trưng sau xử lý trừ đặc trưng trước xử lý), SVD không trừ trung bình tìm k hướng chứa nhiều nhất tổng bình phương độ dịch, kể cả hướng dịch chung mà mọi cặp cùng đi theo. PCA thì trừ trung bình trước, nên có thể bỏ mất đúng hướng dịch chung đó. Phép chiếu `P = I − U Uᵀ` xóa thành phần của vector nằm trên các hướng trong U |
-| Bootstrap | Lấy mẫu lại có hoàn lại nhiều lần để ước lượng khoảng tin cậy. Khi nhiều ảnh thuộc cùng một người, lấy mẫu lại theo người (theo cụm danh tính), không theo ảnh, nếu không khoảng tin cậy sẽ hẹp hơn thực tế |
-| Kiểm định đổi dấu | Kiểm định cho n hiệu số: đổi dấu từng hiệu số, xem hiệu số trung bình thật lớn đến đâu so với mọi cách đổi dấu. Với 6 hiệu số có 64 cách đổi dấu, nên p nhỏ nhất là 1/64 ≈ 0,016. p chỉ chính xác khi, dưới giả thuyết không, mỗi hiệu số đổi dấu được độc lập với các hiệu số khác. Ở đây 6 lượt chia dùng chung dữ liệu train nên điều đó không được bảo đảm, và p chỉ là xấp xỉ (mục 9.4) |
-| Khóa thiết kế | Ghi lại câu hỏi, cách đo và quy tắc kết luận, có ngày giờ và mã commit, **trước khi** tính bất kỳ điểm nào trên test. Để không chọn cách phân tích theo kết quả |
+| Cụm người | Khóa dùng để chia nhóm và để bootstrap: các ảnh của cùng một người, cộng các người có chung một ảnh gần trùng (perceptual hash), được tính là một cụm (mục 3.3) |
+| Bootstrap | Lấy mẫu lại có hoàn lại nhiều lần để ước lượng khoảng tin cậy. Khi nhiều ảnh thuộc cùng một cụm, lấy mẫu lại theo cụm |
+| Lượt phát triển | Lượt chia duy nhất mà nhóm được xem số liệu val khi phát triển và kiểm tra pipeline (mục 11) |
+| Khóa thiết kế | Ghi lại câu hỏi, cách đo và quy tắc kết luận, có ngày giờ và mã commit, **trước khi** tính bất kỳ điểm nào trên test |
 
 ---
 
@@ -182,7 +190,8 @@ Nhóm đã đọc toàn bộ 936.267 file của 16 nguồn ảnh AI và imdb_wik
   - ảnh thật của người đã có trong ảnh AI bị bỏ (168 ảnh);
   - SD1.5 và SD Inpainting dựng từ cùng ảnh Wikipedia nên 131 ảnh Inpainting trùng người với SD1.5 bị bỏ;
   - những người có chung một ảnh (ảnh chụp chung, trang trùng) được tính là một người.
-  - Trong cùng một nhóm, một người vẫn có thể có nhiều ảnh: ảnh thật có 8.095 khóa người, 3.310 khóa có từ hai ảnh trở lên, nhiều nhất 74 ảnh cho một khóa. Vì vậy khoảng tin cậy lấy mẫu lại theo người (mục 9.4).
+  - Trong cùng một nhóm, một người vẫn có thể có nhiều ảnh: ảnh thật có 8.095 khóa người, 3.310 khóa có từ hai ảnh trở lên, nhiều nhất 74 ảnh cho một khóa. Vì vậy khoảng tin cậy lấy mẫu lại theo cụm người (mục 9).
+  - **Đã sửa ngày 04/12:** code dựng manifest dùng khóa cụm để chia nhóm rồi bỏ khóa này. Cột `person_cluster` được dựng lại bằng `scripts/data_add_person_cluster.py` và thêm vào manifest; nó tái tạo đúng `fold_group` của cả 23.678 ảnh thật (8.095 khóa người thành 7.973 cụm). Bootstrap lấy mẫu theo cột này.
   - Khóa người chỉ có cho imdb_wiki, StableDiffusion1.5 và StableDiffusion_Inpainting. Các phát biểu về danh tính chỉ đúng trong phạm vi các khóa này và các cặp đã kiểm tra bằng perceptual hash.
 - **Chống trùng:** kiểm tra bằng perceptual hash ngưỡng 2 bit, không có cặp ảnh trùng nào nằm ở hai nhóm khác nhau.
 - **Kiểm tra đọc:** toàn bộ ảnh đã được đọc và giải mã trên Kaggle, 0 lỗi.
@@ -212,28 +221,26 @@ Nhóm đã đọc toàn bộ 936.267 file của 16 nguồn ảnh AI và imdb_wik
 
 Ảnh thật trùng v1 rải ở cả sáu nhóm. Kết quả v1 trên các ảnh val và test này đã được nhóm xem, và thiết kế v2 được dựng sau khi xem.
 
-**Dòng độ nhạy:** mọi kết quả chính có thêm một dòng tính lại sau khi bỏ khỏi phần chấm điểm:
-- nhóm 6, vì là val của lượt phát triển (mục 11), và gồm Palette, STARGAN đã xem ở v1;
-- StableDiffusion_Inpainting, đã xem ở test v1;
-- mọi ảnh còn lại trùng pilot v1 theo `image_id`. Sau hai bước trên còn 2.628 ảnh, gồm 323 ảnh thật từng ở test v1 và 647 ảnh AttGAN từng ở val v1.
+**Dòng độ nhạy:** mọi kết quả chính có thêm một dòng tính lại sau khi bỏ khỏi phần chấm điểm StableDiffusion_Inpainting (đã xem ở test v1) và mọi ảnh còn lại trùng pilot v1 theo `image_id` (mục 9). Nhóm 6 (val của lượt phát triển, gồm Palette và STARGAN đã xem ở v1) không tham gia phép thử chính (mục 7.2), nên không cần bỏ riêng.
 
 Câu "chưa có detector nào chạy trên ảnh test" (mục 4.4) chỉ đúng với detector của v2.
 
 ### 3.4. Ảnh thật FFHQ
 
-FFHQ là ảnh khuôn mặt chất lượng cao lưu PNG 1024×1024, tức **không bị nén mất dữ liệu ở bước lưu cuối**. Ảnh gốc lấy từ Flickr, rồi được căn chỉnh và resize lên 1024, nên dấu vết nén ban đầu đã bị làm mờ đi nhiều. Grommelt và cộng sự (mục 5) cũng dùng FFHQ làm ảnh thật "chưa nén" theo cách này. Nhóm đọc bản gốc trên Kaggle (`rahulbhalley/ffhq-1024x1024`, dataset công khai của người khác): cùng 70.000 ảnh và cùng tổng dung lượng với thư mục FFHQ của AI-Face.
+FFHQ là ảnh khuôn mặt chất lượng cao lưu PNG 1024×1024, tức **không bị nén mất dữ liệu ở bước lưu cuối**. Ảnh gốc lấy từ Flickr rồi được căn chỉnh và resize lên 1024, nên dấu nén ban đầu (nếu có) đã bị làm mờ nhiều. Grommelt và cộng sự (mục 5) cũng dùng FFHQ làm ảnh thật "chưa nén" theo cách này. Nhóm đọc bản gốc trên Kaggle (`rahulbhalley/ffhq-1024x1024`): cùng 70.000 ảnh và cùng tổng dung lượng với thư mục FFHQ của AI-Face.
 
-Trong v2, FFHQ chỉ dùng làm **đối chứng ảnh thật** (mục 7) và cho **probe lịch sử xử lý** (mục 8.5). **Không bao giờ dùng FFHQ để huấn luyện detector.** Vì thế với mọi detector trong bài, FFHQ là ảnh thật chưa gặp.
+**Vì sao cần FFHQ:** ảnh thật imdb_wiki đều đã là JPEG. Lưu một ảnh imdb_wiki thành PNG cho ra đúng các điểm ảnh của bản JPEG đã giải mã, nên với detector chỉ nhìn điểm ảnh, "ảnh thật PNG" và "ảnh thật JPEG" gần như là một. Muốn hoán đổi yếu tố JPEG ở phía ảnh thật, phải có ảnh thật chưa từng bị nén ở bước lưu cuối.
 
-Ba tập FFHQ rời nhau, lấy lần lượt bằng seed cố định, không trùng ảnh:
+**Không bao giờ dùng FFHQ để huấn luyện detector.** Với mọi detector trong bài, FFHQ là ảnh thật chưa gặp.
+
+Hai tập FFHQ rời nhau, lấy bằng seed cố định:
 
 | Tập | Số ảnh | Seed | Dùng để |
 |---|---|---|---|
-| Phát triển | 300 | 2 | Thử phép đối chứng ảnh thật trước khi khóa |
-| Đối chứng đăng ký trước | 1.000 | 0 | Kiểm định ảnh thật (mục 10). Chỉ chấm điểm sau khi khóa |
-| Probe | 3.000 | 1 | Probe lịch sử xử lý (mục 8.5) |
+| Phát triển | 300 | 2 | Kiểm tra pipeline, chạy thử trước khi khóa bước hai |
+| Đăng ký trước | 1.000 | 0 | Phép thử hoán đổi (mục 7). Chỉ chấm điểm sau khi khóa bước hai |
 
-Danh sách ảnh của ba tập (và ba phần của tập probe) được lưu thành file, ghi sha256 vào `PREREGISTRATION.md` khi khóa bước một. Script kiểm tra tự động rằng các tập không giao nhau.
+Danh sách ảnh của hai tập được lưu thành file, ghi sha256 vào `PREREGISTRATION.md` khi khóa bước một. Script kiểm tra tự động rằng hai tập không giao nhau.
 
 ### 3.5. Các thiết kế phụ, chỉ dùng cho kiểm toán
 
@@ -310,7 +317,7 @@ Kết quả này cũng chưa commit, đang ở bản nháp của Bảo.
 
 ### 4.4. Những gì chưa biết
 
-**Chưa có detector nào của v2 được chạy trên ảnh test.** Riêng pilot v1 đã huấn luyện hoặc chấm điểm trên 4.451 ảnh hiện có trong thiết kế chính (mục 3.3). Câu hỏi "detector điểm ảnh có học lối tắt không" vẫn để ngỏ. Đây là điều kiện để mọi phép thử ở mục 7–10 còn hợp lệ: thiết kế phải khóa trước khi tính điểm test.
+**Chưa có detector nào của v2 được chạy trên ảnh test.** Riêng pilot v1 đã huấn luyện hoặc chấm điểm trên 4.451 ảnh hiện có trong thiết kế chính (mục 3.3). Kiểm toán chỉ cho biết file để lộ nhãn. Nó chưa cho biết detector nhìn điểm ảnh có dựa vào kiểu lưu hay không, và nếu có thì dựa vào yếu tố nào. Đó là câu hỏi 2 và 3 (mục 6). Thiết kế phải khóa trước khi tính điểm test để các phép thử ở mục 7–8 còn hợp lệ.
 
 ---
 
@@ -318,510 +325,352 @@ Kết quả này cũng chưa commit, đang ở bản nháp của Bảo.
 
 Nhóm cần tự đọc và xác minh trước khi trích dẫn (mã arXiv ở mục 18). Tóm tắt dưới đây chỉ để định vị.
 
-**Thiên lệch JPEG và kích thước đã được biết:**
-- **Grommelt và cộng sự, "Fake or JPEG?" (2024):** trên benchmark GenImage, ảnh thật là JPEG còn ảnh AI là PNG, và kích thước khác nhau.
-  - Họ nén JPEG ảnh AI lúc test (chất lượng 95 xuống 60): độ chính xác trên ảnh AI giảm.
-  - Đối chứng: nén ảnh thật FFHQ chưa nén. Độ chính xác trên chúng tăng từ khoảng 80% lên 100%. Nén không thể xóa dấu vết generator trong ảnh thật, nên kết quả này cho thấy detector đã học "có dấu nén JPEG là ảnh thật". Bài v2 dùng một bản thích nghi của đối chứng này: thêm bản chỉ resize về 244 và các kiểu file của AI-Face.
-  - Thiên lệch kích thước chỉ được quan sát (độ chính xác theo từng khoảng kích thước), không can thiệp.
-  - Họ huấn luyện lại trên dữ liệu đã ràng buộc chất lượng JPEG (96) và kích thước, và khả năng tổng quát tăng. Mô hình là ResNet-50 và Swin-T; chỉ báo accuracy, không có khoảng tin cậy.
-- **BIAS-ID (2026):** khung đo thiên lệch do biến đổi ảnh.
-  - Đại lượng chính là độ dịch điểm theo từng ảnh, tính riêng cho ảnh thật và ảnh giả.
-  - Nếu hai lớp dịch **cùng chiều** thì đó là thiên lệch. Nếu dịch **ngược chiều** làm hai lớp lẫn vào nhau thì đó là kém bền.
-  - Họ chỉ chẩn đoán trên các detector có sẵn, không huấn luyện lại, không gắn với kiểm toán dữ liệu.
+**Thiên lệch kiểu lưu trong dataset đã được biết:**
+- **Grommelt và cộng sự, "Fake or JPEG?" (2024):** trên GenImage, ảnh thật là JPEG còn ảnh AI là PNG, kích thước cũng khác nhau.
+  - Nén JPEG ảnh thật FFHQ chưa nén làm độ chính xác trên chúng tăng từ 80,45% (PNG) lên 94,84% ở JPEG 95 và 100% ở JPEG 60, với ResNet-50 học trên tập Midjourney (Bảng 2): detector đã học "có dấu nén là ảnh thật". Bài v2 dùng lại ý tưởng ảnh thật FFHQ, nhưng đặt vào phép thử hoán đổi trên cả hai lớp.
+  - Họ huấn luyện lại trên dữ liệu đã ràng buộc chất lượng JPEG (96) và kích thước, khả năng tổng quát tăng khoảng 11 điểm. Mức tăng này đi kèm cả thay đổi tiền xử lý khi đánh giá (ảnh PNG được nén JPEG 96, ảnh được cắt 450 rồi resize). Mô hình là ResNet-50 và Swin-T huấn luyện toàn bộ, không phải foundation model đóng băng; báo accuracy, kèm precision và recall ở phụ lục.
+  - Thiên lệch kích thước: quan sát độ chính xác trên ảnh thật theo từng khoảng kích thước (mục 3.2), rồi **can thiệp** ở mục 4.2 ("Size Constraint") bằng cách chỉ giữ ảnh thật cỡ 450–550 px cho các generator 512 px, cắt giữa 450 rồi resize. Cách này đổi tập ảnh huấn luyện (khoảng 320.000 xuống 75.000 ảnh) và gộp với ràng buộc JPEG 96, nên mức tăng 11 điểm là của hai ràng buộc cùng lúc. Riêng ràng buộc JPEG chỉ cải thiện tổng quát "marginally" (mục 4.1).
+  - Nhóm đã đọc toàn văn bản arXiv v2 ngày 04/12.
+- **Forensic Twins (2026), phụ lục 7:** trên các benchmark chung (OSSIA, SynthBuster, DMID), một XGBoost chỉ đọc kích thước ảnh đạt AUC 99,96%. Detector có tiền xử lý phụ thuộc kích thước khai thác được điều này (FSD từ 98,49 xuống 52,45 khi bỏ tín hiệu). Cách sửa của họ là cắt giữa 256×256 không resize, làm được vì mọi ảnh của họ đều từ 256 px trở lên. **Trên AI-Face không làm được như vậy**, vì có nguồn chỉ 112 px.
+- **BIAS-ID (2026):** đo độ dịch điểm theo từng ảnh, tách thiên lệch (hai lớp dịch cùng chiều) khỏi kém bền.
+  - Phần "Illustrative Example": huấn luyện một detector dựa trên CLIP trên 800 ảnh thật RAISE-1k và 800 ảnh FLUX, với ba cách: tăng cường JPEG cho cả hai lớp; chỉ nén ảnh thật (chất lượng 80); chỉ nén ảnh giả. Hình 1 có **bảng nhiệt độ chính xác theo mọi tổ hợp mức JPEG của ảnh thật và ảnh giả**, tức dạng tổng quát của phép thử hoán đổi. Họ nêu rõ đánh giá độ bền thông thường chỉ xem đường chéo của bảng này.
+  - Phần đánh giá chính dùng sáu detector có sẵn (UnivFD, DRCT, RINE, AIDE, SPAI, B-Free) trên hai cặp dữ liệu nhiều generator, thử sáu phép biến đổi gồm JPEG và resize, báo độ dịch điểm theo từng lớp. Phụ lục E so bản ảnh thật RAISE-1k đã resize với bản gốc, tức một phép chỉ đổi phía ảnh thật.
+  - Khác bài v2: bảng hai lớp chỉ có ở ví dụ với liên hệ JPEG–nhãn tự cấy và test cùng generator; không có ảnh khuôn mặt; không có bảng hai lớp cho kích thước; không đo trên lối tắt có sẵn của một benchmark.
+  - Bài này cũng dẫn Rajan và cộng sự (ICLR 2025): khi ảnh thật và ảnh giả khác độ phân giải, resize về cỡ đầu vào gây thiên lệch theo phóng to hay thu nhỏ.
+  - Nhóm đã đọc mục liên quan, phần "Illustrative Example" và phần dữ liệu ngày 04/12.
+- **"Real Images, Fake Verdicts: When Detectors Fail on Fake-Looking Photos" (bản nộp ICLR 2027, OpenReview `mOTHJE79Be`).** **Chưa đọc được toàn văn:** OpenReview chặn truy cập tự động. Ngày 04/12 chỉ đọc được abstract, ba phản biện và phản hồi của tác giả ngày 10/11/2026 qua bản sao trên AcceptOdds (`acceptodds.com/papers/iclr2027-3299`). Những gì đọc được:
+  - ảnh thật là 795 ảnh "trông giả" (FLORIDA) và ảnh COCO; ảnh giả từ Stable Diffusion 1.x và DALL·E 3, kiểm tra thêm trên SDXL; không thấy ảnh khuôn mặt hay AI-Face;
+  - 10 detector (gồm UnivFD, CLIPDet, Corvi-2023) và một probe DINOv2; FPR trên ảnh thật ở ngưỡng hiệu chỉnh;
+  - phép thử trên 500 ảnh COCO xử lý **chỉ ảnh thật** (nén hai lần, thu nhỏ rồi phóng lại, làm sắc rồi nén lại) và FPR tăng mạnh; ví dụ CLIPDet từ 14,6% lên 49,8% chỉ với thu nhỏ rồi phóng lại;
+  - một phép đo khác: probe DINOv2 huấn luyện lại có FPR 31,8% trên ảnh FLORIDA (tập test của họ), thấp hơn các probe CLIP (55,9–68,2%);
+  - thêm ảnh thật khó vào huấn luyện đầu CLIP và Corvi làm giảm FPR mà vẫn giữ TPR trên SDXL;
+  - không thấy phép thử xử lý ảnh giả theo cùng cách, không thấy thiết kế hai lớp, không thấy can thiệp giữ nguyên ảnh mà chỉ đổi liên hệ định dạng hay kích thước–nhãn. Do chưa đọc toàn văn, các điểm "không thấy" này chưa chắc chắn.
+  - Trước khi nộp, nhóm cần mở OpenReview bằng trình duyệt và đọc PDF để xác nhận.
 
-→ Bài v2 **không** nhận "phát hiện thiên lệch JPEG/kích thước" là đóng góp. Bài dùng lại cách đo độ dịch điểm của BIAS-ID và đối chứng FFHQ của Grommelt.
+→ Bài v2 **không** nhận "phát hiện thiên lệch JPEG hay kích thước", "xử lý riêng từng lớp" hay "xử lý ảnh thật làm tăng báo giả" là đóng góp. Bài dùng lại cách đo độ dịch điểm và ý tưởng xét mọi tổ hợp hai lớp của BIAS-ID, và ý tưởng ảnh thật FFHQ của Grommelt.
 
 **Detector DINOv3 đóng băng được cho là tổng quát tốt và bền với nén:**
-- **Huang và cộng sự (2025):** DINOv3-7B đóng băng, chỉ cần 1.000 ảnh thật và 1.000 ảnh giả của một generator để huấn luyện bộ phân loại tuyến tính (hoặc so khoảng cách tới tâm hai lớp), đã tổng quát rất tốt sang generator khác. Hiệu năng tăng rõ theo cỡ mô hình, từ ViT-S lên 7B. Họ chỉ báo accuracy, thử độ bền với JPEG chất lượng 70/80 và resize, nhưng không kiểm soát lối tắt định dạng hay kích thước.
-- **Zhou và cộng sự, "Simplicity Prevails" (2026):** DINOv3 cộng bộ phân loại tuyến tính, huấn luyện trên GenImage gốc (chính là benchmark có lối tắt JPEG mà Grommelt chỉ ra), đạt ngang hoặc hơn các detector chuyên biệt. Detector chịu được nén JPEG (chất lượng 95 xuống 65) và làm mờ, nhưng kém khi ảnh bị truyền qua mạng xã hội hay chụp lại màn hình, và yếu với ảnh chỉ chỉnh sửa một vùng.
-- **Cozzolino, Poggi, Verdoliva (2026):** detector DINOv3 chủ yếu dựa vào khác biệt ở dải tần thấp và trung giữa ảnh thật và ảnh khuếch tán, không chỉ ở tần cao. Họ suy ra detector "bền với thiên lệch do mã hóa ảnh", vì nén chủ yếu tác động lên tần cao. Nhưng họ huấn luyện trên bản GenImage **đã khử thiên lệch**. AUROC trung bình trên 10 generator theo cỡ: ViT-B 89,6, ViT-L 94,1, ViT-7B 98,8.
-- **ARA (Choi và cộng sự, 2026):** bộ phân loại tuyến tính trên DINOv3 đóng băng tổng quát tốt "kể cả khi huấn luyện trên dữ liệu lệch". Họ cho rằng điều này đặt dấu hỏi với niềm tin "lệch dữ liệu là nút thắt chính".
-  - Lớp giữa của DINOv3 giữ dấu vết điểm ảnh tốt hơn lớp cuối.
-  - Ở cỡ ViT-B, tinh chỉnh LoRA làm kết quả kém đi: độ chính xác cân bằng trên ảnh ngoài thực tế là 73,3% với bộ phân loại tuyến tính, 62,8% với LoRA. Ở các cỡ lớn hơn thì không như vậy.
-- **Pagon và cộng sự (2026):** dùng bộ phân loại tuyến tính trên đặc trưng đóng băng của từng lớp để kiểm toán benchmark deepfake (ảnh, video, âm thanh). Với ảnh mặt, họ dùng DINOv3 ViT-L và thấy lớp nông cho kết quả tốt nhất, lớp sâu kém hẳn.
-- **Delibasoglu (2026):** bộ phân loại tuyến tính trên các foundation model (có DINOv3-L) gần như hoàn hảo trong phân phối, nhưng sụp về gần 0,5 với ảnh mặt bị chỉnh sửa. Tác giả cho rằng nguyên nhân là độ phân giải gốc thấp (khoảng 90×120) bị phóng to.
+- **Huang và cộng sự (2025):** DINOv3-7B đóng băng, 1.000 ảnh thật và 1.000 ảnh giả của một generator là đủ để tổng quát sang generator khác. Thử độ bền với JPEG và resize, nhưng không kiểm soát lối tắt kiểu lưu.
+- **Zhou và cộng sự, "Simplicity Prevails" (2026):** DINOv3 cộng bộ phân loại tuyến tính, huấn luyện trên GenImage gốc (chính là benchmark có lối tắt JPEG mà Grommelt chỉ ra), ngang hoặc hơn detector chuyên biệt, chịu được nén JPEG 95 xuống 65.
+- **Cozzolino, Poggi, Verdoliva (2026):** detector DINOv3 dựa chủ yếu vào dải tần thấp và trung, nên được cho là bền với thiên lệch do mã hóa. Họ huấn luyện trên bản GenImage **đã khử thiên lệch**.
+- **ARA (Choi và cộng sự, 2026):** bộ phân loại tuyến tính trên DINOv3 đóng băng tổng quát tốt **kể cả khi học trên dữ liệu chưa căn chỉnh**, từ đó đặt lại câu hỏi liệu căn chỉnh dữ liệu có phải nút thắt chính. Lớp cuối yếu hơn lớp giữa với dấu vết điểm ảnh tinh vi.
+- **Pagon và cộng sự (2026):** dùng bộ phân loại tuyến tính trên đặc trưng đóng băng để kiểm toán benchmark deepfake theo từng lớp.
+- **Delibasoglu (2026):** bộ phân loại tuyến tính trên foundation model gần như hoàn hảo trong phân phối, nhưng sụp về gần 0,5 với ảnh mặt chỉnh sửa có độ phân giải gốc thấp bị phóng to.
 
-**Các phương pháp gần với hướng đề xuất ở mục 8:**
-- **GSD (Shuai và cộng sự, 2026):** ước lượng các hướng "ngữ nghĩa" chiếm ưu thế trong đặc trưng CLIP đóng băng bằng SVD, rồi trừ phần chiếu lên các hướng đó (`f − λ U Uᵀ f`) để detector bớt dựa vào nội dung ảnh và tổng quát hơn.
-- **DRIFT (Ameta và cộng sự, 2026):** chỉ học từ ảnh thật. Trên foundation model đóng băng, họ tách không gian đặc trưng thành phần "bền" (ít đổi khi ảnh bị làm mờ hay nén nhẹ) và phần "nhạy" (đổi mạnh với các biến đổi kiểu chỉnh sửa). Ảnh giả bị phát hiện vì không tuân theo quy luật đó.
-- **Dissect and Prune (ICML 2026):** chỉ ra detector lệch về phía "ảnh thật" khi ảnh bị nén hay resize, rồi dùng ảnh inpainting để tìm và cắt các kênh đặc trưng kém bền.
-
-**Kỹ thuật chiếu bỏ một không gian con đã có từ lâu, ngoài lĩnh vực ảnh:**
-- **Nuisance Attribute Projection** trong nhận dạng người nói (khoảng 2005): ước lượng các hướng biến thiên do kênh thu âm từ nhiều bản ghi của cùng một người, rồi chiếu bỏ bằng `P = I − U Uᵀ`. Về cấu trúc gần như trùng với phương pháp ở mục 8, chỉ khác "kênh" ở đây là kiểu lưu file.
-- **Xóa khái niệm tuyến tính** (INLP 2020, LEACE 2023): xóa một thuộc tính khỏi biểu diễn bằng phép chiếu, sao cho bộ phân loại tuyến tính không còn đoán được thuộc tính đó.
-
-Reviewer có thể chỉ ra các kỹ thuật này. Bài cần định vị phương pháp như một ứng dụng có kiểm soát của ý tưởng đã biết vào lối tắt kiểu lưu file, không nhận phép chiếu là ý tưởng mới.
-
-**Khoảng trống bài nhắm tới:** các bài về detector DINOv3 đóng băng khẳng định nó tổng quát và bền với nén. Nhưng họ hoặc huấn luyện trên dữ liệu đã khử thiên lệch, hoặc không kiểm tra liệu bộ phân loại có **học** lối tắt nén và kích thước khi dữ liệu huấn luyện chứa sẵn lối tắt đó. AI-Face chứa sẵn lối tắt này (mục 4). Bài v2:
-1. kiểm tra điều đó trên ảnh khuôn mặt, có đối chứng ảnh thật;
-2. thử một cách sửa tuyến tính trên DINOv3 nhằm không dựa vào lịch sử xử lý;
-3. đánh giá trên 14 generator chưa gặp, ở điều kiện file không còn lộ nhãn.
+**Khoảng trống bài nhắm tới:**
+- Các bài về detector foundation model đóng băng khẳng định khả năng tổng quát và độ bền, nhưng không đo được trong con số tổng quát của họ có bao nhiêu phần đến từ kiểu lưu, khi dữ liệu huấn luyện và dữ liệu đánh giá cùng mang một liên hệ kiểu lưu–nhãn.
+- Các bài về thiên lệch kiểu lưu hoặc dùng CNN huấn luyện toàn bộ và can thiệp bằng cách chọn lại ảnh (Grommelt), hoặc tự cấy liên hệ JPEG–nhãn và test cùng generator (BIAS-ID), hoặc chỉ ra lối tắt ở mức metadata (Forensic Twins), hoặc xử lý chỉ ảnh thật trong phép thử trên COCO ("Real Images, Fake Verdicts").
+- Bài v2 đo trên **lối tắt có sẵn của một benchmark ảnh khuôn mặt**, trên **cùng ảnh của generator chưa gặp**, với **DINOv3 đóng băng học từ chính benchmark đó**, cho **cả JPEG lẫn kích thước**, định lượng **phần thay đổi do phía ảnh thật** trên cùng các ảnh đó, và can thiệp bằng **đổi trọng số trên cùng ảnh**.
+- Tính mới vì vậy nằm ở tổ hợp này và ở kết quả trên AI-Face, không ở từng thành phần riêng lẻ. Bài viết theo hướng đó.
 
 Không viết "chưa ai làm". Chỉ nói được trong phạm vi các bài đã đọc.
 
 ---
 
-## 6. Câu hỏi nghiên cứu và kịch bản thí nghiệm
+## 6. Câu hỏi nghiên cứu
 
 ### 6.1. Câu hỏi lớn
 
-> Khi dữ liệu huấn luyện để lộ nhãn qua kiểu lưu file, detector ảnh khuôn mặt dựa trên DINOv3 đóng băng có dựa vào kiểu lưu file không, kẻ tấn công lợi dụng được bao nhiêu, khi mọi file qua cùng một phép xử lý thì detector còn phát hiện được bao nhiêu trên generator chưa gặp, và có sửa được không?
+> Khi detector ảnh khuôn mặt dựa trên DINOv3 đóng băng nhận ra ảnh từ một generator chưa gặp, nó nhận ra dấu vết sinh ảnh trên khuôn mặt, hay nhận ra kiểu lưu của cái file?
 
-### 6.2. Năm bước, mỗi bước trả lời một câu hỏi nhỏ và mở ra câu tiếp theo
+### 6.2. Ba câu hỏi nghiên cứu
 
 ```mermaid
 flowchart TD
-  A["Bước 1. File có lộ nhãn không?<br/>Kiểm toán metadata (đã xong)"] --> B["Bước 2. Detector nhìn điểm ảnh<br/>có dùng lối tắt không?<br/>Probe FFHQ, đối chứng ảnh thật"]
-  B --> C["Bước 3. Kẻ tấn công lợi dụng được bao nhiêu?<br/>Ngụy trang ảnh giả"]
-  C --> D["Bước 4. Mọi file qua cùng một phép xử lý<br/>thì detector còn bao nhiêu?<br/>Bốn điều kiện test"]
-  D --> E["Bước 5. Xóa hướng xử lý có giúp không?<br/>Phương pháp và ablation"]
+  A["Câu hỏi 1. Giữ generator ngoài train<br/>có giữ được kiểu lưu ngoài train không?<br/>Kiểm toán metadata (đã xong)"] --> B["Câu hỏi 2. Trên cùng ảnh của generator chưa gặp,<br/>AUROC đổi bao nhiêu khi hoán đổi kiểu lưu giữa hai lớp?<br/>Phép thử hoán đổi"]
+  B --> C["Câu hỏi 3. Bỏ liên hệ kích thước–nhãn khi huấn luyện<br/>thì phụ thuộc vào file có mất không,<br/>và khả năng phát hiện còn lại bao nhiêu?<br/>Can thiệp khi huấn luyện"]
 ```
 
-**Bước 1. File có lộ nhãn không?** (đã xong, mục 4)
-- *Thí nghiệm:* đọc metadata của 936.267 file; bộ phân loại chỉ dùng metadata, chạy trên sáu lượt chia; so với DeepFakeFace và ArtiFact (đối chứng âm).
-- *Kết quả:* cây quyết định trên metadata đạt AUROC 1,0 với 13/14 generator chưa gặp. Cân bằng định dạng không gỡ được lối tắt kích thước. Trên ArtiFact, định dạng và kích thước không đoán được nhãn (0,5).
-- *Câu hỏi tiếp theo:* detector không đọc file mà nhìn điểm ảnh. Lối tắt có lọt vào điểm ảnh không, và detector có dùng nó không?
+**Câu hỏi 1. Khi giữ generator ngoài tập huấn luyện, những liên hệ nào giữa kiểu lưu và nhãn vẫn đi theo sang tập đánh giá?**
+- *Thí nghiệm:* kiểm toán metadata đã xong (mục 4).
+- *Kết quả đã có:* cây quyết định chỉ đọc metadata đạt AUROC 1,0 ở 13/14 generator chưa gặp; cân bằng định dạng gỡ được định dạng nhưng không gỡ được kích thước.
+- *Vì sao đáng hỏi:* nó cho biết phép chia "generator chưa gặp" thực ra kiểm tra điều gì. Giữ generator ngoài train không có nghĩa là giữ kiểu lưu ngoài train: mọi ảnh giả đều "không phải JPEG 244 px", nên quy tắc đó đi theo sang mọi generator mới.
+- *Giới hạn:* đây là bằng chứng về benchmark, chưa phải về detector.
 
-**Bước 2. Detector nhìn điểm ảnh có dùng lối tắt không?** (mục 7, 8.5)
-- *Câu hỏi nhỏ thứ nhất: điểm ảnh có còn mang dấu vết kiểu lưu file không?*
-  - Thí nghiệm: probe trên FFHQ. Cùng một ảnh thật, lưu theo kiểu ảnh thật và theo 6 kiểu file của ảnh giả. Với mỗi kiểu file, một hồi quy logistic riêng trên đặc trưng (DINOv3 lớp cuối, nhiều lớp, CLIP-L, phổ Fourier) phải phân biệt hai cách lưu. Không cần ảnh giả hay nhãn thật/giả.
-  - Đọc kết quả: AUROC xa 0,5 (về phía nào cũng vậy) nghĩa là đặc trưng "thấy" kiểu lưu file. Đây mới là điều kiện cần.
-- *Câu hỏi nhỏ thứ hai: detector có thưởng kiểu lưu của ảnh thật không?* (**kiểm định ảnh thật**)
-  - Thí nghiệm: đối chứng ảnh thật trên 1.000 ảnh FFHQ. Chấm điểm bản gốc, bản chỉ resize về 244 px lưu PNG, bản lưu kiểu ảnh thật, và 6 bản lưu theo kiểu file ảnh giả. Đo tỷ lệ ảnh thật bị từ chối (BPCER) ở ngưỡng đã chốt. Detector chính là "DINOv3 cơ bản". "Phổ Fourier" chạy kèm làm **đối chứng dương**: nó gần như đọc thẳng kích thước gốc, nên một phép thử đủ nhạy phải bắt được hiệu ứng ở nó.
-  - Đọc kết quả: ảnh thật không có dấu vết AI nào để mất. Nếu tỷ lệ từ chối đổi theo cách lưu, detector đang dựa vào kiểu lưu file. Hai phép so phụ định trước tách phần do kích thước (gốc sang chỉ resize) khỏi phần do nén JPEG (chỉ resize sang kiểu ảnh thật). Sáu kiểu file ảnh giả cho biết kiểu lưu nào làm ảnh thật bị coi là giả.
-- *Câu hỏi tiếp theo:* nếu detector dùng lối tắt, kẻ tấn công lợi dụng được đến đâu?
+**Câu hỏi 2. Trên cùng ảnh từ các generator chưa gặp, AUROC của detector DINOv3 đóng băng học từ file gốc thay đổi bao nhiêu khi hoán đổi lớp nào bị nén JPEG hoặc bị thu nhỏ, và còn bao nhiêu khi hai lớp qua cùng một phép xử lý?**
+- *Thí nghiệm:* phép thử hoán đổi (mục 7), hai yếu tố: JPEG và kích thước.
+- *Vì sao đáng hỏi:* giữ nguyên ảnh và generator, chỉ đổi cái file. Khoảng hoán đổi đo độ nhạy ròng của AUROC với yếu tố đang thử; ô cùng kiểu kiểm soát yếu tố đó (không phải mọi khác biệt về file). Ý tưởng xét mọi tổ hợp hai lớp đã có ở BIAS-ID với lối tắt tự cấy; ở đây nó được áp lên một lối tắt có sẵn của benchmark, trên generator chưa gặp.
 
-**Bước 3. Kẻ tấn công lợi dụng được bao nhiêu?** (mục 7.3, **kiểm định ngụy trang**)
-- *Thí nghiệm:* lưu ảnh giả của nhóm test theo kiểu ảnh thật (JPEG 244 px, chất lượng 95), giữ nguyên ảnh thật. Đo tỷ lệ ảnh giả lọt qua (APCER) ở ngưỡng BPCER 5%. Kiểm tra ArcFace trên một mẫu để chắc khuôn mặt vẫn dùng được.
-- *Đọc kết quả:* đây là hệ quả an ninh trực tiếp. Riêng phép thử này không tách được "detector học lối tắt" khỏi "nén xóa dấu vết thật của generator"; bước 2 mới tách được.
-- *Câu hỏi tiếp theo:* khi mọi file, thật lẫn giả, đi qua cùng một phép xử lý mà detector chưa từng gặp, detector còn phát hiện được bao nhiêu?
+**Câu hỏi 3. Nếu chỉ đổi liên hệ kích thước–nhãn khi huấn luyện, detector có bớt phụ thuộc vào phép hoán đổi mà vẫn giữ được AUROC ở các ô cùng kích thước không?**
+- *Thí nghiệm:* can thiệp khi huấn luyện (mục 8), chỉ cho yếu tố kích thước.
+- *Vì sao đáng hỏi:* nó cho biết phụ thuộc vào kích thước nằm ở dữ liệu (gỡ được bằng cách bỏ liên hệ khi huấn luyện) hay ở chính đặc trưng của backbone (không gỡ được bằng một bộ phân loại tuyến tính). Kết quả cho người dựng detector một đòn bẩy cụ thể.
+- *Vì sao chỉ làm cho kích thước:* kiểm toán cho thấy kích thước là lối tắt mạnh nhất và còn lại sau khi cân bằng định dạng. Với JPEG, ảnh thật imdb_wiki đã là JPEG nên không bỏ được liên hệ ở phía ảnh thật (mục 3.4).
 
-**Bước 4. Mọi file qua cùng một phép xử lý thì detector còn bao nhiêu?** (mục 9, mô tả kèm khoảng tin cậy)
-- *Thí nghiệm:* mọi detector (phổ Fourier, DINOv3 cơ bản, DINOv3 + tăng cường, DINOv3 + chuẩn hóa, nhiều lớp + tăng cường, CLIP-L) dưới bốn điều kiện test: gốc, đồng nhất hóa, xử lý chưa gặp (hai chuỗi khác hẳn nhau), ngụy trang. AUROC theo từng generator.
-- *Kiểm tra phần lối tắt còn sót sau xử lý:*
-  - mức file: chạy lại bộ phân loại metadata của bước 1 trên file đầu ra của từng điều kiện. Định dạng và kích thước đã giống nhau, nhưng dung lượng vẫn có thể lộ nhãn: ảnh phóng to từ 112 px ít chi tiết nên nén nhỏ hơn;
-  - mức điểm ảnh: probe FFHQ sau xử lý (mục 8.5) và detector phổ Fourier.
-- *Đọc kết quả:*
-  - Chênh lệch giữa "gốc" và "xử lý chưa gặp" là mô tả. Nó gộp ba phần: phần do lối tắt, phần dấu vết thật bị phép xử lý xóa, và phần do chính phép xử lý. Không tách riêng được phần lối tắt, nên không viết "điểm benchmark bị thổi phồng X".
-  - Phổ Fourier là nhiệt kế: kỳ vọng sụp mạnh. Nếu Fourier vẫn cao sau xử lý, phép xử lý chưa xóa được dấu vết kích thước trong điểm ảnh. Mức của DINOv3 được báo như chính nó; không lấy hiệu giữa DINOv3 và Fourier làm "phần DINOv3 thật sự đóng góp", vì hai detector khác nhau ở nhiều thứ chứ không chỉ ở mức dùng lối tắt.
-- *Câu hỏi tiếp theo:* cách sửa hiển nhiên (tăng cường bằng nén và resize) còn để lại bao nhiêu? Có loại hẳn được phần đặc trưng nhạy với kiểu lưu file không?
+**Kết quả đáng chú ý nhất có thể xảy ra:** detector học từ file gốc có AUROC cao ở các ô cùng kiểu, nhưng AUROC dao động mạnh khi hoán đổi kích thước giữa hai lớp; detector học với liên hệ đã bị bỏ thu hẹp được khoảng đó mà vẫn giữ AUROC ở ô cùng kiểu. Khi ấy bài chỉ ra được cả khả năng phát hiện thật lẫn phần lợi thế do cách dựng benchmark, trên đúng các ảnh ấy.
 
-**Bước 5. Xóa hướng xử lý có giúp không?** (mục 8, **kiểm định phương pháp**)
-- *Thí nghiệm:* so phương pháp đề xuất với "nhiều lớp + tăng cường" (cùng đặc trưng, chỉ khác phép xóa hướng) dưới điều kiện xử lý chưa gặp.
-  - Kiểm tra cơ chế: probe FFHQ trước và sau khi chiếu; đối chứng ảnh thật chạy lại cho phương pháp; xóa cùng số hướng nhưng chọn ngẫu nhiên, để biết thứ giúp là hướng xử lý chứ không phải bất kỳ hướng nào; một cặp cố định chỉ đổi số hướng bị xóa (mục 8.4).
-  - Ablation: lớp cuối hay nhiều lớp; có hay không tăng cường; gộp trung bình, thêm gộp lớn nhất hay thêm gộp top-k; ước lượng hướng từ cả hai lớp hay chỉ từ ảnh thật.
-- *Đọc kết quả:* kết quả nào cũng viết được. Nếu thắng: một cách sửa tuyến tính rẻ tiền, có kiểm định. Nếu không thắng: tăng cường đã đủ, phép chiếu không thêm gì, báo như một kết quả âm.
+### 6.3. Mô hình đe dọa
 
-### 6.3. Ghép lại thành câu trả lời cho câu hỏi lớn
+- Kẻ tấn công có ảnh mặt do AI tạo và kiểm soát được cách lưu file trước khi nộp: nén lại, đổi kích thước, đổi định dạng. Họ không biết trọng số hay ngưỡng của detector và không gửi thử được.
+- Người dùng thật có thể nộp ảnh đã qua nhiều đường xử lý khác nhau (camera, ứng dụng nhắn tin, nén lại).
+- Bên phòng thủ chốt ngưỡng sao cho từ chối 5% người thật trên val (BPCER 5%).
 
-- Bước 1: lối tắt có trong file.
-- Bước 2: lối tắt có hay không lọt vào quyết định của detector.
-- Bước 3: cái giá về an ninh.
-- Bước 4: detector còn phát hiện được bao nhiêu khi mọi file qua cùng một phép xử lý chưa gặp, kèm phần lối tắt còn sót đo được.
-- Bước 5: có sửa được bằng một phép tuyến tính rẻ tiền không.
-
-Ba kiểm định xác nhận (mục 10) nằm ở bước 2, 3 và 5. Các bước còn lại là mô tả, kèm khoảng tin cậy.
-
-Chuỗi câu hỏi là cách kể. Mỗi bước có số liệu riêng và kết luận của nó đứng được một mình: bước 3 vẫn có ý nghĩa nếu bước 2 ra hiệu ứng nhỏ, và bước 5 vẫn so được hai phương pháp dù các bước trước ra gì.
-
-### 6.4. Mô hình đe dọa
-
-- Kẻ tấn công có ảnh mặt do AI tạo và kiểm soát được cách lưu file trước khi nộp: nén lại, đổi kích thước, đổi định dạng.
-- Họ không biết trọng số hay ngưỡng của detector.
-- Bên phòng thủ chốt ngưỡng sao cho từ chối 5% người thật (BPCER 5%).
+Hai ô của phép thử hoán đổi ứng với hai rủi ro này: ô "chỉ ảnh giả được xử lý theo kiểu của ảnh thật" là kịch bản tấn công; ô "chỉ ảnh thật được xử lý theo kiểu của ảnh giả" là kịch bản từ chối nhầm. Bài báo APCER và BPCER ở ngưỡng đã chốt cho các ô này như phân tích mô tả (mục 10).
 
 ---
 
-## 7. Phần một — Xác nhận detector dùng lối tắt
+## 7. Câu hỏi 2 — Phép thử hoán đổi
 
 ### 7.1. Detector được kiểm tra
 
-**"DINOv3 cơ bản":** DINOv3 ViT-B/16 đóng băng, lấy vector CLS ở lớp cuối, cộng hồi quy logistic, huấn luyện trên file gốc. Mỗi lượt chia có một detector, tổng cộng 6 detector. Đây là dạng detector của các bài ở mục 5, và tương ứng với nhánh Global của v1.
+**"Đầu gốc":** DINOv3 ViT-B/16 đóng băng, vector CLS ở đầu ra lớp cuối, cộng hồi quy logistic, huấn luyện trên **file gốc** của bốn nhóm train. Mỗi lượt chia có một đầu, tổng 6 đầu. Đây là dạng detector của các bài ở mục 5 và tương ứng nhánh Global của v1.
+- Ảnh vào resize thẳng về 224×224 (bicubic, không cắt), chuẩn hóa màu theo cấu hình của model.
+- Đặc trưng chuẩn hóa theo trung bình và độ lệch chuẩn của file gốc trong train.
+- Hồi quy logistic: chuẩn hóa L2, C = 1 cố định (đề xuất), bộ giải lbfgs. Không chọn C trên val, để không có bước tinh chỉnh nào trong quy trình.
 
-**"Phổ Fourier"** (đối chứng dương, khám phá): phổ Fourier theo bán kính của nhánh Forensic ở v1 (192 số, `src/models/spectral.py`), cộng hồi quy logistic, huấn luyện trên file gốc. Phổ được tính sau khi ảnh đã resize về 224. Ảnh phóng to từ 112, 160 hay 200 px gần như trống ở dải tần cao, còn ảnh thu nhỏ từ 256 hay 1024 px thì đầy. Vì vậy đặc trưng này gần như đọc thẳng kích thước gốc của file, và dùng làm mốc cho một detector chắc chắn dựa vào lối tắt. Ở v1, nhánh này đạt AUROC 0,970 nhưng tụt xuống 0,460 khi ảnh test bị nén JPEG chất lượng 70.
+**"Phổ Fourier"** (đối chứng so sánh): phổ Fourier theo bán kính (192 số) cộng hồi quy logistic, huấn luyện trên file gốc như đầu gốc. Đặc trưng này gần như đọc thẳng kích thước gốc, nên chắc chắn dựa vào file. Nó cho biết phép thử có đủ nhạy để bắt một detector dựa vào file hay không (mục 7.5).
 
-Detector này có ba vai trò, chi phí gần như bằng 0 (192 số mỗi ảnh, tính trong cùng kernel):
-- **đối chứng dương cho phép thử ảnh thật** (mục 7.3): nếu phép thử không bắt được hiệu ứng ở Fourier thì nó không đủ nhạy, và kết quả "không đáng kể" ở DINOv3 không có giá trị;
-- **đo dấu vết kích thước còn sót trong điểm ảnh** sau các điều kiện test (mục 9.1). Kiểm toán metadata chỉ thấy được phần nằm trong file;
-- nối mạch với kết quả của nhánh Forensic ở v1.
+### 7.2. Ảnh dùng cho phép thử
 
-Trong mục này **trọng số và ngưỡng giữ nguyên**, chỉ thay đổi file đầu vào. Nhờ vậy thay đổi về điểm chỉ có thể do thay đổi của file.
+**Ảnh giả:** bốn nguồn vốn là PNG 244 px, mỗi nguồn nằm trong một nhóm. Với các nguồn này, giữ 244 px không cần resize, nên phép thử sạch nhất.
 
-### 7.2. Phép "lưu kiểu ảnh thật"
+| Nhóm | Nguồn PNG 244 | Số ảnh | Lượt chia mà nguồn này là test |
+|---|---|---|---|
+| 1 | commercial_tools | 809 | 1 |
+| 2 | stylegan3 | 2.000 | 2 |
+| 3 | StableDiffusion1.5 | 2.000 | 3 |
+| 4 | StableDiffusion_Inpainting | 1.869 | 4 |
 
-Phép biến đổi cố định, cũng dùng cho điều kiện ngụy trang ở mục 9:
-1. giải mã ảnh sang RGB;
-2. nếu cạnh khác 244 px thì resize về 244×244 (Pillow, bicubic, có khử răng cưa);
-3. lưu JPEG chất lượng 95, lấy mẫu màu 4:2:0, baseline (không progressive).
+Mỗi ảnh giả được chấm bằng đầu của đúng lượt chia mà nhóm của nó là test, nên generator luôn là chưa gặp. Trong cả bốn lượt này, tập train vẫn chứa các nguồn PNG 244 khác, nên liên hệ "PNG 244 là ảnh giả" có mặt khi huấn luyện.
 
-Kết quả giống kiểu lưu của ảnh thật imdb_wiki **ở mức file**. Cần so bảng lượng tử JPEG của Pillow ở chất lượng 95 với bảng trong ảnh imdb_wiki, và ghi lại phiên bản Pillow và libjpeg dùng khi chạy.
+**Ảnh thật:**
+- **FFHQ đăng ký trước** (1.000 ảnh): dùng cho cả hai yếu tố. Mỗi ảnh được chấm bằng cả bốn đầu của lượt 1–4.
+- **Ảnh thật imdb_wiki thuộc nhóm test** của lượt 1–4: dùng để lặp lại phép thử cho yếu tố kích thước trên chính nguồn ảnh thật của benchmark. Không dùng cho yếu tố JPEG (mục 3.4).
 
-Ở mức điểm ảnh vẫn còn khác: ảnh thật imdb_wiki được thu nhỏ từ ảnh lớn, còn ảnh giả 112 hay 160 px bị phóng to. Kẻ tấn công cẩn thận hơn (ví dụ thu nhỏ từ ảnh lớn hơn, hay khớp đúng bảng lượng tử) có thể né được nhiều hơn. Vì vậy tỷ lệ né tránh đo được là kết quả của **một phép ngụy trang cụ thể, rẻ tiền**, và là cận dưới cho kẻ tấn công biết kiểu lưu của ảnh thật, không phải mức né tránh tối đa.
+Nhóm 5 và 6 không có nguồn PNG 244, nên lượt 5 và 6 không tham gia phép thử sạch. Lượt 5 là lượt phát triển (mục 11).
 
-### 7.3. Hai phép thử
+### 7.3. Hai yếu tố, mỗi yếu tố bốn ô
 
-| Phép thử | Cách làm | Ý nghĩa |
-|---|---|---|
-| Đối chứng ảnh thật | 1.000 ảnh FFHQ của tập đăng ký trước (mục 3.4). Mỗi ảnh có 9 phiên bản: bản gốc; bản chỉ resize về 244 px, lưu PNG; bản "lưu kiểu ảnh thật"; và 6 bản lưu theo 6 kiểu file của ảnh giả (mục 8.5). **Đại lượng chính:** tỷ lệ ảnh thật bị từ chối (BPCER) ở đúng ngưỡng đã chốt trên val, so giữa bản gốc và bản "lưu kiểu ảnh thật". **Hai phép so phụ định trước:** bản gốc so với bản chỉ resize (phần do kích thước), bản chỉ resize so với bản "lưu kiểu ảnh thật" (phần do nén JPEG). Đại lượng phụ khác: độ dịch điểm trên thang logit của từng cặp ảnh | Ảnh FFHQ không có dấu vết generator nào để mất. Nếu tỷ lệ từ chối đổi theo cách lưu, detector đang dựa vào kiểu lưu file |
-| Ngụy trang ảnh giả | Áp "lưu kiểu ảnh thật" cho ảnh AI của nhóm test, giữ nguyên ảnh thật. Đo APCER ở ngưỡng BPCER 5% đã chốt trên val. Kiểm tra ArcFace trên một mẫu vài trăm cặp để chắc khuôn mặt vẫn nhận ra được | Hệ quả bảo mật: bao nhiêu ảnh giả lọt qua sau một thao tác lưu file rẻ tiền |
+Mọi phép xử lý làm trên file, trước bước resize về 224 của model. Resize dùng Pillow, bicubic, có khử răng cưa.
 
-**Đọc kết quả ngụy trang:**
-- Ảnh AI gốc PNG chỉ bị nén một lần.
-- Ảnh AI gốc JPEG (DCFace, STYLEGAN, VQGAN, Palette) bị nén lần hai, nên có thể mất dấu vết thật của generator. Kết quả hai loại báo riêng, chỉ để mô tả.
-- Riêng phép thử ngụy trang không tách được "detector học lối tắt" khỏi "phép nén xóa dấu vết thật". Đối chứng ảnh thật mới tách được hai điều này. Đó là lý do cần cả hai phép thử.
+**Yếu tố JPEG** (mọi ảnh ở 244 px):
+- *Ảnh thật FFHQ:* bản PNG 244 (resize 1024 → 244, lưu PNG) và bản JPEG 244 (cùng ảnh 244 đó, lưu JPEG chất lượng 95, 4:2:0, baseline).
+- *Ảnh giả:* bản PNG gốc và bản JPEG 244 (lưu JPEG chất lượng 95, 4:2:0, baseline từ chính file gốc).
 
-**Đọc kết quả đối chứng ảnh thật:**
-- Dùng tỷ lệ từ chối thay cho độ dịch xác suất vì hai lý do. Xác suất của mỗi lượt có thang khác nhau (C khác nhau), nên không lấy trung bình qua 6 detector được. Và nếu ảnh FFHQ gốc đã có xác suất "giả" gần 0, độ dịch không thể lớn dù detector có dùng lối tắt. Tỷ lệ từ chối còn có nghĩa an ninh trực tiếp: bao nhiêu người thật bị từ chối chỉ vì cách lưu ảnh.
-- Bản chỉ resize tách phần do kích thước khỏi phần do nén JPEG, qua hai phép so phụ định trước. Sáu bản kiểu file ảnh giả là chiều ngược lại: cách lưu nào làm ảnh thật bị coi là giả. Các phần này là mô tả, đi kèm kiểm định.
-- Bootstrap ghép cặp theo ảnh: cùng một bộ chỉ số lấy mẫu cho mọi phiên bản của một ảnh và cho mọi detector, để các hiệu số so được với nhau. Báo thêm BPCER của bản gốc, số ảnh đổi quyết định theo từng chiều (từ chối sang chấp nhận và ngược lại), và hiệu theo từng lượt.
-- **Ghi trước:** nếu BPCER của bản gốc đã dưới 5%, nhánh "có hiệu ứng" (giảm ít nhất 5 điểm phần trăm) không thể xảy ra. Khi đó kết luận chỉ có thể là "không đáng kể" hoặc "chưa kết luận", và thông tin chính đến từ chiều ngược lại (6 kiểu file ảnh giả).
-- Nếu kiểm định ra "không đáng kể", chỉ được viết "không thấy detector thưởng kiểu lưu JPEG 244 px". Không được viết "detector không học lối tắt", vì lối tắt kích thước được đo ở chiều ngược lại.
-- Giả thuyết ghi trước: STYLEGAN (sinh từ mô hình huấn luyện trên FFHQ, 1024 px) có trong train ở lượt 2–5 nhưng không có ở lượt 1 và 6. Kết quả của hai nhóm lượt này có thể khác nhau, nên báo theo từng lượt.
-- **Đối chứng dương:** chạy cùng phép thử cho detector "Phổ Fourier" (mục 7.1). Kỳ vọng thấy hiệu ứng rõ, nhất là ở chiều 6 kiểu file ảnh giả. Đối chứng dương coi là đạt nếu ít nhất một phép so của Fourier (chiều chính hoặc một trong 6 kiểu file ảnh giả) làm BPCER đổi ít nhất 5 điểm phần trăm, với khoảng 95% không chứa 0. Nếu không đạt, phép thử chưa đủ nhạy; khi đó kết quả "không đáng kể" ở DINOv3 chỉ được báo như mô tả, không như bằng chứng detector không dùng lối tắt.
+| Ô | Ảnh thật | Ảnh giả | Vai trò |
+|---|---|---|---|
+| Cùng kiểu, PNG | PNG | PNG | Khả năng phát hiện khi không có nén |
+| Cùng kiểu, JPEG | JPEG | JPEG | Khả năng phát hiện khi cả hai lớp bị nén |
+| Theo chiều benchmark | JPEG | PNG | Như trong dữ liệu huấn luyện |
+| Ngược chiều benchmark | PNG | JPEG | Ảnh giả được lưu như ảnh thật, ảnh thật được lưu như ảnh giả |
 
-### 7.4. Thứ tự làm
+**Yếu tố kích thước** (mọi ảnh lưu PNG):
+- *Ảnh thật FFHQ (nguồn chính):* bản 244 (resize 1024 → 244, lưu PNG) và bản 112 (resize **chính bản 244 đó** → 112, lưu PNG).
+- *Ảnh giả:* bản 244 (file gốc) và bản 112 (resize 244 → 112, lưu PNG).
+- Như vậy ở nguồn chính, hai lớp đi qua **cùng một bước 244 → 112**.
+- *Ảnh thật imdb_wiki (kiểm tra lặp lại trên nguồn ảnh thật của benchmark):* bản 244 (file gốc, JPEG 244) và bản 112 (giải mã, resize 244 → 112, lưu PNG). Ảnh này mang lịch sử nén JPEG, và resize có thể biến đổi dấu nén cũ, nên kết quả trên imdb_wiki được đọc có điều kiện trên lịch sử đó.
 
-Trước khi khóa, chỉ thử trên val của **lượt phát triển** và trên tập FFHQ phát triển (mục 11). Không chạy trên val của các lượt khác, vì val của lượt k chính là test của lượt k+1.
+| Ô | Ảnh thật | Ảnh giả | Vai trò |
+|---|---|---|---|
+| Cùng kiểu, 244 | 244 | 244 | Khả năng phát hiện ở kích thước gốc |
+| Cùng kiểu, 112 | 112 | 112 | Khả năng phát hiện khi cả hai lớp mất chi tiết như nhau |
+| Theo chiều benchmark | 244 | 112 | Trong dữ liệu huấn luyện, ảnh nhỏ (112, 160, 200) đều là ảnh giả |
+| Ngược chiều benchmark | 112 | 244 | Ảnh thật nhỏ, ảnh giả giữ kích thước gốc |
 
-Tập FFHQ đăng ký trước và mọi ảnh test chỉ được chấm sau khi khóa, mỗi detector và điều kiện đúng một lần. Kiểm định chính thức ở mục 10.
+Mức 112 px lấy từ nguồn nhỏ nhất của benchmark (DCFace). Trong train của lượt 1–4, mọi ảnh thật đều 244 px, còn tỷ lệ ảnh giả nhỏ hơn 244 px lần lượt là 43,3%, 51,2%, 47,6% và 28,1% (đếm từ manifest). Nhóm 5 (DCFace JPEG 112, MSG_STYLE_GAN PNG 160) nằm trong train ở lượt 1–3; ở lượt 4 nó là val, nên train của lượt 4 không có ảnh 112 px nào, chỉ có các nguồn 160 và 200 px. Liên hệ "ảnh nhỏ là ảnh giả" có mặt khi huấn luyện ở cả bốn lượt, với độ mạnh khác nhau.
+
+Ô "cùng kiểu, PNG" của yếu tố JPEG và ô "cùng kiểu, 244" của yếu tố kích thước là một (với ảnh thật FFHQ), nên chỉ tính một lần.
+
+### 7.4. Đại lượng
+
+**Đại lượng chính — khoảng hoán đổi:** với mỗi yếu tố và mỗi nguồn ảnh giả, AUROC ở ô theo chiều benchmark trừ AUROC ở ô ngược chiều benchmark. Mỗi nhóm có đúng một nguồn PNG 244, nên giá trị của một nhóm là giá trị của nguồn đó. Giá trị tổng là trung bình của bốn nhóm.
+- Khoảng hoán đổi dương nghĩa là AUROC cao hơn khi file theo chiều benchmark so với khi ngược chiều. Đây là **thay đổi AUROC khi xử lý ảnh**, chưa phải "phần hiệu năng đến từ lối tắt" (xem phần tách hai phía bên dưới).
+- AUROC không phụ thuộc ngưỡng, nên khác biệt miền giữa FFHQ và imdb_wiki không làm lệch ngưỡng. Nội dung ảnh giữ nguyên qua bốn ô, nên khác biệt giữa các ô chỉ đến từ phép xử lý, gồm cả phần dấu vết sinh ảnh bị phép xử lý làm mất.
+
+**Tách khoảng hoán đổi theo phía** (dùng lại đúng bốn ô, không cần ảnh mới). Gọi R là mức theo kiểu ảnh thật của benchmark (JPEG, 244) và F là mức theo kiểu ảnh giả (PNG, 112); A(x, y) là AUROC khi ảnh thật ở mức x và ảnh giả ở mức y.
+- **Phía ảnh thật:** giữ nguyên bản ảnh giả, chỉ đổi bản ảnh thật: A(R, y) − A(F, y), tính ở cả y = F và y = R; báo hai giá trị và trung bình của chúng.
+- **Phía ảnh giả:** giữ nguyên bản ảnh thật, chỉ đổi bản ảnh giả: A(x, F) − A(x, R), tính ở cả x = R và x = F.
+- Khoảng hoán đổi bằng đúng tổng một hiệu phía ảnh thật và một hiệu phía ảnh giả: A(R, F) − A(F, R) = [A(R, F) − A(F, F)] + [A(F, F) − A(F, R)].
+- Phía ảnh thật không lẫn với mất dấu vết sinh ảnh, vì ảnh thật không có dấu vết nào để mất. Phía ảnh giả gộp cả tác động của kiểu lưu lẫn mất dấu vết, và không tách được hai phần này.
+
+**Đại lượng phụ, báo kèm:**
+- AUROC ở hai ô cùng kiểu: khả năng phát hiện khi yếu tố được kiểm soát.
+- **Độ dịch điểm trên ảnh thật:** với mỗi ảnh thật, logit "giả" của bản xử lý theo kiểu ảnh giả (PNG ở yếu tố JPEG, 112 ở yếu tố kích thước) trừ logit của bản theo kiểu ảnh thật. Ảnh thật không có dấu vết sinh ảnh nào để mất, nên độ dịch ở đây chỉ có thể do kiểu lưu. Báo trung bình, tỷ lệ ảnh có độ dịch dương, và số ảnh đổi quyết định ở ngưỡng đã chốt theo từng chiều.
+- **Độ dịch điểm trên ảnh giả:** logit của bản theo kiểu ảnh thật (JPEG ở yếu tố JPEG, 244 ở yếu tố kích thước) trừ logit của bản theo kiểu ảnh giả (PNG, 112). Ở phía ảnh giả, độ dịch gộp cả phần do kiểu lưu lẫn phần dấu vết sinh ảnh bị phép xử lý xóa; báo để mô tả, không diễn giải riêng.
+- Kết quả từng nhóm, cho đầu gốc và cho Phổ Fourier.
+
+**Vì sao khoảng hoán đổi chưa đủ một mình:** khi ảnh giả bị nén hay thu nhỏ, nó có thể mất một phần dấu vết sinh ảnh. Nếu mất dấu vết làm điểm "giả" giảm, thì ở yếu tố JPEG (ảnh giả bị nén ở ô ngược chiều) nó có thể làm khoảng hoán đổi tăng, còn ở yếu tố kích thước (ảnh giả bị thu nhỏ ở ô theo chiều benchmark) nó có thể làm khoảng hoán đổi giảm. Đây là hai cơ chế có thể xảy ra, **không phải hai cận đã chứng minh**. AUROC cao ở ô cùng kiểu cũng không cho biết detector dựa vào tín hiệu nào, vì hai lớp có thể dịch điểm cùng chiều mà thứ tự vẫn giữ.
+
+Vì vậy bài **không** quy "phần lớn khoảng hoán đổi" cho file. Phát biểu về file chỉ dựa vào phía ảnh thật (hiệu AUROC phía ảnh thật, độ dịch logit và số ảnh đổi quyết định trên ảnh thật), theo quy tắc ở mục 7.5.
+
+### 7.5. Quy tắc kết luận
+
+Với mỗi yếu tố, cho đầu gốc, xét theo thứ tự:
+1. **dựa vào yếu tố này** nếu khoảng hoán đổi trung bình ≥ 0,05 AUROC, cận dưới khoảng tin cậy 95% > 0, và ít nhất 3/4 nhóm cùng dấu dương;
+2. **dựa vào yếu tố này theo chiều ngược** nếu trung bình ≤ −0,05, cận trên khoảng 95% < 0, và ít nhất 3/4 nhóm cùng dấu âm (báo và diễn giải riêng);
+3. nếu không, **chênh lệch ròng nhỏ** khi khoảng 90% nằm trọn trong (−0,05; +0,05);
+4. còn lại là **chưa kết luận**.
+
+**Phát biểu về phía ảnh thật:** chạy cùng quy tắc 1–4 cho hiệu phía ảnh thật (trung bình hai mức của ảnh giả). Chỉ khi hiệu này đạt nhánh 1 mới được viết "chỉ đổi kiểu lưu của ảnh thật, giữ nguyên ảnh giả, đã làm AUROC đổi X". Hiệu phía ảnh giả chỉ báo, không kết luận riêng.
+
+**Cách đọc các ngưỡng:** 0,05 AUROC là mức chênh có ý nghĩa thực tế do nhóm chọn (lý do: _nhóm ghi một câu trước khi khóa_). Nhánh 1 yêu cầu **ước lượng điểm** đạt 0,05 và khoảng 95% không chứa 0, nên câu viết là "ước lượng X, khoảng 95% [a; b]", không viết "chắc chắn vượt 0,05". Nhánh 3 chỉ cho thấy **chênh lệch ròng nhỏ** trong phép thử này.
+
+**Đối chứng so sánh:** chạy cùng quy tắc cho Phổ Fourier trên đúng các ô đó. Nếu đầu gốc ra "chênh lệch ròng nhỏ" ở một yếu tố mà Phổ Fourier không đạt nhánh 1 hoặc 2 ở yếu tố đó, phép thử chưa chứng tỏ được độ nhạy cho yếu tố này; khi đó kết luận "chênh lệch ròng nhỏ" chỉ được báo như mô tả.
+
+**Cách viết:**
+- Nếu ra nhánh 1: "trên bốn generator PNG 244 chưa gặp, AUROC của detector đổi X khi hoán đổi [yếu tố] giữa hai lớp". Không viết "detector học lối tắt từ dữ liệu train"; phép thử cho thấy quyết định phụ thuộc kiểu lưu, không cho thấy nguồn gốc của sự phụ thuộc (câu hỏi 3 mới đụng tới nguồn gốc).
+- Nếu ra nhánh 3: "trong phép thử này, không thấy detector dựa vào [yếu tố] quá 0,05 AUROC". Không viết "detector không dùng lối tắt".
+- Kết luận về cả hai yếu tố dựa trên FFHQ và bốn nguồn PNG 244. Với yếu tố kích thước, imdb_wiki là kiểm tra lặp lại: chạy cùng quy tắc và báo nhánh đạt được, nhưng không phải kết luận chính; nếu khác FFHQ, phải nói rõ và gắn với lịch sử nén của imdb_wiki.
 
 ---
 
-## 8. Phần hai — Phương pháp đề xuất (chờ nhóm chốt)
+## 8. Câu hỏi 3 — Can thiệp khi huấn luyện
 
 ### 8.1. Ý tưởng
 
-- Lớp giữa của DINOv3 giữ dấu vết điểm ảnh tốt hơn lớp cuối, tức có ích cho phát hiện. Nhưng dấu vết điểm ảnh cũng gồm dấu vết nén và resize, tức chính lối tắt.
-- Muốn dùng lớp giữa mà không ăn lối tắt, phương pháp tìm các **hướng trong không gian đặc trưng mà phép nén và resize làm thay đổi**, rồi xóa các hướng đó.
-- Các hướng này tìm được **không cần nhãn thật hay giả**: chỉ cần so đặc trưng của cùng một ảnh trước và sau khi xử lý.
+Đầu gốc học trên dữ liệu mà ảnh nhỏ đều là ảnh giả. Để biết liên hệ đó có phải nguyên nhân của khoảng hoán đổi không, huấn luyện hai đầu trên **cùng ảnh và cùng các bản xử lý**, chỉ khác trọng số gán cho từng bản:
+- một đầu **tạo** liên hệ kích thước–nhãn theo chiều của benchmark (ảnh nhỏ là ảnh giả), ở mức mạnh định trước;
+- một đầu bỏ liên hệ đó.
 
-Khác biệt so với hướng gần nhất (GSD, mục 5):
-- thứ bị xóa là lịch sử xử lý, không phải ngữ nghĩa;
-- các hướng được ước lượng từ cặp ảnh gốc và ảnh đã xử lý, không cần nhãn;
-- backbone là DINOv3 đóng băng, mọi phép tính đều tuyến tính và chạy trên đặc trưng đã lưu.
-
-**Hai lưu ý khi viết về phương pháp:**
-- Phép chiếu bỏ một không gian con không phải ý tưởng mới (Nuisance Attribute Projection, INLP, LEACE ở mục 5). Đóng góp nằm ở việc áp nó có kiểm soát vào lối tắt kiểu lưu file.
-- Các hướng được tìm "không cần nhãn", nhưng **không độc lập với nhãn**.
-  - Ảnh thật đều đã là JPEG chất lượng 95, còn ảnh giả phần lớn là PNG. Khi nén hay resize, biến thể của ảnh giả mất luôn một phần dấu vết generator, còn ảnh thật gần như chỉ bị nén thêm.
-  - Vì vậy SVD trên hiệu đặc trưng của cả hai lớp bắt được một phần hướng "giả sang thật", và phép chiếu có thể xóa cả tín hiệu thật.
-  - Về an ninh, điều này chấp nhận được: thứ gì phép xử lý rẻ tiền xóa được thì kẻ tấn công cũng xóa được. Nhưng phải mô tả đúng: phương pháp xóa **các hướng mà phép xử lý rẻ tiền thay đổi được**, không phải "chỉ xóa lịch sử xử lý".
-  - Ablation ước lượng hướng chỉ từ ảnh thật (mục 9.3) đo mức ảnh hưởng của điều này.
-
-**Hai hướng thay thế, nếu nhóm chọn khác:**
-- chỉ dùng đặc trưng nhiều lớp, không xóa hướng nào;
-- mô hình chỉ học ảnh thật rồi coi ảnh lệch khỏi ảnh thật là giả (như DRIFT). Hướng này tốn thời gian phát triển hơn và ít gắn với phần kiểm toán.
+Hai đầu chỉ khác nhau ở đúng một điều, nên khác biệt giữa chúng là tác động của liên hệ kích thước–nhãn khi huấn luyện.
 
 ### 8.2. Đặc tả
 
-1. **Backbone:** DINOv3 ViT-B/16 (`facebook/dinov3-vitb16-pretrain-lvd1689m`), đóng băng.
-   - Dùng loader có sẵn trong repo (`src/models/dinov3.py`), bật `output_hidden_states=True` để lấy đầu ra mọi lớp.
-   - Ảnh vào được resize thẳng về 224×224 (bicubic, không cắt; ảnh trong dữ liệu đều vuông) và chuẩn hóa màu theo cấu hình của model. Bước này dùng chung cho mọi điều kiện và mọi detector DINOv3.
-2. **Đặc trưng của một lớp:** vector CLS nối với trung bình 196 vector patch (bỏ các token register), sau khi qua LayerNorm cuối của backbone. Tổng 1.536 chiều.
-   - Ứng viên tập lớp: {12}, {9, 12}, {6, 9, 12}. Lớp 12 là lớp cuối. Ví dụ tập {6, 9, 12}: lấy CLS và trung bình patch ở đầu ra của khối 6, khối 9 và khối 12, nối lại thành 4.608 chiều.
-   - Ở v1, nhánh Global là CLS lớp 12 và nhánh Local là trung bình patch lớp 12 (`local_pooling: mean`). Đặc trưng ở đây gộp hai nhánh đó vào một vector và thêm lớp giữa.
-   - Kiểm tra: lớp 12 sau LayerNorm phải khớp `last_hidden_state` của loader hiện có (`src/models/dinov3.py`).
-   - **Gộp lớn nhất** và **gộp top-k** (k = 10, khoảng 5% số patch) của 196 patch cũng được tính trong cùng kernel, ở cả ba lớp, nhưng chỉ dùng cho ablation ở mục 9.3, không nằm trong lưới chọn cấu hình. Cả hai làm riêng theo từng chiều, không cần điểm cho từng ô, nên không phải lưu 196 token patch.
-   - **Phổ Fourier theo bán kính** (192 số, như v1) cũng được tính trong cùng kernel, cho detector "Phổ Fourier" (mục 7.1, 9.2).
-3. **Biến thể xử lý, không cần nhãn:** mỗi ảnh huấn luyện sinh K = 4 biến thể, seed cố định.
-   - Với xác suất 0,5: resize về một kích thước chọn ngẫu nhiên trong {112, 160, 200, 244, 256, 512}, bicubic.
-   - Sau đó, với xác suất 0,7: lưu JPEG, chất lượng chọn trong {65, 75, 85, 95, 98}, lấy mẫu màu 4:2:0 hoặc 4:4:4. Còn lại lưu PNG.
-   - Tập này mô phỏng các kiểu file có trong dữ liệu (mục 3.2). Nó cố ý **không** chứa WebP, kích thước 180 hay nội suy bilinear: ba thứ này dành cho điều kiện test "xử lý chưa gặp" (mục 9.1).
-4. **Tìm các hướng lịch sử xử lý:** ở mỗi lượt chia, chỉ dùng ảnh của bốn nhóm train, cả thật lẫn giả, không dùng nhãn.
-   - Chuẩn hóa đặc trưng trước: `z = (f − μ) / σ`, với μ và σ tính trên ảnh gốc của tập train. Với mọi cặp, tính hiệu `z(biến thể) − z(ảnh gốc)`.
-   - Xếp các hiệu thành một ma trận, mỗi hàng một cặp, chạy **SVD không trừ trung bình**, lấy k vector kỳ dị phải đầu làm các cột của U (đã trực chuẩn). Ứng viên k ∈ {8, 16, 32, 64}.
-   - Vì sao không dùng PCA: PCA trừ trung bình của các hiệu trước khi tìm hướng. Nếu nén hay resize luôn đẩy đặc trưng về cùng một hướng, hướng đó nằm chính ở trung bình, và PCA có thể bỏ mất nó. SVD không trừ trung bình tìm k hướng chứa nhiều nhất tổng bình phương độ dịch, kể cả hướng dịch chung.
-   - U nằm trong không gian đặc trưng đã chuẩn hóa. Thứ tự áp dụng cho mọi ảnh: chuẩn hóa theo thống kê train, chiếu bằng P, rồi mới đưa vào hồi quy logistic ở bước 6.
-5. **Xóa các hướng đó:** phép chiếu `P = I − U Uᵀ` áp cho mọi đặc trưng, cả train, val lẫn test.
-6. **Bộ phân loại:** hồi quy logistic (chuẩn hóa L2, C ∈ {0,01; 0,1; 1}, bộ giải lbfgs, chuẩn hóa đặc trưng theo thống kê của train).
-   - Huấn luyện trên đặc trưng đã chiếu của ảnh gốc cộng các biến thể. Biến thể giữ nhãn của ảnh gốc.
-7. **Chọn cấu hình:** lưới gồm tập lớp × k × C.
-   - **Chọn riêng cho từng lượt chia:** ở lượt k, chọn cấu hình có AUROC trung bình cao nhất trên các generator của nhóm val của chính lượt k, dưới điều kiện "đồng nhất hóa" (mục 9.1). Không chọn một cấu hình chung bằng cách gộp val của các lượt, vì val của lượt k là test của lượt k+1.
-   - Việc chọn chạy tự động bằng script đã khóa. Ngoài lượt phát triển, không ai xem số liệu val trước khi chạy test (mục 11).
-   - Quy tắc hòa: nếu nhiều cấu hình chênh nhau dưới 0,001 AUROC, chọn cấu hình đơn giản hơn, xét lần lượt: tập lớp ít lớp hơn, k nhỏ hơn, C nhỏ hơn.
-   - "Nhiều lớp + tăng cường" chọn tập lớp và C theo đúng quy tắc này. Các detector đối chứng khác chọn C.
-   - Điều kiện "xử lý chưa gặp" không bao giờ dùng để chọn bất cứ thứ gì.
-8. **Ngưỡng:** mỗi lượt chia, chốt ngưỡng tại BPCER 5% trên ảnh thật của nhóm val, ở điều kiện gốc, sau đúng tiền xử lý của detector đó. Ngưỡng là phân vị 95% của điểm "giả" trên các ảnh này; ảnh có điểm lớn hơn ngưỡng bị coi là giả. Ngưỡng giữ nguyên cho mọi điều kiện test và cho ảnh FFHQ.
-9. **Seed:** hồi quy logistic cho kết quả tất định. Phần sinh biến thể chạy với 3 seed (0, 1, 2) cho cả phương pháp lẫn detector đối chứng có tăng cường. Báo trung bình và khoảng dao động.
+1. **Hai bản cho mỗi ảnh train,** cả thật lẫn giả, cùng một quy trình:
+   - bản 244: nếu cạnh khác 244 thì resize về 244, lưu PNG (ảnh vốn là 244 thì dùng file gốc);
+   - bản 112: resize về 112, lưu PNG.
+2. **Ba đầu,** cùng đặc trưng (CLS lớp cuối), cùng chuẩn hóa (thống kê của hai bản trên train, trọng số như nhau), cùng C = 1, mỗi ảnh tổng trọng số bằng 1:
 
-### 8.3. Mốc đi hay dừng (trưa 04/12, chỉ dùng lượt phát triển)
+| Đầu | Ảnh thật | Ảnh giả | Vai trò |
+|---|---|---|---|
+| Đầu gốc | File gốc | File gốc | Như mục 7.1, làm mốc |
+| Đầu tạo liên hệ | 0,9 cho bản 244, 0,1 cho bản 112 | 0,1 cho bản 244, 0,9 cho bản 112 | Tạo liên hệ "ảnh nhỏ là ảnh giả" ở mức mạnh (0,9/0,1), đối chứng có kiểm soát. Không nhằm tái tạo đúng tỷ lệ của benchmark (28–51% ảnh giả nhỏ tùy lượt); so với đầu gốc cho biết nó tái hiện hành vi của đầu gốc đến đâu |
+| Đầu cân bằng | 0,5 / 0,5 | 0,5 / 0,5 | Kích thước không còn mang nhãn |
 
-Trên val của lượt phát triển, dưới điều kiện "đồng nhất hóa": nếu phương pháp không hơn "nhiều lớp + tăng cường" (mục 9.2) ít nhất 0,01 AUROC trung bình, nhóm thôi dành thêm thời gian phát triển phương pháp. Phương pháp vẫn chạy theo đặc tả đã khóa và vẫn được kiểm định trên test; kết quả âm vẫn được báo.
+3. **Đánh giá:** cả ba đầu trên đúng bốn ô kích thước của mục 7.3. FFHQ là nguồn chính; imdb_wiki là kiểm tra lặp lại.
 
-Mốc này chỉ dựa trên 2 generator (Palette, STARGAN) nên nhiễu. Vì bài đã định vị như mục 1.4, mốc chỉ quyết định việc dùng thời gian, không quyết định cách viết bài. Kiểm định thật nằm trên test (mục 10).
+Lưu ý: ảnh giả gốc 160 hay 200 px khi lên bản 244 vẫn là ảnh phóng to, còn ảnh thật imdb_wiki vẫn mang dấu JPEG cũ. Phép can thiệp chỉ bỏ liên hệ ở **kích thước đầu ra**, không xóa lịch sử trước đó. Viết đúng như vậy.
 
-Mốc đặt trước khi chạy test và chỉ dùng val của lượt phát triển, nên không vi phạm quy tắc "không chọn theo test".
+### 8.3. Đại lượng và quy tắc kết luận
 
-### 8.4. Kiểm tra cơ chế (khám phá, không phải kiểm định chính)
-
-Mọi so sánh ở đây đặt phương pháp cạnh **"nhiều lớp + tăng cường"** (cùng đặc trưng, không chiếu), không chỉ cạnh "DINOv3 cơ bản".
-
-- **Probe lịch sử xử lý (mục 8.5):** chạy trên đặc trưng trước và sau khi chiếu. Nếu phương pháp hoạt động đúng, độ tách của probe phải giảm về gần 0,5.
-- **Đối chứng ảnh thật (mục 7.3), chạy lại cho phương pháp:** thay đổi BPCER theo cách lưu phải nhỏ hơn của "nhiều lớp + tăng cường".
-- **Độ dịch trên cặp giữ lại:** tổng bình phương độ dịch `z(biến thể) − z(gốc)` trước và sau khi chiếu, đo trên các cặp không dùng để ước lượng U (biến thể của ảnh val).
-- **Hạn chế:** các hướng bị xóa được ước lượng từ cùng họ phép xử lý mà probe dùng, nên kiểm tra này phần nào bị vòng. Vì vậy có thêm probe với hai chuỗi xử lý chưa gặp (mục 8.5).
-- **Đối chứng hướng ngẫu nhiên:** thay U bằng k hướng trực chuẩn chọn ngẫu nhiên (cùng k với cấu hình đã chọn, 3 lần rút), giữ nguyên mọi thứ khác. Nếu xóa hướng ngẫu nhiên cũng giúp ngang phép chiếu thì thứ giúp là bớt chiều hay điều chuẩn, không phải hướng xử lý.
-- **Cặp cố định:** ở mỗi lượt, lấy đúng tập lớp và C mà phương pháp đã chọn, so k đã chọn với k = 0. Kiểm định chính (mục 10) so hai quy trình, mỗi bên tự chọn cấu hình; cặp này chỉ đổi đúng phép chiếu, nên cô lập được nó.
-- **Hướng bị xóa có trùng hướng phân biệt thật/giả không:** báo cosine giữa các hướng trong U và vector trọng số của một hồi quy logistic trên cùng đặc trưng, huấn luyện trên file gốc, không tăng cường. Cosine lớn nghĩa là phép chiếu đang xóa một phần tín hiệu mà bộ phân loại đó dùng. Con số này không cho biết phần bị xóa là lối tắt hay dấu vết thật.
-
-### 8.5. Probe lịch sử xử lý trên FFHQ
-
-**Mục đích:** đo xem chỉ từ điểm ảnh, một biểu diễn còn phân biệt được hai lịch sử xử lý hay không, mà **không cần ảnh giả hay nhãn thật/giả**.
-
-**Cách làm:**
-1. Lấy 3.000 ảnh FFHQ cố định (seed 1, không trùng với 1.000 ảnh ở mục 7.3), chia theo ảnh thành ba phần 1.000 ảnh: phần fit, phần chọn tham số, phần báo cáo. FFHQ không có nhãn danh tính, nên chỉ chia được theo ảnh.
-2. Từ cùng một ảnh tạo ra các lớp:
-   - lớp A: "lưu kiểu ảnh thật" (mục 7.2);
-   - lớp B: lưu theo một trong **6 kiểu file khác nhau** của ảnh giả, chọn đều. Không chọn theo 14 generator, vì nhiều generator chung một kiểu file. Ở đây chỉ dùng thông số file đã biết từ kiểm toán (bảng 3.2), không dùng ảnh AI nào. Sáu kiểu:
-     - JPEG 112 px, chất lượng 95, 4:2:0 (DCFace);
-     - JPEG 1024 px, chất lượng 98, 4:4:4 (STYLEGAN);
-     - JPEG 200 px, chất lượng ngẫu nhiên 65–99, 4:2:0 (VQGAN, Palette);
-     - PNG 244 px (SD1.5, SD Inpainting, commercial_tools, stylegan3);
-     - PNG 256 px (latent_diffusion, AttGAN, STARGAN);
-     - PNG 160 px (MMD_GAN, MSG_STYLE_GAN, STGAN);
-   - lớp C, cho kiểm tra cơ chế của phép chiếu (mục 8.4): ảnh đi qua một trong hai chuỗi xử lý chưa gặp (mục 9.1). Probe A so với C hỏi: sau khi chiếu, đặc trưng còn phân biệt được kiểu lưu của ảnh thật với một kiểu xử lý chưa gặp không;
-   - lớp A và lớp B **sau cùng một chuỗi xử lý chưa gặp**, cho bước 4: sau khi cả hai lịch sử cùng đi qua chuỗi đó, đặc trưng còn phân biệt được chúng không. Đây là phép đo phần lịch sử xử lý còn sót sau điều kiện chính.
-3. **Mỗi kiểu file một probe riêng:** hồi quy logistic (C = 1) phân biệt A với B của đúng kiểu đó, dùng bản A của chính các ảnh ấy, tức cùng nội dung ảnh ở hai lớp. Không fit một probe chung cho cả sáu kiểu, vì một hướng chung có thể bỏ sót hướng riêng của từng kiểu. Mỗi kiểu có khoảng 170 ảnh trong một phần 1.000 ảnh. Fit trên phần fit, báo trên phần chọn hoặc phần báo cáo.
-4. **Độ tách** của một probe là max(AUROC, 1 − AUROC), báo kèm khoảng tin cậy bootstrap theo ảnh. AUROC 0,25 tách tốt ngang 0,75, chỉ là đảo chiều (mục 4.3).
-
-**Hai công dụng:**
-1. **Chọn tham số chuẩn hóa cho "DINOv3 + chuẩn hóa" mà không dùng nhãn thật/giả.** Dùng đặc trưng của "DINOv3 cơ bản" (CLS lớp cuối) và phần chọn tham số.
-   - Xét kích thước s ∈ {192, 160, 128, 112} và chất lượng q ∈ {95, 90, 85}, theo thứ tự nhẹ nhất trước: s lớn trước, rồi q lớn trước.
-   - Chọn cặp (s, q) đầu tiên mà, sau khi cả hai lớp đi qua chuẩn hóa, **kiểu file có độ tách cao nhất** vẫn ≤ 0,55.
-   - Lý do không dùng AUROC gộp: nếu một kiểu tách được hoàn toàn còn các kiểu khác không tách được, AUROC gộp bị pha loãng. Ví dụ với cách chọn cũ theo 14 generator, kiểu của DCFace chỉ chiếm 1/14 lớp B; nếu chỉ kiểu này tách được hoàn toàn, AUROC gộp khoảng 1/14 × 1 + 13/14 × 0,5 ≈ 0,54, vẫn "đạt" ngưỡng 0,55. Lấy mức cao nhất theo kiểu thì không bị pha loãng như vậy.
-   - Nếu không cặp nào đạt, lấy cặp có độ tách cao nhất (theo kiểu) thấp nhất và ghi vào phần giới hạn.
-2. **Đo mức lộ lịch sử xử lý của từng biểu diễn** trên phần báo cáo (không dùng để chọn gì): DINOv3 lớp cuối, nhiều lớp, sau khi chiếu, CLIP-L, phổ Fourier. Đo trên file gốc, sau chuẩn hóa, và sau từng chuỗi xử lý chưa gặp. Kết luận chỉ giới hạn ở các lịch sử xử lý, biểu diễn và probe đã thử.
-
-Probe này chỉ cho biết một biểu diễn còn phân biệt được **hai kiểu xử lý cụ thể** hay không. Độ tách gần 0,5 không chứng minh mọi lối tắt đã biến mất, và cũng không phải giới hạn trên cho mức lối tắt mà detector thật dùng.
+- **Đại lượng chính — mức giảm độ nhạy:** với mỗi nhóm, |khoảng hoán đổi kích thước của đầu tạo liên hệ| − |khoảng hoán đổi kích thước của đầu cân bằng|; lấy trung bình bốn nhóm. Dùng trị tuyệt đối để một khoảng hoán đổi **đảo dấu và lớn hơn** (ví dụ từ +0,08 thành −0,12) không bị tính là giảm phụ thuộc. Dấu của khoảng hoán đổi theo từng nhóm và từng đầu vẫn được báo.
+- **Đại lượng giữ khả năng phát hiện:** trung bình AUROC hai ô cùng kiểu (244 và 112) của đầu cân bằng trừ của đầu tạo liên hệ, trung bình bốn nhóm.
+- **Quy tắc** (trên FFHQ; imdb_wiki chạy cùng quy tắc làm kiểm tra lặp lại):
+  1. **bỏ liên hệ làm giảm độ nhạy** nếu mức giảm độ nhạy ≥ 0,05, cận dưới khoảng 95% > 0, và ít nhất 3/4 nhóm dương;
+  2. **gỡ được phụ thuộc** nếu đạt 1 và khoảng hoán đổi của đầu cân bằng đạt "chênh lệch ròng nhỏ" theo mục 7.5;
+  3. **giữ được khả năng phát hiện** nếu cận dưới khoảng tin cậy 90% hai phía (tức khoảng 95% một phía) của đại lượng giữ khả năng phát hiện > −0,02. Nếu không đạt, chỉ báo mức giảm AUROC quan sát được kèm khoảng, không kết luận "giữ được".
+- Báo thêm: đầu gốc so với đầu tạo liên hệ, độ dịch điểm trên ảnh thật cho cả ba đầu, hiệu phía ảnh thật và phía ảnh giả (mục 7.4) cho cả ba đầu, kết quả từng nhóm.
 
 ---
 
-## 9. Phần ba — Đánh giá
+## 9. Thống kê chung
 
-### 9.1. Bốn điều kiện file test
-
-Các phép dưới đây đều làm trên file, trước bước resize về 224 của model.
-
-| Điều kiện | Cách làm | Dùng để |
-|---|---|---|
-| Gốc | File như trong dữ liệu | So với các bài khác. Con số này bị lối tắt thổi phồng |
-| Đồng nhất hóa | Mọi ảnh thật và giả đi qua cùng một chuỗi: resize về s×s (bicubic, có khử răng cưa), lưu JPEG chất lượng q, lấy mẫu màu 4:2:0 (s và q chọn ở mục 8.5) | Chọn cấu hình trên val, kết quả phụ |
-| **Xử lý chưa gặp** | Mọi ảnh thật và giả đi qua **hai chuỗi**, mỗi chuỗi cho một bản test riêng. Chuỗi một: resize về 180 bilinear, lưu WebP chất lượng 80. Chuỗi hai: resize về 192 Lanczos, lưu JPEG 2000 với tỷ lệ nén 20:1. Không detector nào thấy điều kiện này khi huấn luyện hay chọn cấu hình | **Kết quả chính cho phương pháp:** trung bình hai chuỗi, từng chuỗi báo riêng |
-| Ngụy trang | Chỉ ảnh AI được "lưu kiểu ảnh thật" (mục 7.2), ảnh thật giữ nguyên | APCER, hệ quả bảo mật |
-
-Lý do chọn "xử lý chưa gặp" làm điều kiện chính:
-- cả hai lớp đi qua cùng một phép xử lý, nên định dạng và kích thước không còn lộ nhãn. Dung lượng có thể vẫn lộ, kiểm tra ở dưới;
-- không detector nào được huấn luyện với phép xử lý này, nên so sánh công bằng giữa phương pháp và các đối chứng có tăng cường.
-
-**Vì sao hai chuỗi:**
-- Chuỗi WebP được chọn tay và khá gần tập biến thể: cùng là nén theo khối có mất mát như JPEG, và 180 nằm giữa 160 và 200. Phương pháp ước lượng các hướng cần xóa từ chính tập biến thể, nên có thể thắng chỉ vì chuỗi test giống tập biến thể, hoặc thắng hay thua do may rủi của đúng một chuỗi.
-- Chuỗi hai khác hẳn tập biến thể ở cả hai bước: nội suy Lanczos (tập biến thể chỉ dùng bicubic), kích thước 192 (không có trong tập biến thể), nén wavelet của JPEG 2000 (không chia khối 8×8).
-- Quy tắc kết luận dùng trung bình hai chuỗi (mục 10). Nếu hai chuỗi cùng chiều, kết luận đứng vững hơn. Nếu ngược chiều, bài phải nói rõ kết quả phụ thuộc chuỗi xử lý, dù trung bình có đạt ngưỡng.
-- Tỷ lệ nén 20:1 cho file cỡ vài KB, gần cỡ file WebP 80 ở 180 px. Tham số này chốt khi khóa bước một, sau khi xem bằng mắt vài ảnh FFHQ để chắc ảnh không vỡ rõ (không cần điểm detector nào). Pillow 12.3 trong `.venv` ghi được cả WebP lẫn JPEG 2000; phải kiểm tra lại trên image Kaggle trong lần chạy thử.
-
-**Kiểm tra lối tắt còn sót ở mức file:** chạy lại các bộ phân loại metadata của mục 4.2 (cùng sáu lượt chia, cùng cây quyết định, gồm dung lượng và byte trên điểm ảnh) trên file đầu ra của từng điều kiện.
-- Lý do: sau xử lý, định dạng và kích thước đã giống nhau, nhưng dung lượng vẫn có thể lộ nhãn. Ví dụ ảnh phóng to từ 112 px ít chi tiết nên nén nhỏ hơn ảnh thật.
-- Đọc theo |AUROC − 0,5|. Nếu metadata vẫn đoán được nhãn sau một điều kiện, kết quả trên điều kiện đó phải ghi rõ là file chưa đồng nhất hoàn toàn.
-- Phép kiểm tra này chấm điểm trên file test, nên chạy trong lần chạy duy nhất sau khi khóa bước hai. Trước đó chỉ được thử trên val của lượt phát triển. Nếu xem trước trên test rồi đổi chuỗi xử lý thì là chọn theo test.
-
-**Không điều kiện nào xóa sạch lối tắt.** Ví dụ DCFace có kích thước gốc 112 px, sau resize vẫn thiếu chi tiết cao tần so với ảnh thật 244 px. Ảnh thật vốn đã là JPEG nên còn bị nén hai lần. Phần dư này đo bằng ba cách: bộ phân loại metadata trên file đầu ra (ở trên), probe FFHQ sau xử lý (mục 8.5) và detector phổ Fourier (mục 7.1). Kết quả ghi vào phần giới hạn.
-
-### 9.2. Các detector được so sánh
-
-Mọi detector dùng cùng sáu lượt chia, cùng hồi quy logistic, cùng quy tắc chọn C (mục 8.2) và cùng quy tắc ngưỡng.
-
-| Detector | Mô tả | Vì sao cần |
-|---|---|---|
-| Phổ Fourier | Phổ Fourier theo bán kính của v1 (192 số), hồi quy logistic, huấn luyện trên file gốc | Đối chứng dương cho phép thử ảnh thật; đo dấu vết kích thước còn sót trong điểm ảnh; nối mạch với nhánh Forensic của v1 (mục 7.1). Khám phá |
-| DINOv3 cơ bản | CLS lớp cuối, hồi quy logistic, huấn luyện trên file gốc | Dạng detector của các bài ở mục 5; tương ứng nhánh Global của v1 |
-| DINOv3 + tăng cường | Như trên, huấn luyện thêm trên đúng các biến thể xử lý của mục 8.2 | Cách sửa hiển nhiên nhất, ở dạng các bài khác hay dùng. Khám phá |
-| **Nhiều lớp + tăng cường** | Cùng đặc trưng với phương pháp (mục 8.2, tập lớp chọn trên val), cùng biến thể, **không xóa hướng**. Chính là phương pháp với k = 0 | **Đối thủ trong mốc đi hay dừng và kiểm định phương pháp.** Chỉ khác phương pháp đúng ở phép xóa hướng, nên nếu phương pháp thắng thì biết thắng nhờ cái gì |
-| DINOv3 + chuẩn hóa | Như "DINOv3 cơ bản", nhưng chuẩn hóa (resize về s, lưu JPEG chất lượng q, chọn ở mục 8.5) là bước tiền xử lý cố định của detector: áp cho mọi ảnh huấn luyện, và áp lên file test ở cả bốn điều kiện | Khử thiên lệch ở mức dữ liệu |
-| CLIP-L (công thức UnivFD) | CLIP ViT-L/14 (`openai/clip-vit-large-patch14`) đóng băng, vector CLS cuối, hồi quy logistic, huấn luyện lại trên file gốc của nhóm. **Chỉ ở dạng detector cơ bản**: không tăng cường, không phép chiếu. Chạy trên bốn điều kiện test (cả hai chuỗi), đối chứng ảnh thật và probe FFHQ | Đối chứng phổ biến nhất, so cùng điều kiện huấn luyện. Cho biết kết luận về lối tắt có vượt ra ngoài DINOv3 không. Trong các phần đã lên kế hoạch, đây là phần cắt đầu tiên nếu thiếu giờ (mục 14) |
-| **Phương pháp đề xuất** | Mục 8 | |
-| Tham khảo: checkpoint công khai UnivFD và CNNDetection | Dùng nguyên, ngưỡng chốt trên val của nhóm | Chỉ để tham khảo. Hai checkpoint này học trên dữ liệu khác, nên không kết luận bên nào hơn |
-| Nếu kịp: nhiều lớp + phổ Fourier | Nối đặc trưng "nhiều lớp" với phổ Fourier, một hồi quy logistic, có tăng cường | Trả lời lại câu hỏi của proposal: phổ Fourier có thêm được gì khi file không còn lộ nhãn. Khám phá |
-| Nếu kịp: DINOv3 ViT-L | Bản trên kho `timm` (`timm/vit_large_patch16_dinov3.lvd1689m`, không cần xin quyền), áp cho "DINOv3 cơ bản" và phương pháp đề xuất | Trả lời câu hỏi về cỡ backbone. Các bài khác dùng bản 7B |
-
-### 9.3. Ablation (chạy trên đặc trưng đã lưu, gần như không tốn GPU)
-
-| Đặc trưng | Tăng cường | Xóa hướng xử lý |
-|---|---|---|
-| Lớp cuối | không / có | không / có |
-| Nhiều lớp | không / có | không / có |
-
-Tổng 8 cấu hình, cho biết đóng góp riêng của từng thành phần. Phép so "nhiều lớp + tăng cường, không xóa hướng" với phương pháp đề xuất nay là kiểm định chính (mục 10); các ô còn lại là khám phá. Nếu phần lớn mức cải thiện so với "DINOv3 + tăng cường" đến từ đặc trưng nhiều lớp chứ không phải từ việc xóa hướng, bài phải nói rõ.
-
-Các ablation khám phá khác, đều chạy trên đặc trưng đã lưu:
-- **Cách gộp patch:** ba cách, cho "nhiều lớp + tăng cường" và cho phương pháp:
-  - CLS nối gộp trung bình (mặc định);
-  - thêm gộp lớn nhất;
-  - thêm gộp top-k, k = 10.
-
-  Ở mỗi lượt giữ nguyên tập lớp, C và k (số hướng xóa) đã chọn cho cấu hình mặc định, không chọn lại; U được ước lượng lại trên đặc trưng mới. Như vậy chỉ đổi đúng cách gộp.
-  - Xem riêng các generator chỉ sửa một vùng hoặc đổi thuộc tính (SD Inpainting, Palette, AttGAN, STARGAN, STGAN), vì gộp trung bình chia đều cho 196 ô nên pha loãng tín hiệu của vài ô bị sửa.
-  - Gộp lớn nhất giữ được tín hiệu của một ô bị sửa nhưng dễ bị một ô mang dấu nén hay nhiễu chi phối. Gộp top-k lấy trung bình 10 ô mạnh nhất nên ổn định hơn, đổi lại hơi pha loãng khi vùng bị sửa rất nhỏ.
-  - Chạy cả đối chứng ảnh thật cho hai dòng thêm, vì cả hai cách đều nhấn vào vài ô nổi bật, có thể là ô mang dấu nén.
-  - k = 10 cố định từ trước, không chọn trên val hay test. Muốn thử thêm giá trị k khác thì mỗi giá trị tốn thêm khoảng 4 GB đặc trưng (mục 13).
-- **Nguồn ước lượng hướng:** U từ hiệu đặc trưng của cả hai lớp (mặc định) so với U chỉ từ ảnh thật train (mục 8.1).
-- **Đối chứng hướng ngẫu nhiên và cặp cố định:** xem mục 8.4.
-- **Bảng 2×2:** chuẩn hóa dữ liệu (không/có) × phương pháp (không/có), để tách hiệu quả của sửa dữ liệu khỏi sửa mô hình. Lưu ý chi phí ở mục 13.
-
-### 9.4. Chỉ số và thống kê
-
-**AUROC theo từng generator:** ảnh thật test của nhóm đó so với ảnh AI của generator đó. Khoảng tin cậy 95% bằng bootstrap 2.000 lần, lấy mẫu riêng trong từng lớp:
-- ảnh thật lấy mẫu lại **theo khóa người**, vì một người có thể có tới 74 ảnh (mục 3.3);
-- ảnh AI của StableDiffusion1.5 và StableDiffusion_Inpainting cũng lấy theo khóa người; các generator khác lấy theo ảnh;
-- khi so hai detector hay hai điều kiện, dùng chung một bộ chỉ số lấy mẫu, để hiệu số có khoảng tin cậy đúng.
-
-**Đơn vị suy luận là 6 nhóm, không phải 14 generator.** Các generator cùng nhóm dùng chung ảnh thật và chung một detector, nên không độc lập.
-- Giá trị của một nhóm là trung bình các generator trong nhóm.
-- Giá trị tổng là trung bình 6 nhóm, báo kèm giá trị nhỏ nhất và lớn nhất trong 6 nhóm.
-
-**So hai detector:** lấy hiệu số của từng nhóm (6 hiệu số).
-- **Kết quả chính là chính 6 hiệu số:** báo đủ sáu con số, trung bình của chúng và số nhóm cùng chiều.
-- Kèm theo là kiểm định đổi dấu một phía trên 6 hiệu số. Với 6 nhóm, chỉ hiệu ứng cùng chiều ở gần như mọi nhóm mới đạt ý nghĩa. Để p ≤ 0,05, cần cả 6 nhóm cùng chiều (p = 1/64 ≈ 0,016), hoặc 5 nhóm cùng chiều và nhóm còn lại ngược chiều rất nhẹ.
-- **p này chỉ là xấp xỉ, không gọi là chính xác.** p chỉ chính xác nếu, dưới giả thuyết không, mỗi hiệu số đổi dấu được độc lập với các hiệu số khác. Ở đây hai lượt bất kỳ dùng chung 2–3 nhóm train, và mỗi nhóm vừa làm val ở lượt này vừa làm test ở lượt khác, nên điều kiện đó không được bảo đảm. Nhiều khả năng p thực tế lạc quan hơn con số tính được. Đây là vấn đề quen thuộc khi kiểm định trên cross-validation (Nadeau và Bengio, mục 18). Ghi rõ trong bài.
-- Ba seed chỉ đo dao động do sinh biến thể, không phải dao động do chọn generator.
-- Ngưỡng 5 điểm phần trăm và 0,02 AUROC (mục 10) là tiêu chí cho **ước lượng điểm**. "Chưa kết luận" không có nghĩa là không có hiệu ứng: kết quả dưới ngưỡng hoặc p lớn vẫn có thể tương thích với một hiệu ứng có ích.
-- Phạm vi kết luận: 14 generator này với cách chia này, không phải mọi generator mới.
-- Câu viết sẵn khi hiệu trung bình đạt ngưỡng nhưng p > 0,05: "k/6 nhóm cùng chiều, ước lượng X, chưa đủ bằng chứng để kết luận".
-
-**Điểm vận hành:** APCER theo từng generator ở ngưỡng BPCER 5% đã chốt trên val. Luôn báo kèm AUROC, để không nhầm việc dịch ngưỡng với cải thiện khả năng phân biệt.
-
-**Dòng độ nhạy:** mọi kết quả chính tính thêm một lần sau khi bỏ khỏi phần chấm điểm nhóm 6 (val của lượt phát triển, gồm Palette và STARGAN đã xem ở v1), StableDiffusion_Inpainting (đã xem ở v1), và mọi ảnh còn lại trùng pilot v1 (2.628 ảnh, mục 3.3).
+- **Bốn nhóm là các đơn vị được lấy trung bình** (mỗi nhóm một nguồn PNG 244), không phải bốn mẫu độc lập. Kết quả chính luôn gồm bốn giá trị, trung bình và số nhóm cùng dấu. Yêu cầu "ít nhất 3/4 nhóm cùng dấu" chỉ là tiêu chí nhất quán về dấu trên bốn nhóm cố định này: các đầu dùng chung dữ liệu huấn luyện và bốn nhóm dùng chung ảnh FFHQ.
+- **Không dùng kiểm định đổi dấu hay p-value để kết luận.** Các lượt chia dùng chung nhóm train và luân phiên vai trò val/test, nên các nhóm không độc lập dưới giả thuyết không. Kết luận dựa trên ước lượng, khoảng tin cậy bootstrap và số nhóm cùng dấu, theo các ngưỡng đã ghi (0,05 AUROC cho khoảng hoán đổi, 0,02 cho giữ khả năng phát hiện).
+- **Khoảng tin cậy:** bootstrap 2.000 lần, seed 2026, khoảng phân vị 95% và 90%.
+  - Lấy mẫu riêng trong từng lớp.
+  - Ảnh thật FFHQ lấy theo ảnh. Ảnh thật imdb_wiki lấy theo **cụm người** (mục 3.3).
+  - Ảnh giả StableDiffusion1.5 và StableDiffusion_Inpainting lấy theo khóa ảnh nguồn Wikipedia; commercial_tools và stylegan3 lấy theo ảnh.
+  - **Ghép cặp:** dùng cùng một bộ chỉ số cho mọi ô, mọi yếu tố và mọi đầu, để các hiệu số có khoảng đúng. Trung bình bốn nhóm được tính trong từng lần lấy mẫu.
+  - Khoảng này mô tả độ bất định do mẫu ảnh với các đầu đã fit, không gồm dao động do chọn generator hay do chia nhóm.
+- **Dòng độ nhạy:** mọi kết quả chính tính thêm một lần sau khi bỏ StableDiffusion_Inpainting (đã xem ở test v1; tức bỏ nhóm 4, còn ba nhóm và yêu cầu cùng dấu thành 3/3) và mọi ảnh còn lại trùng pilot v1 theo `image_id`. FFHQ không trùng v1. Các đầu không fit lại; phép lọc làm ở phần chấm điểm, rồi tính lại trung bình và bootstrap trên đúng ba nhóm còn lại. Dòng này đổi cùng lúc tập nguồn và tập ảnh, nên nếu kết luận đổi thì chỉ nói được kết quả nhạy với **phép lọc kết hợp** này.
+- **FFHQ dùng chung cho bốn nhóm:** mỗi lần bootstrap lấy mẫu lại FFHQ một lần và dùng cho cả bốn nhóm, nên bốn giá trị theo nhóm không độc lập ở phía ảnh thật.
+- **Phạm vi kết luận:** bốn generator PNG 244 với cách chia này, DINOv3 ViT-B/16 lớp cuối, hai yếu tố và các mức đã chọn (JPEG 95, 112 px). Không suy ra cho mọi generator hay mọi backbone.
+- Số liệu để 3 chữ số thập phân.
 
 ---
 
-## 10. Ba kiểm định xác nhận
+## 10. Phân tích mô tả (định trước, không kết luận)
 
-Ba kiểm định này được khóa trước khi tính bất kỳ điểm nào trên test hay trên tập FFHQ đăng ký trước.
-- Mỗi kiểm định trả lời một câu hỏi riêng, có quy tắc kết luận riêng. Không gộp hiệu chỉnh đa kiểm định giữa ba câu hỏi.
-- Mọi phân tích khác là **khám phá**: báo ước lượng kèm khoảng tin cậy, không tuyên bố có ý nghĩa thống kê.
+1. **Mẫu hình theo 14 generator trên file gốc:** AUROC của đầu gốc trên từng generator khi nó là test, đặt cạnh AUROC của cây metadata (mục 4.2). Câu hỏi mô tả: detector có kém đúng ở nơi kiểu lưu không mang nhãn (STYLEGAN) không. Một ngoại lệ không đủ để quy cơ chế; chỉ báo.
+2. **Ô cùng kiểu 112 cho cả 14 generator:** AUROC của đầu gốc và đầu cân bằng khi mọi ảnh test (thật và giả) đều qua bản 112. Mô tả khả năng phát hiện khi kích thước được san bằng cho mọi nguồn, kể cả các nguồn không sạch.
+3. **Điểm vận hành:** APCER và BPCER ở ngưỡng BPCER 5% đã chốt trên val (mục 10.1) cho từng ô của phép thử hoán đổi. Ô ngược chiều benchmark đọc theo mô hình đe dọa ở mục 6.3: ảnh giả lọt qua và ảnh thật bị từ chối.
+4. **Lối tắt còn sót ở mức file:** chạy lại bộ phân loại metadata của kiểm toán trên file của từng ô, đọc theo |AUROC − 0,5|. Ở ô cùng kiểu, định dạng và kích thước đã giống nhau nhưng dung lượng file vẫn có thể khác.
 
-| Kiểm định | Đại lượng | Quy tắc kết luận |
-|---|---|---|
-| **Ảnh thật** (DINOv3 cơ bản) | Trên 1.000 ảnh FFHQ đăng ký trước: tỷ lệ bị từ chối (BPCER) ở ngưỡng đã chốt trên val của từng lượt, bản "lưu kiểu ảnh thật" trừ bản gốc. Lấy trung bình qua 6 detector. Khoảng tin cậy bootstrap theo ảnh, ghép cặp, 2.000 lần, cùng bộ chỉ số cho mọi phiên bản và mọi detector | Xét theo thứ tự: (1) **có hiệu ứng** nếu ước lượng ≤ −5 điểm phần trăm và cận trên của khoảng 95% < 0; (2) nếu không, **không đáng kể** khi khoảng 90% nằm trọn trong (−5; +5) điểm phần trăm; (3) còn lại là chưa kết luận. "Không đáng kể" chỉ nói về hiệu BPCER trung bình trên FFHQ, ở các ngưỡng đã chốt. Nếu BPCER bản gốc dưới 5%, nhánh (1) không thể xảy ra (mục 7.3). Báo thêm hai phép so phụ (chỉ resize, chỉ nén), BPCER bản gốc, số ảnh đổi quyết định, từng lượt chia, độ dịch trên thang logit, và kết quả của đối chứng dương "Phổ Fourier" |
-| **Ngụy trang** (DINOv3 cơ bản) | Hiệu APCER (ngụy trang trừ gốc) của từng generator, trung bình trong nhóm rồi trung bình 6 nhóm | **Có hiệu ứng** nếu trung bình ≥ 5 điểm phần trăm **và** kiểm định đổi dấu cho p ≤ 0,05 |
-| **Phương pháp** (phương pháp đề xuất so với nhiều lớp + tăng cường) | Hiệu AUROC dưới điều kiện "xử lý chưa gặp", trung bình hai chuỗi (từng chuỗi báo riêng). Lấy trung bình 3 seed, rồi trung bình trong nhóm, rồi trung bình 6 nhóm | **Phương pháp hơn** nếu trung bình ≥ 0,02 **và** kiểm định đổi dấu cho p ≤ 0,05. Nếu trung bình ≥ 0,02 nhưng p > 0,05, dùng câu viết sẵn ở mục 9.4. Báo thêm APCER khi ngụy trang và AUROC trên file gốc. So với "DINOv3 + tăng cường" chỉ là khám phá |
+### 10.1. Ngưỡng
 
-**Kết quả nào cũng phải báo**, kể cả âm hay chưa kết luận.
-- p của kiểm định đổi dấu là xấp xỉ (mục 9.4). Mỗi kiểm định dùng mức 0,05 cho riêng câu hỏi của nó, và luôn báo kèm 6 hiệu số.
-- Theo định vị ở mục 1.4, hai kiểm định đầu là phần xác nhận của quy trình đánh giá; kiểm định thứ ba là phần phương pháp.
-- Nếu kiểm định ảnh thật ra "không đáng kể", chỉ được kết luận detector DINOv3 không thưởng kiểu lưu JPEG 244 px. Lối tắt kích thước đọc ở chiều ngược lại (mục 7.3). Nếu cả hai đều nhỏ, kết quả củng cố nhận định của các bài ở mục 5, và động cơ của việc xóa hướng xử lý yếu đi; phần thảo luận phải nói rõ.
+Ở mỗi lượt, mỗi đầu có một ngưỡng: phân vị 95% của điểm "giả" trên ảnh thật val, sau đúng tiền xử lý mà đầu đó học (file gốc cho đầu gốc và Phổ Fourier, bản 244 cho hai đầu can thiệp). Điểm lớn hơn ngưỡng là "giả". Ngưỡng chỉ dùng cho phân tích mô tả và số ảnh đổi quyết định; đại lượng chính dùng AUROC.
 
 ---
 
 ## 11. Quy tắc dùng dữ liệu và khóa thiết kế
 
-**Vấn đề của vòng xoay:** ở lượt k, nhóm k+1 làm val, nhưng nhóm k+1 lại là test của lượt k+1, và detector của hai lượt kề nhau dùng chung 3 trong 4 nhóm train. Mỗi nhóm đều làm val đúng một lần. Vì vậy nếu nhóm xem val của cả sáu lượt rồi chỉnh thiết kế, thực chất là đã thấy hành vi của cả 14 generator trước khi thi.
+**Vấn đề của vòng xoay:** ở lượt k, nhóm k+1 làm val, nhưng nhóm k+1 lại là test của lượt k+1. Xem val của mọi lượt là đã thấy mọi nhóm trước khi thi.
 
 **Quy tắc:**
-- **Lượt phát triển là lượt 5** (test là nhóm 5, val là nhóm 6 gồm Palette và STARGAN). Chọn lượt này vì STARGAN đã bị xem ở v1, nên chỉ "mất" thêm Palette. Mọi việc làm bằng tay chỉ được nhìn val của lượt này và tập FFHQ phát triển: thử biến thể, thử tập lớp, xem phép chiếu có tác dụng không, mốc đi hay dừng, thử phép xác nhận ở mục 7.
-- **Năm lượt còn lại:** chọn cấu hình và ngưỡng tự động theo val của chính lượt đó (mục 8.2), bằng script đã khóa. Không ai xem số liệu val của các lượt này trước khi chạy test.
-- Tham số chuẩn hóa (s, q) chọn bằng probe trên FFHQ, không cần nhãn thật/giả (mục 8.5).
-- **Ảnh đã dùng ở v1:** 4.451 ảnh của thiết kế chính đã có mặt trong pilot v1 (mục 3.3). Các ảnh này không bị loại khỏi thiết kế chính, nhưng mọi kết quả chính có dòng độ nhạy bỏ chúng (mục 9.4). Không tập nào trong v2 được gọi là "test độc lập hoàn toàn" khi viết bài.
-- **Ba tập FFHQ** có danh sách ảnh đóng dấu sha256 (mục 3.4). Tập đăng ký trước và phần báo cáo của tập probe không được dùng cho bất kỳ quyết định phát triển nào.
-- Trích đặc trưng của ảnh test và của tập FFHQ đăng ký trước trước giờ khóa thì được, vì trích đặc trưng không cho ra điểm số. **Tính điểm, AUROC, APCER hay BPCER trên test và trên tập FFHQ đăng ký trước chỉ làm sau khi khóa bước hai, và chỉ một lần cho mỗi detector và điều kiện.**
+- **Lượt phát triển là lượt 5** (test là nhóm 5, val là nhóm 6 gồm Palette và STARGAN). Lượt 5 và nhóm 6 không tham gia phép thử sạch. Mọi việc làm bằng tay chỉ được nhìn val của lượt này và tập FFHQ phát triển: kiểm tra pipeline xử lý ảnh, kiểm tra hồi quy logistic hội tụ, đo thời gian, chạy thử phép thử hoán đổi (với STARGAN, nguồn PNG 256 gần 244 nhất, như dữ liệu thử).
+- **Lượt 1–4 và 6:** không ai xem điểm detector trên val hay test của các lượt này trước khi khóa bước hai.
+- Trích đặc trưng của ảnh test và FFHQ đăng ký trước, trước giờ khóa, thì được, vì trích đặc trưng không cho ra điểm số. **Tính điểm, AUROC, APCER hay BPCER trên test và FFHQ đăng ký trước chỉ làm sau khi khóa bước hai, mỗi đầu và mỗi ô đúng một lần**, bằng script đã khóa.
+- **Ảnh đã dùng ở v1:** 4.451 ảnh của thiết kế chính có mặt trong pilot v1 (mục 3.3). Không tập nào trong v2 được gọi là "test độc lập hoàn toàn"; mọi kết quả chính có dòng độ nhạy (mục 9).
 
 **Khóa hai bước:**
 
-| Bước | Thời điểm | Khóa những gì |
+| Bước | Thời điểm (đề xuất) | Khóa những gì |
 |---|---|---|
-| Một | 02/12 | Dữ liệu, lượt phát triển, ba tập FFHQ (sha256 của danh sách ảnh), bốn điều kiện test với hai chuỗi xử lý chưa gặp (gồm tỷ lệ nén JPEG 2000), tập biến thể, danh sách đặc trưng cần trích, cách tìm hướng (SVD không trừ trung bình), lưới cấu hình và quy tắc hòa, danh sách detector, ba kiểm định và quy tắc kết luận, đối chứng dương, quy tắc của dòng độ nhạy (danh sách ảnh trùng v1), các câu viết sẵn |
-| Hai | Trưa 04/12 | Đặc tả cuối của phương pháp sau khi phát triển trên lượt phát triển; kết quả mốc đi hay dừng; mã commit của script chọn cấu hình và chấm điểm, khóa trước khi chạy |
+| Một | Tối 04/12 | Câu hỏi, dữ liệu, hai tập FFHQ (sha256), manifest có cột cụm người (sha256), các bản xử lý và ô, ba đầu và C, đại lượng, quy tắc kết luận, thống kê, dòng độ nhạy, phân tích mô tả |
+| Hai | Trưa 05/12 | Mã commit của script xử lý ảnh, trích đặc trưng và chấm điểm; phiên bản Pillow, libjpeg, transformers và trọng số; kết quả kiểm tra kỹ thuật trên lượt phát triển (mục 13); thời gian chạy đo được |
 
-- Cả hai bước ghi vào `PREREGISTRATION.md`, kèm giờ khóa và mã commit. File đó đã được viết lại theo tài liệu này ngày 02/12, thay cho bản nháp năm phép so sánh theo PROPOSAL (chưa từng được khóa), và đang chờ nhóm duyệt. Bảng thay đổi so với PROPOSAL ở mục 19.3.
-- Khi khóa, commit cả tài liệu này (hiện chưa được Git theo dõi), vì `PREREGISTRATION.md` trỏ về các mục của nó.
-- Nếu phải đổi gì sau khi khóa, ghi rõ thay đổi, lý do và thời điểm. Phần bị đổi chuyển thành khám phá.
+- Cả hai bước ghi vào `PREREGISTRATION.md`, kèm giờ khóa và mã commit. Khi khóa, commit cả tài liệu này.
+- Nếu phải đổi gì sau khi khóa, ghi rõ thay đổi, lý do và thời điểm vào `PREREGISTRATION.md`. Phần bị đổi chuyển thành khám phá.
 
 ---
 
 ## 12. Đầu ra và bố cục bài
 
 **Đầu ra:**
-- Mỗi detector, mỗi điều kiện, mỗi lượt chia ghi một file `per_generator.csv` với các cột: `rotation, test_group, generator, detector, condition, seed, auroc, auroc_ci_low, auroc_ci_high, apcer, bpcer, threshold, n_real, n_fake`. Hai chuỗi xử lý chưa gặp là hai giá trị `condition` riêng.
-- Đối chứng ảnh thật ghi thêm một file theo từng cặp: mỗi dòng là một ảnh FFHQ, một phiên bản, một detector, một lượt, gồm điểm và quyết định. Cần file này để tái tạo bootstrap ghép cặp và Hình 2.
-- Bộ phân loại metadata trên file đầu ra của từng điều kiện ghi theo cùng khuôn với `results/audit/metadata_baselines_main.csv`.
+- **Điểm theo từng ảnh:** mỗi dòng là một ảnh, một bản xử lý, một đầu, một lượt, gồm logit và quyết định. Cần file này để tái tạo bootstrap ghép cặp.
+- **`swap_cells.csv`:** mỗi dòng là một đầu, một yếu tố, một ô, một nguồn ảnh giả, một nguồn ảnh thật, gồm AUROC, khoảng tin cậy, APCER, BPCER, ngưỡng, số ảnh.
 - Mọi con số trong bài sinh tự động từ các file này, không chép tay.
 
 **Bảng và hình dự kiến (8 trang):**
-- **Bảng 1:** kiểm toán metadata (mục 4.2), đã có số.
-- **Bảng 2:** các detector × bốn điều kiện, gồm AUROC trung bình 6 nhóm (nhỏ nhất, lớn nhất) và APCER khi ngụy trang.
-- **Bảng 3:** ablation (mục 9.3).
-- **Hình 1:** sơ đồ quy trình đánh giá và phương pháp.
-- **Hình 2:** AUROC theo từng generator (file gốc so với xử lý chưa gặp), kèm tỷ lệ từ chối ảnh thật FFHQ theo từng cách lưu (bản gốc, chỉ resize, kiểu ảnh thật, 6 kiểu file ảnh giả).
+
+| Phần | Số trang |
+|---|---|
+| Mở bài, đóng góp | 0,9 |
+| Bài liên quan | 0,7 |
+| Thiết lập và mô hình đe dọa | 1,2 |
+| Câu hỏi 1: kiểm toán | 0,6 |
+| Câu hỏi 2: phép thử hoán đổi | 2,0 |
+| Câu hỏi 3: can thiệp khi huấn luyện | 1,3 |
+| Thảo luận, giới hạn, kết luận | 1,3 |
+
+- **Hình 1:** sơ đồ phép thử hoán đổi (bốn ô, một khuôn mặt minh họa).
+- **Bảng 1:** kiểm toán metadata (đã có số).
+- **Hình 2 (hình chính):** cho mỗi yếu tố, khoảng hoán đổi và **hiệu AUROC phía ảnh thật** theo bốn generator, cho đầu gốc và Phổ Fourier; kèm APCER và BPCER ở ngưỡng đã chốt cho các ô, và độ dịch điểm trên ảnh thật. AUROC đủ bốn ô để ở bảng phụ hoặc phụ lục.
+- **Bảng 2:** **đầu gốc, đầu tạo liên hệ và đầu cân bằng đặt cạnh nhau** trên bốn ô kích thước (FFHQ; imdb_wiki là kiểm tra lặp lại). Độ giống nhau giữa đầu gốc và đầu tạo liên hệ cho biết can thiệp giải thích được hành vi ban đầu đến đâu.
 
 ---
 
 ## 13. Hạ tầng và tính toán
 
-- **Máy chạy:** việc cần GPU chạy trên Kaggle, mặc định RTX Pro 6000 (95 GB). Kernel RTX **không có internet**, nên code, trọng số model và dữ liệu phải được gắn sẵn dưới dạng dataset private.
-  - DINOv3 bản `facebook/` cần xin quyền trên Hugging Face, nên tải bằng token đã được duyệt rồi upload thành dataset (không đưa token vào code).
-  - CLIP-L và bản DINOv3 trên `timm` không cần xin quyền, tải được bằng một kernel CPU có internet.
-- **Dữ liệu trên Kaggle:**
-  - `dinhbaobao/aiface-v2-raw` và `dinhbaobao/aiface-v2-raw-extra`: archive AI-Face và ảnh thật imdb_wiki;
-  - `rahulbhalley/ffhq-1024x1024`: FFHQ;
-  - `dinhbaobao/facetrace-code`: code đã commit.
-  - Ảnh nằm trong zip; phải đọc theo thứ tự trong archive, vì đọc ngẫu nhiên trên Kaggle rất chậm.
-- **Mọi thao tác Kaggle** đi qua `python -m tools.kaggle`, công cụ này ghi lại từng lần chạy trong `runs/`.
-- **Ước tính cho DINOv3 ViT-B:** khoảng 500.000 lượt ảnh với 1 seed biến thể, khoảng 880.000 với 3 seed:
-  - 47.356 ảnh gốc;
-  - khoảng 190.000 biến thể cho mỗi seed (4 biến thể cho mỗi ảnh, sinh một lần, dùng lại cho mọi lượt chia mà ảnh đó thuộc train);
-  - khoảng 166.000 ảnh cho các điều kiện còn lại: đồng nhất hóa và hai chuỗi xử lý chưa gặp, mỗi cái 47.356 ảnh, cộng ngụy trang 23.678 ảnh AI;
-  - tối đa khoảng 100.000 ảnh FFHQ cho đối chứng và probe (gồm 12 cặp s, q ứng viên, và hai lớp của probe sau mỗi chuỗi xử lý chưa gặp).
-- **Ước tính cho CLIP-L:** chỉ detector cơ bản, nên không cần biến thể tăng cường. Khoảng 245.000 lượt ảnh: ảnh gốc, các điều kiện test và khoảng 30.000 ảnh FFHQ (đối chứng ảnh thật, probe không có các cặp s, q ứng viên). ViT-L/14 nặng khoảng 4–5 lần ViT-B/16 về tính toán.
-
-  Phần GPU trên RTX Pro 6000 chỉ vài chục phút. Nút thắt là giải mã, nén và resize trên CPU (48 lõi, chạy trong cùng kernel), nên phải đo trên 1–2% dữ liệu trước rồi nhân lên. Mọi phần huấn luyện và chọn cấu hình chạy trên đặc trưng đã lưu.
-- **Những gì kernel trích đặc trưng phải tính** (đã chốt ngày 02/12; bỏ sót là phải đọc lại toàn bộ ảnh):
-  - DINOv3 ở lớp 6, 9 và 12: CLS, gộp trung bình, gộp lớn nhất và gộp top-k (k = 10) của patch;
-  - phổ Fourier theo bán kính, 192 số;
-  - CLIP-L: vector CLS cuối, cho các ảnh nêu ở trên.
-- **Loader hiện có chưa đủ:** `src/models/dinov3.py` chỉ trả CLS và patch của lớp cuối. Kernel mới phải lấy đầu ra lớp 6 và 9, áp LayerNorm cuối đúng một lần, bỏ token register, giữ đúng 196 patch, và kiểm tra lớp 12 khớp `last_hidden_state` trên đúng phiên bản Transformers của image Kaggle.
-- **Dung lượng:** ba lớp × (768 × 4) = 9.216 số mỗi ảnh, khoảng 18,4 KB ở float16. Với khoảng 880.000 ảnh là khoảng 16 GB; phổ Fourier và CLIP-L thêm dưới 1 GB. Sát giới hạn 20 GB của `/kaggle/working`, nên:
-  - lưu float16, ghi thành nhiều shard;
-  - tách đầu ra thành nhiều kernel, ví dụ một kernel cho ảnh gốc, các điều kiện test và FFHQ, mỗi seed biến thể một kernel riêng;
-  - nếu vẫn chật, chỉ lấy gộp lớn nhất và gộp top-k ở lớp 12.
-- **Phần chưa tính trong ước lượng trên:** bảng 2×2 ở mục 9.3 cần thêm biến thể đã chuẩn hóa và các điều kiện test đã chuẩn hóa; đối chứng ảnh thật cần 9 phiên bản cho 1.000 ảnh FFHQ đăng ký trước và 300 ảnh tập phát triển.
-- **Huấn luyện:** khoảng 860 lần fit hồi quy logistic cho phần chính, trên khoảng 150.000 mẫu × 4.608 chiều, tốn vài giờ CPU. Chạy hồi quy logistic trên GPU, hoặc đẩy lên Kaggle.
-  - 648 cho lưới của phương pháp (3 tập lớp × 4 giá trị k × 3 giá trị C × 6 lượt × 3 seed);
-  - 162 cho "nhiều lớp + tăng cường" (3 tập lớp × 3 giá trị C × 6 lượt × 3 seed). Cặp cố định ở mục 8.4 dùng lại các fit này;
-  - 54 cho đối chứng hướng ngẫu nhiên (3 lần rút × 6 lượt × 3 seed);
-  - chưa tính các ablation khác ở mục 9.3.
-- **Đo trước khi chạy thật:** lần đọc toàn bộ 47.356 ảnh trước đây mất 1.124 giây trên 4 CPU (`runs/experiments/exp_0005/metrics.json`), chưa tính sinh biến thể và chạy model. Phải chạy thử 1–2% dữ liệu từ đầu đến cuối trên RTX offline, đo riêng giải mã và nén, trích đặc trưng, fit, ghi shard, rồi mới nhân lên.
+- **Máy chạy:** trích đặc trưng trên Kaggle RTX Pro 6000, không có internet. Code, trọng số DINOv3 và dữ liệu gắn sẵn dưới dạng dataset private. Huấn luyện hồi quy logistic và thống kê chạy trên đặc trưng đã lưu.
+- **Dữ liệu trên Kaggle:** `dinhbaobao/aiface-v2-raw`, `dinhbaobao/aiface-v2-raw-extra` (AI-Face và imdb_wiki), `rahulbhalley/ffhq-1024x1024` (FFHQ), `dinhbaobao/facetrace-code` (code đã commit). Ảnh nằm trong zip; đọc theo thứ tự trong archive.
+- **Số lượt ảnh qua DINOv3** (khoảng 122.000):
+  - 47.356 file gốc;
+  - 17.000 bản 244 cho các ảnh giả không phải PNG 244 (ảnh thật imdb_wiki và ảnh giả PNG 244 dùng lại đặc trưng của file gốc, vì bản PNG của chúng có cùng điểm ảnh);
+  - 47.356 bản 112;
+  - 6.678 bản JPEG 244 của bốn nguồn PNG 244;
+  - 3.900 bản FFHQ (1.300 ảnh × PNG 244, JPEG 244, PNG 112).
+- Phổ Fourier tính trong cùng lượt. Không cần CLIP-L, không cần biến thể ngẫu nhiên hay nhiều seed.
+- **Số lần fit:** 3 đầu × 6 lượt, cộng 6 đầu Phổ Fourier, tổng 24.
+- **Kiểm tra kỹ thuật trước khóa bước hai** (trên lượt phát triển và FFHQ phát triển):
+  - bản PNG của một ảnh JPEG cho đúng các điểm ảnh của bản JPEG đã giải mã;
+  - bản JPEG 244 có bảng lượng tử và lấy mẫu màu đúng như đặc tả; ghi phiên bản Pillow và libjpeg;
+  - các bản 112 và 244 có kích thước đúng;
+  - vector CLS lớp cuối khớp `last_hidden_state` của `src/models/dinov3.py`;
+  - hồi quy logistic với C = 1 hội tụ;
+  - đo thời gian giải mã, xử lý, trích đặc trưng và ghi trên 1–2% dữ liệu, rồi nhân lên.
 
 ---
 
-## 14. Phân công và lịch (chờ chốt ngày dừng thí nghiệm)
-
-**Vai trò:**
+## 14. Phân công và lịch
 
 | Người | Phụ trách |
 |---|---|
-| Bảo | Dữ liệu, kiểm toán, các phép xử lý ảnh, thống kê |
-| Linh | Mô hình: trích đặc trưng, phương pháp, các detector đối chứng |
-| Nguyên | Né tránh và bảo mật: điều kiện ngụy trang, APCER và BPCER, checkpoint công khai |
-| Mentor | Duyệt thiết kế, chọn hướng phương pháp cùng Linh, đọc bản nháp |
+| Bảo | Dữ liệu (cột cụm người, hai tập FFHQ), các bản xử lý ảnh, thống kê, bảng kiểm toán |
+| Linh | Trích đặc trưng, ba đầu và Phổ Fourier, script chấm điểm |
+| Nguyên | Phân tích điểm vận hành (APCER, BPCER ở các ô), phần mô hình đe dọa |
+| Mentor | Duyệt thiết kế, đọc bản nháp |
 
-**Đề xuất:** dời ngày dừng thí nghiệm từ 04/12 sang **23:59 ngày 06/12**, và ngày gửi bản nháp cho mentor từ 06/12 sang **tối 07/12**.
+| Ngày | Việc |
+|---|---|
+| 04/12 | Nhóm duyệt thiết kế. Thêm cột cụm người vào manifest, tạo hai tập FFHQ, ghi sha256. Code các bản xử lý. **Khóa bước một tối 04/12.** Chạy thử 1–2% trên RTX offline |
+| Sáng 05/12 | Kernel trích đặc trưng toàn bộ. Kiểm tra kỹ thuật trên lượt phát triển |
+| Trưa 05/12 | **Khóa bước hai.** Chạy chấm điểm một lần cho mọi đầu và mọi ô |
+| 06/12 | Bảng và hình từ file đầu ra. Dừng thí nghiệm 23:59 |
+| 03–06/12 | Viết song song: mở bài, bài liên quan, thiết lập, kiểm toán (không phụ thuộc kết quả mới) |
+| 07–09/12 | Gửi mentor tối 07/12, sửa theo góp ý, rà ẩn danh, nộp trước 12:00 ngày 09/12 |
 
-| Ngày | Bảo | Linh | Nguyên |
-|---|---|---|---|
-| 02/12 | Commit kiểm toán ở mục 4.1 và 4.3. Code các phép xử lý (biến thể, bốn điều kiện với hai chuỗi xử lý chưa gặp, lưu kiểu ảnh thật, 6 kiểu file ảnh giả) và ba tập FFHQ kèm sha256. Danh sách ảnh trùng v1. Viết lại `PREREGISTRATION.md`. **Khóa bước một** | Chạy thử 1–2% từ đầu đến cuối trên RTX offline (kiểm tra Pillow của Kaggle ghi được WebP và JPEG 2000, lớp 12 khớp `last_hidden_state`). Sau đó kernel trích đặc trưng DINOv3-B, lớp {6, 9, 12} (CLS, gộp trung bình, gộp lớn nhất, gộp top-k), cộng phổ Fourier: ảnh gốc, biến thể, hai chuỗi xử lý chưa gặp, ngụy trang, FFHQ (gồm 12 cặp s, q ứng viên và 9 phiên bản đối chứng). CLIP-L (vector cuối) cho ảnh gốc, điều kiện test và FFHQ | Điều kiện ngụy trang, code APCER và BPCER. Chạy thử checkpoint công khai |
-| 03/12 | Sáng: probe FFHQ theo từng kiểu file, chọn s và q. Sau đó: script thống kê (bootstrap, đổi dấu), bắt đầu viết nháp phần kiểm toán | Khi có s, q: trích thêm điều kiện đồng nhất hóa (khoảng 47.000 ảnh). Các detector đối chứng và phép xác nhận lối tắt **chỉ trên lượt phát triển** và tập FFHQ phát triển. Phát triển phương pháp trên lượt phát triển | Checkpoint công khai; ngưỡng chốt tự động theo val của từng lượt |
-| Trưa 04/12 | | **Mốc đi hay dừng** (mục 8.3). **Khóa bước hai** | |
-| Chiều 04/12 | Chạy một lần: chọn cấu hình tự động cho mọi lượt, chấm test cho mọi detector và điều kiện, chấm tập FFHQ đăng ký trước, bộ phân loại metadata trên file đầu ra của các điều kiện | Như cột trái | Như cột trái |
-| 05/12 | Bảng và hình từ `per_generator.csv` | Ablation; DINOv3 ViT-L nếu kịp | Bảng bảo mật |
-| 06/12 | Dự phòng. Dừng thí nghiệm 23:59 | Dự phòng | Dự phòng |
-| 07–09/12 | Viết bài, gửi mentor tối 07/12, sửa theo góp ý, nộp trước 12:00 ngày 09/12 | | |
-
-**Nếu giữ ngày dừng 04/12, hoặc chạy thử cho thấy không đủ giờ:** cắt theo chi phí trích đặc trưng, không theo số bảng.
-- DINOv3 ViT-L và "nhiều lớp + phổ Fourier" vốn chỉ chạy nếu kịp, nên không chạy.
-- Trong các phần đã lên kế hoạch, cắt CLIP-L đầu tiên. Khi đó kết luận về lối tắt chỉ nói cho DINOv3.
-- **Giữ** "nhiều lớp + tăng cường": nó chỉ là phương pháp với k = 0, chạy trên đặc trưng đã trích, gần như không tốn gì, và là đối thủ trong kiểm định phương pháp.
-- **Giữ** chuỗi xử lý chưa gặp thứ hai: nó nằm trong đại lượng chính của kiểm định phương pháp, và chỉ tốn CPU cộng một lượt trích đặc trưng. Nếu đến lúc khóa bước hai mà vẫn không chạy được (ví dụ Kaggle không ghi được JPEG 2000), ghi vào `PREREGISTRATION.md` trước khi chấm test rằng đại lượng chính chỉ dùng chuỗi một.
-- Giữ phổ Fourier, gộp lớn nhất và gộp top-k (đã nằm trong kernel trích đặc trưng).
-- Mốc đi hay dừng và khóa bước hai dời lên tối 03/12.
+**Nếu thiếu giờ:** cắt theo thứ tự: phân tích mô tả 2 và 4 (mục 10), rồi phần lặp lại trên imdb_wiki của câu hỏi 3. Giữ nguyên câu hỏi 2 cho cả hai yếu tố.
 
 ---
 
@@ -829,24 +678,17 @@ Ba kiểm định này được khóa trước khi tính bất kỳ điểm nào
 
 | Phương án | Vì sao không chọn |
 |---|---|
-| Giữ nguyên mô hình ba nhánh của v1 (Global, Local, Forensic, mỗi nhánh một MLP, rồi lấy trung bình xác suất) và chạy đủ 7 tổ hợp nhánh | Nhiều bảng nhưng không trả lời câu hỏi chính; gộp bằng trung bình xác suất không phải điểm mới. Ba nhánh không bị bỏ hẳn: Global là "DINOv3 cơ bản", Local được gộp vào đặc trưng nhiều lớp (mục 8.2), Forensic giữ thành detector "Phổ Fourier" (mục 7.1) |
-| Bỏ hẳn nhánh Forensic | Mất đối chứng dương cho phép thử ảnh thật, và mất cách đo dấu vết kích thước còn sót trong điểm ảnh. Kết quả Forensic tụt từ 0,970 xuống 0,460 khi nén JPEG là hình ảnh rõ nhất của lối tắt, và nối mạch với v1. Chi phí giữ lại gần như bằng 0 |
-| Bỏ CLIP-L | Kết luận về lối tắt chỉ gói trong DINOv3, và reviewer sẽ hỏi vì sao không so với UnivFD. Giữ ở dạng detector cơ bản để chi phí vừa phải |
-| Chỉ một chuỗi xử lý chưa gặp (WebP) | Chuỗi này chọn tay và gần tập biến thể; kiểm định phương pháp sẽ phụ thuộc may rủi của đúng một chuỗi |
-| PCA (có trừ trung bình) để tìm hướng xử lý | Có thể bỏ mất hướng dịch chung mà phép xử lý luôn đẩy đặc trưng tới. Thay bằng SVD không trừ trung bình (mục 8.2) |
-| Một probe chung cho cả sáu kiểu file | Một hướng chung có thể bỏ sót hướng riêng của từng kiểu. Thay bằng một probe cho mỗi kiểu (mục 8.5) |
-| Gộp patch bằng top-k theo điểm của từng ô, hoặc attention pooling | Cần lưu đủ 196 token patch: khoảng 300 KB mỗi ảnh mỗi lớp, hàng trăm GB nếu tính cả biến thể. Top-k theo điểm cần điểm cho từng ô, phải huấn luyện trước rồi chấm sau. Attention phải huấn luyện bằng gradient: thêm seed và siêu tham số, không còn là bộ phân loại tuyến tính như các detector khác. Thay bằng gộp lớn nhất và gộp top-k **theo từng chiều** (không cần điểm cho từng ô), tính ngay trong kernel (mục 9.3). Attention pooling để cho hướng phát triển sau |
-| Thử nhiều giá trị k cho gộp top-k | Mỗi giá trị k thêm khoảng 4 GB đặc trưng, vượt giới hạn đầu ra của một kernel. Chỉ dùng một giá trị cố định trước, k = 10 |
-| Ma trận 5×5: 5 cách xử lý dữ liệu huấn luyện × 5 điều kiện test | Quá lớn cho 8 trang và cho thời gian còn lại. Thay bằng một cách chuẩn hóa và bốn điều kiện test, trong đó có một điều kiện chưa gặp |
-| Tinh chỉnh backbone (LoRA hay toàn bộ) | ARA cho thấy ở cỡ ViT-B, tinh chỉnh LoRA còn làm kết quả kém đi (mục 5). Tốn GPU và khó kiểm soát |
-| Tinh chỉnh CNN (kiểu CNNDetection) qua sáu lượt chia | Tốn thời gian, và câu hỏi chính không cần |
-| Dùng checkpoint công khai làm phép so sánh chính | Các checkpoint học trên dữ liệu khác nên không so được bên nào hơn. Chỉ để tham khảo |
-| Chia lại theo họ generator (học trên GAN, test trên mô hình khuếch tán) | Các nhóm hiện trộn cả hai họ. Dựng cách chia mới sát hạn dễ sai danh tính và dễ chọn theo kết quả |
-| Phân tích riêng ảnh hưởng của nguồn ảnh thật và cách cắt khung mặt | Mỗi nguồn ảnh chỉ thuộc một nhãn (imdb_wiki toàn là ảnh thật, mỗi generator toàn là ảnh AI), nên không tách được ảnh hưởng của nguồn khỏi ảnh hưởng của nhãn |
-| Thí nghiệm EXIF, màu, tỷ lệ khung hình | Không nguồn nào có EXIF; mọi ảnh là RGB và vuông. Không có gì để thử |
-| Lưới thí nghiệm nén JPEG hai lần | Đã gói vào phần ngụy trang (báo riêng ảnh gốc JPEG) và phần giới hạn |
-| Kẻ tấn công thay thế (surrogate), kịch bản tệ nhất, bốn mức phòng thủ | Mở thành một câu chuyện thứ hai, không vừa 8 trang |
-| Gộp mọi thứ thành một con số "tỷ lệ lối tắt" | Chuẩn hóa xóa cả dấu vết thật của generator, nên phần chênh lệch không đo được riêng lối tắt |
+| Thiết kế năm bước của bản 02/12, có phép chiếu xóa hướng xử lý | Quá rộng cho 8 trang (ba kiểm định, bốn điều kiện, bảy detector, nhiều ablation). Phép chiếu chỉ có sáu nhóm để kiểm định, dễ ra chưa kết luận, và so hai quy trình tự chọn cấu hình chứ không cô lập được phép chiếu |
+| Đo rủi ro an ninh: ảnh giả lưu lại, ảnh thật bị từ chối, cổng chuẩn hóa | An toàn nhưng gần các bài đã có (Grommelt, BIAS-ID, "Real Images, Fake Verdicts"); kết quả phụ thuộc vào việc APCER có tăng không. Phần an ninh được giữ dưới dạng hai ô ngược chiều của phép thử hoán đổi |
+| Cổng chuẩn hóa mọi file đầu vào | Chỉ trả lời câu hỏi hẹp "lịch sử resize có sót lại không", không trả lời detector dựa vào gì |
+| Hoán đổi JPEG với ảnh thật imdb_wiki | Ảnh imdb_wiki đã là JPEG; lưu PNG không đổi điểm ảnh nào, nên không phải một phép can thiệp. Thay bằng FFHQ |
+| Hoán đổi trên cả 14 generator | Các nguồn không phải 244 px phải resize mới đưa về cùng kích thước, lẫn mất dấu vết với lối tắt. Chỉ giữ bốn nguồn PNG 244 cho phép thử sạch; 14 generator ở phân tích mô tả |
+| Huấn luyện trên kiểu lưu rút ngẫu nhiên trong bảy kiểu của benchmark | Lịch sử trước đó vẫn khác theo nguồn; không có đối chứng cùng ảnh. Thay bằng hai đầu cùng ảnh, chỉ khác trọng số (mục 8) |
+| Phân tích fairness theo thành phần nguồn (AI-Face là benchmark fairness) | Ý tưởng mạnh nhưng là một câu hỏi và một bài khác; bằng chứng chỉ là quan sát. Để cho bài sau |
+| Đánh giá lại 12 checkpoint baseline của AI-Face | Phải truy cập và tái lập được số gốc trước; không kịp |
+| Tấn công chuyển giao qua detector thay thế | Độ mới thấp, tốn thời gian |
+| CLIP-L, DINOv3 ViT-L, nhiều lớp | Thêm một trục phân tích; kết luận giới hạn ở DINOv3 ViT-B/16 lớp cuối. Ghi vào giới hạn |
+| Kiểm định đổi dấu trên các lượt chia | Các lượt chia không độc lập, p không đáng tin (xem nhận xét của GPT ngày 04/12) |
 
 ---
 
@@ -854,43 +696,32 @@ Ba kiểm định này được khóa trước khi tính bất kỳ điểm nào
 
 | Rủi ro | Cách xử lý |
 |---|---|
-| Phương pháp không thắng "nhiều lớp + tăng cường" | Bài đã định vị quy trình đánh giá làm xương sống (mục 1.4), nên kết quả âm được báo như một ablation; mọi thí nghiệm khác vẫn dùng được |
-| Kiểm định ảnh thật ra "không đáng kể" | Đó vẫn là phát hiện báo được (mục 10), nếu đối chứng dương "Phổ Fourier" cho thấy phép thử đủ nhạy (mục 7.3). Chuyển trọng tâm sang đánh giá |
-| Chỉ có 6 nhóm, sức mạnh thống kê thấp, và các nhóm không độc lập hẳn | Nói rõ trong bài. Kết quả chính là 6 hiệu số và số nhóm cùng chiều; p chỉ là xấp xỉ; câu viết sẵn ở mục 9.4 |
-| Lộ test qua vòng xoay val → test | Lượt phát triển và khóa hai bước (mục 11) |
-| Ảnh đã dùng ở pilot v1 nằm lại trong v2 (4.451 ảnh) | Dòng độ nhạy bỏ các ảnh này (mục 3.3, 9.4); không gọi tập nào là test độc lập hoàn toàn |
-| Nhiều ảnh thật của cùng một người làm khoảng tin cậy hẹp hơn thực tế | Bootstrap theo khóa người (mục 9.4) |
-| Kết luận chính dựa vào chuỗi xử lý chưa gặp chọn tay | Hai chuỗi khác hẳn nhau (WebP, JPEG 2000), báo riêng từng chuỗi (mục 9.1). Vẫn chỉ là hai chuỗi cụ thể, ghi vào giới hạn |
-| Xử lý chưa gặp vẫn để lộ nhãn qua dung lượng file | Chạy lại bộ phân loại metadata trên file đầu ra (mục 9.1) và báo kèm |
-| Phải trích đặc trưng lại vì sai lớp, thiếu đặc trưng hay lỗi codec trên Kaggle | Chạy thử 1–2% từ đầu đến cuối trên RTX offline trước; kiểm tra lớp 12 khớp `last_hidden_state` (mục 13) |
-| Reviewer chỉ ra phép chiếu bỏ không gian con đã có (Nuisance Attribute Projection, INLP, LEACE) | Định vị như ứng dụng có kiểm soát vào lối tắt kiểu lưu file và trích dẫn các kỹ thuật đó (mục 5) |
-| Đặc trưng vượt dung lượng `/kaggle/working` (khoảng 16 GB so với giới hạn 20 GB) | Lưu float16, tách đầu ra thành nhiều kernel; nếu vẫn chật, chỉ giữ gộp lớn nhất và top-k ở lớp 12 (mục 13) |
-| Các điều kiện test không xóa sạch lối tắt (DCFace 112 px, ảnh thật bị nén hai lần) | Đo phần dư bằng bộ phân loại metadata trên file đầu ra, probe FFHQ sau xử lý và phổ Fourier; ghi vào giới hạn. Không tuyên bố benchmark đã sạch |
-| Reviewer hỏi vì sao dùng ViT-B trong khi các bài khác dùng 7B | Câu hỏi của bài là về lối tắt và cách đánh giá, không phải đua cỡ model. Thêm ViT-L nếu kịp; ghi vào giới hạn |
-| Ảnh chỉnh sửa một vùng (Inpainting, Palette) và ảnh độ phân giải thấp (DCFace) khó với bộ phân loại tuyến tính | Báo theo từng generator. Mô tả theo loại generator và kích thước gốc |
-| Kết quả chỉ trên ảnh tĩnh của AI-Face | Không tuyên bố hiệu quả cho hệ thống eKYC thật |
+| Phép thử sạch chỉ có bốn generator, mỗi nhóm một | Báo đủ bốn giá trị; phạm vi kết luận ghi rõ. 14 generator ở phân tích mô tả |
+| Ở ô ngược chiều, ảnh giả mất một phần dấu vết sinh ảnh khi bị nén hay thu nhỏ | Báo hai ô cùng kiểu và độ dịch điểm trên ảnh thật (ảnh thật không có dấu vết để mất) |
+| FFHQ khác imdb_wiki về nội dung | Dùng AUROC (không phụ thuộc ngưỡng); nội dung giữ nguyên qua các ô; lặp lại yếu tố kích thước trên imdb_wiki |
+| Kết quả về JPEG chỉ có trên FFHQ | Ghi rõ điều kiện; không suy rộng |
+| Đầu gốc ra "chênh lệch ròng nhỏ" | Có giá trị nếu Phổ Fourier đạt trên cùng ô (mục 7.5): bằng chứng ủng hộ các bài về độ bền của foundation model |
+| Can thiệp khi huấn luyện chỉ bỏ liên hệ ở kích thước đầu ra | Viết đúng phạm vi; lịch sử resize trước đó vẫn còn |
+| Bootstrap theo `identity` có thể tách các ảnh đã gộp bằng pHash | Đã sửa: cột `person_cluster` trong manifest (mục 3.3) |
+| Phải trích đặc trưng lại vì lỗi pipeline hay codec trên Kaggle | Chạy thử 1–2% từ đầu đến cuối, kiểm tra kỹ thuật ở mục 13 |
+| Tính mới bị trùng với BIAS-ID, Grommelt hay "Real Images, Fake Verdicts" | Đã thu hẹp phần nhận đóng góp (mục 1.4, 5). Còn phải đọc toàn văn "Real Images, Fake Verdicts" bằng trình duyệt trước khi nộp |
+| Chỉ một backbone cỡ ViT-B | Câu hỏi là về cách đánh giá, không đua cỡ model; ghi vào giới hạn |
 
 ---
 
-## 17. Cần chốt trước khi khóa
+## 17. Cần chốt trước khi khóa bước một
 
-**Đã chốt ngày 02/12, trước khi chạy kernel trích đặc trưng:**
-1. **Giữ** detector "Phổ Fourier" (đối chứng dương, đo dấu vết kích thước còn sót), **giữ** gộp lớn nhất và **thêm** gộp top-k với k = 10 (cả hai chỉ dùng cho ablation).
-2. **Giữ** CLIP-L ở dạng detector cơ bản. Trong các phần đã lên kế hoạch, đây là phần cắt đầu tiên nếu thiếu giờ.
-3. **Thêm** chuỗi xử lý chưa gặp thứ hai (Lanczos 192, JPEG 2000 tỷ lệ nén 20:1). Đại lượng chính của kiểm định phương pháp là trung bình hai chuỗi.
-
-**Chốt trước khóa bước một:**
-
-4. **Định vị bài** (mục 1.4): quy trình đánh giá làm xương sống, phương pháp là phần thứ hai. Linh và mentor quyết.
-5. **Ngày dừng thí nghiệm:** 06/12 (đề xuất) hay giữ 04/12.
-6. **Hướng phương pháp:** hướng ở mục 8 hay một trong hai hướng thay thế. Linh và mentor quyết.
-7. **Lượt phát triển:** lượt 5 (đề xuất, mục 11).
-8. **Các tham số cố định:**
-   - tập biến thể xử lý;
-   - hai chuỗi của điều kiện "xử lý chưa gặp", gồm tỷ lệ nén JPEG 2000;
-   - quy tắc hòa khi chọn cấu hình (mục 8.2);
-   - các ngưỡng: 0,01 (mốc đi hay dừng), 0,02 (kiểm định phương pháp), ±5 điểm phần trăm BPCER (kiểm định ảnh thật), 5 điểm phần trăm APCER (kiểm định ngụy trang), 5 điểm phần trăm BPCER (đối chứng dương), 0,55 cho độ tách max(AUROC, 1 − AUROC) của probe theo từng kiểu file.
-9. **Giờ khóa** của hai bước trong `PREREGISTRATION.md`, phải trước khi tính bất kỳ điểm test nào.
+1. **Hướng nghiên cứu** "khuôn mặt hay cái file?" thay cho thiết kế 02/12. Linh và mentor xác nhận.
+2. **Các giá trị đề xuất:**
+   - C = 1 cố định cho mọi đầu;
+   - JPEG chất lượng 95, 4:2:0, baseline; mức thu nhỏ 112 px;
+   - trọng số 0,9/0,1 cho đầu tạo liên hệ;
+   - một câu lý do cho ngưỡng 0,05 AUROC;
+   - ngưỡng 0,05 AUROC cho khoảng hoán đổi, biên tương đương ±0,05, ngưỡng giữ khả năng phát hiện −0,02;
+   - yêu cầu ít nhất 3/4 nhóm cùng dấu;
+   - bootstrap 2.000 lần, seed 2026.
+3. **Dữ liệu:** đã xong ngày 04/12 (cột `person_cluster`; `manifests/ffhq_prereg.csv` và `manifests/ffhq_dev.csv`, tạo bằng `scripts/data_ffhq_lists.py`). sha256 ghi ở `PREREGISTRATION.md` mục 2.
+4. **Lịch:** khóa bước một tối 04/12, bước hai trưa 05/12, dừng thí nghiệm 23:59 ngày 06/12.
 
 ---
 
@@ -898,86 +729,58 @@ Ba kiểm định này được khóa trước khi tính bất kỳ điểm nào
 
 | Bài | Mã arXiv | Liên quan |
 |---|---|---|
-| Grommelt và cộng sự, "Fake or JPEG? Revealing Common Biases in Generated Image Detection Datasets" | 2403.17608 | Thiên lệch JPEG và kích thước; đối chứng FFHQ |
-| "BIAS-ID: A Framework for Analyzing Transformation Biases in AI-Generated Image Detectors" (Ruhr University Bochum) | 2605.31153 | Cách đo độ dịch điểm; phân biệt thiên lệch với kém bền |
-| "Dissect and Prune: Enhancing Robustness in AI-Generated Image Detection" (ICML 2026) | 2606.10309 | Giảm thiên lệch ở cấp mô hình |
-| Shuai và cộng sự, "When Detectors Forget Forensics" (GSD) | 2603.09242 | Chiếu bỏ một không gian con của đặc trưng; gần nhất với phương pháp |
-| Ameta và cộng sự, "DRIFT" | 2606.06918 | Học bất biến với nén từ ảnh thật |
+| Grommelt và cộng sự, "Fake or JPEG? Revealing Common Biases in Generated Image Detection Datasets" | 2403.17608 | Thiên lệch JPEG và kích thước; FFHQ làm ảnh thật chưa nén; huấn luyện lại có ràng buộc |
+| "BIAS-ID: A Framework for Analyzing Transformation Biases in AI-Generated Image Detectors" | 2605.31153 | Độ dịch điểm; liên hệ JPEG–nhãn theo hai chiều |
+| Muñoz-Haro và cộng sự, "Forensic Twins" | 2609.31514 | Phụ lục 7: kích thước ảnh là lối tắt; cắt giữa không resize |
+| "Real Images, Fake Verdicts: When Detectors Fail on Fake-Looking Photos" | OpenReview `mOTHJE79Be` | Xử lý ảnh thật làm tăng báo giả; thêm ảnh thật khó khi huấn luyện; **chưa đọc toàn văn**, mới đọc abstract, phản biện và phản hồi tác giả |
+| Rajan và cộng sự, "Aligned Datasets Improve Detection of Latent Diffusion-Generated Images" (ICLR 2025) | — | Thiên lệch do khác độ phân giải giữa hai lớp |
+| Guillaro và cộng sự, "A Bias-Free Training Paradigm for More General AI-Generated Image Detection" (CVPR 2025) | — | Căn chỉnh ảnh thật–giả khi huấn luyện |
 | Huang và cộng sự, "Rethinking Cross-Generator Image Forgery Detection through DINOv3" | 2511.22471 | DINOv3 đóng băng tổng quát tốt |
 | Zhou và cộng sự, "Simplicity Prevails" | 2602.01738 | DINOv3 cộng bộ phân loại tuyến tính trên GenImage gốc |
-| Cozzolino, Poggi, Verdoliva, "Understanding Why Foundation Models Work for Diffusion-Generated Image Detection" | 2608.12155 | Lý giải độ bền với mã hóa; huấn luyện trên dữ liệu đã khử thiên lệch |
-| Choi và cộng sự, "Anchor-Regularized Adaptation" (ARA) | 2608.15196 | Lớp giữa; tinh chỉnh trên ViT-B làm kém đi |
-| Pagon và cộng sự, "What Do Deepfake Benchmarks Measure?" | 2606.26384 | Kiểm toán benchmark bằng bộ phân loại tuyến tính, phân tích theo lớp |
-| Delibasoglu, "Cross-Domain Generalization Limits of Vision Foundation Models in Facial Deepfake Detection" | 2605.24965 | Giới hạn với ảnh mặt chỉnh sửa và độ phân giải thấp |
-| AI-Face (Purdue M2) | kho `Purdue-M2/AI-Face-FairnessBench` | Bộ dữ liệu chính |
-| Solomonoff, Campbell, Boardman, "Advances in Channel Compensation for SVM Speaker Recognition" (ICASSP 2005) | — | Nuisance Attribute Projection: chiếu bỏ hướng biến thiên do kênh, cùng cấu trúc với phương pháp |
-| Ravfogel và cộng sự, "Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection" (ACL 2020) | 2004.07667 | Xóa thuộc tính khỏi biểu diễn bằng phép chiếu lặp (INLP) |
-| Belrose và cộng sự, "LEACE: Perfect Linear Concept Erasure in Closed Form" (NeurIPS 2023) | 2306.03819 | Xóa khái niệm tuyến tính dạng đóng |
-| Nadeau, Bengio, "Inference for the Generalization Error" (Machine Learning, 2003) | — | Vì sao kiểm định trên các lượt cross-validation cho p lạc quan |
-
-Bốn dòng cuối được thêm ngày 02/12 và chưa ai trong nhóm đọc. Tên, nơi đăng và mã arXiv cần xác minh trước khi trích dẫn.
+| Cozzolino, Poggi, Verdoliva, "Understanding Why Foundation Models Work for Diffusion-Generated Image Detection" | 2608.12155 | Độ bền với mã hóa; dữ liệu đã khử thiên lệch |
+| Choi và cộng sự, "Anchor-Regularized Adaptation" (ARA) | 2608.15196 | Tổng quát dù học trên dữ liệu chưa căn chỉnh |
+| Pagon và cộng sự, "What Do Deepfake Benchmarks Measure?" | 2606.26384 | Kiểm toán benchmark bằng bộ phân loại tuyến tính |
+| Delibasoglu, "Cross-Domain Generalization Limits of Vision Foundation Models in Facial Deepfake Detection" | 2605.24965 | Độ phân giải thấp và ảnh mặt chỉnh sửa |
+| Lin và cộng sự, "AI-Face" (CVPR 2025) | 2406.00783, kho `Purdue-M2/AI-Face-FairnessBench` | Bộ dữ liệu chính; đã thử JPEG và hậu xử lý khác |
+| Nadeau, Bengio, "Inference for the Generalization Error" (2003); Bengio, Grandvalet, "No Unbiased Estimator of the Variance of K-Fold Cross-Validation" (JMLR 2004) | — | Vì sao không dùng p trên các lượt chia |
 
 ---
 
 ## 19. Nhật ký thay đổi
 
-### 19.1. So với bản 01/12
+### 19.1. So với bản 02/12
 
-| Nội dung | Bản 01/12 | Bản 02/12 | Lý do |
+| Nội dung | Bản 02/12 | Bản 04/12 | Lý do |
 |---|---|---|---|
-| Định vị bài | Đề xuất phương pháp; phần lối tắt là động cơ | Quy trình đánh giá làm xương sống, phương pháp là phần thứ hai (chờ chốt) | Phần đánh giá gần như chắc ra kết quả; phần phương pháp chỉ có 6 nhóm để kiểm định |
-| Dùng val để phát triển | Val của mọi lượt | Chỉ lượt phát triển (lượt 5); các lượt khác chọn tự động | Val của lượt k là test của lượt k+1 |
-| Chọn cấu hình | Chưa rõ chọn chung hay riêng | Riêng từng lượt | Chọn chung là rò rỉ test |
-| Khóa thiết kế | Một lần | Hai bước: 02/12 và trưa 04/12 | Tách phần khóa được ngay khỏi phần còn phát triển |
-| Tập FFHQ | Đối chứng 1.000 ảnh, probe 3.000 ảnh | Thêm tập phát triển 300 ảnh | Kiểm định ảnh thật không dùng test, nên cần tập riêng để thử |
-| Đại lượng kiểm định ảnh thật | Độ dịch xác suất, ngưỡng ±0,05 | Tỷ lệ từ chối ảnh thật (BPCER) ở ngưỡng đã chốt, ±5 điểm phần trăm | Xác suất có thang khác nhau giữa các lượt và bị chặn ở 0 |
-| Đối chứng ảnh thật | Bản gốc và bản lưu kiểu ảnh thật | Thêm bản chỉ resize và 6 bản kiểu file ảnh giả | Tách nén khỏi kích thước; đo được lối tắt kích thước |
-| Probe chọn (s, q) | AUROC gộp, lớp B theo 14 generator | AUROC từng kiểu trong 6 kiểu file, lấy mức cao nhất | AUROC gộp có thể đạt dù một kiểu tách được hoàn toàn |
-| Đối thủ của phương pháp | DINOv3 + tăng cường (CLS lớp cuối) | Nhiều lớp + tăng cường, không xóa hướng | Cô lập đúng phần đóng góp của phép chiếu |
-| Nhánh Forensic | Bỏ | Giữ thành detector "Phổ Fourier" (đối chứng dương, khám phá) | Nhiệt kế đo lối tắt, nối mạch với v1, gần như không tốn gì |
-| Gộp patch | Chỉ trung bình | Tính thêm gộp lớn nhất, dùng trong ablation | Gộp trung bình pha loãng tín hiệu của ảnh chỉ sửa một vùng |
-| Dòng độ nhạy | Bỏ STARGAN và SD Inpainting | Bỏ nhóm 6 và SD Inpainting (xem thêm mục 19.2) | Nhóm 6 là val của lượt phát triển |
-| Bài liên quan | — | Thêm Nuisance Attribute Projection, INLP, LEACE, Nadeau và Bengio | Định vị tính mới của phép chiếu; giới hạn của kiểm định trên cross-validation |
+| Câu hỏi trung tâm | Năm bước: file lộ nhãn, detector có dùng, kẻ tấn công lợi dụng, đánh giá lại, cách sửa | Khuôn mặt hay cái file: ba câu hỏi nối nhau | Một câu chuyện, câu hỏi thách thức nhận định về foundation model |
+| Phép thử chính | Đối chứng ảnh thật FFHQ (bản gốc PNG 1024 so với JPEG 244) và ngụy trang ảnh giả | Phép thử hoán đổi trên cùng ảnh, hai yếu tố, bốn ô | Bản gốc PNG 1024 gộp resize với JPEG; quy tắc cũ chỉ xét một chiều |
+| Phương pháp | Phép chiếu xóa hướng xử lý | Bỏ; thay bằng can thiệp có kiểm soát khi huấn luyện | Không cô lập được phép chiếu; sáu nhóm quá ít |
+| Detector | Bảy detector, CLIP-L, checkpoint công khai | Ba đầu DINOv3 cùng đặc trưng, Phổ Fourier làm đối chứng | Gọn cho 8 trang |
+| Chọn cấu hình | Lưới tập lớp × k × C trên val từng lượt | C = 1 cố định | Không còn bước tinh chỉnh |
+| Điều kiện test | Gốc, đồng nhất hóa, hai chuỗi xử lý chưa gặp, ngụy trang | Bốn ô cho mỗi yếu tố | Mỗi ô đổi đúng một thứ |
+| Thống kê | Kiểm định đổi dấu, p xấp xỉ | Ước lượng, bootstrap, số nhóm cùng dấu; không dùng p | Các lượt chia không độc lập |
+| Bootstrap | Theo cột `identity` | Theo cụm người đã gộp bằng pHash | Cột `identity` có thể tách các ảnh đã gộp |
+| Tập FFHQ | Ba tập (phát triển, đăng ký trước, probe) | Hai tập; bỏ probe | Không còn chọn tham số chuẩn hóa |
+| Tính toán | Khoảng 880.000 lượt ảnh, khoảng 860 lần fit | Khoảng 122.000 lượt ảnh, 24 lần fit | Bỏ biến thể ngẫu nhiên, seed, CLIP-L |
+| Lịch | Khóa bước hai trưa 04/12 | Khóa bước một tối 04/12, bước hai trưa 05/12 | Đổi hướng ngày 04/12 |
 
-### 19.2. Sau lượt nhận xét thứ ba (chiều 02/12)
+### 19.2. Sửa theo nhận xét ngày 04/12 (trước khi khóa)
 
-Các thay đổi dưới đây so với bản sáng 02/12 (sau hai lượt nhận xét đầu). Những con số mới về dữ liệu (ảnh trùng v1, khóa người, ArtiFact theo nguồn) đều đã được tính lại từ manifest và file kết quả trong repo.
+| Điểm | Sửa |
+|---|---|
+| Diễn giải khoảng hoán đổi | Bỏ câu "phần lớn khoảng hoán đổi là do file". Thêm phép tách khoảng hoán đổi thành phía ảnh thật và phía ảnh giả; phát biểu về file chỉ dựa vào phía ảnh thật (mục 7.4–7.5) |
+| Đơn vị suy luận | Bốn nhóm là đơn vị lấy trung bình; 3/4 chỉ là tiêu chí nhất quán về dấu (mục 9) |
+| Dòng độ nhạy | Ghi rõ không fit lại, tính lại trên ba nhóm, và chỉ nói được về phép lọc kết hợp (mục 9) |
+| Đầu "theo benchmark" | Đổi tên thành đầu tạo liên hệ; ghi tỷ lệ ảnh giả nhỏ thật của từng lượt; sửa câu sai rằng nhóm 5 nằm trong train ở cả bốn lượt (mục 7.3, 8.2) |
+| Ngưỡng 0,05 | Ghi rõ là ước lượng điểm; nhánh "không đáng kể" đổi tên thành "chênh lệch ròng nhỏ"; nhóm cần viết lý do |
+| FFHQ 112 px | Tạo từ chính bản 244, để hai lớp cùng đi qua bước 244 → 112. FFHQ là nguồn chính của yếu tố kích thước; imdb_wiki là kiểm tra lặp lại |
+| Quy tắc giảm phụ thuộc | Dùng trị tuyệt đối của khoảng hoán đổi, để khoảng đảo dấu và lớn hơn không bị tính là giảm (mục 8.3) |
+| Quy tắc giữ khả năng phát hiện | Yêu cầu cận dưới khoảng 95% một phía > −0,02, thay cho ước lượng điểm (mục 8.3) |
 
-| Nội dung | Trước | Sau | Lý do |
-|---|---|---|---|
-| Ba lựa chọn về trích đặc trưng | Chờ chốt | Giữ phổ Fourier và gộp lớn nhất; giữ CLIP-L ở dạng detector cơ bản; thêm chuỗi xử lý chưa gặp thứ hai | Mục 17 |
-| Gộp patch trong ablation | Trung bình và trung bình nối lớn nhất | Thêm gộp top-k theo từng chiều, k = 10; giữ nguyên cấu hình đã chọn, chỉ đổi cách gộp | Gộp lớn nhất dễ bị một ô chi phối; top-k nằm giữa trung bình và lớn nhất |
-| Dung lượng đặc trưng | Khoảng 12 GB | Khoảng 16 GB, tách đầu ra thành nhiều kernel | Thêm gộp top-k ở ba lớp |
-| Ngưỡng | "BPCER 5% trên ảnh thật val" | Thêm: ở điều kiện gốc, sau tiền xử lý của từng detector, phân vị 95%, giữ nguyên cho mọi điều kiện | Định nghĩa đủ để script chạy được mà không phải chọn sau |
-| `PREREGISTRATION.md` | Bản nháp năm phép so sánh theo PROPOSAL, chưa khóa | Viết lại theo tài liệu này, chờ nhóm duyệt và khóa bước một | Mục 11 |
-| Xử lý chưa gặp | Một chuỗi (WebP), chuỗi thứ hai "nếu kịp" | Hai chuỗi (WebP; Lanczos 192 và JPEG 2000), đại lượng chính là trung bình, từng chuỗi báo riêng | Chuỗi WebP chọn tay và gần tập biến thể |
-| Kiểm tra file sau xử lý | Không có | Chạy lại bộ phân loại metadata trên file đầu ra của từng điều kiện, sau khóa bước hai | Dung lượng file có thể vẫn lộ nhãn sau xử lý |
-| Tìm hướng xử lý | PCA trên hiệu đặc trưng | SVD không trừ trung bình, chuẩn hóa trước khi lấy hiệu | PCA có thể bỏ mất hướng dịch chung |
-| Kiểm tra cơ chế của phép chiếu | Probe và đối chứng ảnh thật, so với DINOv3 cơ bản | Thêm đối chứng hướng ngẫu nhiên, cặp cố định chỉ đổi k, độ dịch trên cặp giữ lại; so với nhiều lớp + tăng cường | Cô lập đúng phép chiếu |
-| Chọn cấu hình | Chưa có quy tắc hòa | Hòa thì chọn cấu hình đơn giản hơn | Script tự động cần quy tắc hòa |
-| Probe theo kiểu file | Một probe chung, báo AUROC theo kiểu; ngưỡng trên AUROC | Một probe cho mỗi kiểu; ngưỡng trên độ tách max(AUROC, 1 − AUROC) | Hướng chung có thể bỏ sót hướng riêng của từng kiểu; AUROC thấp xa 0,5 cũng là tách được |
-| Probe sau xử lý chưa gặp | Chỉ so kiểu lưu ảnh thật với WebP | Thêm probe so hai lịch sử xử lý sau khi cùng đi qua mỗi chuỗi chưa gặp | Đo đúng phần lịch sử còn sót sau điều kiện chính |
-| Đối chứng ảnh thật | Đại lượng chính và các phiên bản như mục 19.1 | Hai phép so phụ định trước (chỉ resize, chỉ nén); bootstrap ghép cặp dùng chung chỉ số; ghi trước trường hợp BPCER gốc dưới 5% | Đọc đúng phần do kích thước và phần do nén |
-| Đối chứng dương | Fourier chỉ "chạy kèm để so" | Fourier là đối chứng dương, có tiêu chí đạt | Biết phép thử đủ nhạy, để kết quả "không đáng kể" ở DINOv3 có giá trị |
-| Ảnh đã dùng ở v1 | Chỉ tính STARGAN và SD Inpainting | 4.451 ảnh trùng pilot v1 được liệt kê; dòng độ nhạy bỏ thêm 2.628 ảnh còn lại | Có 391 ảnh thật từng ở test v1 rải khắp sáu nhóm, 647 ảnh AttGAN từng ở val v1 |
-| Khoảng tin cậy | Bootstrap theo ảnh | Bootstrap theo khóa người cho ảnh thật và hai nguồn Stable Diffusion; dùng chung chỉ số khi so | Một người có tới 74 ảnh |
-| Kiểm định đổi dấu | Gọi là kiểm định chính xác | Kết quả chính là 6 hiệu số và số nhóm cùng chiều; p là xấp xỉ | Sáu lượt dùng chung dữ liệu train |
-| Bước 4 | "Điểm bị thổi phồng bao nhiêu", "phần DINOv3 thật sự đóng góp" | Chênh lệch chỉ là mô tả, không quy thành hai đại lượng đó | Chênh lệch gộp nhiều phần, không tách riêng được lối tắt |
-| ArtiFact | "Thật sự không lộ" | Chỉ không lộ ở định dạng và kích thước | Toàn bộ metadata vẫn cho 0,34–0,73 tùy nguồn |
-| Ngụy trang | "Cận dưới" | Kết quả của một phép ngụy trang cụ thể; cận dưới chỉ cho kẻ tấn công biết kiểu lưu của ảnh thật | Tránh nói quá |
-| Tính toán | Khoảng 820.000 lượt ảnh, khoảng 650 lần fit | Khoảng 880.000 lượt ảnh cho ViT-B, khoảng 245.000 cho CLIP-L, khoảng 860 lần fit; chạy thử 1–2% từ đầu đến cuối trước | Thêm chuỗi thứ hai, CLIP-L, các đối chứng; trước đây sót 162 fit của đối thủ chính |
-| Phương án khi thiếu giờ | Bỏ CLIP-L và chuỗi thứ hai | Cắt CLIP-L đầu tiên; giữ chuỗi thứ hai | Chuỗi thứ hai nằm trong đại lượng chính |
+### 19.3. Đọc lại bài liên quan ngày 04/12
 
-### 19.3. So với PROPOSAL và bản nháp hiện tại của `PREREGISTRATION.md`
-
-| Nội dung | PROPOSAL | Tài liệu này | Lý do |
-|---|---|---|---|
-| Hướng bài | Đo lường an ninh: lối tắt metadata và né tránh rẻ tiền | Quy trình đánh giá, kèm một cách sửa tuyến tính có kiểm định | Trả lời trực tiếp câu hỏi "detector có dùng lối tắt không" |
-| Mô hình | Ba nhánh, mỗi nhánh một MLP, 7 tổ hợp | Bộ phân loại tuyến tính trên đặc trưng đóng băng. Global và Local gộp vào đặc trưng nhiều lớp; Forensic thành detector riêng | Kết quả tất định, giống các bài DINOv3 gần đây; bỏ bảng 7 tổ hợp |
-| Gỡ lối tắt | Hai cách: chuẩn hóa và cân bằng định dạng | Cân bằng định dạng chỉ còn cho kiểm toán; thay bằng đối chứng ảnh thật FFHQ và điều kiện xử lý chưa gặp | Kiểm toán cho thấy cân bằng định dạng không gỡ được lối tắt kích thước |
-| Câu hỏi "mô hình có dùng lối tắt không" | Gián tiếp: so phần Forensic đóng góp trước và sau chuẩn hóa | Trực tiếp: đổi cách lưu ảnh thật, xem detector có đổi ý không | Cách gián tiếp lẫn với việc chuẩn hóa làm mất thông tin |
-| Điều kiện cho kết quả chính | Dữ liệu đã chuẩn hóa | Xử lý chưa gặp | Detector có tăng cường đã được luyện đúng phép chuẩn hóa |
-| Đơn vị thống kê | Generator, bootstrap theo generator | 6 nhóm: báo 6 hiệu số, kèm kiểm định đổi dấu (p xấp xỉ) | Generator cùng nhóm chung ảnh thật và chung detector |
-| Phép so sánh chính | Năm phép, hiệu chỉnh Holm | Ba kiểm định, mỗi kiểm định một câu hỏi, chỉ đổi một thứ | Gọn cho 8 trang; tránh so sánh đổi hai thứ cùng lúc |
-| Né tránh | 10 biến đổi, ba kiểu kẻ tấn công, bốn mức phòng thủ, điều kiện ArcFace | Ngụy trang kiểu ảnh thật; ArcFace kiểm tra trên một mẫu | Không vừa 8 trang. Đây là thiệt hại thật cho phần an ninh |
-| Detector công khai | Một phần của kết quả chính | Chỉ để tham khảo | Học trên dữ liệu khác, không so được |
+| Bài | Phát hiện | Sửa |
+|---|---|---|
+| Grommelt, "Fake or JPEG?" | Mục 4.2 có can thiệp kích thước (chọn ảnh thật cùng cỡ); tài liệu ghi sai là "không can thiệp" | Sửa mục 5; nêu khác biệt: bài v2 giữ nguyên ảnh, chỉ đổi trọng số |
+| BIAS-ID | Hình 1 đã có bảng độ chính xác theo mọi tổ hợp mức JPEG của hai lớp | Bỏ việc nhận phép thử hoán đổi là cách đánh giá mới (mục 1.4, 6.2) |
+| "Real Images, Fake Verdicts" | Xử lý chỉ ảnh thật trên COCO làm tăng báo giả; probe DINOv2 cũng báo giả nhiều trên ảnh FLORIDA (phép đo riêng); chưa đọc được toàn văn | Bỏ việc nhận phát hiện này; thêm vào việc cần làm trước khi nộp |

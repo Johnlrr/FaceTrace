@@ -7,6 +7,7 @@ Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng mộ
 | File | Nội dung |
 |---|---|
 | `aiface_main.csv` | **Bộ dữ liệu chính của bài.** 14 generator, khoảng 2.000 ảnh mỗi generator, chia 6 nhóm (cột `fold_group`). Ảnh thật chỉ lấy từ imdb_wiki, số ảnh thật bằng số ảnh AI trong mỗi nhóm |
+| `ffhq_prereg.csv`, `ffhq_dev.csv` | Hai danh sách FFHQ cố định của v2 (1.000 ảnh seed 0, 300 ảnh seed 2), rời nhau, không có cặp gần trùng giữa hai danh sách. Chỉ chứa tên file. Tạo bằng `scripts/data_ffhq_lists.py`. Không bao giờ dùng để huấn luyện |
 | `aiface_balanced.csv` | Thiết kế cân bằng định dạng: cùng ảnh AI và cùng 6 nhóm với `aiface_main.csv`, ảnh thật trộn imdb_wiki (JPEG) và FFHQ (PNG) |
 | `aiface_jpeg_only.csv` | Kiểm tra phụ: 4 generator JPEG với ảnh thật imdb_wiki, mỗi generator một nhóm (4 nhóm) |
 | `aiface_pilot_v1.csv` | Gói pilot 32.000 ảnh của báo cáo v1, giữ cách chia cũ (cột `v1_split`). Chỉ dùng để so với v1 |
@@ -26,6 +27,7 @@ Manifest là bảng liệt kê ảnh dùng trong thí nghiệm, mỗi dòng mộ
 | `label` | 0 là ảnh thật, 1 là ảnh AI |
 | `true_format`, `extension`, `width`, `height`, `file_bytes`, `bytes_per_pixel`, `jpeg_quality`, `jpeg_subsampling`, `has_exif` | Metadata đo từ file gốc (`src/audit/metadata.py`). `true_format` lấy từ byte đầu file, `extension` lấy từ tên file |
 | `identity` | Khóa danh tính: `imdb:nm...`, `wiki:<mã ảnh>`, `ffhq:<số>`. Để trống nếu nguồn không có thông tin danh tính |
+| `person_cluster` | Chỉ có trong `aiface_main.csv`. Khóa dùng để chia nhóm và để bootstrap. Ảnh thật: khóa người sau khi gộp những người có chung một ảnh gần trùng (pHash ≤ 2 bit). Ảnh AI có `identity`: bằng `identity`. Ảnh AI khác: bằng `image_id`. Thêm bằng `scripts/data_add_person_cluster.py`, script này kiểm tra khóa tái tạo đúng `fold_group` của mọi ảnh thật |
 | `fold_group` | Nhóm 1–6. Ảnh AI: theo generator (cả generator chung một nhóm). Ảnh thật: theo danh tính (mọi ảnh của một người chung một nhóm). Không người nào có mặt ở hai nhóm: ảnh thật của người đã có trong ảnh AI bị bỏ (168 ảnh); StableDiffusion1.5 và StableDiffusion_Inpainting dựng từ cùng ảnh wiki nên 131 ảnh Inpainting trùng người với SD1.5 cũng bị bỏ |
 | `seen_in_v1_test` | `True` cho STARGAN và StableDiffusion_Inpainting, hai generator nhóm đã xem kết quả test ở v1. Báo cáo tách riêng |
 | `design` | Chỉ có trong `aiface_main.csv`: cách lấy ảnh thật (`imdb_wiki_real`; sau này thêm thiết kế cân bằng định dạng khi có FFHQ) |
