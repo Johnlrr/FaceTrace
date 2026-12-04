@@ -14,26 +14,26 @@ Thiết kế đầy đủ và lý do của từng lựa chọn nằm ở `EXPERI
 | Hai | Trưa 05/12/2026 | Mục 9: mã commit và đường dẫn script, phiên bản thư viện, kết quả kiểm tra kỹ thuật |
 
 Thủ tục cho mỗi bước:
-1. Nhóm duyệt. Ở bước một, giữ hoặc sửa từng điểm trong mục "Cần quyết trước khi khóa bước một", rồi xóa mục đó.
+1. Người chịu trách nhiệm (Bảo) duyệt. Ở bước một, các quyết định nằm ở mục "Quyết định trước khi khóa bước một".
 2. Commit file này cùng tài liệu thiết kế và code liên quan. Sau đó ghi giờ khóa (giờ Việt Nam) và mã commit vừa tạo vào bảng ở mục 11, trong một commit tiếp theo.
 3. Sau khi khóa, không sửa phần đã khóa. Mọi thay đổi ghi vào mục 12, kèm lý do và thời điểm; phần bị đổi chuyển thành khám phá.
 
 **Không tính điểm, AUROC, APCER hay BPCER của bất kỳ detector nào trên ảnh test, ảnh val của lượt 1–4 và 6, hay tập FFHQ đăng ký trước cho đến khi khóa bước hai.**
 
-## Cần quyết trước khi khóa bước một
+## Quyết định trước khi khóa bước một (04/12/2026)
 
-**Quyết định của nhóm:**
-1. **Hướng nghiên cứu** "khuôn mặt hay cái file?" thay cho thiết kế 02/12. Linh và mentor xác nhận.
+Bảo chịu trách nhiệm thiết kế và quyết các điểm dưới đây ngày 04/12. Linh và mentor sẽ đọc lại sau; nếu họ đổi điểm nào sau khi khóa, thay đổi được ghi ở mục 12.
+
+1. **Hướng nghiên cứu:** "khuôn mặt hay cái file?", thay cho thiết kế 02/12.
 2. **Lịch:** khóa bước một tối 04/12, bước hai trưa 05/12, dừng thí nghiệm 23:59 ngày 06/12.
-
-**Giá trị đề xuất, cần nhóm xác nhận:**
-3. C = 1 cố định cho mọi hồi quy logistic.
-4. JPEG chất lượng 95, 4:2:0, baseline cho yếu tố JPEG; 112 px cho yếu tố kích thước.
-5. Trọng số 0,9/0,1 cho đầu tạo liên hệ (mục 5).
-6. Ngưỡng 0,05 AUROC cho khoảng hoán đổi, kèm **một câu lý do** do nhóm viết; biên ±0,05 cho "chênh lệch ròng nhỏ"; biên −0,02 cho giữ khả năng phát hiện (xét trên cận dưới khoảng 95% một phía); ít nhất 3/4 nhóm cùng dấu.
-7. Bootstrap 2.000 lần, seed 2026.
-
-**Đã xong (04/12):** cột `person_cluster` trong manifest và hai danh sách FFHQ (mục 2).
+3. **Giá trị:** giữ nguyên như đã ghi ở các mục dưới:
+   - C = 1 cố định cho mọi hồi quy logistic;
+   - JPEG chất lượng 95, 4:2:0, baseline cho yếu tố JPEG; 112 px cho yếu tố kích thước;
+   - trọng số 0,9/0,1 cho đầu tạo liên hệ;
+   - ngưỡng 0,05 AUROC cho khoảng hoán đổi; biên ±0,05 cho "chênh lệch ròng nhỏ"; biên −0,02 cho giữ khả năng phát hiện, xét trên cận dưới khoảng 95% một phía; ít nhất 3/4 nhóm cùng dấu;
+   - bootstrap 2.000 lần, seed 2026.
+4. **Lý do chọn 0,05 AUROC** (theo độ chính xác đo): nguồn ảnh giả nhỏ nhất là commercial_tools với 809 ảnh, ảnh thật là 1.000 ảnh FFHQ. Theo công thức Hanley–McNeil, sai số chuẩn của một AUROC là khoảng 0,0078 khi AUROC bằng 0,90 và 0,0117 khi AUROC bằng 0,75. Nửa độ rộng khoảng 95% tương ứng là khoảng 0,015 và 0,023. Ngưỡng 0,05 lớn gấp khoảng 2–3 lần mức dao động mẫu này, nên một khoảng hoán đổi đạt ngưỡng ở một nhóm khó là do dao động mẫu. Các nguồn khác có 1.869–2.000 ảnh nên dao động nhỏ hơn.
+5. **Đã xong:** cột `person_cluster` trong manifest và hai danh sách FFHQ (mục 2).
 
 ---
 

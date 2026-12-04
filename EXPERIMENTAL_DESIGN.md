@@ -4,7 +4,7 @@
 
 **Hạn nộp:** 23:59 ngày 09/12/2026 giờ AoE (18:59 ngày 10/12 giờ Việt Nam). Nhóm định nộp trước 12:00 ngày 09/12.
 
-**Trạng thái:** bản ngày 04/12/2026, **chưa khóa**. Ngày 04/12 nhóm chọn hướng "khuôn mặt hay cái file?" thay cho thiết kế năm bước có phép chiếu xóa hướng (bản 02/12, xem commit `4ad21d0`). Những gì đổi so với bản 02/12 nằm ở mục 19. Các điểm ghi "đề xuất" cần nhóm xác nhận trước khi khóa (mục 17).
+**Trạng thái:** bản ngày 04/12/2026, **chưa khóa**. Ngày 04/12 nhóm chọn hướng "khuôn mặt hay cái file?" thay cho thiết kế năm bước có phép chiếu xóa hướng (bản 02/12, xem commit `4ad21d0`). Những gì đổi so với bản 02/12 nằm ở mục 19. Các giá trị đề xuất đã được Bảo chốt ngày 04/12 (mục 17).
 
 **Quan hệ với `PREREGISTRATION.md`:** phần đặc tả của tài liệu này (dữ liệu, phép xử lý, detector, đại lượng, quy tắc kết luận, quy tắc dùng dữ liệu) được chép sang `PREREGISTRATION.md` để khóa. Sau khi khóa, ở mọi điểm đã khóa thì `PREREGISTRATION.md` là chuẩn; tài liệu này giữ phần lý do, bối cảnh, rủi ro và lịch.
 
@@ -502,7 +502,7 @@ Với mỗi yếu tố, cho đầu gốc, xét theo thứ tự:
 
 **Phát biểu về phía ảnh thật:** chạy cùng quy tắc 1–4 cho hiệu phía ảnh thật (trung bình hai mức của ảnh giả). Chỉ khi hiệu này đạt nhánh 1 mới được viết "chỉ đổi kiểu lưu của ảnh thật, giữ nguyên ảnh giả, đã làm AUROC đổi X". Hiệu phía ảnh giả chỉ báo, không kết luận riêng.
 
-**Cách đọc các ngưỡng:** 0,05 AUROC là mức chênh có ý nghĩa thực tế do nhóm chọn (lý do: _nhóm ghi một câu trước khi khóa_). Nhánh 1 yêu cầu **ước lượng điểm** đạt 0,05 và khoảng 95% không chứa 0, nên câu viết là "ước lượng X, khoảng 95% [a; b]", không viết "chắc chắn vượt 0,05". Nhánh 3 chỉ cho thấy **chênh lệch ròng nhỏ** trong phép thử này.
+**Cách đọc các ngưỡng:** 0,05 AUROC là mức chênh có ý nghĩa thực tế do nhóm chọn (lý do: với 809 ảnh giả commercial_tools và 1.000 ảnh FFHQ, nửa độ rộng khoảng 95% của một AUROC là khoảng 0,015 ở AUROC 0,90 và 0,023 ở AUROC 0,75 theo công thức Hanley–McNeil; 0,05 lớn gấp khoảng 2–3 lần mức dao động mẫu đó; xem `PREREGISTRATION.md`). Nhánh 1 yêu cầu **ước lượng điểm** đạt 0,05 và khoảng 95% không chứa 0, nên câu viết là "ước lượng X, khoảng 95% [a; b]", không viết "chắc chắn vượt 0,05". Nhánh 3 chỉ cho thấy **chênh lệch ròng nhỏ** trong phép thử này.
 
 **Đối chứng so sánh:** chạy cùng quy tắc cho Phổ Fourier trên đúng các ô đó. Nếu đầu gốc ra "chênh lệch ròng nhỏ" ở một yếu tố mà Phổ Fourier không đạt nhánh 1 hoặc 2 ở yếu tố đó, phép thử chưa chứng tỏ được độ nhạy cho yếu tố này; khi đó kết luận "chênh lệch ròng nhỏ" chỉ được báo như mô tả.
 
@@ -709,19 +709,11 @@ Lưu ý: ảnh giả gốc 160 hay 200 px khi lên bản 244 vẫn là ảnh ph�
 
 ---
 
-## 17. Cần chốt trước khi khóa bước một
+## 17. Quyết định trước khi khóa bước một
 
-1. **Hướng nghiên cứu** "khuôn mặt hay cái file?" thay cho thiết kế 02/12. Linh và mentor xác nhận.
-2. **Các giá trị đề xuất:**
-   - C = 1 cố định cho mọi đầu;
-   - JPEG chất lượng 95, 4:2:0, baseline; mức thu nhỏ 112 px;
-   - trọng số 0,9/0,1 cho đầu tạo liên hệ;
-   - một câu lý do cho ngưỡng 0,05 AUROC;
-   - ngưỡng 0,05 AUROC cho khoảng hoán đổi, biên tương đương ±0,05, ngưỡng giữ khả năng phát hiện −0,02;
-   - yêu cầu ít nhất 3/4 nhóm cùng dấu;
-   - bootstrap 2.000 lần, seed 2026.
-3. **Dữ liệu:** đã xong ngày 04/12 (cột `person_cluster`; `manifests/ffhq_prereg.csv` và `manifests/ffhq_dev.csv`, tạo bằng `scripts/data_ffhq_lists.py`). sha256 ghi ở `PREREGISTRATION.md` mục 2.
-4. **Lịch:** khóa bước một tối 04/12, bước hai trưa 05/12, dừng thí nghiệm 23:59 ngày 06/12.
+Bảo chịu trách nhiệm thiết kế và đã quyết ngày 04/12: chọn hướng "khuôn mặt hay cái file?", giữ nguyên mọi giá trị đề xuất, lấy lý do về độ chính xác đo cho ngưỡng 0,05, khóa bước một tối 04/12. Chi tiết ở `PREREGISTRATION.md`, mục "Quyết định trước khi khóa bước một". Dữ liệu (cột `person_cluster`, hai danh sách FFHQ) đã xong.
+
+Còn lại trước khi nộp, không chặn việc khóa: đọc toàn văn "Real Images, Fake Verdicts" bằng trình duyệt (mục 5).
 
 ---
 
