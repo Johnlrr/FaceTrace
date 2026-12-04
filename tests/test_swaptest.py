@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -81,3 +82,97 @@ def test_extraction_plan_matches_design_counts():
     counts = jobs.groupby("variant").size().to_dict()
     assert counts == {"orig": 47_356, "png244": 17_000 + 1_300, "png112": 47_356 + 1_300, "jpeg244": 6_678 + 1_300}
     assert len(jobs) == 122_290
+
+
+# --------------------------------------------------------------------------- heads and scoring
+
+from src.swaptest import heads as H  # noqa: E402
+from src.swaptest.scores import annotate, check_scores, scoring_plan  # noqa: E402
+
+
+def _tiny_design():
+    """Six groups, each with 4 real (imdb 244) and 4 fake images (stylegan3 244 or STGAN 160)."""
+    rows = []
+    for group in range(1, 7):
+        for i in range(4):
+            rows.append({"image_id": f"real/{group}/{i}", "package": "raw", "path": f"r{group}{i}",
+                         "generator": "imdb_wiki", "label": 0, "width": 244, "height": 244,
+                         "fold_group": group, "person_cluster": f"p{group}{i // 2}"})
+            source, size = ("stylegan3", 244) if group % 2 else ("STGAN", 160)
+            rows.append({"image_id": f"fake/{group}/{i}", "package": "raw", "path": f"f{group}{i}",
+                         "generator": source, "label": 1, "width": size, "height": size,
+                         "fold_group": group, "person_cluster": f"fake/{group}/{i}"})
+    main = pd.DataFrame(rows)
+    ffhq = {"prereg": pd.DataFrame({"image_id": ["Real__FFHQ/1.png"], "path": ["images1024x1024/00001.png"]}),
+            "dev": pd.DataFrame({"image_id": ["Real__FFHQ/2.png"], "path": ["images1024x1024/00002.png"]})}
+    folds = pd.read_csv("manifests/folds.csv")
+    jobs = V.extraction_jobs(V.extraction_plan(main, ffhq))
+    rng = np.random.default_rng(0)
+    labels = jobs["label"].to_numpy()
+    cls = (rng.normal(size=(len(jobs), 8)) + labels[:, None]).astype(np.float16)
+    fourier = (rng.normal(size=(len(jobs), 4)) - labels[:, None]).astype(np.float16)
+    index = jobs.assign(row=np.arange(len(jobs)))
+    return main, ffhq, folds, H.FeatureStore(cls, fourier, index, main, ffhq)
+
+
+def test_training_weights_sum_to_one_per_image():
+    train = pd.DataFrame({"image_id": ["a", "b"], "label": [0, 1]})
+    for head, expected in (("link_head", [0.9, 0.1, 0.1, 0.9]), ("balanced_head", [0.5, 0.5, 0.5, 0.5])):
+        ids, variants, labels, weights = H.training_rows(head, train)
+        assert variants == ["png244", "png244", "png112", "png112"]
+        assert list(weights[[0, 2, 1, 3]]) == expected
+        assert np.allclose(pd.Series(weights).groupby(ids).sum(), 1.0)
+    ids, variants, _, weights = H.training_rows("orig_head", train)
+    assert variants == ["orig", "orig"] and list(weights) == [1.0, 1.0]
+
+
+def test_feature_store_reuses_orig_for_native_244():
+    _, _, _, store = _tiny_design()
+    assert store.rows(["fake/1/0"], ["png244"])[0] == store.rows(["fake/1/0"], ["orig"])[0]
+    assert store.rows(["fake/2/0"], ["png244"])[0] != store.rows(["fake/2/0"], ["orig"])[0]
+    with pytest.raises(KeyError):
+        store.rows(["fake/2/0"], ["jpeg244"])
+
+
+def test_standardization_uses_the_training_rows():
+    features = np.array([[1.0, 5.0], [3.0, 5.0]])
+    mean, scale = H.standardization(features)
+    assert np.allclose(mean, [2.0, 5.0]) and np.allclose(scale, [1.0, 1.0])
+
+
+def test_fit_and_score_cover_the_plan():
+    main, _, folds, store = _tiny_design()
+    heads = {fold: H.fit_fold(fold, main, folds, store) for fold in range(1, 7)}
+    assert all(h.info["converged"] for fh in heads.values() for h in fh.values())
+    assert heads[1]["link_head"].info["train_rows"] == 2 * heads[1]["orig_head"].info["train_rows"]
+    rows = scoring_plan(store.plan, main, folds)
+    scores = H.score_rows(rows, heads, store)
+    check_scores(scores, rows)
+    assert list(scores.index) == list(rows.index)
+
+
+def test_dev_mode_scores_only_development_rows():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("model_score", "scripts/model_score.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    main, _, folds, store = _tiny_design()
+    rows = module.development_rows(scoring_plan(store.plan, main, folds), main, folds)
+    annotated = annotate(rows.assign(logit=0.0), main, folds)
+    assert set(annotated["fold"]) == {5}
+    assert set(annotated["role"]) == {"val", "ffhq"}
+    assert set(annotated.loc[annotated["role"] == "val", "fold_group"]) == {6}
+    assert set(annotated.loc[annotated["role"] == "ffhq", "image_id"]) == {"Real__FFHQ/2.png"}
+
+
+def test_official_mode_waits_for_step_two(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("model_score", "scripts/model_score.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.step_two_locked(Path("PREREGISTRATION.md")) is False
+    locked = tmp_path / "PREREGISTRATION.md"
+    locked.write_text("| Bước | Giờ | Mã commit | Người |\n| Hai | 12:00 ngày 05/12/2026 | `abc1234` | Bảo |\n")
+    assert module.step_two_locked(locked) is True

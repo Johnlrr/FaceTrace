@@ -1,0 +1,33 @@
+# OFFICIAL scoring: every row of scores.scoring_plan, once. Run only after the second freeze
+# is recorded in PREREGISTRATION.md (the script refuses otherwise).
+#
+#   python -m tools.kaggle kernel run --account dinhbaobao --kind experiment \
+#       --config kaggle_jobs/model_score/kernel.yaml --source kaggle_jobs/model_score
+kernel:
+  id: dinhbaobao/facetrace-score
+  title: FaceTrace Score
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code
+  kernel_sources:
+    - dinhbaobao/facetrace-extract
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-extract
+      version: 1
+      manifest: result.json
+      manifest_sha256: a754a500c85caac3cbc7fa5b19120081af66f35fe4c096998f385b0bb37e9423
+  parameters:
+    mode: official
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  required_outputs: [result.json, fits.csv, scores.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
+    - {path: all_converged, op: eq, value: true}
+    - {path: fits, op: eq, value: 24}
+    - {path: score_check.missing, op: eq, value: 0}
+    - {path: score_check.duplicates, op: eq, value: 0}
