@@ -283,16 +283,27 @@ def test_select_local_pooling_dev_ignores_swap_gap_and_enforces_embargo():
 # --------------------------------------------------------------------------- Protocol lock guards
 
 
-def test_protocol_locks_on_real_preregistration():
+def _prereg_before_selection_text() -> str:
+    """Return PREREGISTRATION.md text with Section 12 selected_pooling rows stripped (keeps 09:56 row)."""
+    lines = (REPO_ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8").splitlines()
+    return "\n".join(line for line in lines if "selected_pooling=" not in line) + "\n"
+
+
+def test_protocol_locks_on_real_preregistration(tmp_path):
     prereg = REPO_ROOT / "PREREGISTRATION.md"
     assert L.step_two_locked(prereg) is False
-    assert L.recorded_local_pooling(prereg) is None
+    assert L.recorded_local_pooling(prereg) == "topk32"
     with pytest.raises(L.ProtocolLockError, match="step two is not locked"):
-        L.check_official_local_allowed(prereg, "mean")
+        L.check_official_local_allowed(prereg, "topk32")
+
+    # Regression: a pre-selection copy containing only the 09:56 row must still return None.
+    pre_sel = tmp_path / "PREREG_pre_selection.md"
+    pre_sel.write_text(_prereg_before_selection_text(), encoding="utf-8")
+    assert L.recorded_local_pooling(pre_sel) is None
 
 
 def test_protocol_locks_ignore_schedule_table_and_parse_section12(tmp_path):
-    prereg_text = (REPO_ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8")
+    prereg_text = _prereg_before_selection_text()
 
     tricky = prereg_text.replace("Trưa 05/12/2026 | Mục 9:", "Trưa 05/12/2026 | `deadbeef` Mục 9:")
     tricky_path = tmp_path / "PREREG_tricky.md"
@@ -435,7 +446,7 @@ def test_cli_local_select_and_local_score_end_to_end(tmp_path):
     check_scores(off_scores, orig_plan)
 
     # 5. local_score.py --mode official succeeds WITHOUT --allow-unlocked-mock when locked + SHA pinned + selection CSV matches
-    prereg_text = (REPO_ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8")
+    prereg_text = _prereg_before_selection_text()
     locked_prereg = tmp_path / "PREREG_locked.md"
     locked_prereg.write_text(
         prereg_text.replace("| Hai | | | |", "| Hai | 12:30 ngày 05/12/2026 | `abc1234` | Bảo |").rstrip()
@@ -532,7 +543,7 @@ def test_b2_and_m1_m5_official_requires_sha_dim768_and_selection_match(tmp_path)
     local_sha = L.sha256_file(features_dir / "local.npy")
     index_sha = L.sha256_file(features_dir / "index.csv.gz")
 
-    prereg_text = (REPO_ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8")
+    prereg_text = _prereg_before_selection_text()
     locked_prereg = tmp_path / "PREREG_locked.md"
     locked_prereg.write_text(
         prereg_text.replace("| Hai | | | |", "| Hai | 12:30 ngày 05/12/2026 | `abc1234` | Bảo |").rstrip()
@@ -606,7 +617,7 @@ def test_m3_dev_mode_ignores_ambiguous_section12_and_m4_no_trial_jpeg(tmp_path):
     manifests_dir, features_dir = _write_mock_bundle(tmp_path, main, ffhq, folds, local, index)
 
     # Ambiguous Section 12 in prereg must NOT break --mode dev (M3)
-    prereg_text = (REPO_ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8")
+    prereg_text = _prereg_before_selection_text()
     ambig_prereg = tmp_path / "PREREG_ambig.md"
     ambig_prereg.write_text(
         prereg_text.replace("| Hai | | | |", "| Hai | 12:30 ngày 05/12/2026 | `abc1234` | Bảo |").rstrip()
