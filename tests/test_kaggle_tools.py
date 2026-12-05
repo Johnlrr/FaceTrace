@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -112,7 +113,7 @@ def test_stage_kernel_writes_metadata_and_parameter_wrapper(tmp_path: Path):
     assert metadata["machine_shape"] == "NvidiaTeslaT4"
     assert metadata["competition_sources"] == ["generalist-gaming-agent"]
     staged = subprocess.run(
-        ["python3", str(build / "run.py")], capture_output=True, text=True, check=True
+        [sys.executable, str(build / "run.py")], capture_output=True, text=True, check=True
     )
     assert staged.stdout.strip() == "3"
 

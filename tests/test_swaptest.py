@@ -174,7 +174,7 @@ def test_official_mode_waits_for_step_two(tmp_path):
     spec.loader.exec_module(module)
     assert module.step_two_locked(Path("PREREGISTRATION.md")) is False
     locked = tmp_path / "PREREGISTRATION.md"
-    locked.write_text("| Bước | Giờ | Mã commit | Người |\n| Hai | 12:00 ngày 05/12/2026 | `abc1234` | Bảo |\n")
+    locked.write_text("| Bước | Giờ | Mã commit | Người |\n| Hai | 12:00 ngày 05/12/2026 | `abc1234` | Bảo |\n", encoding="utf-8")
     assert module.step_two_locked(locked) is True
 
 
