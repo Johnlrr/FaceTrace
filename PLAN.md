@@ -60,7 +60,7 @@ Phân quyền theo đầu ra để các phần việc có thể tiến hành son
 |---|---|
 | Bảo | `src/audit/`, `src/models/`, `src/swaptest/variants.py`, `src/swaptest/heads.py`, `scripts/data_*.py`, `scripts/model_*.py`, `kaggle_jobs/data_*/`, `kaggle_jobs/model_*/`, `manifests/`, `results/audit/`, `paper/sections/intro.tex`, `paper/sections/audit.tex`, `paper/sections/setup.tex` |
 | Linh | `src/swaptest/stats.py`, script thống kê và sinh Hình 1, Hình 2, Bảng 2, kết quả thống kê trong `results/swap/`, `paper/sections/swap.tex`, `paper/sections/intervention.tex` |
-| Nguyên | `src/swaptest/operating.py`, `scripts/operating_*.py`, `results/operating/`, script kiểm tra điểm và ghép bảng, hướng dẫn tái lập, `paper/sections/threat.tex`, `paper/sections/related.tex` |
+| Nguyên | `src/swaptest/operating.py`, `scripts/operating_*.py`, `results/operating/`, `src/swaptest/local.py`, `scripts/local_*.py`, `results/local/`, script kiểm tra điểm và ghép bảng, hướng dẫn tái lập, `paper/sections/threat.tex`, `paper/sections/related.tex` |
 
 - File dùng chung (`requirements.txt`, `paper/main.tex`, `paper/references.bib`, `AGENTS.md`, `PLAN.md`, `EXPERIMENTAL_DESIGN.md`) được merge sớm. Báo nhóm trước khi sửa. Việc điền và sửa `PREREGISTRATION.md` theo thủ tục khóa trong chính tài liệu đó.
 - Khi phần việc trên đường chạy chính đến hạn mà còn thiếu, Bảo báo nhóm rồi tiếp quản phần cần thiết trên nhánh `bao` và chạy kiểm tra theo cùng đặc tả. Quyền tiếp quản tuân theo quy tắc khóa và ghi nhận thay đổi trong `PREREGISTRATION.md`.
@@ -114,6 +114,14 @@ Quy tắc chung: trước khi khóa bước hai, không ai tính điểm, AUROC,
 |---|---|---|
 | T6 04/12 – T7 05/12 sáng | Viết `operating.py` để tính ngưỡng theo mục 5 của `PREREGISTRATION.md`, APCER, BPCER, độ dịch điểm và số ảnh đổi quyết định. Kiểm tra tính duy nhất và độ đầy đủ của điểm theo ảnh, bản xử lý, đầu và lượt. Thử script ghép trên bảng giả lập và đối chiếu chỉ số trên tập phát triển. | Script điểm vận hành, kiểm tra đầu vào và ghép bảng, sẵn sàng để khóa bước hai |
 | T7 05/12 sau khóa – CN 06/12 | Xuất bảng điểm vận hành riêng. Đối chiếu bảng đã ghép với các đầu ra thành phần. Viết hướng dẫn chạy lại từ code, manifest và đầu ra đã lưu. | Bảng điểm vận hành, kết quả đối chiếu và hướng dẫn tái lập |
+
+**Đầu Local (khám phá, thêm ngày 05/12).** Đặc tả và quy tắc nằm ở mục 12 của `PREREGISTRATION.md`; phần dưới là cách làm.
+
+| Khi nào | Việc | Đầu ra |
+|---|---|---|
+| T7 05/12 | Dùng đặc trưng patch đã gộp sẵn do Bảo trích (`local.npy`: trung bình, max, top-8, top-32, attention của CLS lên patch; dòng khớp `index.csv.gz`). Nghiên cứu và chọn cách attention pooling: dùng attention của CLS như đã trích, hoặc một lớp attention học được. Nếu cần patch token đầy đủ thì báo Bảo để trích thêm. Fit đầu Local trên file gốc theo cùng quy ước với đầu gốc (`src/swaptest/heads.py`). | `src/swaptest/local.py`, `scripts/local_*.py` |
+| T7 05/12 | Chọn cách gộp **chỉ trên dữ liệu phát triển** theo tiêu chí ở mục 12: AUROC trung bình ba ô cùng kiểu trên `ffhq_dev` với STARGAN, ở lượt 5. Không nhìn khoảng hoán đổi khi chọn. Ghi cách đã chọn và bảng so sánh vào mục 12 trước khi chấm lượt 1–4. | `results/local/pooling_selection.csv`, dòng ghi trong mục 12 |
+| Sau khi ghi lựa chọn | Chấm một lần trên các ô của phép thử hoán đổi, ghi `scores_local.csv`. Linh chạy cùng script thống kê với đầu `local_head`. Kết quả được báo trong bài dù theo chiều nào. | `scores_local.csv`, bảng thống kê Local |
 
 ## Các điểm bàn giao
 
