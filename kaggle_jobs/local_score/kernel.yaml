@@ -1,0 +1,52 @@
+# Official exploratory Local head scoring (PREREGISTRATION.md section 12).
+# Runs scripts/local_score.py --mode official --pooling topk32 ONCE on Kaggle CPU
+# to produce scores_local.csv (310,392 rows) and local_score_report.json.
+#
+# Note on kernel_sources pinning: tools.kaggle's kernel_source_expectations requires
+# the SHA-256 of dinhbaobao/facetrace-extract-local's result.json, which is not
+# recorded in PREREGISTRATION.md. Instead, the exact exp_0009 SHA-256 digests of
+# local.npy and index.csv.gz are pinned in parameters and enforced by both
+# scripts/local_score.py and json_checks below.
+#
+#   python -m tools.kaggle kernel run --account nguyentrann0703 --kind experiment \
+#       --run-id exp_local_0001 \
+#       --config kaggle_jobs/local_score/kernel.yaml --source kaggle_jobs/local_score
+kernel:
+  id: nguyentrann0703/facetrace-local-score
+  title: FaceTrace Local Score
+  code_file: run.py
+  language: python
+  kernel_type: script
+  is_private: true
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - nguyentrann0703/facetrace-local-code
+  kernel_sources:
+    - dinhbaobao/facetrace-extract-local
+  parameters:
+    mode: official
+    pooling: topk32
+    expected_dim: 768
+    expected_local_sha256: ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180
+    expected_index_sha256: ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  required_outputs:
+    - scores_local.csv
+    - local_score_report.json
+    - result.json
+  metrics_file: result.json
+  json_checks:
+    - {path: status, op: eq, value: ok}
+    - {path: mode, op: eq, value: official}
+    - {path: pooling, op: eq, value: topk32}
+    - {path: n_rows, op: eq, value: 310392}
+    - {path: all_converged, op: eq, value: true}
+    - {path: score_check.missing, op: eq, value: 0}
+    - {path: score_check.duplicates, op: eq, value: 0}
+    - {path: score_check.extra, op: eq, value: 0}
+    - {path: score_check.non_finite, op: eq, value: 0}
+    - {path: local_sha256, op: eq, value: ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180}
+    - {path: index_sha256, op: eq, value: ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb}
+    - {path: scores_sha256, op: ne, value: ""}
