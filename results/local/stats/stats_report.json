@@ -1,0 +1,88 @@
+{
+  "mode": "official",
+  "head_set": "local",
+  "replicates": 2000,
+  "seed": 2026,
+  "numpy_version": "2.4.6",
+  "groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "cells": 48,
+  "shared_ffhq_draw": true,
+  "omitted_inpainting": false,
+  "excluded_ids": 0,
+  "interval_scope": "image/cluster sample conditional on fitted heads and fixed groups",
+  "step_two_locked": true,
+  "synthetic_only": false,
+  "inputs": {
+    "aiface_main.csv": {
+      "path": "/Users/nguyentran0703/orca/workspaces/FaceTrace/nguyen-v2-local-official/manifests/aiface_main.csv",
+      "sha256": "4ffd695db2a7c3390dfb63ac9e9f0b5cfb27dd403af1cf9f9745be5469b0637d",
+      "registered_sha256": "4ffd695db2a7c3390dfb63ac9e9f0b5cfb27dd403af1cf9f9745be5469b0637d",
+      "lf_sha256": "4ffd695db2a7c3390dfb63ac9e9f0b5cfb27dd403af1cf9f9745be5469b0637d",
+      "crlf_checkout": false
+    },
+    "folds.csv": {
+      "path": "/Users/nguyentran0703/orca/workspaces/FaceTrace/nguyen-v2-local-official/manifests/folds.csv",
+      "sha256": "7526735315b1068908b4b5f7b0365ab8f7de8994f442e3b623c6dd1405fa6053",
+      "registered_sha256": "7526735315b1068908b4b5f7b0365ab8f7de8994f442e3b623c6dd1405fa6053",
+      "lf_sha256": "7526735315b1068908b4b5f7b0365ab8f7de8994f442e3b623c6dd1405fa6053",
+      "crlf_checkout": false
+    },
+    "ffhq_dev.csv": {
+      "path": "/Users/nguyentran0703/orca/workspaces/FaceTrace/nguyen-v2-local-official/manifests/ffhq_dev.csv",
+      "sha256": "6842bf306550731ae8eba01ae3ec2c9548b7e3279ce4447776725fb108ecce84",
+      "registered_sha256": "6842bf306550731ae8eba01ae3ec2c9548b7e3279ce4447776725fb108ecce84",
+      "lf_sha256": "6842bf306550731ae8eba01ae3ec2c9548b7e3279ce4447776725fb108ecce84",
+      "crlf_checkout": false
+    },
+    "ffhq_prereg.csv": {
+      "path": "/Users/nguyentran0703/orca/workspaces/FaceTrace/nguyen-v2-local-official/manifests/ffhq_prereg.csv",
+      "sha256": "342e291f30cef3084d313db5a1b69a10d47f4bd497132c8c1905af595440746e",
+      "registered_sha256": "342e291f30cef3084d313db5a1b69a10d47f4bd497132c8c1905af595440746e",
+      "lf_sha256": "342e291f30cef3084d313db5a1b69a10d47f4bd497132c8c1905af595440746e",
+      "crlf_checkout": false
+    },
+    "aiface_pilot_v1.csv": {
+      "path": "/Users/nguyentran0703/orca/workspaces/FaceTrace/nguyen-v2-local-official/manifests/aiface_pilot_v1.csv",
+      "sha256": "68d2d1c9ff787636f8ce41cb0b834e99df53aae1ce665503c6c0e5d7855c3378",
+      "registered_sha256": "68d2d1c9ff787636f8ce41cb0b834e99df53aae1ce665503c6c0e5d7855c3378",
+      "lf_sha256": "68d2d1c9ff787636f8ce41cb0b834e99df53aae1ce665503c6c0e5d7855c3378",
+      "crlf_checkout": false
+    },
+    "scores.csv": {
+      "path": "runs/experiments/exp_local_0001/artifacts/scores_local.csv",
+      "sha256": "eb025671c81d1738cfbcd780e97ff3951c42d1d57779c41afabe414659ecef85"
+    }
+  },
+  "outputs": {
+    "stats_cells.csv": {
+      "rows": 48,
+      "sha256": "df123cb0d6364735e5b58de3b65aaae7a067d26f3d008c1c7c4502ae29a17004"
+    },
+    "swap_quantities.csv": {
+      "rows": 90,
+      "sha256": "f2fb511b5ac191d27a46ae4ab558f413e61fa1e3e013032e9d2ce2cacd5274ed"
+    },
+    "stats_cells_sensitivity.csv": {
+      "rows": 36,
+      "sha256": "fbd5ae4269886a294260194420053ed0c095cfdcd762ab33ce365fe3104527a5"
+    },
+    "swap_quantities_sensitivity.csv": {
+      "rows": 72,
+      "sha256": "22a4471818c04a3a717e1d92fd1450fe14efbf8daac48d437d2cb160d044dca1"
+    }
+  },
+  "code_sha256": {
+    "scripts/stats_swap.py": "e4679ca1959659ac2bbfa80ed901e924167504122808388478cc60dc554dfa5e",
+    "src/swaptest/stats.py": "7eb5663fad3626081c0e34777a4c9bf04edd2fea35b3f1361e9b0fc37a610018"
+  },
+  "versions": {
+    "python": "3.11.15",
+    "pandas": "3.0.5"
+  },
+  "seconds": 22.661
+}
