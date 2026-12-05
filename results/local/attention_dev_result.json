@@ -1,0 +1,175 @@
+{
+  "status": "ok",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "vram_gib": 94.97,
+  "storage_device": "cuda",
+  "test_images_read": 0,
+  "ffhq_prereg_read": 0,
+  "all_converged": true,
+  "counts": {
+    "train5_orig": 33356,
+    "stargan_val5_3v": 6000,
+    "ffhq_dev_3v": 900,
+    "total_pairs": 40256
+  },
+  "environment": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_gib": 94.97,
+    "cuda_available": true,
+    "driver_cuda": "13.0",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "pillow": "13.0.0",
+    "libjpeg": "6.2",
+    "zlib": "1.3",
+    "model_dir": "/kaggle/input/datasets/nguyentrann0703/facetrace-dinov3-vitb16-offline",
+    "model_safetensors_sha256": "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b",
+    "cpu_count": 48
+  },
+  "checks": {
+    "all_extracted": true,
+    "patches_finite": true,
+    "errors": 0,
+    "patch_tokens": 196,
+    "patch_mean_parity_max_abs_diff": 0.00016546249389648438,
+    "patch_mean_parity_ok": true
+  },
+  "parity_topk32_mean_auroc": 0.9002516666666667,
+  "parity_mean_mean_auroc": 0.8886816666666668,
+  "parity_topk32_vs_smoke_0001_diff": -1.8333333333342416e-05,
+  "parity_mean_vs_smoke_0001_diff": 6.66666666759852e-07,
+  "parity_details": {
+    "mean": {
+      "auroc_png244": 0.8706633333333333,
+      "auroc_jpeg244": 0.9479166666666667,
+      "auroc_png112": 0.8474650000000001,
+      "mean_same_style_auroc": 0.8886816666666668,
+      "n_train": 33356,
+      "n_real": 300,
+      "n_fake": 2000,
+      "converged": true,
+      "n_iter": 438
+    },
+    "topk32": {
+      "auroc_png244": 0.8760033333333334,
+      "auroc_jpeg244": 0.9451216666666666,
+      "auroc_png112": 0.87963,
+      "mean_same_style_auroc": 0.9002516666666667,
+      "n_train": 33356,
+      "n_real": 300,
+      "n_fake": 2000,
+      "converged": true,
+      "n_iter": 324
+    }
+  },
+  "official_seed_2026": {
+    "linear_attention": {
+      "auroc_png244": 0.7913883333333334,
+      "auroc_jpeg244": 0.9164483333333333,
+      "auroc_png112": 0.7751666666666668,
+      "mean_same_style_auroc": 0.8276677777777778,
+      "n_train": 33356,
+      "n_real": 300,
+      "n_fake": 2000,
+      "converged": true,
+      "n_iter": 367,
+      "delta_vs_topk32": -0.07258388888888889,
+      "beats_topk32_by_0_005": false,
+      "diagnostics": {
+        "arch": "linear_attention",
+        "seed": 2026,
+        "epochs": 15,
+        "final_train_bce": 0.04923081865112249,
+        "train_seconds": 4.06,
+        "mean_entropy_train": 3.9119747255521506,
+        "effective_patches_train": 53.35661451080918,
+        "mean_entropy_eval": 3.8107683828257133,
+        "effective_patches_eval": 47.24857843177906,
+        "features_finite": true
+      }
+    },
+    "gated_attention": {
+      "auroc_png244": 0.723715,
+      "auroc_jpeg244": 0.9159883333333334,
+      "auroc_png112": 0.558775,
+      "mean_same_style_auroc": 0.7328261111111111,
+      "n_train": 33356,
+      "n_real": 300,
+      "n_fake": 2000,
+      "converged": true,
+      "n_iter": 58,
+      "delta_vs_topk32": -0.1674255555555556,
+      "beats_topk32_by_0_005": false,
+      "diagnostics": {
+        "arch": "gated_attention",
+        "seed": 2026,
+        "epochs": 15,
+        "final_train_bce": 0.0021139464411547935,
+        "train_seconds": 7.02,
+        "mean_entropy_train": 2.6035273832232493,
+        "effective_patches_train": 14.809350587117585,
+        "mean_entropy_eval": 2.178168254054111,
+        "effective_patches_eval": 9.568087225133095,
+        "features_finite": true
+      }
+    }
+  },
+  "diagnostic_seed_2027": {
+    "linear_attention": {
+      "auroc_png244": 0.7962183333333334,
+      "auroc_jpeg244": 0.92516,
+      "auroc_png112": 0.7934233333333334,
+      "mean_same_style_auroc": 0.8382672222222224,
+      "n_train": 33356,
+      "n_real": 300,
+      "n_fake": 2000,
+      "converged": true,
+      "n_iter": 364,
+      "delta_vs_topk32": -0.06198444444444429,
+      "beats_topk32_by_0_005": false,
+      "diagnostics": {
+        "arch": "linear_attention",
+        "seed": 2027,
+        "epochs": 15,
+        "final_train_bce": 0.04633447195785568,
+        "train_seconds": 3.58,
+        "mean_entropy_train": 3.9198432820051146,
+        "effective_patches_train": 53.73294311797594,
+        "mean_entropy_eval": 3.8526242392305017,
+        "effective_patches_eval": 48.97654560448467,
+        "features_finite": true
+      }
+    },
+    "gated_attention": {
+      "auroc_png244": 0.7370066666666667,
+      "auroc_jpeg244": 0.9344516666666667,
+      "auroc_png112": 0.5570016666666667,
+      "mean_same_style_auroc": 0.74282,
+      "n_train": 33356,
+      "n_real": 300,
+      "n_fake": 2000,
+      "converged": true,
+      "n_iter": 44,
+      "delta_vs_topk32": -0.15743166666666664,
+      "beats_topk32_by_0_005": false,
+      "diagnostics": {
+        "arch": "gated_attention",
+        "seed": 2027,
+        "epochs": 15,
+        "final_train_bce": 0.001554266962649718,
+        "train_seconds": 6.97,
+        "mean_entropy_train": 2.6665442358433937,
+        "effective_patches_train": 15.728013418892731,
+        "mean_entropy_eval": 2.52989530775858,
+        "effective_patches_eval": 13.229284143758857,
+        "features_finite": true
+      }
+    }
+  },
+  "timing": {
+    "extract_seconds": 87.33,
+    "extract_gpu_seconds": 47.96,
+    "total_seconds": 210.78
+  }
+}
