@@ -1,0 +1,58 @@
+kernel:
+  id: ntklinhfitus/facetrace-stats-official
+  title: FaceTrace Stats Official
+  code_file: run.py
+  kernel_type: script
+  is_private: true
+  enable_gpu: false
+  enable_internet: false
+  immutable_kernel: true
+  dataset_sources:
+    - ntklinhfitus/facetrace-linh-code
+  kernel_sources:
+    - dinhbaobao/facetrace-score
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-score
+      version: 1
+      manifest: result.json
+      manifest_sha256: bda694265bc41a79bdff678f2e3e3e818216d99b0f8e3626f55e7eedaef10a6e
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  required_outputs:
+    - result.json
+    - input_provenance.json
+    - stats/stats_report.json
+    - stats/stats_cells.csv
+    - stats/swap_quantities.csv
+    - stats/intervention_quantities.csv
+    - stats/stats_cells_sensitivity.csv
+    - stats/swap_quantities_sensitivity.csv
+    - stats/intervention_quantities_sensitivity.csv
+    - operating/validation_report.json
+    - operating/operating_cells.csv
+    - operating/thresholds.csv
+    - operating/score_shifts.csv
+    - swap_cells.csv
+    - merge_report.json
+    - figures/render_report.json
+    - figures/table2.csv
+    - figures/figure2_effects.csv
+    - figures/figure2_effects.pdf
+    - figures/figure2_effects.png
+    - figures/figure2_operating.pdf
+    - figures/figure2_operating.png
+    - figures/figure2_real_shifts.csv
+    - figures/figure2_real_shifts.pdf
+    - figures/figure2_real_shifts.png
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
+    - {path: mode, op: eq, value: official}
+    - {path: score_rows, op: eq, value: 1241568}
+    - {path: replicates, op: eq, value: 2000}
+    - {path: seed, op: eq, value: 2026}
+    - {path: cells, op: eq, value: 160}
+    - {path: sensitivity_cells, op: eq, value: 120}
+    - {path: operating_valid, op: eq, value: true}
+    - {path: detector_fits, op: eq, value: 0}
+    - {path: detector_scoring_calls, op: eq, value: 0}
