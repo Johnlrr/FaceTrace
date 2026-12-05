@@ -1,0 +1,36 @@
+# Exploratory dev-only MIL Attention Pooling check on fold 5 (PREREGISTRATION.md section 12).
+# Compares Linear Attention and Gated Attention (Ilse et al. 2018) against internal parity
+# baselines (mean, topk32) strictly on fold 5 train (orig) and fold 5 val STARGAN vs ffhq_dev
+# across the three same-style cells (png244, jpeg244, png112). Never reads test folds,
+# non-STARGAN val images, ffhq_prereg, or computes swap_gap.
+#
+#   python -m tools.kaggle kernel run --account nguyentrann0703 --kind smoke \
+#       --config kaggle_jobs/local_attn_dev/kernel.yaml --source kaggle_jobs/local_attn_dev
+kernel:
+  id: nguyentrann0703/facetrace-local-attn-dev
+  title: FaceTrace Local Attn Dev
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - nguyentrann0703/facetrace-local-code
+    - nguyentrann0703/facetrace-dinov3-vitb16-offline
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+  timeout_seconds: 7200
+  poll_interval_seconds: 30
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs:
+    - result.json
+    - attention_dev_comparison.csv
+  metrics_file: result.json
+  json_checks:
+    - {path: status, op: eq, value: ok}
+    - {path: test_images_read, op: eq, value: 0}
+    - {path: ffhq_prereg_read, op: eq, value: 0}
+    - {path: all_converged, op: eq, value: true}
