@@ -1,0 +1,139 @@
+{
+  "run_id": "linh_stats_official_20261205_01",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "ntklinhfitus/facetrace-stats-official",
+  "git_commit": "29762c3872b87b832fc1c9b49b87a8330b3f20fb",
+  "requested_hardware": null,
+  "internet": false,
+  "started_at": "2026-12-05T16:30:27.471824+00:00",
+  "finished_at": "2026-12-05T16:36:16.466073+00:00",
+  "git_dirty": true,
+  "submitted_code_sha256": "1ef978b3c086755f77f768165b402b5a0aaea065d13973bb49c6fc0ca38e1ca8",
+  "source_dir": "D:\\UNI_STUDY\\AIO\\AI_is_AI\\FaceTrace\\kaggle_jobs\\stats_official",
+  "source_path": "D:\\UNI_STUDY\\AIO\\AI_is_AI\\FaceTrace\\kaggle_jobs\\stats_official\\run.py",
+  "source_sha256": "1ef978b3c086755f77f768165b402b5a0aaea065d13973bb49c6fc0ca38e1ca8",
+  "source_git_tracked": true,
+  "config": {
+    "id": "ntklinhfitus/facetrace-stats-official",
+    "title": "FaceTrace Stats Official",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": null,
+    "expected_hardware_contains": null,
+    "dataset_sources": [
+      "ntklinhfitus/facetrace-linh-code"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [
+      "dinhbaobao/facetrace-score"
+    ],
+    "model_sources": [],
+    "timeout_seconds": 3600,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 30,
+    "immutable_kernel": true,
+    "kernel_source_expectations": [
+      {
+        "kernel": "dinhbaobao/facetrace-score",
+        "version": 1,
+        "manifest": "result.json",
+        "manifest_sha256": "bda694265bc41a79bdff678f2e3e3e818216d99b0f8e3626f55e7eedaef10a6e"
+      }
+    ],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "input_provenance.json",
+      "stats/stats_report.json",
+      "stats/stats_cells.csv",
+      "stats/swap_quantities.csv",
+      "stats/intervention_quantities.csv",
+      "stats/stats_cells_sensitivity.csv",
+      "stats/swap_quantities_sensitivity.csv",
+      "stats/intervention_quantities_sensitivity.csv",
+      "operating/validation_report.json",
+      "operating/operating_cells.csv",
+      "operating/thresholds.csv",
+      "operating/score_shifts.csv",
+      "swap_cells.csv",
+      "merge_report.json",
+      "figures/render_report.json",
+      "figures/table2.csv",
+      "figures/figure2_effects.csv",
+      "figures/figure2_effects.pdf",
+      "figures/figure2_effects.png",
+      "figures/figure2_operating.pdf",
+      "figures/figure2_operating.png",
+      "figures/figure2_real_shifts.csv",
+      "figures/figure2_real_shifts.pdf",
+      "figures/figure2_real_shifts.png"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "stage",
+        "op": "eq",
+        "value": "done"
+      },
+      {
+        "path": "mode",
+        "op": "eq",
+        "value": "official"
+      },
+      {
+        "path": "score_rows",
+        "op": "eq",
+        "value": 1241568
+      },
+      {
+        "path": "replicates",
+        "op": "eq",
+        "value": 2000
+      },
+      {
+        "path": "seed",
+        "op": "eq",
+        "value": 2026
+      },
+      {
+        "path": "cells",
+        "op": "eq",
+        "value": 160
+      },
+      {
+        "path": "sensitivity_cells",
+        "op": "eq",
+        "value": 120
+      },
+      {
+        "path": "operating_valid",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "detector_fits",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "path": "detector_scoring_calls",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "parameters": {}
+  },
+  "error": null,
+  "kernel_version": 1,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": null,
+  "expected_hardware_contains": null,
+  "remote_artifacts": null,
+  "account": "ntklinhfitus"
+}

@@ -1,0 +1,24 @@
+{
+  "stage": "done",
+  "mode": "official",
+  "scores_sha256": "019645d7f2fadb9f5f531324a7c9a18806794126bdaecd7ba7ae4a9a6243539e",
+  "score_rows": 1241568,
+  "replicates": 2000,
+  "seed": 2026,
+  "cells": 160,
+  "sensitivity_cells": 120,
+  "operating_valid": true,
+  "table2_rows": 32,
+  "detector_fits": 0,
+  "detector_scoring_calls": 0,
+  "lock_commit": "ddbcd7cb4980b40179de7ab9ce7752d56f04b481",
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0"
+  },
+  "seconds": 275.681251721,
+  "cpu_count": 4
+}

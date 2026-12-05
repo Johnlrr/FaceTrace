@@ -1,0 +1,167 @@
+{
+  "mode": "official",
+  "step_two_locked": true,
+  "unlocked_mock": false,
+  "synthetic_only": false,
+  "include_exploratory_jpeg_heads": false,
+  "scores_path": "/kaggle/input/notebooks/dinhbaobao/facetrace-score/scores.csv",
+  "scores_sha256": "019645d7f2fadb9f5f531324a7c9a18806794126bdaecd7ba7ae4a9a6243539e",
+  "validation": {
+    "valid": true,
+    "mode": "official",
+    "rows": 1241568,
+    "expected_rows": 1241568,
+    "columns_match": true,
+    "missing_image_ids": 0,
+    "invalid_heads": [],
+    "invalid_variants": [],
+    "invalid_folds": [],
+    "non_finite_logits": 0,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0,
+    "embargo_violations": 0,
+    "embargo_details": [],
+    "errors": [],
+    "include_dev_trial_jpeg": false,
+    "counts_by_head_fold": [
+      {
+        "head": "balanced_head",
+        "fold": 1,
+        "rows": 64663
+      },
+      {
+        "head": "balanced_head",
+        "fold": 2,
+        "rows": 67000
+      },
+      {
+        "head": "balanced_head",
+        "fold": 3,
+        "rows": 48083
+      },
+      {
+        "head": "balanced_head",
+        "fold": 4,
+        "rows": 40083
+      },
+      {
+        "head": "balanced_head",
+        "fold": 5,
+        "rows": 42900
+      },
+      {
+        "head": "balanced_head",
+        "fold": 6,
+        "rows": 47663
+      },
+      {
+        "head": "fourier",
+        "fold": 1,
+        "rows": 64663
+      },
+      {
+        "head": "fourier",
+        "fold": 2,
+        "rows": 67000
+      },
+      {
+        "head": "fourier",
+        "fold": 3,
+        "rows": 48083
+      },
+      {
+        "head": "fourier",
+        "fold": 4,
+        "rows": 40083
+      },
+      {
+        "head": "fourier",
+        "fold": 5,
+        "rows": 42900
+      },
+      {
+        "head": "fourier",
+        "fold": 6,
+        "rows": 47663
+      },
+      {
+        "head": "link_head",
+        "fold": 1,
+        "rows": 64663
+      },
+      {
+        "head": "link_head",
+        "fold": 2,
+        "rows": 67000
+      },
+      {
+        "head": "link_head",
+        "fold": 3,
+        "rows": 48083
+      },
+      {
+        "head": "link_head",
+        "fold": 4,
+        "rows": 40083
+      },
+      {
+        "head": "link_head",
+        "fold": 5,
+        "rows": 42900
+      },
+      {
+        "head": "link_head",
+        "fold": 6,
+        "rows": 47663
+      },
+      {
+        "head": "orig_head",
+        "fold": 1,
+        "rows": 64663
+      },
+      {
+        "head": "orig_head",
+        "fold": 2,
+        "rows": 67000
+      },
+      {
+        "head": "orig_head",
+        "fold": 3,
+        "rows": 48083
+      },
+      {
+        "head": "orig_head",
+        "fold": 4,
+        "rows": 40083
+      },
+      {
+        "head": "orig_head",
+        "fold": 5,
+        "rows": 42900
+      },
+      {
+        "head": "orig_head",
+        "fold": 6,
+        "rows": 47663
+      }
+    ]
+  },
+  "outputs": {
+    "thresholds": {
+      "path": "/kaggle/working/operating/thresholds.csv",
+      "rows": 24,
+      "sha256": "18601e0758e02c2bcda6acfb6d456232a191d28cf48fa66e6624d286d789228a"
+    },
+    "operating_cells": {
+      "path": "/kaggle/working/operating/operating_cells.csv",
+      "rows": 160,
+      "sha256": "dd7ffdf41e8088374340ae78ea731a4144eab9a06bad42f46c9f0c4fde186c62"
+    },
+    "score_shifts": {
+      "path": "/kaggle/working/operating/score_shifts.csv",
+      "rows": 64,
+      "sha256": "496bde773574d5046392f023980d8f73356c3a24de9671d74fe6a1a7e82012f1"
+    }
+  }
+}
