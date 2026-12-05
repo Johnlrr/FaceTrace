@@ -1,0 +1,38 @@
+# Exploratory Local head (PREREGISTRATION.md section 12): parameter-free poolings of the
+# last-layer DINOv3 patch tokens (mean, max, top-8, top-32, CLS attention) for every pair of
+# the main extraction plus the STARGAN development trial. Separate slug: the pinned
+# dinhbaobao/facetrace-extract version 1 is not touched. No scores.
+#
+#   python -m tools.kaggle kernel run --account dinhbaobao --kind experiment \
+#       --config kaggle_jobs/model_extract/kernel_local.yaml --source kaggle_jobs/model_extract
+kernel:
+  id: dinhbaobao/facetrace-extract-local
+  title: FaceTrace Extract Local
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code
+    - dinhbaobao/dinov3-vitb16
+  parameters:
+    features: patch
+    job_set: main_and_dev_trial
+  timeout_seconds: 7200
+  poll_interval_seconds: 30
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, local.npy, index.csv.gz, errors.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
+    - {path: errors, op: eq, value: 0}
+    - {path: checks.all_extracted, op: eq, value: true}
+    - {path: checks.features_finite, op: eq, value: true}
+    - {path: checks.patch_mean_matches_dinov3_py, op: eq, value: true}
+    - {path: patch_tokens, op: eq, value: 196}
