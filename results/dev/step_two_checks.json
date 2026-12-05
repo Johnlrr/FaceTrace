@@ -1,0 +1,230 @@
+{
+ "note": "Technical checks for step two (EXPERIMENTAL_DESIGN.md section 13). Development data only: fold 5 validation (group 6) and ffhq_dev. No score on folds 1-4, 6 or ffhq_prereg.",
+ "environment_extraction": {
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "pillow": "13.0.0",
+  "libjpeg": "6.2",
+  "zlib": "1.3",
+  "model_revision": "5931719e67bbdb9737e363e781fb0c67687896bc",
+  "model_safetensors_sha256": "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b"
+ },
+ "extraction_full": {
+  "run": "runs/experiments/exp_0007",
+  "kernel": "dinhbaobao/facetrace-extract v1",
+  "jobs": 122290,
+  "errors": 0,
+  "checks": {
+   "all_extracted": true,
+   "variant_sizes_ok": true,
+   "png_variants_are_png": true,
+   "jpeg244_quality_95": true,
+   "jpeg244_subsampling_420": true,
+   "jpeg244_baseline": true,
+   "features_finite": true,
+   "cls_matches_last_hidden_state_max_abs_diff": 0.0009613037109375,
+   "cls_matches_last_hidden_state": true
+  },
+  "timing_seconds": {
+   "gpu_seconds": 117.60783648490906,
+   "total_seconds": 119.88205790519714
+  },
+  "files_sha256": {
+   "cls.npy": "4b2486fc865183a39f4a450db21fe36b9384122bdc4db800a492a5b28febfdab",
+   "fourier.npy": "96ffd64030e5057679b731c4148632e4e6e85214f7db428cb19374780643accc",
+   "index.csv.gz": "cfb10275964bb780edf5dab36cc582f83adf58c29a65e251d51d90a649a7a033"
+  }
+ },
+ "extraction_dev_trial": {
+  "run": "runs/experiments/exp_0008",
+  "kernel": "dinhbaobao/facetrace-extract-dev-trial",
+  "jobs": 2000,
+  "errors": 0,
+  "checks": {
+   "all_extracted": true,
+   "variant_sizes_ok": true,
+   "png_variants_are_png": true,
+   "jpeg244_quality_95": true,
+   "jpeg244_subsampling_420": true,
+   "jpeg244_baseline": true,
+   "features_finite": true,
+   "png_of_jpeg_images": 300,
+   "png_of_jpeg_pixel_equal": 300,
+   "png_of_jpeg_ok": true,
+   "cls_matches_last_hidden_state_max_abs_diff": 0.0009522438049316406,
+   "cls_matches_last_hidden_state": true
+  },
+  "files_sha256": {
+   "cls.npy": "b04ca55e903eac62fd8bb1a75ad6a7ea4d0e37e7334aa811beff56618074073e",
+   "fourier.npy": "440fadc03a2887d9f13748a574a6959f031dbe8f26210a2e421a07072c8dc86e",
+   "index.csv.gz": "2fd7bb92467142a990c5de2b94402e7e289d0ef31f781047bec83895cd15da91"
+  }
+ },
+ "fit_and_score_dev": {
+  "run": "runs/smoke/smoke_0009",
+  "fits": 24,
+  "all_converged": true,
+  "max_n_iter": 1646,
+  "lbfgs": "C=1, tol=1e-8, max_iter=10000",
+  "score_check": {
+   "rows": 99600,
+   "duplicates": 0,
+   "missing": 0,
+   "extra": 0,
+   "non_finite": 0
+  },
+  "fit_seconds_4cpu": 518.3,
+  "input_sha256": {
+   "cls.npy": "4b2486fc865183a39f4a450db21fe36b9384122bdc4db800a492a5b28febfdab",
+   "fourier.npy": "96ffd64030e5057679b731c4148632e4e6e85214f7db428cb19374780643accc",
+   "index.csv.gz": "cfb10275964bb780edf5dab36cc582f83adf58c29a65e251d51d90a649a7a033"
+  }
+ },
+ "swap_dry_run_dev": {
+  "script": "scripts/model_dev_swap.py",
+  "quantities": "results/dev/dev_swap_quantities.csv",
+  "fake_source": "STARGAN",
+  "n_fake": 2000,
+  "n_ffhq_dev": 300,
+  "n_imdb_group6": 4000,
+  "imdb_clusters": 1378,
+  "fold5_fits": {
+   "orig_head": {
+    "head": "orig_head",
+    "fold": 5,
+    "train_images": 33356,
+    "train_rows": 33356,
+    "weight_sum": 33356.0,
+    "n_iter": 315,
+    "converged": true
+   },
+   "fourier": {
+    "head": "fourier",
+    "fold": 5,
+    "train_images": 33356,
+    "train_rows": 33356,
+    "weight_sum": 33356.0,
+    "n_iter": 1691,
+    "converged": true
+   },
+   "link_head": {
+    "head": "link_head",
+    "fold": 5,
+    "train_images": 33356,
+    "train_rows": 66712,
+    "weight_sum": 33356.00000000001,
+    "n_iter": 291,
+    "converged": true
+   },
+   "balanced_head": {
+    "head": "balanced_head",
+    "fold": 5,
+    "train_images": 33356,
+    "train_rows": 66712,
+    "weight_sum": 33356.0,
+    "n_iter": 379,
+    "converged": true
+   }
+  },
+  "thresholds": {
+   "orig_head": -4.3017085696114,
+   "fourier": 0.62335066854085,
+   "link_head": -4.70444748201216,
+   "balanced_head": -2.8558748362048676
+  },
+  "score_shifts_real": {
+   "orig_head|jpeg|ffhq": {
+    "mean_shift": 13.661529309159956,
+    "share_positive": 1.0,
+    "flips_real_to_fake": 164,
+    "flips_fake_to_real": 0,
+    "n": 300
+   },
+   "orig_head|size|ffhq": {
+    "mean_shift": 9.173831802934924,
+    "share_positive": 0.97,
+    "flips_real_to_fake": 45,
+    "flips_fake_to_real": 0,
+    "n": 300
+   },
+   "orig_head|size|imdb_wiki": {
+    "mean_shift": 10.550090218672297,
+    "share_positive": 0.991,
+    "flips_real_to_fake": 1435,
+    "flips_fake_to_real": 0,
+    "n": 4000
+   },
+   "fourier|jpeg|ffhq": {
+    "mean_shift": 3.6338206460898013,
+    "share_positive": 0.8,
+    "flips_real_to_fake": 159,
+    "flips_fake_to_real": 12,
+    "n": 300
+   },
+   "fourier|size|ffhq": {
+    "mean_shift": -2.384646529900427,
+    "share_positive": 0.31,
+    "flips_real_to_fake": 52,
+    "flips_fake_to_real": 92,
+    "n": 300
+   },
+   "fourier|size|imdb_wiki": {
+    "mean_shift": 1.674978536665173,
+    "share_positive": 0.97475,
+    "flips_real_to_fake": 1354,
+    "flips_fake_to_real": 10,
+    "n": 4000
+   },
+   "link_head|jpeg|ffhq": {
+    "mean_shift": 7.761354635127527,
+    "share_positive": 1.0,
+    "flips_real_to_fake": 152,
+    "flips_fake_to_real": 0,
+    "n": 300
+   },
+   "link_head|size|ffhq": {
+    "mean_shift": 4.494468821429158,
+    "share_positive": 0.9666666666666667,
+    "flips_real_to_fake": 46,
+    "flips_fake_to_real": 1,
+    "n": 300
+   },
+   "link_head|size|imdb_wiki": {
+    "mean_shift": 4.63544639554591,
+    "share_positive": 0.97575,
+    "flips_real_to_fake": 736,
+    "flips_fake_to_real": 3,
+    "n": 4000
+   },
+   "balanced_head|jpeg|ffhq": {
+    "mean_shift": 6.845586012307628,
+    "share_positive": 1.0,
+    "flips_real_to_fake": 133,
+    "flips_fake_to_real": 0,
+    "n": 300
+   },
+   "balanced_head|size|ffhq": {
+    "mean_shift": 0.8974211279356495,
+    "share_positive": 0.6666666666666666,
+    "flips_real_to_fake": 39,
+    "flips_fake_to_real": 7,
+    "n": 300
+   },
+   "balanced_head|size|imdb_wiki": {
+    "mean_shift": 1.4998509531127397,
+    "share_positive": 0.7675,
+    "flips_real_to_fake": 144,
+    "flips_fake_to_real": 32,
+    "n": 4000
+   }
+  },
+  "timing_seconds": {
+   "load": 2.2,
+   "fit_fold5": 119.1,
+   "score": 0.5,
+   "bootstrap": 309.9
+  }
+ }
+}
