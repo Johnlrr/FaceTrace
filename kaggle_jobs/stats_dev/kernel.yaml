@@ -1,0 +1,58 @@
+# Private, CPU-only development run. Update the private code dataset to this commit first.
+kernel:
+  id: ntklinhfitus/facetrace-stats-dev
+  title: FaceTrace Stats Dev
+  code_file: run.py
+  kernel_type: script
+  is_private: true
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - ntklinhfitus/facetrace-linh-code
+  kernel_sources:
+    - dinhbaobao/facetrace-extract
+    - dinhbaobao/facetrace-extract-dev-trial
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-extract
+      version: 1
+      manifest: result.json
+      manifest_sha256: a754a500c85caac3cbc7fa5b19120081af66f35fe4c096998f385b0bb37e9423
+  parameters:
+    replicates: 2000
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  required_outputs:
+    - result.json
+    - scores/scores.csv
+    - scores/fits.csv
+    - scores/result.json
+    - calibration/stats_report.json
+    - stats/stats_cells.csv
+    - stats/swap_quantities.csv
+    - stats/stats_report.json
+    - operating/operating_cells.csv
+    - operating/validation_report.json
+    - operating/score_shifts.csv
+    - swap_cells.csv
+    - merge_report.json
+    - figures/table2.csv
+    - figures/figure2_effects.pdf
+    - figures/figure2_effects.png
+    - figures/figure2_effects.csv
+    - figures/figure2_operating.pdf
+    - figures/figure2_operating.png
+    - figures/figure2_real_shifts.pdf
+    - figures/figure2_real_shifts.png
+    - figures/figure2_real_shifts.csv
+    - figures/render_report.json
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
+    - {path: mode, op: eq, value: dev}
+    - {path: all_converged, op: eq, value: true}
+    - {path: fits, op: eq, value: 4}
+    - {path: score_rows, op: eq, value: 107600}
+    - {path: cells, op: eq, value: 40}
+    - {path: operating_valid, op: eq, value: true}
+    - {path: test_images_scored, op: eq, value: 0}
+    - {path: ffhq_prereg_scored, op: eq, value: 0}

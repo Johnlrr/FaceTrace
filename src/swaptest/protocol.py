@@ -16,6 +16,20 @@ REGISTERED_MANIFEST_SHA256 = {
 }
 
 
+def claim_output_directory(path: Path) -> None:
+    """Reserve an empty output for one writer; retain the marker with its evidence."""
+    path.mkdir(parents=True, exist_ok=True)
+    marker = path / ".facetrace-output.lock"
+    try:
+        with marker.open("x", encoding="utf-8"):
+            pass
+    except FileExistsError:
+        raise SystemExit("output already reserved; preserve the existing run") from None
+    if any(p != marker for p in path.iterdir()):
+        marker.unlink()  # Only our newly created, exclusively owned marker.
+        raise SystemExit("output directory is no longer empty; preserve the existing run")
+
+
 def step_two_locked(path: Path) -> bool:
     text = path.read_text(encoding="utf-8")
     section = re.search(r"^## 11\..*?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
