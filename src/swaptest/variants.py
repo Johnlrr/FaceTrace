@@ -33,6 +33,9 @@ RESAMPLE = Image.Resampling.BICUBIC
 # The four fake sources that are PNG 244 px in their original form (section 2).
 CLEAN_FAKE_SOURCES = ("commercial_tools", "stylegan3", "StableDiffusion1.5", "StableDiffusion_Inpainting")
 FFHQ_SOURCE = "ffhq"
+# Trial fake source of the development fold (fold 5 validation, PNG 256). Its jpeg244 is
+# extracted separately, only for the dry run of the swap test (PREREGISTRATION.md section 10).
+DEV_TRIAL_SOURCE = "STARGAN"
 
 
 def decode(data: bytes) -> Image.Image:
@@ -88,7 +91,7 @@ def make_variant(original_bytes: bytes, variant: str, source: str) -> VariantFil
     if variant == "png244":
         data = encode_png(_png244(original, source))
     elif variant == "jpeg244":
-        if source != FFHQ_SOURCE and source not in CLEAN_FAKE_SOURCES:
+        if source not in (FFHQ_SOURCE, DEV_TRIAL_SOURCE, *CLEAN_FAKE_SOURCES):
             raise ValueError(f"jpeg244 is only defined for FFHQ and the PNG 244 sources, not {source}")
         data = encode_jpeg95(decode(encode_png(_png244(original, source))))
     else:  # png112
@@ -140,6 +143,14 @@ def extraction_plan(main: pd.DataFrame, ffhq: dict[str, pd.DataFrame]) -> pd.Dat
     if plan.duplicated(["image_id", "variant"]).any():
         raise ValueError("an image appears twice (FFHQ lists must be disjoint)")
     return plan
+
+
+def dev_trial_jobs(main: pd.DataFrame) -> pd.DataFrame:
+    """Extra pairs for the development dry run: jpeg244 of every STARGAN image."""
+    trial = main[main["generator"] == DEV_TRIAL_SOURCE]
+    return pd.DataFrame({"image_id": trial["image_id"], "package": trial["package"], "path": trial["path"],
+                         "source": DEV_TRIAL_SOURCE, "label": trial["label"].astype(int), "ffhq_list": "",
+                         "variant": "jpeg244"}).reset_index(drop=True)
 
 
 def extraction_jobs(plan: pd.DataFrame) -> pd.DataFrame:

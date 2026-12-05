@@ -1,0 +1,40 @@
+# Development dry run only: jpeg244 of the 2,000 STARGAN images (fold 5 validation), plus a
+# pixel check that the PNG of a real JPEG file equals the decoded JPEG. No scores.
+#
+#   python -m tools.kaggle kernel run --account dinhbaobao --kind experiment \
+#       --config kaggle_jobs/model_extract/kernel_dev_trial.yaml --source kaggle_jobs/model_extract
+kernel:
+  id: dinhbaobao/facetrace-extract-dev-trial
+  title: FaceTrace Extract Dev Trial
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code
+    - dinhbaobao/dinov3-vitb16
+  parameters:
+    job_set: dev_trial
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, cls.npy, fourier.npy, index.csv.gz, errors.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
+    - {path: errors, op: eq, value: 0}
+    - {path: checks.all_extracted, op: eq, value: true}
+    - {path: checks.variant_sizes_ok, op: eq, value: true}
+    - {path: checks.png_variants_are_png, op: eq, value: true}
+    - {path: checks.jpeg244_quality_95, op: eq, value: true}
+    - {path: checks.jpeg244_subsampling_420, op: eq, value: true}
+    - {path: checks.jpeg244_baseline, op: eq, value: true}
+    - {path: checks.features_finite, op: eq, value: true}
+    - {path: checks.cls_matches_last_hidden_state, op: eq, value: true}
+    - {path: checks.png_of_jpeg_ok, op: eq, value: true}

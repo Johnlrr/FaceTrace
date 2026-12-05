@@ -154,7 +154,7 @@ def main() -> dict:
     import pandas as pd
 
     from src.audit.packages import PackageReader
-    from src.swaptest.variants import extraction_jobs, extraction_plan
+    from src.swaptest.variants import dev_trial_jobs, extraction_jobs, extraction_plan
 
     result: dict = {"stage": "plan", "parameters": PARAMETERS}
     model_dir = one_match("dinov3-vitb16*/config.json").parent
@@ -163,7 +163,13 @@ def main() -> dict:
 
     main_manifest = pd.read_csv(REPO / "manifests/aiface_main.csv")
     ffhq = {name: pd.read_csv(REPO / f"manifests/ffhq_{name}.csv") for name in ("prereg", "dev")}
-    jobs = extraction_jobs(extraction_plan(main_manifest, ffhq))
+    job_set = PARAMETERS.get("job_set", "main")
+    if job_set == "main":
+        jobs = extraction_jobs(extraction_plan(main_manifest, ffhq))
+    elif job_set == "dev_trial":
+        jobs = dev_trial_jobs(main_manifest)
+    else:
+        raise ValueError(f"unknown job_set {job_set!r}")
     fraction = float(PARAMETERS.get("fraction", 1.0))
     if fraction < 1.0:
         jobs = jobs.sample(frac=fraction, random_state=2026).sort_index()
@@ -225,6 +231,8 @@ def main() -> dict:
     result["stage"] = "checks"
     index = jobs.drop(columns=["archive_file", "offset"]).merge(pd.DataFrame(metas), on="row", how="left")
     checks = technical_checks(index, done_mask, cls, spectral)
+    if job_set == "dev_trial":
+        checks.update(png_of_jpeg_check(main_manifest, int(PARAMETERS.get("png_check_images", 300))))
     if check_rows:
         checks["cls_matches_last_hidden_state_max_abs_diff"] = cls_check(
             model_dir, encoder, np.concatenate(check_images), cls[check_rows])
@@ -240,6 +248,29 @@ def main() -> dict:
     result["files"] = {name: sha256(OUT / name) for name in ("cls.npy", "fourier.npy", "index.csv.gz")}
     result["stage"] = "done"
     return result
+
+
+def png_of_jpeg_check(main_manifest, n: int) -> dict:
+    """On real imdb_wiki files of group 6 (development validation): the PNG of a JPEG file
+    holds exactly the decoded JPEG pixels, so png244 of a JPEG 244 image may reuse orig."""
+    import numpy as np
+
+    from src.audit.metadata import image_metadata
+    from src.audit.packages import PackageReader
+    from src.swaptest.variants import decode, make_variant
+
+    sample = main_manifest[(main_manifest["generator"] == "imdb_wiki") & (main_manifest["fold_group"] == 6)]
+    sample = sample.sample(n=min(n, len(sample)), random_state=2026)
+    reader = PackageReader(ROOTS)
+    equal = 0
+    for row in reader.reading_order(sample).to_dict("records"):
+        data = reader.read(row["package"], row["path"])
+        png = make_variant(data, "png244", "imdb_wiki")
+        same = np.array_equal(np.asarray(png.image), np.asarray(decode(data)))
+        equal += int(same and image_metadata(png.data)["true_format"] == "png")
+    reader.close()
+    return {"png_of_jpeg_images": len(sample), "png_of_jpeg_pixel_equal": equal,
+            "png_of_jpeg_ok": equal == len(sample)}
 
 
 def technical_checks(index, done_mask, cls, spectral) -> dict:

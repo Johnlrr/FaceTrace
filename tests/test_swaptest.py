@@ -176,3 +176,10 @@ def test_official_mode_waits_for_step_two(tmp_path):
     locked = tmp_path / "PREREGISTRATION.md"
     locked.write_text("| Bước | Giờ | Mã commit | Người |\n| Hai | 12:00 ngày 05/12/2026 | `abc1234` | Bảo |\n")
     assert module.step_two_locked(locked) is True
+
+
+def test_dev_trial_jpeg_for_stargan_only():
+    out = V.make_variant(_image_bytes(256, "PNG"), "jpeg244", "STARGAN")
+    assert out.image.size == (244, 244) and image_metadata(out.data)["jpeg_quality"] == 95.0
+    jobs = V.dev_trial_jobs(pd.read_csv("manifests/aiface_main.csv"))
+    assert len(jobs) == 2000 and set(jobs["variant"]) == {"jpeg244"} and set(jobs["source"]) == {"STARGAN"}
