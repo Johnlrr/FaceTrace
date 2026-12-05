@@ -1,6 +1,6 @@
 # Đăng ký trước: FaceTrace v2 — khuôn mặt hay cái file?
 
-> **Trạng thái: bước một đã khóa lúc 16:26 ngày 04/12/2026 (giờ Việt Nam), commit `6a161f8`. Bước hai chưa khóa.**
+> **Trạng thái: bước một đã khóa lúc 16:26 ngày 04/12/2026 (giờ Việt Nam), commit `6a161f8`. Bước hai đã khóa lúc 22:51 ngày 05/12/2026, commit `ddbcd7c`.**
 >
 > Bản này thay cho bản nháp ba kiểm định (kiểm định ảnh thật, kiểm định ngụy trang, kiểm định phép chiếu), xem commit `4ad21d0`. Bản đó chưa từng được khóa và không còn hiệu lực. Lý do đổi nằm ở mục 15 và 19 của tài liệu thiết kế.
 
@@ -227,12 +227,12 @@ Trên FFHQ (imdb_wiki chạy cùng quy tắc, báo như kiểm tra lặp lại):
 
 | Mục | Giá trị |
 |---|---|
-| Mã commit và đường dẫn script xử lý ảnh | _(điền)_ |
-| Mã commit và đường dẫn script trích đặc trưng | _(điền)_ |
-| Mã commit và đường dẫn script fit, chấm điểm và thống kê | _(điền)_ |
-| Phiên bản Pillow, libjpeg, torch, transformers; sha256 trọng số DINOv3 | _(điền)_ |
-| Kiểm tra kỹ thuật trên lượt phát triển và FFHQ phát triển (tài liệu thiết kế mục 13): bản PNG của ảnh JPEG đúng điểm ảnh; bảng lượng tử và lấy mẫu màu của JPEG 95; kích thước 112 và 244; CLS khớp `src/models/dinov3.py`; lbfgs hội tụ với C = 1 | _(điền đạt/không đạt cho từng mục)_ |
-| Thời gian chạy đo được | _(điền)_ |
+| Mã commit và đường dẫn script xử lý ảnh | `src/swaptest/variants.py` (các bản `orig`, `png244`, `jpeg244`, `png112`; Pillow, bicubic; JPEG 95, 4:2:0, baseline; PNG `compress_level` 6). Bản dùng trong lần trích chính thức: commit `84ab1af`. Sau đó file chỉ thêm bản JPEG cho STARGAN dùng ở lượt phát triển (`f800c9f`); các bản đã khóa không đổi. Mọi script ở mục này lấy tại commit khóa bước hai (mục 11) |
+| Mã commit và đường dẫn script trích đặc trưng | `kaggle_jobs/model_extract/run.py` và `kernel.yaml`, chạy ở commit `84ab1af`: kernel `dinhbaobao/facetrace-extract` version 1, bản ghi `runs/experiments/exp_0007`. DINOv3 dùng `src/models/dinov3.py`. Ảnh vào được resize thẳng 224 bicubic bằng Pillow rồi chuẩn hóa theo `image_mean`/`image_std` của model; bộ tiền xử lý mặc định của Hugging Face (bilinear) không được dùng. Phổ Fourier dùng `RadialFFT(224, 64)` trên cùng ảnh 224, giá trị trong [0, 1]. Đầu ra: 122.290 cặp, float16; sha256 `cls.npy` `4b2486fc865183a39f4a450db21fe36b9384122bdc4db800a492a5b28febfdab`, `fourier.npy` `96ffd64030e5057679b731c4148632e4e6e85214f7db428cb19374780643accc`, `index.csv.gz` `cfb10275964bb780edf5dab36cc582f83adf58c29a65e251d51d90a649a7a033` |
+| Mã commit và đường dẫn script fit, chấm điểm và thống kê | Fit và chấm: `src/swaptest/heads.py`, `src/swaptest/scores.py`, `scripts/model_score.py`, job `kaggle_jobs/model_score/kernel.yaml` (đọc đặc trưng qua `kernel_sources`, ghim version 1 và kiểm tra sha256 ở trên). Hồi quy logistic: C = 1, lbfgs, **tol 1e-8**, max_iter 10.000. Thống kê: `src/swaptest/stats.py`, `scripts/stats_swap.py`. Điểm vận hành và ghép bảng: `src/swaptest/operating.py`, `scripts/operating_eval.py`, `scripts/operating_merge.py`. Kiểm tra khóa dùng chung: `src/swaptest/protocol.py`. Đầu Local (khám phá, mục 12): `src/swaptest/local.py`, `scripts/local_score.py`, đặc trưng ở `runs/experiments/exp_0009` (kernel `dinhbaobao/facetrace-extract-local` version 1; sha256 `local.npy` `ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180`, `index.csv.gz` `ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb`), cách gộp `topk32` đã chọn ở mục 12. Tất cả lấy tại commit khóa bước hai (mục 11) |
+| Phiên bản Pillow, libjpeg, torch, transformers; sha256 trọng số DINOv3 | Trích đặc trưng (Kaggle RTX Pro 6000): Python 3.13.16, Pillow 13.0.0, libjpeg 6.2, zlib 1.3, torch 2.11.0+cu130, transformers 5.20.2. DINOv3 `facebook/dinov3-vitb16-pretrain-lvd1689m`, revision `5931719e67bbdb9737e363e781fb0c67687896bc`, sha256 `model.safetensors` `9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b`. Phiên bản numpy, scipy, scikit-learn của lần chấm được ghi trong `result.json` của lần chấm |
+| Kiểm tra kỹ thuật trên lượt phát triển và FFHQ phát triển (tài liệu thiết kế mục 13): bản PNG của ảnh JPEG đúng điểm ảnh; bảng lượng tử và lấy mẫu màu của JPEG 95; kích thước 112 và 244; CLS khớp `src/models/dinov3.py`; lbfgs hội tụ với C = 1 | Bản PNG của ảnh JPEG đúng điểm ảnh: **đạt** (300/300 ảnh imdb_wiki nhóm 6, `exp_0008`). JPEG 95, 4:2:0, baseline: **đạt** (mọi bản `jpeg244`: 7.978 trong `exp_0007`, 2.000 STARGAN trong `exp_0008`). Kích thước 112 và 244, bản PNG đúng là PNG: **đạt**. CLS khớp `last_hidden_state`: **đạt** (chênh tối đa 0,00096). lbfgs hội tụ với C = 1: **đạt**, cả 24 lần fit, nhiều nhất 1.646 vòng (`runs/smoke/smoke_0009`). Điểm theo ảnh đủ và không trùng: **đạt**. Kết quả trên Kaggle và máy local khớp trong khoảng 0,0002 logit. Chạy thử phép hoán đổi trên lượt 5 (STARGAN, `ffhq_dev`) đi trọn quy trình; hai cách tính độc lập (`scripts/model_dev_swap.py` và `stats.py`) khớp ước lượng điểm trong 0,0001. Tổng hợp: `results/dev/step_two_checks.json` |
+| Thời gian chạy đo được | Trích đặc trưng: 120 giây trên RTX Pro 6000 cho 122.290 cặp. Fit 24 đầu và chấm: khoảng 9 phút trên Kaggle CPU (4 nhân). Thống kê chính thức: khoảng 35 giây, cộng 25 giây cho dòng độ nhạy (đo trên điểm giả lập). Điểm vận hành: khoảng 2 phút |
 
 ## 10. Quy tắc dùng dữ liệu
 
@@ -248,7 +248,7 @@ Trên FFHQ (imdb_wiki chạy cùng quy tắc, báo như kiểm tra lặp lại):
 | Bước | Giờ khóa (giờ Việt Nam) | Mã commit | Người duyệt |
 |---|---|---|---|
 | Một | 16:26 ngày 04/12/2026 | `6a161f8` | Bảo |
-| Hai | | | |
+| Hai | 22:51 ngày 05/12/2026 | `ddbcd7c` | Bảo |
 
 **Đăng ký OSF:** mã `fb4kx`, đăng ký lúc 21:25 ngày 04/12/2026 (giờ hiển thị trên OSF), mẫu Secondary Data Preregistration, có embargo. Bản đã nộp là `osf/protocol_anon.md` ở commit `61638f2`. Lúc nộp, đặc trưng đã được trích (`runs/experiments/exp_0007`), nhưng chưa có detector nào được fit hay chấm điểm.
 
