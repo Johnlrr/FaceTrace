@@ -15,6 +15,17 @@ from src.swaptest.scores import HEADS, annotate
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def _unlocked_prereg(tmp_path: Path) -> Path:
+    """A fixed fixture, independent of the team's live implementation-freeze date."""
+    path = tmp_path / "PREREG_unlocked.md"
+    path.write_text(
+        "## 1. Schedule\n| Bước | Thời điểm | Nội dung |\n"
+        "| Hai | Trưa 05/12/2026 | Mục 9: implementation |\n"
+        "## 11. Ghi nhận khóa\n| Bước | Giờ khóa | Mã commit | Người duyệt |\n"
+        "|---|---|---|---|\n| Hai | | | |\n", encoding="utf-8")
+    return path
+
+
 def _synthetic_manifests():
     """Minimal 6-group manifest matching AI-Face v2 structure (clean PNG 244 sources in groups 1-4)."""
     group_fakes = {
@@ -459,8 +470,8 @@ def test_merge_swap_tables_percentile_bootstrap_ci_validation():
             OP.merge_swap_tables(oob, op)
 
 
-def test_step_two_locked_on_real_preregistration_and_section_11_variants(tmp_path: Path):
-    real_prereg = REPO_ROOT / "PREREGISTRATION.md"
+def test_step_two_locked_on_fixture_and_section_11_variants(tmp_path: Path):
+    real_prereg = _unlocked_prereg(tmp_path)
     # 1) Untouched repository PREREGISTRATION.md must be unlocked.
     assert OP.step_two_locked(real_prereg) is False
 
@@ -525,7 +536,7 @@ def test_cli_operating_eval_refuses_official_when_unlocked(tmp_path: Path):
             "--manifests-dir",
             str(mdir),
             "--prereg",
-            str(REPO_ROOT / "PREREGISTRATION.md"),
+            str(_unlocked_prereg(tmp_path)),
         ],
         capture_output=True,
         text=True,
@@ -583,7 +594,7 @@ def test_cli_operating_eval_dev_and_official_plus_merge_end_to_end(tmp_path: Pat
             "--manifests-dir",
             str(mdir),
             "--prereg",
-            str(REPO_ROOT / "PREREGISTRATION.md"),
+            str(_unlocked_prereg(tmp_path)),
             "--allow-unlocked-mock",
         ],
         capture_output=True,
@@ -655,7 +666,7 @@ def test_cli_operating_eval_dev_and_official_plus_merge_end_to_end(tmp_path: Pat
             "--manifests-dir",
             str(mdir),
             "--prereg",
-            str(REPO_ROOT / "PREREGISTRATION.md"),
+            str(_unlocked_prereg(tmp_path)),
             "--allow-unlocked-mock",
             "--include-exploratory-jpeg-heads",
         ],
@@ -675,7 +686,7 @@ def test_cli_operating_eval_dev_and_official_plus_merge_end_to_end(tmp_path: Pat
     # 3) Locked PREREGISTRATION.md allows official mode without --allow-unlocked-mock
     locked_prereg = tmp_path / "PREREGISTRATION.md"
     locked_prereg.write_text(
-        "| Bước | Giờ khóa | Mã commit | Người duyệt |\n"
+        "## 11. Ghi nhận khóa\n| Bước | Giờ khóa | Mã commit | Người duyệt |\n"
         "| Hai | 12:00 ngày 05/12/2026 | `deadbeef` | Bảo |\n",
         encoding="utf-8",
     )

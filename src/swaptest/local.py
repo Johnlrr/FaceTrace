@@ -428,21 +428,8 @@ def _parse_markdown_tables(lines: list[str]) -> list[tuple[list[str], list[list[
 
 def step_two_locked(prereg_path: Path) -> bool:
     """True iff Section 11's lock table has a non-empty timestamp and commit hash for row 'Hai'."""
-    section_lines = _extract_section_lines(prereg_path.read_text(encoding="utf-8"), 11)
-    for headers, rows in _parse_markdown_tables(section_lines):
-        lower_headers = [h.lower() for h in headers]
-        if (
-            len(lower_headers) >= 3
-            and lower_headers[0] == "bước"
-            and "giờ khóa" in lower_headers[1]
-            and "mã commit" in lower_headers[2]
-        ):
-            for cells in rows:
-                if len(cells) >= 3 and cells[0] == "Hai":
-                    timestamp = cells[1].strip()
-                    commit_cell = cells[2].replace("`", "").strip()
-                    return bool(timestamp) and bool(_COMMIT_HASH_RE.search(commit_cell))
-    return False
+    from .protocol import step_two_locked as protocol_locked
+    return protocol_locked(prereg_path)
 
 
 def recorded_local_pooling(prereg_path: Path) -> str | None:

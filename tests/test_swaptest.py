@@ -172,9 +172,11 @@ def test_official_mode_waits_for_step_two(tmp_path):
     spec = importlib.util.spec_from_file_location("model_score", "scripts/model_score.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    assert module.step_two_locked(Path("PREREGISTRATION.md")) is False
+    unlocked = tmp_path / "unlocked.md"
+    unlocked.write_text("## 11. Ghi nhận khóa\n| Bước | Giờ khóa | Mã commit | Người |\n| Hai | | | |\n", encoding="utf-8")
+    assert module.step_two_locked(unlocked) is False
     locked = tmp_path / "PREREGISTRATION.md"
-    locked.write_text("| Bước | Giờ | Mã commit | Người |\n| Hai | 12:00 ngày 05/12/2026 | `abc1234` | Bảo |\n", encoding="utf-8")
+    locked.write_text("## 11. Ghi nhận khóa\n| Bước | Giờ khóa | Mã commit | Người |\n| Hai | 12:00 ngày 05/12/2026 | `abc1234` | Bảo |\n", encoding="utf-8")
     assert module.step_two_locked(locked) is True
 
 

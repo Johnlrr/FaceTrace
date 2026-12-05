@@ -14,7 +14,6 @@ Implements the preregistered operating-point contract (PREREGISTRATION.md sectio
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +31,7 @@ from .scores import (
     scoring_plan,
 )
 from .variants import CLEAN_FAKE_SOURCES, FFHQ_SOURCE, VARIANTS, extraction_plan
+from .protocol import step_two_locked as _protocol_step_two_locked
 
 FACTORS = ("jpeg", "size")
 CELLS = ("same_R", "same_F", "benchmark", "reversed")
@@ -147,31 +147,8 @@ _REAL_SOURCE_ORDER = {FFHQ_SOURCE: 0, "imdb_wiki": 1}
 
 
 def step_two_locked(prereg_path: Path) -> bool:
-    """Return True when row 'Hai' of the Section 11 lock table in PREREGISTRATION.md has a commit hash."""
-    in_lock_table = False
-    commit_col_idx: int | None = None
-    for raw_line in prereg_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line.startswith("|"):
-            if in_lock_table:
-                break
-            continue
-        cells = [cell.strip() for cell in line.strip("|").split("|")]
-        if not in_lock_table:
-            lowered = [c.lower() for c in cells]
-            has_lock_time = any("giờ khóa" in c for c in lowered)
-            commit_indices = [idx for idx, c in enumerate(lowered) if "mã commit" in c]
-            if has_lock_time and commit_indices:
-                in_lock_table = True
-                commit_col_idx = commit_indices[0]
-            continue
-        # Skip markdown alignment separator rows like |---|---|---|---|
-        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
-            continue
-        if commit_col_idx is not None and len(cells) > commit_col_idx and cells[0] == "Hai":
-            token = cells[commit_col_idx].strip().strip("`").strip()
-            return bool(re.fullmatch(r"[0-9a-f]{7,40}", token))
-    return False
+    """Require the Section 11 implementation-lock timestamp and commit hash."""
+    return _protocol_step_two_locked(prereg_path)
 
 
 def expected_scores_plan(
@@ -179,6 +156,8 @@ def expected_scores_plan(
     folds: pd.DataFrame,
     ffhq: dict[str, pd.DataFrame],
     mode: str = "official",
+    *,
+    include_dev_trial_jpeg: bool = False,
 ) -> pd.DataFrame:
     """Expected `(image_id, variant, head, fold)` rows for `official` or `dev` mode."""
     if mode not in ("dev", "official"):
@@ -189,6 +168,12 @@ def expected_scores_plan(
         annotated = annotate(rows.assign(logit=0.0), main, folds)
         keep = (annotated["fold"] == DEV_FOLD) & annotated["role"].isin(["val", "ffhq"])
         rows = rows.loc[keep.to_numpy()].reset_index(drop=True)
+        if include_dev_trial_jpeg:
+            ids = main.loc[(main["generator"] == DEV_FAKE_SOURCE) &
+                           (main["fold_group"] == DEV_VAL_GROUP), ["image_id"]]
+            extra = ids.assign(variant="jpeg244", fold=DEV_FOLD).merge(
+                pd.DataFrame({"head": HEADS}), how="cross")
+            rows = pd.concat([rows, extra[rows.columns]], ignore_index=True)
     return rows
 
 
@@ -310,7 +295,12 @@ def validate_scores(
         if embargo_count:
             errors.append("dev-mode embargo violation: " + "; ".join(embargo_details))
 
-    expected = expected_scores_plan(main, folds, ffhq, mode=mode)
+    trial_ids = main.loc[(main["generator"] == DEV_FAKE_SOURCE) &
+                        (main["fold_group"] == DEV_VAL_GROUP), "image_id"]
+    has_dev_trial = mode == "dev" and bool(((scores["variant"] == "jpeg244") &
+                                           scores["image_id"].isin(trial_ids)).any())
+    report["include_dev_trial_jpeg"] = has_dev_trial
+    expected = expected_scores_plan(main, folds, ffhq, mode=mode, include_dev_trial_jpeg=has_dev_trial)
     report["expected_rows"] = int(len(expected))
 
     if not bad_fold_mask.any():
@@ -480,6 +470,8 @@ def compute_swap_operating(
         _assert_dev_embargo_on_annotated(annotated)
         fold_specs = [(DEV_FOLD, DEV_VAL_GROUP, DEV_FAKE_SOURCE, "val")]
         factor_real_specs = [("size", FFHQ_SOURCE), ("size", "imdb_wiki")]
+        if ((annotated["source"] == DEV_FAKE_SOURCE) & (annotated["variant"] == "jpeg244")).any():
+            factor_real_specs.insert(0, ("jpeg", FFHQ_SOURCE))
     else:
         fold_specs = [(k, k, CLEAN_FAKE_BY_GROUP[k], "test") for k in SWAP_FOLDS]
         factor_real_specs = [("jpeg", FFHQ_SOURCE), ("size", FFHQ_SOURCE), ("size", "imdb_wiki")]
@@ -619,6 +611,8 @@ def compute_score_shifts(
             ("size", "real", "imdb_wiki"),
             ("size", "fake", DEV_FAKE_SOURCE),
         ]
+        if ((annotated["source"] == DEV_FAKE_SOURCE) & (annotated["variant"] == "jpeg244")).any():
+            side_specs.insert(1, ("jpeg", "fake", DEV_FAKE_SOURCE))
     else:
         fold_specs = [(k, k, CLEAN_FAKE_BY_GROUP[k], "test") for k in SWAP_FOLDS]
         side_specs = [

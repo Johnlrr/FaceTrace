@@ -49,6 +49,7 @@ from src.swaptest.local import (  # noqa: E402
 )
 from src.swaptest.scores import DEV_FOLD, FOLDS, check_scores  # noqa: E402
 from src.swaptest.variants import DEV_TRIAL_SOURCE  # noqa: E402
+from src.swaptest.protocol import enforce_mock_inputs, validate_development_inputs  # noqa: E402
 
 _SHA256_RE = re.compile(r"\b[0-9a-f]{64}\b")
 
@@ -81,6 +82,7 @@ def _enforce_mock_safety(
     prereg: Path,
 ) -> None:
     """Prevent `--allow-unlocked-mock` from ever touching real manifests or `results/`."""
+    enforce_mock_inputs(manifests_dir, [out_csv, out_report], REPO_ROOT)
     repo_manifests = (REPO_ROOT / "manifests").resolve()
     if manifests_dir.resolve() == repo_manifests:
         raise SystemExit(
@@ -155,6 +157,8 @@ def run(
 
     if allow_unlocked_mock:
         _enforce_mock_safety(manifests_dir, resolved_out_csv, resolved_out_report, prereg)
+    elif mode == "dev":
+        validate_development_inputs(manifests_dir, [resolved_out_csv, resolved_out_report], REPO_ROOT)
 
     locked = step_two_locked(prereg) if prereg.is_file() else False
     recorded: str | None = None
@@ -291,7 +295,7 @@ def main() -> None:
         selection_csv=args.selection_csv,
         allow_unlocked_mock=args.allow_unlocked_mock,
     )
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

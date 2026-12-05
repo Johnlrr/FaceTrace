@@ -33,6 +33,7 @@ from src.swaptest.operating import (  # noqa: E402
     validate_scores,
 )
 from src.swaptest.scores import annotate  # noqa: E402
+from src.swaptest.protocol import enforce_mock_inputs, validate_development_inputs  # noqa: E402
 
 
 def _sha256(path: Path) -> str:
@@ -53,6 +54,10 @@ def run(
     allow_unlocked_mock: bool = False,
     include_exploratory_jpeg_heads: bool = False,
 ) -> dict:
+    if allow_unlocked_mock:
+        enforce_mock_inputs(manifests_dir, [out_dir], REPO_ROOT)
+    elif mode == "dev":
+        validate_development_inputs(manifests_dir, [out_dir], REPO_ROOT)
     locked = step_two_locked(prereg_path) if prereg_path.exists() else False
     if mode == "official" and not locked and not allow_unlocked_mock:
         raise SystemExit(
@@ -90,6 +95,7 @@ def run(
         "mode": mode,
         "step_two_locked": locked,
         "unlocked_mock": bool(mode == "official" and not locked and allow_unlocked_mock),
+        "synthetic_only": bool(allow_unlocked_mock),
         "include_exploratory_jpeg_heads": bool(include_exploratory_jpeg_heads),
         "scores_path": str(scores_path),
         "scores_sha256": _sha256(scores_path),

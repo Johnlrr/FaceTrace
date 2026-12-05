@@ -31,6 +31,7 @@ from src.swaptest.local import (  # noqa: E402
 )
 from src.swaptest.scores import DEV_FOLD  # noqa: E402
 from src.swaptest.variants import DEV_TRIAL_SOURCE  # noqa: E402
+from src.swaptest.protocol import validate_development_inputs  # noqa: E402
 
 
 def run(
@@ -42,6 +43,7 @@ def run(
     expected_index_sha256: str | None = None,
     expected_dim: int = DEFAULT_EXPECTED_DIM,
 ) -> dict:
+    validate_development_inputs(manifests_dir, [out_csv, out_report], REPO_ROOT)
     start = time.time()
     main = pd.read_csv(manifests_dir / "aiface_main.csv")
     folds = pd.read_csv(manifests_dir / "folds.csv")
@@ -124,7 +126,7 @@ def main() -> None:
         expected_index_sha256=args.expected_index_sha256,
         expected_dim=args.expected_dim,
     )
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

@@ -30,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.swaptest.stats import analyze_scores  # noqa: E402
+from src.swaptest.protocol import enforce_mock_inputs, step_two_locked  # noqa: E402
 
 MANIFEST_SHA256 = {
     "aiface_main.csv": "4ffd695db2a7c3390dfb63ac9e9f0b5cfb27dd403af1cf9f9745be5469b0637d",
@@ -62,32 +63,8 @@ def manifest_record(path: Path, expected: str | None) -> dict:
     return record
 
 
-def step_two_locked(path: Path) -> bool:
-    text = path.read_text(encoding="utf-8")
-    section = re.search(r"^## 11\..*?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-    if not section:
-        return False
-    for line in section[1].splitlines():
-        cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 3 and cells[0] == "Hai":
-            return bool(cells[1] and re.fullmatch(r"[0-9a-f]{7,40}", cells[2]))
-    return False
-
-
 def _mock_inputs_only(manifests_dir: Path, out_dir: Path) -> None:
-    registered = REPO_ROOT / "manifests"
-    destination = out_dir.resolve()
-    results = (REPO_ROOT / "results").resolve()
-    if manifests_dir.resolve().is_relative_to(registered.resolve()) or destination.is_relative_to(results):
-        raise SystemExit("mock mode requires synthetic manifests outside manifests/ and output outside results/")
-    # Copying a registered manifest to a different directory must not bypass the guard.
-    real_ids = set()
-    synthetic_ids = set()
-    for filename in ("aiface_main.csv", "ffhq_dev.csv", "ffhq_prereg.csv"):
-        real_ids.update(pd.read_csv(registered / filename, usecols=["image_id"]).image_id)
-        synthetic_ids.update(pd.read_csv(manifests_dir / filename, usecols=["image_id"]).image_id)
-    if real_ids & synthetic_ids:
-        raise SystemExit("mock mode requires synthetic image IDs disjoint from all registered images")
+    enforce_mock_inputs(manifests_dir, [out_dir], REPO_ROOT)
 
 
 def run(*, mode: str, scores_path: Path, manifests_dir: Path, out_dir: Path,

@@ -284,13 +284,24 @@ def test_select_local_pooling_dev_ignores_swap_gap_and_enforces_embargo():
 
 
 def _prereg_before_selection_text() -> str:
-    """Return PREREGISTRATION.md text with Section 12 selected_pooling rows stripped (keeps 09:56 row)."""
-    lines = (REPO_ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8").splitlines()
-    return "\n".join(line for line in lines if "selected_pooling=" not in line) + "\n"
+    """Fixed protocol fixture; it remains unlocked after the real document is frozen."""
+    return (
+        "## 1. Schedule\n| Bước | Thời điểm | Nội dung |\n"
+        "| Hai | Trưa 05/12/2026 | Mục 9: implementation |\n"
+        "## 11. Ghi nhận khóa\n| Bước | Giờ khóa | Mã commit | Người duyệt |\n"
+        "|---|---|---|---|\n| Hai | | | |\n"
+        "## 12. Thay đổi sau khi khóa\n| Thời điểm | Thay đổi | Lý do | Phần khám phá |\n"
+        "|---|---|---|---|\n| 09:56 | Local candidates: mean, max, topk8, topk32, cls_attention | dev | Local |\n")
 
 
-def test_protocol_locks_on_real_preregistration(tmp_path):
-    prereg = REPO_ROOT / "PREREGISTRATION.md"
+def _unlocked_prereg(tmp_path: Path) -> Path:
+    path = tmp_path / "PREREG_unlocked.md"
+    path.write_text(_prereg_before_selection_text() + L.format_section12_record("topk32", .9) + "\n", encoding="utf-8")
+    return path
+
+
+def test_protocol_locks_on_fixed_preregistration_fixture(tmp_path):
+    prereg = _unlocked_prereg(tmp_path)
     assert L.step_two_locked(prereg) is False
     assert L.recorded_local_pooling(prereg) == "topk32"
     with pytest.raises(L.ProtocolLockError, match="step two is not locked"):
@@ -380,7 +391,7 @@ def test_cli_local_select_and_local_score_end_to_end(tmp_path):
             "--pooling", chosen,
             "--features-dir", str(features_dir),
             "--manifests-dir", str(manifests_dir),
-            "--prereg", str(REPO_ROOT / "PREREGISTRATION.md"),
+            "--prereg", str(_unlocked_prereg(tmp_path)),
             "--out-csv", str(dev_csv),
             "--out-report", str(dev_report),
         ],
@@ -409,7 +420,7 @@ def test_cli_local_select_and_local_score_end_to_end(tmp_path):
             "--pooling", chosen,
             "--features-dir", str(features_dir),
             "--manifests-dir", str(manifests_dir),
-            "--prereg", str(REPO_ROOT / "PREREGISTRATION.md"),
+            "--prereg", str(_unlocked_prereg(tmp_path)),
             "--expected-local-sha256", local_sha,
             "--expected-index-sha256", index_sha,
             "--out-csv", str(off_csv),
@@ -429,7 +440,7 @@ def test_cli_local_select_and_local_score_end_to_end(tmp_path):
             "--pooling", chosen,
             "--features-dir", str(features_dir),
             "--manifests-dir", str(manifests_dir),
-            "--prereg", str(REPO_ROOT / "PREREGISTRATION.md"),
+            "--prereg", str(_unlocked_prereg(tmp_path)),
             "--out-csv", str(off_csv),
             "--allow-unlocked-mock",
         ],
