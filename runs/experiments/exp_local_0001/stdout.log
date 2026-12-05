@@ -1,0 +1,50 @@
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nguyentrann0703/facetrace-local-score
+nguyentrann0703/facetrace-local-score has status "KernelWorkerStatus.COMPLETE"
+[{"stream_name":"stdout","time":8.597819427,"data":"[local_score] mode=official pooling=topk32 repo=/kaggle/input/datasets/nguyentrann0703/facetrace-local-code features_dir=/kaggle/input/notebooks/dinhbaobao/facetrace-extract-local temp_root=/kaggle/temp\n"}
+,{"stream_name":"stdout","time":97.091235576,"data":"{\n"}
+,{"stream_name":"stdout","time":97.09127281,"data":"  \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":97.091279924,"data":"  \"mode\": \"official\",\n"}
+,{"stream_name":"stdout","time":97.091283639,"data":"  \"head\": \"local_head\",\n"}
+,{"stream_name":"stdout","time":97.091286856,"data":"  \"pooling\": \"topk32\",\n"}
+,{"stream_name":"stdout","time":97.091290383,"data":"  \"expected_dim\": 768,\n"}
+,{"stream_name":"stdout","time":97.091293503,"data":"  \"n_rows\": 310392,\n"}
+,{"stream_name":"stdout","time":97.091296973,"data":"  \"all_converged\": true,\n"}
+,{"stream_name":"stdout","time":97.09130006,"data":"  \"max_n_iter\": 331,\n"}
+,{"stream_name":"stdout","time":97.091303125,"data":"  \"folds_fit\": [\n"}
+,{"stream_name":"stdout","time":97.091306129,"data":"    1,\n"}
+,{"stream_name":"stdout","time":97.091309124,"data":"    2,\n"}
+,{"stream_name":"stdout","time":97.091311985,"data":"    3,\n"}
+,{"stream_name":"stdout","time":97.091315029,"data":"    4,\n"}
+,{"stream_name":"stdout","time":97.091317899,"data":"    5,\n"}
+,{"stream_name":"stdout","time":97.091320884,"data":"    6\n"}
+,{"stream_name":"stdout","time":97.091323797,"data":"  ],\n"}
+,{"stream_name":"stdout","time":97.091326709,"data":"  \"fit_seconds\": 70.24,\n"}
+,{"stream_name":"stdout","time":97.091329687,"data":"  \"score_seconds\": 4.46,\n"}
+,{"stream_name":"stdout","time":97.09133275,"data":"  \"score_check\": {\n"}
+,{"stream_name":"stdout","time":97.091335668,"data":"    \"rows\": 310392,\n"}
+,{"stream_name":"stdout","time":97.091339144,"data":"    \"duplicates\": 0,\n"}
+,{"stream_name":"stdout","time":97.091342146,"data":"    \"missing\": 0,\n"}
+,{"stream_name":"stdout","time":97.091345204,"data":"    \"extra\": 0,\n"}
+,{"stream_name":"stdout","time":97.09134824,"data":"    \"non_finite\": 0\n"}
+,{"stream_name":"stdout","time":97.091351195,"data":"  },\n"}
+,{"stream_name":"stdout","time":97.09135409,"data":"  \"local_sha256\": \"ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180\",\n"}
+,{"stream_name":"stdout","time":97.091357326,"data":"  \"index_sha256\": \"ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb\",\n"}
+,{"stream_name":"stdout","time":97.091360634,"data":"  \"scores_sha256\": \"eb025671c81d1738cfbcd780e97ff3951c42d1d57779c41afabe414659ecef85\",\n"}
+,{"stream_name":"stdout","time":97.091364004,"data":"  \"report_sha256\": \"e8e2df024cad6d8e1c033b682ed7fa9e506b596e1627fcbf9a6d4d6b7dddfbd4\",\n"}
+,{"stream_name":"stdout","time":97.091367189,"data":"  \"library_versions\": {\n"}
+,{"stream_name":"stdout","time":97.091370346,"data":"    \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":97.091373489,"data":"    \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":97.091376537,"data":"    \"pandas\": \"2.3.3\",\n"}
+,{"stream_name":"stdout","time":97.091379462,"data":"    \"scipy\": \"1.16.3\",\n"}
+,{"stream_name":"stdout","time":97.091382465,"data":"    \"scikit-learn\": \"1.6.1\"\n"}
+,{"stream_name":"stdout","time":97.091385448,"data":"  },\n"}
+,{"stream_name":"stdout","time":97.091388481,"data":"  \"elapsed_sec\": 95.89,\n"}
+,{"stream_name":"stdout","time":97.091391613,"data":"  \"cpu_count\": 4\n"}
+,{"stream_name":"stdout","time":97.091394669,"data":"}\n"}
+,{"stream_name":"stderr","time":100.137141721,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":100.13719433,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":100.46986828,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":100.469898143,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":102.226622289,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":103.37835898,"data":"[NbConvertApp] Writing 294333 bytes to __results__.html\n"}
+]
