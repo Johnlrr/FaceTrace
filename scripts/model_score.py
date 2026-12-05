@@ -60,7 +60,14 @@ def development_rows(rows: pd.DataFrame, main: pd.DataFrame, folds: pd.DataFrame
 
 def run(mode: str, features_dir: Path, out_dir: Path, repo: Path = REPO_ROOT,
         expected: dict[str, str] | None = EXPECTED_SHA256) -> dict:
-    result: dict = {"mode": mode}
+    import platform
+
+    import scipy
+    import sklearn
+
+    result: dict = {"mode": mode, "versions": {"python": platform.python_version(), "numpy": np.__version__,
+                                               "pandas": pd.__version__, "scipy": scipy.__version__,
+                                               "scikit-learn": sklearn.__version__}}
     if mode == "official" and not step_two_locked(repo / "PREREGISTRATION.md"):
         raise SystemExit("official scoring refused: step two is not recorded in PREREGISTRATION.md")
     hashes = {name: sha256(features_dir / name) for name in FEATURE_FILES}
