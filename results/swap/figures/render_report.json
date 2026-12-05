@@ -1,0 +1,45 @@
+{
+  "mode": "official",
+  "label": "",
+  "cells": 160,
+  "table2_rows": 32,
+  "intervals": "Saved paired 95% bootstrap intervals; group 0 is the saved equal group mean",
+  "inputs": {
+    "/kaggle/working/stats/stats_report.json": "cb81321b1837cd2ccfb35cd66e6a65f0fa078cfb1df257ac9755476202a1c5ce",
+    "/kaggle/working/operating/validation_report.json": "4e279913ac1b749a026888b86157d122847ccafdc85d3909df97ff74043ff4ed"
+  },
+  "code_sha256": "88e05f0690144ce1e38b777dab16e85fe952ab30456859ac9aee63f649094333",
+  "matplotlib_version": "3.10.0",
+  "outputs": {
+    "figure2_effects.csv": {
+      "sha256": "f0cd041bab73cab4a8423b3bc0420dc6b8f231b96d4ba791e8910b72235c23fd"
+    },
+    "figure2_effects.pdf": {
+      "sha256": "b6ee009bd12ef8cdec13b2126786fe5eccec5962c3a380f715f47accc39e2525"
+    },
+    "figure2_effects.png": {
+      "sha256": "d8bc5e75d3ac357d34cf5e6eca450621ae87caa02475bb9bc4e0ba55528f9947"
+    },
+    "figure2_operating.pdf": {
+      "sha256": "fc48377e4391618611e654fb81f6ff651e624cadfe5017c1ba8d9126a68e14dc"
+    },
+    "figure2_operating.png": {
+      "sha256": "0d9cbbbd72a0d916d6d183a0bfba3c77afcab0e06a2b9f0eff2c59ef6741ae00"
+    },
+    "figure2_real_shifts.csv": {
+      "sha256": "6f830d49e7fca4a5957332ab2780b0ccb6559ca0c6c490eb836e7aba970fd741"
+    },
+    "figure2_real_shifts.pdf": {
+      "sha256": "b5e5df52b7efd542625205d391570bb06556c07cdfd8472c0f7a080bc9586d7f"
+    },
+    "figure2_real_shifts.png": {
+      "sha256": "f749ff559fbda5a36ad232f8ae8c0d6a7dd900df97fe6dff8566775bb5060bd3"
+    },
+    "swap_cells.csv": {
+      "sha256": "74cf5c396387944b08cdf2940bf80ba20e774db49a392be574b0b8c9cc4b4404"
+    },
+    "table2.csv": {
+      "sha256": "fcf0c15a6c6902b039fb10c843e90c4766e9fa9616a7adceb38f19e0d667811b"
+    }
+  }
+}

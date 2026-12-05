@@ -1,0 +1,68 @@
+{
+  "source_kernel": "dinhbaobao/facetrace-score",
+  "source_manifest_sha256": "bda694265bc41a79bdff678f2e3e3e818216d99b0f8e3626f55e7eedaef10a6e",
+  "scores_sha256": "019645d7f2fadb9f5f531324a7c9a18806794126bdaecd7ba7ae4a9a6243539e",
+  "source_report": {
+    "mode": "official",
+    "versions": {
+      "python": "3.13.18",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1"
+    },
+    "input_sha256": {
+      "cls.npy": "4b2486fc865183a39f4a450db21fe36b9384122bdc4db800a492a5b28febfdab",
+      "fourier.npy": "96ffd64030e5057679b731c4148632e4e6e85214f7db428cb19374780643accc",
+      "index.csv.gz": "cfb10275964bb780edf5dab36cc582f83adf58c29a65e251d51d90a649a7a033"
+    },
+    "fit_seconds": 589.5,
+    "fits": 24,
+    "all_converged": true,
+    "max_n_iter": 1646,
+    "score_seconds": 14.3,
+    "score_check": {
+      "rows": 1241568,
+      "duplicates": 0,
+      "missing": 0,
+      "extra": 0,
+      "non_finite": 0
+    },
+    "output_sha256": {
+      "fits.csv": "c0dcc0fc19cd19f011419d98fb038e94e7d5f30c05d6ea3eb9c90e77e25bed8d",
+      "scores.csv": "019645d7f2fadb9f5f531324a7c9a18806794126bdaecd7ba7ae4a9a6243539e"
+    },
+    "stage": "done",
+    "cpu_count": 4
+  },
+  "lock_commit": "ddbcd7cb4980b40179de7ab9ce7752d56f04b481",
+  "lock_record_commit": "224ae6fcca79dc4bd60663562db4b573dfc2d12d",
+  "code_snapshot_commit": "08a658917084e10982810fd49de8e9d26644dbd5",
+  "locked_code_sha256": {
+    "src/swaptest/stats.py": "7eb5663fad3626081c0e34777a4c9bf04edd2fea35b3f1361e9b0fc37a610018",
+    "scripts/stats_swap.py": "e4679ca1959659ac2bbfa80ed901e924167504122808388478cc60dc554dfa5e",
+    "src/swaptest/operating.py": "1d207a6710fda9b362a52d24a372a9d9aa3a80e7c8046c8537a25f5541ccb0e6",
+    "scripts/operating_eval.py": "12734dce9f84697c5c4ae299c16ab17aa4b3cd6d44baf99163a9131701ad8f49",
+    "scripts/operating_merge.py": "08f84d27eee94b5d525bc8b76e506c891a07c74f9afeb3915625f5a2a36142ef",
+    "src/swaptest/scores.py": "981a858d2f9027f35a6ff066ead58b45f70a5ed6bd53cc00a39fc909d7b748f6",
+    "src/swaptest/variants.py": "b5ba45087ec99f2ff279ab0f946c2736e0fb7fa69ac6eff8c0ad7d680ecf778e"
+  },
+  "approved_code_sha256": {
+    "src/swaptest/protocol.py": "f404a63be44ae7748a6869512bcfd3a76c1fbf99667aa32303d43810a7d88e0a",
+    "scripts/stats_render.py": "9b7a4a19aeb3c23f4c8560afa909d16df5fde41a58f73aad0d58c47cb4c40f83",
+    "PREREGISTRATION.md": "dfc395a9a5d4803b706cbd4ffdfc34ac93445acf9c9d100ca174838bb8b46604",
+    "scripts/model_score.py": "25cb4d95e5b56b54b9dfd93e8502e5f15b2d1c91d87fa81c7ed97de6f9fa76e9",
+    "src/swaptest/heads.py": "38aaf08ab79d07ae6dddadec3b6cf834ef3f1047d1fc9ef26871f64461637fa0"
+  },
+  "prereg_sha256": "36def30d63995234b4586aba0777c5392433fbdb35af7526d6d6fae39be03eb0",
+  "io_probe_rows": 24832,
+  "io_probe_seconds": 0.07586489299995947,
+  "estimated_full_csv_read_seconds": 3.7931468859606023,
+  "prior_cpu_estimate_seconds": {
+    "statistics": 35,
+    "sensitivity": 25,
+    "operating": 120
+  },
+  "prior_estimate_source": "PREREGISTRATION.md section 9",
+  "wrapper_provenance": "submitted source hash recorded by tools.kaggle harness"
+}
