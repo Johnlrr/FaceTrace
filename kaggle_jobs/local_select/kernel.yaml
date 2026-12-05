@@ -1,0 +1,30 @@
+# Exploratory Local head pooling selection (PREREGISTRATION.md section 12).
+# Evaluates all five poolings strictly on fold 5 validation STARGAN vs ffhq_dev
+# across the three same-style cells (png244, jpeg244, png112). Allowed before the
+# second freeze; never touches test folds, ffhq_prereg, or swap_gap.
+#
+#   python -m tools.kaggle kernel run --account nguyentrann0703 --kind smoke \
+#       --config kaggle_jobs/local_select/kernel.yaml --source kaggle_jobs/local_select
+kernel:
+  id: nguyentrann0703/facetrace-local-select
+  title: FaceTrace Local Select
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - nguyentrann0703/facetrace-local-code
+  kernel_sources:
+    - dinhbaobao/facetrace-extract-local
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  required_outputs:
+    - result.json
+    - pooling_selection.csv
+    - pooling_selection_report.json
+  metrics_file: result.json
+  json_checks:
+    - {path: status, op: eq, value: ok}
+    - {path: all_converged, op: eq, value: true}
+    - {path: n_poolings, op: eq, value: 5}
+    - {path: selected_pooling, op: ne, value: ""}

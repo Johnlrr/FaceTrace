@@ -19,7 +19,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import sys
 import time
 from pathlib import Path
@@ -32,6 +31,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from src.swaptest.heads import FeatureStore, fit_fold, score_rows  # noqa: E402
 from src.swaptest.scores import DEV_FOLD, FOLDS, annotate, check_scores, scoring_plan  # noqa: E402
+from src.swaptest.protocol import step_two_locked  # noqa: E402
 
 FEATURE_FILES = ("cls.npy", "fourier.npy", "index.csv.gz")
 # sha256 of the official extraction output (runs/experiments/exp_0007, kernel
@@ -49,15 +49,6 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: handle.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
-
-
-def step_two_locked(prereg: Path) -> bool:
-    """True when the "Hai" row of the lock table has a commit id."""
-    for line in prereg.read_text(encoding="utf-8").splitlines():
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) >= 3 and cells[0] == "Hai":
-            return bool(re.search(r"[0-9a-f]{7,40}", cells[2]))
-    return False
 
 
 def development_rows(rows: pd.DataFrame, main: pd.DataFrame, folds: pd.DataFrame) -> pd.DataFrame:

@@ -1,0 +1,36 @@
+{
+  "fold": 5,
+  "fake_source": "STARGAN",
+  "real_source": "ffhq_dev",
+  "same_style_variants": [
+    "png244",
+    "jpeg244",
+    "png112"
+  ],
+  "poolings_order": [
+    "mean",
+    "max",
+    "topk8",
+    "topk32",
+    "cls_attention"
+  ],
+  "tie_break_delta": 0.005,
+  "expected_dim": 768,
+  "selected_pooling": "topk32",
+  "selected_mean_same_style_auroc": 0.9002699999999999,
+  "best_mean_same_style_auroc": 0.9002699999999999,
+  "n_real": 300,
+  "n_fake": 2000,
+  "all_converged": true,
+  "max_n_iter": 436,
+  "input_sha256": {
+    "local.npy": "ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180",
+    "index.csv.gz": "ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb"
+  },
+  "output_csv": "/kaggle/working/pooling_selection.csv",
+  "output_sha256": {
+    "pooling_selection.csv": "73cfb092b22681f55e55721a4cbb3b940811a69e5b706cdb19a5d08dd28781f5"
+  },
+  "prereg_section12_suggestion": "| <giờ> ngày 05/12/2026 | **Chọn cách gộp đầu Local:** `selected_pooling=topk32` (cách gộp đã chọn: `topk32`; AUROC trung bình 3 ô cùng kiểu trên lượt 5 phát triển = 0.900, xem `results/local/pooling_selection.csv`). | Chọn trên dữ liệu phát triển (STARGAN và `ffhq_dev`, lượt 5) theo quy tắc mục 12 (ngưỡng ưu tiên đơn giản 0.005 AUROC, không dùng khoảng hoán đổi). | Toàn bộ đầu Local khám phá |",
+  "elapsed_seconds": 76.96
+}
