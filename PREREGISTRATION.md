@@ -1,6 +1,6 @@
 # Đăng ký trước: FaceTrace v2 — khuôn mặt hay cái file?
 
-> **Trạng thái: bước một đã khóa lúc 16:26 ngày 04/12/2026 (giờ Việt Nam), commit `6a161f8`. Bước hai chưa khóa.**
+> **Trạng thái: bước một đã khóa lúc 16:26 ngày 04/12/2026 (giờ Việt Nam), commit `6a161f8`. Bước hai đã khóa lúc 22:51 ngày 05/12/2026, commit `ddbcd7c`.**
 >
 > Bản này thay cho bản nháp ba kiểm định (kiểm định ảnh thật, kiểm định ngụy trang, kiểm định phép chiếu), xem commit `4ad21d0`. Bản đó chưa từng được khóa và không còn hiệu lực. Lý do đổi nằm ở mục 15 và 19 của tài liệu thiết kế.
 
@@ -248,7 +248,7 @@ Trên FFHQ (imdb_wiki chạy cùng quy tắc, báo như kiểm tra lặp lại):
 | Bước | Giờ khóa (giờ Việt Nam) | Mã commit | Người duyệt |
 |---|---|---|---|
 | Một | 16:26 ngày 04/12/2026 | `6a161f8` | Bảo |
-| Hai | | | |
+| Hai | 22:51 ngày 05/12/2026 | `ddbcd7c` | Bảo |
 
 **Đăng ký OSF:** mã `fb4kx`, đăng ký lúc 21:25 ngày 04/12/2026 (giờ hiển thị trên OSF), mẫu Secondary Data Preregistration, có embargo. Bản đã nộp là `osf/protocol_anon.md` ở commit `61638f2`. Lúc nộp, đặc trưng đã được trích (`runs/experiments/exp_0007`), nhưng chưa có detector nào được fit hay chấm điểm.
 
