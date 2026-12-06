@@ -74,10 +74,7 @@ def test_refuses_ambiguous_or_invalid_claim_inputs(tmp_path, rendered, change):
     for relative in report["inputs_sha256"]:
         target = tmp_path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        if relative == modified:
-            shutil.copyfile(ROOT / relative, target)
-        else:
-            target.symlink_to(ROOT / relative)
+        shutil.copyfile(ROOT / relative, target)
     path = tmp_path / modified
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)

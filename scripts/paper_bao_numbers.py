@@ -3,6 +3,7 @@
 Run from any directory: .venv/bin/python scripts/paper_bao_numbers.py
 Use --check to verify committed outputs without writing them. The provenance JSON
 records the input hashes, exact CSV selectors, and unrounded values behind macros.
+Input hashes normalize CRLF to LF so Git checkouts reproduce the same provenance.
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ def generate(root: Path) -> dict[str, str]:
     def rows(relative: str) -> list[dict[str, str]]:
         if relative not in cache:
             path = root / relative
-            inputs[relative] = hashlib.sha256(path.read_bytes()).hexdigest()
+            inputs[relative] = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             with path.open(newline="", encoding="utf-8") as handle:
                 cache[relative] = list(csv.DictReader(handle))
         return cache[relative]

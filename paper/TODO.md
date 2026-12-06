@@ -44,7 +44,7 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 ## Linh (@khanhlinh-jnf)
 
 - [ ] Hình 1: sơ đồ phép thử hoán đổi (bốn ô, một khuôn mặt minh họa), lưu ở `results/swap/figures/`. Hiện chưa có file nào.
-- [ ] Script sinh `paper/numbers/swap.tex` từ `results/swap/` (macro cho AUROC, khoảng hoán đổi, hiệu phía ảnh thật, can thiệp).
+- [x] Script `scripts/swap_macros.py` sinh `paper/numbers/swap.tex` và `swap_provenance.json` từ các bảng chuẩn trong `results/swap/` (AUROC, khoảng hoán đổi, hiệu hai phía, can thiệp và độ nhạy). Chạy lại với `--check` để đối chiếu output và nguồn; cách đặt tên ở `docs/SWAP_MACROS.md`.
 - [ ] Viết `paper/sections/swap.tex` (phần thiết kế và kết quả hoán đổi) và `paper/sections/intervention.tex` (Bảng 2).
 - [ ] Tích hợp đoạn Fourier mới trong phần kết quả `swap.tex` và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*` (đang được sinh trong `numbers/bao.tex`); giữ cả hai kết quả chính và hai lần đổi nhãn dưới phép lọc độ nhạy. Đây là ghi chú bàn giao trong repo, chưa liên hệ Linh bên ngoài.
 

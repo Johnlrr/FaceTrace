@@ -3,3 +3,5 @@ results/swap/**/*.csv text eol=lf
 results/swap/**/*.json text eol=lf
 # Preserve original execution logs, including progress-bar whitespace.
 runs/**/*.log -text -whitespace
+paper/numbers/*.tex text eol=lf
+paper/numbers/*provenance.json text eol=lf
