@@ -1,4 +1,36 @@
-% Phụ trách: Nguyên. Ngân sách: ~0,7 trang.
-% Dùng mô tả đã kiểm tra lại ở mục 5 của EXPERIMENTAL_DESIGN.md.
+% Phụ trách: Nguyên. Ngân sách: ~0,6 trang (chốt Issue #12).
+% Bản nháp theo yêu cầu tác giả; cần duyệt khoa học và chính sách trước khi dùng để nộp.
 \section{Related Work}\label{sec:related}
-\todo{related work -- Nguyen}
+
+\paragraph{Processing and storage biases.}
+Grommelt et al.~\cite{grommelt2024fake} showed JPEG and size biases on
+GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy, and Sect.~4.2
+filtered real images to 450--550\,px ($\sim$320k to $\sim$75k) with JPEG~96
+and crop/resize on end-to-end ResNet-50 and Swin-T---unlike weight-only
+reweighting on fixed images and a frozen backbone.
+BIAS-ID~\cite{ricker2026biasid} separates transformation bias from low
+robustness, tracks per-image shifts, and builds a two-class JPEG grid (Fig.~1)
+using a synthetic RAISE-1k/FLUX shortcut on the same generator, without faces
+or a size grid.
+Stay-Positive~\cite{rajan2025staypositive} shows detectors exploit spurious
+real cues (e.g., compression), motivating objectives that ignore real features
+and explaining why removing real storage cues shifts real faces toward fake.
+
+\paragraph{Frozen DINOv3 detectors.}
+Frozen DINOv3 features generalize across generators without fine-tuning under
+standard checks that do not isolate carried class--processing
+links~\cite{huang2025rethinking}.
+Linear probes on frozen visual foundation models (including DINOv3) match
+specialized detectors and boost in-the-wild accuracy, yet remain vulnerable to
+recapture, transmission, and localized artifacts~\cite{zhou2026simplicity}.
+When train and test share a class--processing link, one-sided edits confound
+fake storage shifts with altered traces, whereas real edits isolate storage
+cues.
+
+\paragraph{Positioning.}
+Echoing Sect.~\ref{sec:intro}, we claim neither a new detector nor the idea of
+processing classes separately.
+Instead, we combine a frozen DINOv3 head trained on AI-Face~\cite{lin2025aiface}
+itself, paired two-class JPEG and resolution swaps on held-out face generators,
+real-side effects, fixed-threshold APCER/BPCER, and weight-only reweighting on
+fixed variants.

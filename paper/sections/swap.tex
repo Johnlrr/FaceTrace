@@ -12,7 +12,7 @@
 \end{figure}
 
 \subsection{Results}\label{sec:swap-results}
-\todo{swap results -- Linh; operating points -- Nguyen}
+\todo{swap results -- Linh}
 
 % Added during the 06/12 review; Linh to integrate with the surrounding results.
 \paragraph{Fourier control: resolution on FFHQ.}\label{sec:fourier-control}
@@ -31,6 +31,39 @@ Under the predefined combined source/pilot exclusion, the gap becomes
 the real-side effect \BaoSensitivityFourierSizeReal{} (\BaoSensitivityFourierSizeRealCI{});
 both decisions become inconclusive. These changes qualify the sensitivity analysis
 without changing the original head's resolution result.
+
+% Bản nháp điểm vận hành theo yêu cầu tác giả; cần duyệt khoa học và chính sách trước khi dùng để nộp.
+\paragraph{Operating points.}\label{sec:operating-points}
+At \opThreshTargetBpcerPct{} validation BPCER (Sect.~\ref{sec:metrics}),
+$(R,F)\!\to\!(F,R)$ causes large original-head swings: FFHQ JPEG shifts APCER
+\opOrigJpegFfhqApcerBenchPct{} $\to$ \opOrigJpegFfhqApcerRevPct{} and BPCER
+\opOrigJpegFfhqBpcerBenchPct{} $\to$ \opOrigJpegFfhqBpcerRevPct{}; size shifts
+APCER \opOrigSizeFfhqApcerBenchPct{} $\to$ \opOrigSizeFfhqApcerRevPct{} and
+BPCER \opOrigSizeFfhqBpcerBenchPct{} $\to$ \opOrigSizeFfhqBpcerRevPct{}.
+Domain shift (plus uncompressed PNG on size) lifts FFHQ BPCER above target, while IMDB-WIKI
+matches it (\opOrigSizeImdbBpcerBenchPct{}) yet jumps to
+\opOrigSizeImdbBpcerRevPct{} (APCER \opOrigSizeImdbApcerBenchPct{} $\to$
+\opOrigSizeImdbApcerRevPct{}), not an FFHQ artifact.
+Real shifts $R\!\to\!F$ ($\mathrm{logit}(F)-\mathrm{logit}(R)$) mean
+$\opShiftOrigJpegFfhqRealMean{}$ (FFHQ JPEG,
+\opShiftOrigJpegFfhqRealFlipRtoFPct{} real-to-fake),
+$\opShiftOrigSizeFfhqRealMean{}$ (FFHQ size,
+\opShiftOrigSizeFfhqRealFlipRtoFPct{}), and $\opShiftOrigSizeImdbRealMean{}$
+(IMDB-WIKI, \opShiftOrigSizeImdbRealFlipRtoFPct{}); fake shifts $F\!\to\!R$
+($\mathrm{logit}(R)-\mathrm{logit}(F)$) mean $\opShiftOrigJpegFakeMean{}$
+(JPEG, \opShiftOrigJpegFakeFlipFtoRPct{} fake-to-real) and
+$\opShiftOrigSizeFakeMean{}$ (size, \opShiftOrigSizeFakeFlipFtoRPct{}),
+confounded with trace loss.
+On size, the balanced head curbs IMDB-WIKI BPCER
+\opBalancedSizeImdbBpcerBenchPct{} $\to$ \opBalancedSizeImdbBpcerRevPct{} (FFHQ
+APCER \opBalancedSizeFfhqApcerBenchPct{} $\to$
+\opBalancedSizeFfhqApcerRevPct{}, BPCER \opBalancedSizeFfhqBpcerBenchPct{} $\to$
+\opBalancedSizeFfhqBpcerRevPct{}), cutting IMDB-WIKI real shifts to
+$\opShiftBalancedSizeImdbRealMean{}$ (\opShiftBalancedSizeImdbRealFlipRtoFPct{};
+FFHQ $\opShiftBalancedSizeFfhqRealMean{}$,
+\opShiftBalancedSizeFfhqRealFlipRtoFPct{}) and fake to
+$\opShiftBalancedSizeFakeMean{}$ (\opShiftBalancedSizeFakeFlipFtoRPct{}),
+dampening without removing swings (descriptive, not calibrated).
 
 \begin{figure}[t]
 \centering

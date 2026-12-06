@@ -50,7 +50,7 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 
 ## Nguyên (@nguyentrann0703)
 
-- [ ] Hướng dẫn tái lập: chạy lại từ code, manifest và đầu ra đã lưu (`docs/REPRODUCE.md`). Hiện chưa có.
-- [ ] Script sinh `paper/numbers/operating.tex` từ `results/swap/operating_cells.csv`, `thresholds.csv`, `score_shifts.csv`.
-- [ ] Viết `paper/sections/threat.tex` và `paper/sections/related.tex` (dùng mô tả đã kiểm tra lại ở mục 5 của `EXPERIMENTAL_DESIGN.md`); phần điểm vận hành trong `paper/sections/swap.tex`.
-- [ ] Rà ẩn danh toàn bài và link (OSF view-only ẩn danh).
+- [x] Hướng dẫn tái lập: chạy lại từ code, manifest và đầu ra đã lưu (`docs/REPRODUCE.md`, đã merge ở PR #11).
+- [x] Script sinh `paper/numbers/operating.tex` từ `results/swap/operating_cells.csv`, `thresholds.csv`, `score_shifts.csv` (`scripts/operating_macros.py`, nguồn ở PR #10 và script/macro đã merge ở PR #11; đối chiếu bằng `--check`).
+- [x] Soạn bản nháp `paper/sections/threat.tex`, `paper/sections/related.tex` (gồm 6 khóa đã chốt: bổ sung `rajan2025staypositive` và `zhou2026simplicity` vào `paper/references.bib` theo phê duyệt của tác giả từ bản ghi arXiv/PMLR; bỏ `Forensic Twins` và không lặp `simeoni2025dinov3`) và phần điểm vận hành trong `paper/sections/swap.tex` (đo $\le 0,30$ trang) để duyệt khoa học và chính sách GenAI trước khi nộp; xem bảng đối chiếu nguồn, công thức dấu và đo độ dài tại `docs/NGUYEN_DRAFT_REVIEW.md`.
+- [ ] Tác giả tự rà tính tương thích chính sách GenAI của WISTP 2027, đối chiếu toàn văn PDF cho `huang2025rethinking`, `rajan2025staypositive`, và `zhou2026simplicity`, đo lại tổng giới hạn 8 trang sau khi ghép PR #15 của Linh, và rà ẩn danh toàn bài cùng link OSF view-only ẩn danh trước khi nộp.
