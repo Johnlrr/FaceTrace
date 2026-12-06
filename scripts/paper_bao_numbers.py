@@ -130,6 +130,20 @@ def generate(root: Path) -> dict[str, str]:
                 number(prefix + "FourierSizeGapGroup" + word, row["estimate"],
                        {"file": swap, "selector": selector, "row": row, "column": "estimate"})
         intervention = f"results/swap/intervention_quantities{ending}.csv"
+        if not sensitivity:
+            # Group detail for detection retention (PREREGISTRATION section 8: report signs).
+            selector = {"real_source": "ffhq", "quantity": "detection_retention", "fold_group": "0"}
+            row = one(intervention, **selector)
+            source = {"file": intervention, "selector": selector, "row": row}
+            add(prefix + "RetentionPositive", row["n_positive"], {**source, "column": "n_positive"})
+            add(prefix + "RetentionNegative", row["n_negative"], {**source, "column": "n_negative"})
+            groups = [one(intervention, real_source="ffhq", quantity="detection_retention", fold_group=str(g))
+                      for g in (1, 2, 3, 4)]
+            low = min(groups, key=lambda r: float(r["estimate"]))
+            number(prefix + "RetentionMinGroup", low["estimate"],
+                   {"file": intervention, "selector": {"real_source": "ffhq", "quantity": "detection_retention",
+                                                       "fold_group": low["fold_group"]},
+                    "row": low, "column": "estimate"})
         for suffix, measure, decision in (("Reduction", "sensitivity_reduction", "reduced"),
                                           ("Retention", "detection_retention", "retained")):
             quantity(prefix + suffix, intervention, decision, real_source="ffhq", quantity=measure)

@@ -1966,6 +1966,55 @@
         "real_source": "ffhq"
       }
     },
+    "BaoRetentionMinGroup": {
+      "column": "estimate",
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "-0.026",
+      "row": {
+        "ci90_high": "-0.0224611924448",
+        "ci90_low": "-0.02997025",
+        "ci95_high": "-0.0217423540561",
+        "ci95_low": "-0.0309577754942",
+        "decision": "descriptive",
+        "estimate": "-0.026239",
+        "fold_group": "3",
+        "n_groups": "1",
+        "n_negative": "1",
+        "n_positive": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "3",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "value": -0.026239
+    },
+    "BaoRetentionNegative": {
+      "column": "n_negative",
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "2",
+      "row": {
+        "ci90_high": "0.00337817343195",
+        "ci90_low": "-0.00144865351473",
+        "ci95_high": "0.003800819347",
+        "ci95_low": "-0.00188898577763",
+        "decision": "retained",
+        "estimate": "0.00102881026698",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "2",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      }
+    },
     "BaoRetentionNinetyCI": {
       "columns": [
         "ci90_low",
@@ -1973,6 +2022,30 @@
       ],
       "file": "results/swap/intervention_quantities.csv",
       "rendered": "[-0.001, 0.003]",
+      "row": {
+        "ci90_high": "0.00337817343195",
+        "ci90_low": "-0.00144865351473",
+        "ci95_high": "0.003800819347",
+        "ci95_low": "-0.00188898577763",
+        "decision": "retained",
+        "estimate": "0.00102881026698",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "2",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoRetentionPositive": {
+      "column": "n_positive",
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "2",
       "row": {
         "ci90_high": "0.00337817343195",
         "ci90_low": "-0.00144865351473",
