@@ -1,0 +1,59 @@
+{
+  "rows": 160,
+  "columns": [
+    "head",
+    "factor",
+    "cell",
+    "fake_source",
+    "real_source",
+    "fold_group",
+    "auroc",
+    "ci_low",
+    "ci_high",
+    "apcer",
+    "bpcer",
+    "threshold",
+    "n_real",
+    "n_fake"
+  ],
+  "heads": [
+    "balanced_head",
+    "fourier",
+    "link_head",
+    "orig_head"
+  ],
+  "factors": [
+    "jpeg",
+    "size"
+  ],
+  "cells": [
+    "benchmark",
+    "reversed",
+    "same_F",
+    "same_R"
+  ],
+  "real_sources": [
+    "ffhq",
+    "imdb_wiki"
+  ],
+  "fold_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "inputs": {
+    "stats": {
+      "path": "results/swap/stats_cells.csv",
+      "sha256": "c591f5d38dfe68c0c3a440c9fbbc71003c9a33e21dfa102e2564ada1ed3a38ba"
+    },
+    "operating": {
+      "path": "results/swap/operating_cells.csv",
+      "sha256": "dd7ffdf41e8088374340ae78ea731a4144eab9a06bad42f46c9f0c4fde186c62"
+    }
+  },
+  "output": {
+    "path": "results/swap/swap_cells.csv",
+    "sha256": "74cf5c396387944b08cdf2940bf80ba20e774db49a392be574b0b8c9cc4b4404"
+  }
+}
