@@ -1,0 +1,70 @@
+id: nguyentrann0703/facetrace-local-score
+title: FaceTrace Local Score
+code_file: run.py
+kernel_type: script
+language: python
+is_private: true
+enable_gpu: false
+enable_internet: false
+machine_shape: null
+expected_hardware_contains: null
+dataset_sources:
+- nguyentrann0703/facetrace-local-code
+competition_sources: []
+kernel_sources:
+- dinhbaobao/facetrace-extract-local
+model_sources: []
+timeout_seconds: 3600
+wait_timeout_seconds: null
+poll_interval_seconds: 30
+immutable_kernel: false
+kernel_source_expectations: []
+fetch_files: []
+required_outputs:
+- scores_local.csv
+- local_score_report.json
+- result.json
+metrics_file: result.json
+json_checks:
+- path: status
+  op: eq
+  value: ok
+- path: mode
+  op: eq
+  value: official
+- path: pooling
+  op: eq
+  value: topk32
+- path: n_rows
+  op: eq
+  value: 310392
+- path: all_converged
+  op: eq
+  value: true
+- path: score_check.missing
+  op: eq
+  value: 0
+- path: score_check.duplicates
+  op: eq
+  value: 0
+- path: score_check.extra
+  op: eq
+  value: 0
+- path: score_check.non_finite
+  op: eq
+  value: 0
+- path: local_sha256
+  op: eq
+  value: ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180
+- path: index_sha256
+  op: eq
+  value: ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb
+- path: scores_sha256
+  op: ne
+  value: ''
+parameters:
+  mode: official
+  pooling: topk32
+  expected_dim: 768
+  expected_local_sha256: ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180
+  expected_index_sha256: ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb
