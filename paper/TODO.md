@@ -43,10 +43,11 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 
 ## Linh (@khanhlinh-jnf)
 
-- [ ] Hình 1: sơ đồ phép thử hoán đổi (bốn ô, một khuôn mặt minh họa), lưu ở `results/swap/figures/`. Hiện chưa có file nào.
+- [x] Dựng Hình 1 bằng `scripts/swap_diagram.py`: hai ma trận bốn ô cho JPEG/kích thước, một biểu tượng khuôn mặt vector, lưu PDF/SVG/PNG và manifest ở `results/swap/figures/`; đã nạp PDF và caption nháp vào `swap.tex`. Cần tác giả duyệt. Cách dựng lại ở `docs/SWAP_DIAGRAM.md`.
 - [x] Script `scripts/swap_macros.py` sinh `paper/numbers/swap.tex` và `swap_provenance.json` từ các bảng chuẩn trong `results/swap/` (AUROC, khoảng hoán đổi, hiệu hai phía, can thiệp và độ nhạy). Chạy lại với `--check` để đối chiếu output và nguồn; cách đặt tên ở `docs/SWAP_MACROS.md`.
-- [ ] Viết `paper/sections/swap.tex` (phần thiết kế và kết quả hoán đổi) và `paper/sections/intervention.tex` (Bảng 2).
-- [ ] Tích hợp đoạn Fourier mới trong phần kết quả `swap.tex` và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*` (đang được sinh trong `numbers/bao.tex`); giữ cả hai kết quả chính và hai lần đổi nhãn dưới phép lọc độ nhạy. Đây là ghi chú bàn giao trong repo, chưa liên hệ Linh bên ngoài.
+- [x] Có bản nháp `paper/sections/swap.tex` (thiết kế và kết quả hoán đổi, caption Hình 1/2) và `paper/sections/intervention.tex` (can thiệp và Bảng 2 FFHQ). Tác giả đã yêu cầu hỗ trợ soạn đầy đủ để duyệt cuối; chưa phê duyệt nội dung hoặc tính phù hợp chính sách hội nghị.
+- [x] Giữ nguyên đoạn Fourier của Bảo trong mạch kết quả và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*`; giữ hai kết quả chính và hai nhãn đổi thành chưa kết luận dưới phép lọc kết hợp.
+- [ ] Tác giả duyệt bản nháp của Linh, đối chiếu các phát biểu với `docs/LINH_DRAFT_REVIEW.md`, giải quyết chính sách GenAI và đo lại số trang khi ghép phần Nguyên. Khai báo GenAI đã phản ánh hỗ trợ soạn thảo, không chỉ sửa tiếng/code.
 
 ## Nguyên (@nguyentrann0703)
 

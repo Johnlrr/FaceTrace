@@ -1,10 +1,70 @@
-% Phụ trách: Linh. Ngân sách: ~1,3 trang. Câu hỏi 3.
+% Phụ trách: Linh. Câu hỏi 3. Bản nháp cần tác giả duyệt.
 % Bảng 2: results/swap/figures/table2.csv.
 \section{Training-Time Intervention}\label{sec:intervention}
-\todo{link and balanced heads -- Linh}
+Linked and balanced heads share training images, both resolution variants and
+equal-weight standardization (Sect.~\ref{sec:heads}). Only variant weights
+change; each image's total weight stays one. Table~\ref{tab:intervention}
+compares both with the original head on the same resolution cells.
+
+For each group, sensitivity reduction is
+$\Delta_k=|G_k^{\mathrm{linked}}|-|G_k^{\mathrm{balanced}}|$.
+Detection retention is the balanced-minus-linked AUROC difference averaged
+over the two matched cells:
+\begin{equation}
+T_k=\tfrac12\sum_{z\in\{R,F\}}
+[A_k^{\mathrm{balanced}}(z,z)-A_k^{\mathrm{linked}}(z,z)].
+\end{equation}
+Reduction requires mean $\Delta\geq0.05$, 95\% lower bound $>0$, and at least
+three positive groups; retention requires the mean $T$'s 90\% lower bound
+$>-0.02$. Removal additionally requires the balanced gap's 90\% interval
+strictly inside $(-0.05,0.05)$.
+
+On FFHQ, linked and balanced mean gaps are \swapLinkSizeFfhqSwapGap{}
+and \swapBalancedSizeFfhqSwapGap{}, respectively, with positive gaps in all
+four groups. Mean reduction is \swapInterventionFfhqReduction{} (95\% CI
+\swapInterventionFfhqReductionCI{}), positive in
+\swapInterventionFfhqReductionPositiveGroups{} of
+\swapInterventionFfhqReductionGroupCount{} groups, meeting the reduction
+criterion. Mean retention is \swapInterventionFfhqRetention{} (90\% CI
+\swapInterventionFfhqRetentionNinetyCI{}), meeting the retention margin.
+Retention is a group-mean result, positive in
+\swapInterventionFfhqRetentionPositiveGroups{} groups and negative in
+\swapInterventionFfhqRetentionNegativeGroups{}.
+The balanced gap's 90\% interval,
+\swapBalancedSizeFfhqSwapGapNinetyCI{}, does not meet the small-gap criterion.
+Sensitivity is reduced, without demonstrating removal.
+
+In Table~\ref{tab:intervention}'s source order, reductions are
+\swapInterventionFfhqGroupOneReduction{}, \swapInterventionFfhqGroupTwoReduction{},
+\swapInterventionFfhqGroupThreeReduction{} and \swapInterventionFfhqGroupFourReduction{};
+retention differences are \swapInterventionFfhqGroupOneRetention{},
+\swapInterventionFfhqGroupTwoRetention{}, \swapInterventionFfhqGroupThreeRetention{}
+and \swapInterventionFfhqGroupFourRetention{}.
+
+IMDB-WIKI also meets reduction and retention criteria:
+$\Delta=$\swapInterventionImdbReduction{} (95\% CI
+\swapInterventionImdbReductionCI{}) and $T=$\swapInterventionImdbRetention{}
+(90\% CI \swapInterventionImdbRetentionNinetyCI{}). The latter is negative
+but meets the margin. Both decisions survive the combined source/pilot exclusion.
+The linked condition does not reproduce the benchmark's actual resolution
+frequencies, and balancing output size does not erase earlier resizing or
+compression histories.
 
 \begin{table}[t]
 \centering
-\caption{\todo{Table 2 caption}}\label{tab:intervention}
-\todo{Table 2 from results/swap/figures/table2.csv}
+\caption{FFHQ resolution-cell AUROC by held-out fake source and head; brackets
+are saved 95\% intervals. Benchmark is real 244/fake 112; reversed is real
+112/fake 244; same\_R/same\_F match both classes at 244/112 pixels.
+IMDB-WIKI replication is reported in text.}\label{tab:intervention}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Source & Cell & Original & Linked & Balanced \\
+\midrule
+\input numbers/intervention_ffhq_rows.tex
+\bottomrule
+\end{tabular}
+\endgroup
 \end{table}

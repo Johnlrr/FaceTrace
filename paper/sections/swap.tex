@@ -1,18 +1,68 @@
-% Phụ trách: Linh (AUROC, khoảng hoán đổi), Nguyên (điểm vận hành). Ngân sách: ~2,0 trang. Câu hỏi 2.
+% Phụ trách: Linh (AUROC, khoảng hoán đổi), Nguyên (điểm vận hành). Câu hỏi 2.
+% Bản nháp theo yêu cầu tác giả; cần duyệt khoa học và chính sách trước khi dùng để nộp.
 % Kết quả chuẩn: results/swap/README.md.
 \section{The Format Swap Test}\label{sec:swap}
 
 \subsection{Design}\label{sec:swap-design}
-\todo{four cells, two factors, quantities -- Linh}
+For each held-out generator, we cross processing on fixed real and fake images
+(Fig.~\ref{fig:swap-design}). Benchmark-like levels $R/F$ are JPEG/PNG for
+compression and 244/112 pixels for resolution. Cells $(R,F)$ and $(F,R)$ follow
+and reverse the benchmark; $(R,R)$ and $(F,F)$ match processing. JPEG uses FFHQ;
+resolution also uses test IMDB-WIKI, retaining its original 244-pixel JPEG files.
+
+For fold $k$, let $A_k(x,y)$ be AUROC with real images at level $x$ and fakes at
+level $y$. We report the swap gap $G_k$ and the real-side effect $E_k$:
+\begin{equation}
+\begin{aligned}
+G_k &= A_k(R,F)-A_k(F,R),\\
+E_k &= \tfrac12\sum_{y\in\{R,F\}}[A_k(R,y)-A_k(F,y)].
+\end{aligned}
+\end{equation}
+We equally average four fixed groups, using paired intervals
+(Sect.~\ref{sec:metrics}). Unlike $G_k$, $E_k$ changes only real-image
+processing. Neither apportions performance to shortcuts.
+
+For $G$ and $E$, the preregistered positive-direction rule requires mean
+$\geq0.05$, 95\% lower bound $>0$, and at least three positive groups; the
+negative rule is symmetric. Otherwise, a 90\% interval strictly inside
+$(-0.05,0.05)$ gives a small net difference; remaining cases are inconclusive.
+Without a directional Fourier gap, a small original-head gap is descriptive
+only. Folds are not independent generator replications.
 
 \begin{figure}[t]
 \centering
-\todo{Figure 1: swap-test diagram -- Linh}
-\caption{\todo{Figure 1 caption}}\label{fig:swap-design}
+\IfFileExists{../results/swap/figures/figure1_swap_diagram.pdf}{\includegraphics[width=\linewidth]{figure1_swap_diagram}}{\todo{Figure 1: swap-test diagram -- Linh}}
+\caption{Crossed processing on fixed images: rows vary real-image processing,
+columns vary fake-image processing. $A(x,y)$ is AUROC for the assignment.
+The face icon is schematic.}\label{fig:swap-design}
 \end{figure}
 
 \subsection{Results}\label{sec:swap-results}
-\todo{swap results -- Linh; operating points -- Nguyen}
+\paragraph{Original head.}
+On FFHQ, mean gaps are \swapOrigJpegFfhqSwapGap{} (95\% CI
+\swapOrigJpegFfhqSwapGapCI{}) for JPEG and \swapOrigSizeFfhqSwapGap{}
+(\swapOrigSizeFfhqSwapGapCI{}) for resolution. Positive group counts are
+\swapOrigJpegFfhqSwapGapPositiveGroups{} and
+\swapOrigSizeFfhqSwapGapPositiveGroups{}, respectively; both meet the
+directional rule (Fig.~\ref{fig:swap-results}). Processing changes alter AUROC
+on held-out sources, without identifying how the dependence was learned.
+
+Changing only real-image processing gives mean effects of
+\swapOrigJpegFfhqRealSide{} (95\% CI \swapOrigJpegFfhqRealSideCI{}) for JPEG
+and \swapOrigSizeFfhqRealSide{} (\swapOrigSizeFfhqRealSideCI{}) for resolution;
+both meet the directional rule. Fakes are unchanged within each contrast, so
+erasing their synthesis traces cannot explain these effects. The Fourier JPEG gap is
+\swapFourierJpegFfhqSwapGap{} (\swapFourierJpegFfhqSwapGapCI{}), positive in
+all four groups, meeting the sensitivity-control criterion.
+
+\paragraph{Replication and exclusions.}
+With IMDB-WIKI real images, the original resolution gap is
+\swapOrigSizeImdbSwapGap{} (95\% CI \swapOrigSizeImdbSwapGapCI{}) and its
+real-side effect is \swapOrigSizeImdbRealSide{}
+(\swapOrigSizeImdbRealSideCI{}); both meet the same directional rule.
+The sources have different processing histories. Jointly excluding Inpainting
+and remaining pilot overlap preserves these original-head decisions, with all
+three retained groups positive. The two exclusions cannot be separated.
 
 % Added during the 06/12 review; Linh to integrate with the surrounding results.
 \paragraph{Fourier control: resolution on FFHQ.}\label{sec:fourier-control}
@@ -32,8 +82,13 @@ the real-side effect \BaoSensitivityFourierSizeReal{} (\BaoSensitivityFourierSiz
 both decisions become inconclusive. These changes qualify the sensitivity analysis
 without changing the original head's resolution result.
 
+\paragraph{Operating points.}
+\todo{fixed-threshold APCER/BPCER and score shifts -- Nguyen}
+
 \begin{figure}[t]
 \centering
 \IfFileExists{../results/swap/figures/figure2_effects.pdf}{\includegraphics[width=\linewidth]{figure2_effects}}{\todo{Figure 2}}
-\caption{\todo{Figure 2 caption}}\label{fig:swap-results}
+\caption{Original CLS and radial Fourier swap gaps (left) and real-side effects
+(right). Each panel shows the four fixed sources and their equal group mean
+with paired 95\% bootstrap intervals, conditional on the fitted heads.}\label{fig:swap-results}
 \end{figure}
