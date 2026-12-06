@@ -1,6 +1,92 @@
-# Tiến độ phần dữ liệu và kiểm toán (Bảo)
+# Tiến độ FaceTrace v2 (Bảo cập nhật)
 
-## Cập nhật thứ Sáu 04/12/2026: đổi hướng bài
+## Cập nhật Chủ nhật 06/12/2026: thí nghiệm đã xong, chuyển sang viết bài
+
+**Tình hình chung.** Mọi lần chạy chính thức đã xong và đã được đối chiếu độc lập trước hạn dừng thí nghiệm (23:59 ngày 06/12). Từ giờ chỉ còn viết bài. Gửi bản nháp cho mentor tối thứ Hai 07/12; nộp EDAS trước 12:00 thứ Tư 09/12.
+
+### Các mốc đã qua
+
+| Thời điểm | Việc | Bằng chứng |
+|---|---|---|
+| 16:26 thứ Sáu 04/12 | Khóa bước một của `PREREGISTRATION.md` | Commit `6a161f8` |
+| 21:25 thứ Sáu 04/12 | Đăng ký OSF (embargo) | Mã `fb4kx`, mục 11 của `PREREGISTRATION.md` |
+| Thứ Bảy 05/12 | Trích đặc trưng toàn bộ: 122.290 cặp (ảnh, bản xử lý) trên RTX Pro 6000, mất 120 giây; mọi kiểm tra kỹ thuật đạt | `runs/experiments/exp_0007` |
+| Thứ Bảy 05/12 | Trích bản JPEG của STARGAN cho chạy thử trên lượt 5 | `runs/experiments/exp_0008` |
+| Thứ Bảy 05/12 | Trích đặc trưng patch cho đầu Local; Nguyên chọn cách gộp `topk32` chỉ trên dữ liệu phát triển | `runs/experiments/exp_0009`, mục 12 |
+| 22:51 thứ Bảy 05/12 | **Khóa bước hai** | Commit `ddbcd7c`, mục 9 và mục 11 |
+| Tối thứ Bảy 05/12 | **Chấm chính thức một lần:** 24 lần fit đều hội tụ; 1.241.568 dòng điểm, không thiếu, không trùng | `runs/experiments/exp_0010`, kernel `dinhbaobao/facetrace-score` version 1 |
+| 23:41 thứ Bảy 05/12 | Linh chạy thống kê chính thức (bootstrap 2.000 lần, seed 2026) và dòng độ nhạy (PR #9) | `results/swap/`, `runs/experiments/linh_stats_official_20261205_01` |
+| Rạng sáng Chủ nhật 06/12 | Nguyên chạy điểm vận hành chính thức, chấm và thống kê đầu Local (PR #10) | `results/swap/operating_cells.csv`, `results/local/`, `runs/experiments/exp_local_0001` |
+| Chủ nhật 06/12 | Bảo ghép `results/swap/swap_cells.csv` (160 ô × 14 cột) | `results/swap/README.md` |
+
+Thay đổi sau khi khóa được ghi ở mục 12 của `PREREGISTRATION.md`, gồm việc PR #7 được merge sát giờ khóa. PR này chỉ thêm file mới, không đổi script phân tích nào.
+
+### Đối chiếu độc lập (Bảo chạy lại trên máy local)
+
+- **Thống kê chính và dòng độ nhạy:** sáu bảng trùng hoàn toàn với bản của Linh.
+- **Điểm vận hành:** trùng với bản của Nguyên; chênh tối đa 4e-15, do làm tròn số thực.
+- **Bảng ghép `swap_cells.csv`:** trùng từng byte với bản của Linh.
+- **Đầu Local:** cùng mọi nhãn kết luận; số chênh tối đa 1,7e-5, do thư viện BLAS khác nhau.
+- **Bảng 1:** `scripts/data_table1.py` tái tạo đúng `results/audit/table1_metadata_baselines.csv` từ sáu file kiểm toán. Số ảnh thật và ảnh giả theo từng lượt và generator khớp với manifest đã đăng ký.
+
+### Dùng file kết quả nào
+
+Xem `results/swap/README.md`. Tóm tắt:
+- **Trích vào bài:** `results/swap/swap_cells.csv`, `stats_cells.csv`, `swap_quantities.csv`, `intervention_quantities.csv`, các file `*_sensitivity.csv`, `operating_cells.csv`, `thresholds.csv`, `score_shifts.csv`. Đầu Local (khám phá) ở `results/local/stats/`.
+- **Bản trùng, không trích:** `results/swap/presentation_operating/` và `results/swap/figures/swap_cells.csv`.
+- **Hình 2 và Bảng 2 đã dựng:** `results/swap/figures/`.
+- Điểm theo từng ảnh (`scores.csv`, `scores_local.csv`) chỉ nằm trong output Kaggle, không commit.
+
+### Khung bài
+
+- `paper/` là khung LNCS ẩn danh, biên dịch được (`cd paper && latexmk -pdf main.tex`).
+- Mỗi mục một file trong `paper/sections/`; đầu file ghi người phụ trách và số trang.
+- Số liệu đưa vào qua macro sinh tự động trong `paper/numbers/`, không gõ tay.
+- Việc của Linh và Nguyên ghi ở `paper/TODO.md`.
+
+### Việc còn lại
+
+**Bảo, làm được ngay:**
+
+| Việc | Ghi chú |
+|---|---|
+| Kiểm tra EDAS: tài khoản tác giả, WISTP có cần đăng ký tóm tắt trước không | Làm sớm nhất |
+| Lấy link OSF view-only ẩn danh cho `fb4kx` | Dùng trong mục thiết lập |
+| Viết `intro.tex`, `setup.tex`, `audit.tex`; chọn dòng và cột cho Bảng 1 | Lẽ ra xong thứ Bảy 05/12 |
+| Viết tiêu đề, tóm tắt (bản đầu), khai báo dùng GenAI | |
+| Viết đoạn về đầu Local khám phá trong phần thảo luận | Báo dù kết quả theo chiều nào (mục 12) |
+
+**Bảo, làm được một phần:**
+- Thảo luận, giới hạn, kết luận: viết được ngay, cần đọc lại sau khi Linh xong mục hoán đổi.
+- Phần chỉ số đánh giá trong thiết lập: cần thống nhất cách trình bày với Nguyên.
+
+**Bảo, bị chặn:**
+
+| Việc | Chờ |
+|---|---|
+| Ghép toàn bộ bản nháp | Linh và Nguyên (xem dưới) |
+| Gửi mentor tối thứ Hai 07/12 | Bản nháp ghép xong |
+| Cắt về 8 trang | Bản nháp ghép xong |
+| Tích hợp góp ý mentor (thứ Ba 08/12) | Mentor |
+| Rà ẩn danh lần cuối, nộp EDAS trước 12:00 thứ Tư 09/12 | Nguyên rà ẩn danh và các việc trên |
+
+**Linh:**
+- Hình 1: sơ đồ phép thử hoán đổi; chưa có file.
+- Script sinh `paper/numbers/swap.tex`.
+- Viết `swap.tex` (thiết kế và kết quả hoán đổi) và `intervention.tex` (Bảng 2).
+
+**Nguyên:**
+- Hướng dẫn tái lập `docs/REPRODUCE.md`; chưa có.
+- Script sinh `paper/numbers/operating.tex`.
+- Viết `threat.tex`, `related.tex` và phần điểm vận hành trong `swap.tex`.
+- Rà ẩn danh toàn bài.
+
+**Đề nghị mốc nội bộ:** Linh và Nguyên đẩy các mục của mình trước trưa thứ Hai 07/12 để kịp ghép và gửi mentor tối cùng ngày.
+
+---
+
+
+## Bản thứ Sáu 04/12/2026: đổi hướng bài
 
 **Hướng mới.** Bài hỏi: khi detector DINOv3 đóng băng nhận ra ảnh từ một generator chưa gặp, nó nhận ra khuôn mặt hay nhận ra kiểu lưu của file? Thiết kế đầy đủ ở `EXPERIMENTAL_DESIGN.md` (đọc mục 6–8), phần khóa ở `PREREGISTRATION.md`, phân công và lịch mới ở `PLAN.md`. Bảo chịu trách nhiệm và đã chốt các giá trị ngày 04/12; Linh và mentor đọc lại sau, mọi thay đổi sau khóa ghi vào bảng cuối `PREREGISTRATION.md`.
 
@@ -29,7 +115,7 @@ Tóm tắt thí nghiệm:
 
 ## Bản ngày thứ Hai 30/11/2026
 
-Mọi thứ dưới đây đã nằm trên `main` từ 30/11. Phần 1 tóm tắt những gì đã xong. Phần 2 là lời nhắn cho Linh và Nguyên: dùng dữ liệu thế nào, cần chú ý gì. Xem phần cập nhật 04/12 ở trên để biết những gì không còn dùng.
+Mọi thứ dưới đây đã nằm trên `main` từ 30/11. Phần 1 tóm tắt những gì đã xong. Phần 2 là lời nhắn cho Linh và Nguyên: dùng dữ liệu thế nào, cần chú ý gì. Xem phần 04/12 ở trên để biết những gì không còn dùng.
 
 ---
 
@@ -179,7 +265,7 @@ data = reader.read(row.package, row.path)       # bytes gốc của file
 
 ---
 
-## 3. Việc còn lại
+## 3. Việc còn lại (bản 30/11, đã cũ; xem cập nhật 06/12 ở đầu file)
 
 | Việc | Ai | Hạn |
 |---|---|---|
