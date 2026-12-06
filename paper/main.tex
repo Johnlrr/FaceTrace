@@ -1,0 +1,49 @@
+% FaceTrace v2, bài ngắn WISTP 2027 (tối đa 8 trang, LNCS, ẩn danh khi phản biện).
+% Biên dịch: cd paper && latexmk -pdf main.tex
+% Khung bài: chỉ có tiêu đề mục, chỗ đặt hình/bảng và ghi chú phân công. Nội dung do tác giả viết.
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\graphicspath{{../results/swap/figures/}{figures/}}
+
+% Ghi chú nội bộ; đặt \todofalse (hoặc xóa) trước khi nộp.
+\newif\iftodo \todotrue
+\newcommand{\todo}[1]{\iftodo\textcolor{red}{[TODO: #1]}\fi}
+
+% Macro số liệu sinh tự động từ results/ (không gõ số bằng tay).
+\InputIfFileExists{numbers/swap}{}{}
+\InputIfFileExists{numbers/operating}{}{}
+
+\begin{document}
+
+\title{\todo{title}}
+\titlerunning{\todo{short title}}
+\author{Anonymous Authors}
+\authorrunning{Anonymous}
+\institute{Anonymous Institution}
+
+\maketitle
+
+\begin{abstract}
+\todo{abstract, 150--250 words -- Bao}
+\keywords{\todo{3--5 keywords}}
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/setup}
+\input{sections/audit}
+\input{sections/swap}
+\input{sections/intervention}
+\input{sections/discussion}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}
