@@ -9,7 +9,7 @@ Từ gốc repo:
 
 Lệnh đầu sinh `paper/numbers/swap.tex` và `swap_provenance.json`. `paper/main.tex` đã nạp file TeX này. Lệnh `--check` không ghi file: mã thoát 0 khi khớp, 1 khi output thiếu/cũ, 2 khi đầu vào không hợp lệ. Có thể dùng `--root <repo>` và `--out-dir <dir>` để kiểm tra một bản sao độc lập.
 
-Script chỉ định dạng số từ sáu CSV chuẩn ở `results/swap/` và `stats_report.json`. Nó kiểm tra hash, chế độ chính thức, nguồn điểm đã ghim, bootstrap 2.000/seed 2026, khóa dân số của từng ô, số nhóm và các khoảng đã lưu. Không đọc bản trùng trong `presentation_operating/` hoặc `figures/swap_cells.csv`, không chấm/fit, không bootstrap và không tính lại nhãn kết luận.
+Script chỉ định dạng số từ sáu CSV chuẩn ở `results/swap/` và `stats_report.json`. Nó kiểm tra hash, chế độ chính thức, nguồn điểm đã ghim, bootstrap 2.000/seed 2026, nguồn ảnh và nhóm của từng ô, số nhóm và các khoảng đã lưu. Không đọc bản trùng trong `presentation_operating/` hoặc `figures/swap_cells.csv`, không chấm/fit, không bootstrap và không tính lại nhãn kết luận.
 
 Hash chuẩn hóa LF của chính `stats_report.json` cũng được ghim, bao gồm phạm vi khoảng tin cậy, dữ liệu đã loại, manifest và code nguồn của lần chạy được duyệt. Thay đổi metadata này bị từ chối ngay cả khi giữ nguyên các CSV. Cần đối chiếu bằng chứng của lần chạy trước khi sửa hash đã ghim, không tự chấp nhận một báo cáo khác.
 
