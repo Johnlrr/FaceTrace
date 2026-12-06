@@ -1,10 +1,25 @@
 % Phụ trách: Bảo. Ngân sách: ~0,6 trang. Câu hỏi 1.
 % Số liệu Bảng 1: results/audit/table1_metadata_baselines.csv (scripts/data_table1.py).
 \section{Metadata Audit}\label{sec:audit}
-\todo{metadata audit -- Bao}
+Across \BaoAuditImages{} audited AI-Face files, format and dimensions are
+constant within each source. Four baselines fitted on training metadata use
+an extension lookup, logistic regression on log bytes, a depth-two dimensions
+tree, or a depth-three full metadata tree (Table~\ref{tab:audit}).
+The latter achieves AUROC 1 on \BaoAuditPerfectSources{} of
+\BaoAuditMainSources{} held-out generators; STYLEGAN is at
+\BaoAuditMainAllMin{}. Mixing IMDB-WIKI and FFHQ real images balances format
+but preserves size-based separation, as does restricting both classes to JPEG.
+DeepFakeFace and ArtiFact~\cite{song2023deepfakeface,rahman2023artifact} use their
+own audit splits, not cross-dataset face-detector evaluation. These results
+motivate the pixel-level swap test.
 
 \begin{table}[t]
 \centering
-\caption{\todo{Table 1 caption}}\label{tab:audit}
-\todo{Table 1 from results/audit/table1\_metadata\_baselines.csv}
+\caption{Metadata-only baselines: median test AUROC across fake sources under
+each audit's split. Parentheses give source counts. Size uses dimensions only;
+All also includes format, bytes, JPEG properties, and EXIF presence.}
+\label{tab:audit}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{numbers/audit_rows}
 \end{table}

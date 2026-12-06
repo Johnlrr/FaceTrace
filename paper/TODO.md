@@ -2,11 +2,51 @@
 
 Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap/README.md`. Số liệu đưa vào bài qua macro sinh tự động trong `paper/numbers/`, không gõ số bằng tay.
 
+## Bảo — bản nháp ngày 06/12/2026, chờ tác giả kiểm duyệt
+
+- [x] Soạn tiêu đề, tóm tắt và các mục mở bài, thiết lập (kể cả chỉ số), kiểm toán/Bảng 1, thảo luận/Local, giới hạn và kết luận. Đây là bản nháp cần duyệt, chưa phải bản sẵn sàng nộp.
+- [x] Tạo `scripts/paper_bao_numbers.py`: chạy `.venv/bin/python scripts/paper_bao_numbers.py` từ repo để sinh `paper/numbers/bao.tex`, `audit_rows.tex`, `bao_provenance.json`. Dùng `--check` để kiểm tra số liệu và hash nguồn còn khớp. Không fit, chấm hay bootstrap lại.
+- [x] Bảng 1: năm thiết lập, bốn baseline, trung vị AUROC test theo nguồn; số nguồn ở nhãn dòng. Giữ số tối thiểu trong phần văn bản và provenance để tránh đọc trung vị 1,000 thành mọi nguồn đều hoàn hảo. Bảng phụ dùng đúng split của từng kiểm toán.
+- [x] Kiểm tra kỹ thuật bản nháp: chín test cho chọn nguồn, mức khoảng tin cậy, bảng kiểm toán, thay đổi nhãn Fourier và từ chối đầu vào thiếu/trùng/sai kết luận/sai khoảng; kiểm tra macro sinh lại khớp. PDF biên dịch được, đã xem bố cục các phần Bảo; trường tác giả trong metadata rỗng. Các TODO còn tên người phụ trách chỉ dùng để duyệt nội bộ, phải xóa trước khi nộp.
+- [x] Bảo đã đối chiếu từng câu có số liệu hoặc khẳng định với kết quả gốc, theo phản hồi trong phiên ngày 06/12. Hai lỗi nhận định/phạm vi báo cáo được sửa như ghi dưới đây.
+- [ ] Duyệt từng trích dẫn với bài gốc và duyệt lại câu chữ cuối cùng.
+- [ ] Đọc lại thảo luận và tóm tắt khi Linh xong phần hoán đổi/can thiệp; thống nhất tên đầu và cách trình bày ngưỡng với Nguyên.
+- [ ] Tạo link OSF **view-only có bật ẩn danh** từ đăng ký embargo `fb4kx`; thay TODO trong thiết lập. Không đưa mã đăng ký hay link tài khoản công khai vào PDF phản biện. Kiểm tra link bằng cửa sổ chưa đăng nhập.
+- [ ] Kiểm tra tài khoản EDAS của **Đinh Bảo Bảo, Nguyễn Thị Khánh Linh, Trần Tất Nguyên**, email và thông tin tác giả trong phiên đăng nhập. Chưa đăng nhập hay xác minh tài khoản nào.
+- [ ] Kiểm tra trực tiếp [trang nộp EDAS](https://edas.info/newPaper.php?c=35773) xem có bước/hạn đăng ký tóm tắt riêng. Ngày 06/12, công cụ web không truy cập được trang này. [Lịch công khai](https://wistp2027.roc.cnam.fr/?page_id=74) chỉ ghi hạn nộp bài 09/12/2026 23:59 AoE, chưa thấy hạn tóm tắt riêng; không suy ra EDAS chắc chắn không có. Hạn chính thức tương ứng **18:59 ngày 10/12 giờ Việt Nam/Bangkok**; giữ mốc nội bộ trước 12:00 ngày 09/12.
+- [ ] Giải quyết chính sách GenAI trước khi nộp: [hướng dẫn chính thức](https://wistp2027.roc.cnam.fr/?page_id=12), mục “Ethics and use of AI”, giới hạn việc dùng vào sửa ngôn ngữ và hỗ trợ code thông thường; không cho tạo nội dung nghiên cứu, kết quả hoặc trích dẫn. Chỉ thị mới trong phiên làm việc yêu cầu agent soạn bản nháp để tác giả duyệt; điều này không thay đổi quy định của hội nghị. `sections/disclosure.tex` khai báo đúng việc hỗ trợ soạn nội dung và tra cứu nguồn, không ghi rằng chỉ sửa tiếng. Bảo chịu trách nhiệm xử lý tính tương thích; bản nháp chưa được xác nhận phù hợp chính sách.
+- [ ] Kiểm tra đủ nội dung trong tám trang khi ghép xong các phần còn thiếu; chưa đánh giá độ dài bản cuối từ khung còn TODO.
+
+### Sửa theo phản hồi kiểm duyệt ngày 06/12
+
+- Đã rút gọn khai báo GenAI thành mô tả phạm vi hỗ trợ thực tế và trách nhiệm tác giả; bỏ danh sách từng mục và lời bình về chính sách trong PDF. Vẫn ghi việc hỗ trợ soạn/chỉnh văn bản, không đổi thành khai báo chỉ hỗ trợ code và sửa tiếng.
+- Đã thu hẹp câu giữ nguyên nhãn trong thảo luận: chỉ đầu gốc (khoảng hoán đổi/hiệu phía ảnh thật) và can thiệp (giảm độ nhạy/giữ khả năng phát hiện). Hai ngoại lệ Fourier được nêu rõ trong phần kết quả hoán đổi.
+- Đã thêm một đoạn Fourier vào `sections/swap.tex` và macro từ bảng chuẩn: kích thước/FFHQ có khoảng hoán đổi −0,009, nhãn `small_net_difference`, và hiệu phía ảnh thật −0,079, nhãn `reverse`; cả hai thành `inconclusive` dưới phép lọc độ nhạy kết hợp. Không diễn giải khoảng hoán đổi ròng nhỏ là không phụ thuộc kiểu lưu.
+- Đã cắt các đoạn lặp trong mở bài, thiết lập, kiểm toán và thảo luận; giữ nguyên cỡ chữ, lề và định dạng LNCS. Cần đo lại sau khi Linh/Nguyên ghép đủ nội dung, không coi bản còn TODO là đã đạt giới hạn trang bản cuối.
+- Đã đổi Karras sang bản CVPR 2019, trang 4401–4410. Link OSF ẩn danh vẫn cần Bảo cung cấp.
+
+### Nguồn đối chiếu cho trích dẫn của phần Bảo
+
+Đối chiếu ngày 06/12/2026; bản thảo dùng diễn giải ngắn, không sao chép nội dung nguồn.
+
+| Khóa BibTeX | Nguồn gốc đã kiểm tra | Dùng cho |
+|---|---|---|
+| `lin2025aiface` | [Bài gốc](https://arxiv.org/abs/2406.00783), [CVPR/DOI qua DBLP](https://dblp.org/rec/conf/cvpr/LinSWWH25.html) | AI-Face, nguồn dữ liệu |
+| `grommelt2024fake` | [Toàn văn v2](https://arxiv.org/html/2403.17608v2), đặc biệt mục 3 và 4.2 | Thiên lệch JPEG và kích thước đã được biết; không nhận là đóng góp mới |
+| `ricker2026biasid` | [Toàn văn v2](https://arxiv.org/html/2605.31153v2), mục “Illustrative Example”, Hình 1 | Đã có bảng hai lớp theo JPEG; phân biệt bias và robustness |
+| `huang2025rethinking` | [Bản gốc](https://arxiv.org/abs/2511.22471), abstract | Động lực kiểm tra detector DINOv3 đóng băng; không dùng cho so sánh định lượng |
+| `simeoni2025dinov3` | [Bản gốc DINOv3](https://arxiv.org/abs/2508.10104) | Nguồn backbone |
+| `rothe2018age` | [Trang IMDB-WIKI của tác giả](https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/), mục Citation | Nguồn ảnh thật, thông tin thư mục theo mẫu tác giả |
+| `karras2019style` | [Bản CVPR 2019](https://openaccess.thecvf.com/content_CVPR_2019/html/Karras_A_Style-Based_Generator_Architecture_for_Generative_Adversarial_Networks_CVPR_2019_paper.html), trang 4401–4410 | FFHQ; không dùng làm nguồn cho cấu hình StyleGAN3 |
+| `song2023deepfakeface` | [Bản gốc](https://arxiv.org/abs/2309.02218) | Nguồn DeepFakeFace cho kiểm toán phụ |
+| `rahman2023artifact` | [Bản gốc](https://arxiv.org/abs/2302.11970) | Nguồn ArtiFact cho kiểm toán phụ |
+
 ## Linh (@khanhlinh-jnf)
 
 - [ ] Hình 1: sơ đồ phép thử hoán đổi (bốn ô, một khuôn mặt minh họa), lưu ở `results/swap/figures/`. Hiện chưa có file nào.
 - [ ] Script sinh `paper/numbers/swap.tex` từ `results/swap/` (macro cho AUROC, khoảng hoán đổi, hiệu phía ảnh thật, can thiệp).
 - [ ] Viết `paper/sections/swap.tex` (phần thiết kế và kết quả hoán đổi) và `paper/sections/intervention.tex` (Bảng 2).
+- [ ] Tích hợp đoạn Fourier mới trong phần kết quả `swap.tex` và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*` (đang được sinh trong `numbers/bao.tex`); giữ cả hai kết quả chính và hai lần đổi nhãn dưới phép lọc độ nhạy. Đây là ghi chú bàn giao trong repo, chưa liên hệ Linh bên ngoài.
 
 ## Nguyên (@nguyentrann0703)
 

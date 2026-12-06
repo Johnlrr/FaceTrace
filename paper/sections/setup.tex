@@ -2,12 +2,56 @@
 \section{Setup and Threat Model}\label{sec:setup}
 
 \subsection{Data and Folds}\label{sec:data}
-\todo{data, generator groups, folds -- Bao}
+The manifest contains \BaoMainImages{} images, equally split between IMDB-WIKI
+real faces~\cite{rothe2018age} and \BaoGeneratorCount{} AI-Face fake
+sources~\cite{lin2025aiface}. Six balanced groups keep generators and linked real
+identities together; perceptual hashes check cross-group near-duplicates. Fold
+$k$ tests group $k$, validates on $k+1$ (cyclically), and trains on four groups.
+Development uses fold five's validation data and \BaoFfhqDevImages{} FFHQ images.
+
+The swap test pairs four PNG-$244\times244$ sources---commercial tools
+(\BaoCommercialImages{} images), StyleGAN3
+(\BaoStyleganImages{}), Stable Diffusion 1.5 (\BaoDiffusionImages{}), and Stable
+Diffusion Inpainting (\BaoInpaintingImages{})---with \BaoFfhqPreregImages{}
+FFHQ photographs~\cite{karras2019style}, shared across folds. Each fake source
+uses its held-out fold's head. Test IMDB-WIKI provides a resolution replication;
+FFHQ is never used for training.
+
+JPEG tests compare PNG with baseline JPEG 95, 4:2:0, at $244\times244$.
+Resolution tests compare 244 and 112 pixels (PNG for FFHQ and fakes), with the
+same $244\to112$ step; FFHQ first undergoes $1024\to244$. IMDB-WIKI retains
+its original 244-pixel JPEG. Resizing uses Pillow bicubic.
 
 \subsection{Detector Heads}\label{sec:heads}
-\todo{frozen DINOv3, Fourier, four heads -- Bao}
+Frozen DINOv3 ViT-B/16~\cite{simeoni2025dinov3} receives RGB images resized
+directly to $224\times224$ without cropping. Heads use final CLS or 192 radial
+Fourier features, training-only standardization, and L2 logistic regression
+($C=1$, L-BFGS), without model selection.
 
-\subsection{Preregistration}\label{sec:prereg}
-\todo{two-step lock, anonymous OSF link -- Bao}
+\emph{Original} and \emph{Fourier} heads learn from original files. The CLS-based
+\emph{linked} and \emph{balanced} heads share both variants of every training
+image and equal-weight standardization over variants. Linked real 244/112 weights
+are $0.9/0.1$, fake weights $0.1/0.9$; balanced weights are $0.5/0.5$ for both
+classes. Each image's total weight is one.
+
+\subsection{Evaluation}\label{sec:metrics}
+AUROC treats fake as positive and equally averages four generator groups.
+Paired percentile intervals use 2,000 bootstrap resamples, seed 2026, shared
+across cells and heads: IMDB-WIKI by \texttt{person\_cluster}, Wikipedia-derived
+fakes by source identity, others by image. FFHQ draws are shared across folds.
+Intervals condition on fitted heads.
+
+Each fold/head fixes $t$ at the 95th percentile of real validation logits:
+original files for original/Fourier, 244-pixel variants for intervention heads.
+APCER is the fake fraction with $s\leq t$; BPCER the real fraction with $s>t$.
+Thresholds stay fixed across test cells; test BPCER need not equal 5\%.
+
+\paragraph{Preregistration.}\label{sec:prereg}
+Design lock and embargoed OSF registration on 4 December 2026 preceded fitting
+and scoring; feature extraction preceded registration. Implementation lock
+followed on 5 December. \todo{Insert anonymous OSF view-only link.}
+The design followed a pilot and metadata audit; \BaoPilotOverlap{} images overlap
+the pilot. Predefined sensitivity analyses exclude Inpainting and remaining pilot
+overlap without refitting. Local pooling, added after the first lock, is exploratory.
 
 \input{sections/threat}

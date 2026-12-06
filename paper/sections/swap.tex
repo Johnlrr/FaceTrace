@@ -14,6 +14,24 @@
 \subsection{Results}\label{sec:swap-results}
 \todo{swap results -- Linh; operating points -- Nguyen}
 
+% Added during the 06/12 review; Linh to integrate with the surrounding results.
+\paragraph{Fourier control: resolution on FFHQ.}\label{sec:fourier-control}
+The Fourier head has a mean swap gap of \BaoFourierSizeGap{} (90\% CI
+\BaoFourierSizeGapNinetyCI{}), meeting the numerical small-net-difference criterion.
+Group gaps are \BaoFourierSizeGapGroupOne{}, \BaoFourierSizeGapGroupTwo{},
+\BaoFourierSizeGapGroupThree{}, and \BaoFourierSizeGapGroupFour{} for groups 1--4.
+Its mean real-side effect is \BaoFourierSizeReal{} (95\% CI
+\BaoFourierSizeRealCI{}), with negative effects in three of four groups, satisfying
+the reverse-direction rule. The small net gap therefore does not establish
+insensitivity to processing. Because Fourier does not show a directional
+swap gap here, it does not serve as a sensitivity control for this factor;
+the original head's result is unaffected, as its label is not a small net difference.
+Under the predefined combined source/pilot exclusion, the gap becomes
+\BaoSensitivityFourierSizeGap{} (95\% CI \BaoSensitivityFourierSizeGapCI{}) and
+the real-side effect \BaoSensitivityFourierSizeReal{} (\BaoSensitivityFourierSizeRealCI{});
+both decisions become inconclusive. These changes qualify the sensitivity analysis
+without changing the original head's resolution result.
+
 \begin{figure}[t]
 \centering
 \IfFileExists{../results/swap/figures/figure2_effects.pdf}{\includegraphics[width=\linewidth]{figure2_effects}}{\todo{Figure 2}}

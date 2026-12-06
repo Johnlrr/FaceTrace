@@ -1,14 +1,17 @@
 % FaceTrace v2, bài ngắn WISTP 2027 (tối đa 8 trang, LNCS, ẩn danh khi phản biện).
 % Biên dịch: cd paper && latexmk -pdf main.tex
-% Khung bài: chỉ có tiêu đề mục, chỗ đặt hình/bảng và ghi chú phân công. Nội dung do tác giả viết.
+% Bản nháp phần Bảo; các phần Linh/Nguyên và các mục cần tác giả duyệt còn đánh dấu TODO.
+% Sinh số liệu: .venv/bin/python scripts/paper_bao_numbers.py (từ thư mục gốc repo).
 \documentclass[runningheads]{llncs}
 
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Faces or Files?},pdfsubject={Anonymous review draft}}
 
 \graphicspath{{../results/swap/figures/}{figures/}}
 
@@ -19,11 +22,12 @@
 % Macro số liệu sinh tự động từ results/ (không gõ số bằng tay).
 \InputIfFileExists{numbers/swap}{}{}
 \InputIfFileExists{numbers/operating}{}{}
+\input{numbers/bao}
 
 \begin{document}
 
-\title{\todo{title}}
-\titlerunning{\todo{short title}}
+\title{Faces or Files? JPEG and Resolution Bias in Frozen DINOv3 Face Detection}
+\titlerunning{Faces or Files?}
 \author{Anonymous Authors}
 \authorrunning{Anonymous}
 \institute{Anonymous Institution}
@@ -31,8 +35,27 @@
 \maketitle
 
 \begin{abstract}
-\todo{abstract, 150--250 words -- Bao}
-\keywords{\todo{3--5 keywords}}
+Evaluating a face detector on unseen generators does not ensure that it encounters
+unseen relationships between image processing and class labels. We examine this
+problem on an AI-Face subset containing \BaoMainImages{} images from
+\BaoGeneratorCount{} generator sources and IMDB-WIKI real faces. Metadata alone
+provides strong discrimination across held-out generators, even after balancing
+file formats. We then test a frozen DINOv3 classifier on the same images from four
+held-out generator sources, crossing the processing applied to real and fake
+images. Swapping which class receives JPEG compression or reduced resolution
+changes mean AUROC by \BaoOrigJpegGap{} (95\% CI \BaoOrigJpegGapCI{}) and
+\BaoOrigSizeGap{} (\BaoOrigSizeGapCI{}), respectively, with FFHQ real images.
+Changing only the real images also changes AUROC, so degradation cannot be
+explained solely by damage to generated-image traces. A controlled training
+intervention keeps the images and their two resolution variants fixed while
+changing only their weights. Balancing the resolution--label relationship reduces
+sensitivity by \BaoReduction{} AUROC (95\% CI \BaoReductionCI{}) while meeting
+the preregistered criterion for retaining discrimination under matched processing.
+However, the balanced classifier retains a mean resolution swap gap of
+\BaoBalancedSizeGap{}. These results separate reduced processing dependence from
+its elimination and support reporting class-specific processing tests alongside
+cross-generator detection performance.
+\keywords{AI-generated faces \and Deepfake detection \and Dataset bias \and DINOv3 \and Image processing}
 \end{abstract}
 
 \input{sections/intro}
@@ -42,6 +65,7 @@
 \input{sections/swap}
 \input{sections/intervention}
 \input{sections/discussion}
+\input{sections/disclosure}
 
 \bibliographystyle{splncs04}
 \bibliography{references}

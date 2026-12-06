@@ -1,0 +1,3365 @@
+{
+  "inputs_sha256": {
+    "manifests/aiface_main.csv": "4ffd695db2a7c3390dfb63ac9e9f0b5cfb27dd403af1cf9f9745be5469b0637d",
+    "manifests/aiface_pilot_v1.csv": "68d2d1c9ff787636f8ce41cb0b834e99df53aae1ce665503c6c0e5d7855c3378",
+    "manifests/ffhq_dev.csv": "6842bf306550731ae8eba01ae3ec2c9548b7e3279ce4447776725fb108ecce84",
+    "manifests/ffhq_prereg.csv": "342e291f30cef3084d313db5a1b69a10d47f4bd497132c8c1905af595440746e",
+    "results/audit/aiface_metadata_by_source.csv": "f7993a2fee74ab7265276ea9c3de09b8696a5a94e4c252b0386cfd30f7eb708f",
+    "results/audit/metadata_baselines_main.csv": "bfd1acb0fbafa993fbe6d17010e86258d19c11e79eaca390f6398d90f5701999",
+    "results/audit/table1_metadata_baselines.csv": "2a14a77ef892aaf52b9fab3d782bf662857f66f2e99ab0cff3c9828d62309bb7",
+    "results/local/stats/swap_quantities.csv": "f2fb511b5ac191d27a46ae4ab558f413e61fa1e3e013032e9d2ce2cacd5274ed",
+    "results/local/stats/swap_quantities_sensitivity.csv": "22a4471818c04a3a717e1d92fd1450fe14efbf8daac48d437d2cb160d044dca1",
+    "results/swap/intervention_quantities.csv": "675038b63853d18185a123904433b3fbcaab2a6105cad4ef411b72b929a7cf1c",
+    "results/swap/intervention_quantities_sensitivity.csv": "c136824f8d9229d453c45e8e3fa7aad07acde6b236a700c66f713f349ff3e95f",
+    "results/swap/swap_quantities.csv": "39d5ed37d514938e445ff56695f768cf405626dfa89636df8d0c80928be0c746",
+    "results/swap/swap_quantities_sensitivity.csv": "7af23280bd50fd0e814aa0d9c46d59832767e530e0aa8de6643af859a9510850"
+  },
+  "macros": {
+    "BaoAuditArtifactAll": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.458",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "ArtiFact"
+      },
+      "value": 0.458
+    },
+    "BaoAuditArtifactAllMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.342",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "ArtiFact"
+      },
+      "value": 0.342
+    },
+    "BaoAuditArtifactBytes": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.480",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "ArtiFact"
+      },
+      "value": 0.48
+    },
+    "BaoAuditArtifactBytesMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.311",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "ArtiFact"
+      },
+      "value": 0.311
+    },
+    "BaoAuditArtifactExtension": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "ArtiFact"
+      },
+      "value": 0.5
+    },
+    "BaoAuditArtifactExtensionMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "ArtiFact"
+      },
+      "value": 0.5
+    },
+    "BaoAuditArtifactSize": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "ArtiFact"
+      },
+      "value": 0.5
+    },
+    "BaoAuditArtifactSizeMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "ArtiFact"
+      },
+      "value": 0.5
+    },
+    "BaoAuditArtifactSources": {
+      "column": "test_generators",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "25",
+      "selector": {
+        "setting": "ArtiFact"
+      }
+    },
+    "BaoAuditBalancedAll": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 1.0
+    },
+    "BaoAuditBalancedAllMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 0.5
+    },
+    "BaoAuditBalancedBytes": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.814",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 0.814
+    },
+    "BaoAuditBalancedBytesMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.333",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 0.333
+    },
+    "BaoAuditBalancedExtension": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 0.5
+    },
+    "BaoAuditBalancedExtensionMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 0.5
+    },
+    "BaoAuditBalancedSize": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 1.0
+    },
+    "BaoAuditBalancedSizeMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.237",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      },
+      "value": 0.237
+    },
+    "BaoAuditBalancedSources": {
+      "column": "test_generators",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "14",
+      "selector": {
+        "setting": "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)"
+      }
+    },
+    "BaoAuditDeepFakeFaceAll": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "DeepFakeFace"
+      },
+      "value": 1.0
+    },
+    "BaoAuditDeepFakeFaceAllMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "DeepFakeFace"
+      },
+      "value": 1.0
+    },
+    "BaoAuditDeepFakeFaceBytes": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.706",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "DeepFakeFace"
+      },
+      "value": 0.706
+    },
+    "BaoAuditDeepFakeFaceBytesMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.684",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "DeepFakeFace"
+      },
+      "value": 0.684
+    },
+    "BaoAuditDeepFakeFaceExtension": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "DeepFakeFace"
+      },
+      "value": 0.5
+    },
+    "BaoAuditDeepFakeFaceExtensionMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "DeepFakeFace"
+      },
+      "value": 0.5
+    },
+    "BaoAuditDeepFakeFaceSize": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "DeepFakeFace"
+      },
+      "value": 1.0
+    },
+    "BaoAuditDeepFakeFaceSizeMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "DeepFakeFace"
+      },
+      "value": 1.0
+    },
+    "BaoAuditDeepFakeFaceSources": {
+      "column": "test_generators",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "3",
+      "selector": {
+        "setting": "DeepFakeFace"
+      }
+    },
+    "BaoAuditImages": {
+      "file": "results/audit/aiface_metadata_by_source.csv",
+      "rendered": "936,267",
+      "selection": "sum(images)",
+      "value": 936267
+    },
+    "BaoAuditJpegAll": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 1.0
+    },
+    "BaoAuditJpegAllMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 0.5
+    },
+    "BaoAuditJpegBytes": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.060",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 0.06
+    },
+    "BaoAuditJpegBytesMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.000",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 0.0
+    },
+    "BaoAuditJpegExtension": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 0.5
+    },
+    "BaoAuditJpegExtensionMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 0.5
+    },
+    "BaoAuditJpegSize": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 1.0
+    },
+    "BaoAuditJpegSizeMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "AI-Face JPEG-only design"
+      },
+      "value": 0.5
+    },
+    "BaoAuditJpegSources": {
+      "column": "test_generators",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "4",
+      "selector": {
+        "setting": "AI-Face JPEG-only design"
+      }
+    },
+    "BaoAuditMainAll": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 1.0
+    },
+    "BaoAuditMainAllMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "metadata_tree",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 0.5
+    },
+    "BaoAuditMainBytes": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 1.0
+    },
+    "BaoAuditMainBytesMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.000",
+      "selector": {
+        "baseline": "file_size",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 0.0
+    },
+    "BaoAuditMainExtension": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "extension",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 1.0
+    },
+    "BaoAuditMainExtensionMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "extension",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 0.5
+    },
+    "BaoAuditMainSize": {
+      "column": "test_median_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "1.000",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 1.0
+    },
+    "BaoAuditMainSizeMin": {
+      "column": "test_min_auroc",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "0.500",
+      "selector": {
+        "baseline": "size_tree",
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      },
+      "value": 0.5
+    },
+    "BaoAuditMainSources": {
+      "column": "test_generators",
+      "file": "results/audit/table1_metadata_baselines.csv",
+      "rendered": "14",
+      "selector": {
+        "setting": "AI-Face generator groups, imdb_wiki real"
+      }
+    },
+    "BaoAuditPerfectSources": {
+      "file": "results/audit/metadata_baselines_main.csv",
+      "rendered": "13",
+      "selection": "metadata_tree, test, per-generator AUROC=1",
+      "value": 13
+    },
+    "BaoBalancedSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.109",
+      "row": {
+        "ci90_high": "0.115790165316",
+        "ci90_low": "0.102821217482",
+        "ci95_high": "0.117153377733",
+        "ci95_low": "0.101667218639",
+        "decision": "descriptive",
+        "estimate": "0.109304271516",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.109304271516
+    },
+    "BaoBalancedSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.102, 0.117]",
+      "row": {
+        "ci90_high": "0.115790165316",
+        "ci90_low": "0.102821217482",
+        "ci95_high": "0.117153377733",
+        "ci95_low": "0.101667218639",
+        "decision": "descriptive",
+        "estimate": "0.109304271516",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoBalancedSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.103, 0.116]",
+      "row": {
+        "ci90_high": "0.115790165316",
+        "ci90_low": "0.102821217482",
+        "ci95_high": "0.117153377733",
+        "ci95_low": "0.101667218639",
+        "decision": "descriptive",
+        "estimate": "0.109304271516",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoCommercialImages": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "809",
+      "selector": {
+        "generator": "commercial_tools",
+        "label": "1"
+      },
+      "value": 809
+    },
+    "BaoDiffusionImages": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "2,000",
+      "selector": {
+        "generator": "StableDiffusion1.5",
+        "label": "1"
+      },
+      "value": 2000
+    },
+    "BaoFakeImages": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "23,678",
+      "selection": "label=1",
+      "value": 23678
+    },
+    "BaoFfhqDevImages": {
+      "file": "manifests/ffhq_dev.csv",
+      "rendered": "300",
+      "selection": "all rows",
+      "value": 300
+    },
+    "BaoFfhqPreregImages": {
+      "file": "manifests/ffhq_prereg.csv",
+      "rendered": "1,000",
+      "selection": "all rows",
+      "value": 1000
+    },
+    "BaoFourierSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "-0.009",
+      "row": {
+        "ci90_high": "0.00929105984471",
+        "ci90_low": "-0.0288213418896",
+        "ci95_high": "0.0119204884077",
+        "ci95_low": "-0.0330997794827",
+        "decision": "small_net_difference",
+        "estimate": "-0.00896715036638",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "4",
+        "n_negative": "3",
+        "n_positive": "1",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": -0.00896715036638
+    },
+    "BaoFourierSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[-0.033, 0.012]",
+      "row": {
+        "ci90_high": "0.00929105984471",
+        "ci90_low": "-0.0288213418896",
+        "ci95_high": "0.0119204884077",
+        "ci95_low": "-0.0330997794827",
+        "decision": "small_net_difference",
+        "estimate": "-0.00896715036638",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "4",
+        "n_negative": "3",
+        "n_positive": "1",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoFourierSizeGapGroupFour": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "-0.203",
+      "row": {
+        "ci90_high": "-0.181383294968",
+        "ci90_low": "-0.225351175988",
+        "ci95_high": "-0.178151436843",
+        "ci95_low": "-0.230766307631",
+        "decision": "descriptive",
+        "estimate": "-0.202562867844",
+        "factor": "size",
+        "fold_group": "4",
+        "head": "fourier",
+        "n_groups": "1",
+        "n_negative": "1",
+        "n_positive": "0",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "4",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": -0.202562867844
+    },
+    "BaoFourierSizeGapGroupOne": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.403",
+      "row": {
+        "ci90_high": "0.430636773795",
+        "ci90_low": "0.374332509271",
+        "ci95_high": "0.435048269468",
+        "ci95_low": "0.368663597033",
+        "decision": "descriptive",
+        "estimate": "0.402820766378",
+        "factor": "size",
+        "fold_group": "1",
+        "head": "fourier",
+        "n_groups": "1",
+        "n_negative": "0",
+        "n_positive": "1",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "1",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.402820766378
+    },
+    "BaoFourierSizeGapGroupThree": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "-0.095",
+      "row": {
+        "ci90_high": "-0.0752531540608",
+        "ci90_low": "-0.118275937495",
+        "ci95_high": "-0.0712332335079",
+        "ci95_low": "-0.123706016167",
+        "decision": "descriptive",
+        "estimate": "-0.095247",
+        "factor": "size",
+        "fold_group": "3",
+        "head": "fourier",
+        "n_groups": "1",
+        "n_negative": "1",
+        "n_positive": "0",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "3",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": -0.095247
+    },
+    "BaoFourierSizeGapGroupTwo": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "-0.141",
+      "row": {
+        "ci90_high": "-0.1164617",
+        "ci90_low": "-0.166194375",
+        "ci95_high": "-0.11234955",
+        "ci95_low": "-0.1706070375",
+        "decision": "descriptive",
+        "estimate": "-0.1408795",
+        "factor": "size",
+        "fold_group": "2",
+        "head": "fourier",
+        "n_groups": "1",
+        "n_negative": "1",
+        "n_positive": "0",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "2",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": -0.1408795
+    },
+    "BaoFourierSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[-0.029, 0.009]",
+      "row": {
+        "ci90_high": "0.00929105984471",
+        "ci90_low": "-0.0288213418896",
+        "ci95_high": "0.0119204884077",
+        "ci95_low": "-0.0330997794827",
+        "decision": "small_net_difference",
+        "estimate": "-0.00896715036638",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "4",
+        "n_negative": "3",
+        "n_positive": "1",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoFourierSizeReal": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "-0.079",
+      "row": {
+        "ci90_high": "-0.0616655376482",
+        "ci90_low": "-0.0979083443965",
+        "ci95_high": "-0.0584727157386",
+        "ci95_low": "-0.100914668131",
+        "decision": "reverse",
+        "estimate": "-0.0788475434885",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "4",
+        "n_negative": "3",
+        "n_positive": "1",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": -0.0788475434885
+    },
+    "BaoFourierSizeRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[-0.101, -0.058]",
+      "row": {
+        "ci90_high": "-0.0616655376482",
+        "ci90_low": "-0.0979083443965",
+        "ci95_high": "-0.0584727157386",
+        "ci95_low": "-0.100914668131",
+        "decision": "reverse",
+        "estimate": "-0.0788475434885",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "4",
+        "n_negative": "3",
+        "n_positive": "1",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoFourierSizeRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[-0.098, -0.062]",
+      "row": {
+        "ci90_high": "-0.0616655376482",
+        "ci90_low": "-0.0979083443965",
+        "ci95_high": "-0.0584727157386",
+        "ci95_low": "-0.100914668131",
+        "decision": "reverse",
+        "estimate": "-0.0788475434885",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "4",
+        "n_negative": "3",
+        "n_positive": "1",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoGeneratorCount": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "14",
+      "selection": "distinct fake generators",
+      "value": 14
+    },
+    "BaoInpaintingImages": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "1,869",
+      "selector": {
+        "generator": "StableDiffusion_Inpainting",
+        "label": "1"
+      },
+      "value": 1869
+    },
+    "BaoLinkSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.311",
+      "row": {
+        "ci90_high": "0.319568600898",
+        "ci90_low": "0.302776405389",
+        "ci95_high": "0.321340531705",
+        "ci95_low": "0.301428905397",
+        "decision": "descriptive",
+        "estimate": "0.311252082935",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.311252082935
+    },
+    "BaoLinkSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.301, 0.321]",
+      "row": {
+        "ci90_high": "0.319568600898",
+        "ci90_low": "0.302776405389",
+        "ci95_high": "0.321340531705",
+        "ci95_low": "0.301428905397",
+        "decision": "descriptive",
+        "estimate": "0.311252082935",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLinkSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.303, 0.320]",
+      "row": {
+        "ci90_high": "0.319568600898",
+        "ci90_low": "0.302776405389",
+        "ci95_high": "0.321340531705",
+        "ci95_low": "0.301428905397",
+        "decision": "descriptive",
+        "estimate": "0.311252082935",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalJpegGap": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "0.136",
+      "row": {
+        "ci90_high": "0.140884244535",
+        "ci90_low": "0.130735454656",
+        "ci95_high": "0.141811617682",
+        "ci95_low": "0.129818641268",
+        "decision": "exploratory",
+        "estimate": "0.135649403206",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "1",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.135649403206
+    },
+    "BaoLocalJpegGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.130, 0.142]",
+      "row": {
+        "ci90_high": "0.140884244535",
+        "ci90_low": "0.130735454656",
+        "ci95_high": "0.141811617682",
+        "ci95_low": "0.129818641268",
+        "decision": "exploratory",
+        "estimate": "0.135649403206",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "1",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalJpegGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.131, 0.141]",
+      "row": {
+        "ci90_high": "0.140884244535",
+        "ci90_low": "0.130735454656",
+        "ci95_high": "0.141811617682",
+        "ci95_low": "0.129818641268",
+        "decision": "exploratory",
+        "estimate": "0.135649403206",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "1",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalJpegReal": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "0.102",
+      "row": {
+        "ci90_high": "0.106279211998",
+        "ci90_low": "0.0975143329918",
+        "ci95_high": "0.1071124528",
+        "ci95_low": "0.0967473257963",
+        "decision": "exploratory",
+        "estimate": "0.101771820739",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.101771820739
+    },
+    "BaoLocalJpegRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.097, 0.107]",
+      "row": {
+        "ci90_high": "0.106279211998",
+        "ci90_low": "0.0975143329918",
+        "ci95_high": "0.1071124528",
+        "ci95_low": "0.0967473257963",
+        "decision": "exploratory",
+        "estimate": "0.101771820739",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalJpegRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.098, 0.106]",
+      "row": {
+        "ci90_high": "0.106279211998",
+        "ci90_low": "0.0975143329918",
+        "ci95_high": "0.1071124528",
+        "ci95_low": "0.0967473257963",
+        "decision": "exploratory",
+        "estimate": "0.101771820739",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalSizeGap": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "0.302",
+      "row": {
+        "ci90_high": "0.311024963621",
+        "ci90_low": "0.292838959979",
+        "ci95_high": "0.3127105774",
+        "ci95_low": "0.291119728651",
+        "decision": "exploratory",
+        "estimate": "0.301834708521",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.301834708521
+    },
+    "BaoLocalSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.291, 0.313]",
+      "row": {
+        "ci90_high": "0.311024963621",
+        "ci90_low": "0.292838959979",
+        "ci95_high": "0.3127105774",
+        "ci95_low": "0.291119728651",
+        "decision": "exploratory",
+        "estimate": "0.301834708521",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.293, 0.311]",
+      "row": {
+        "ci90_high": "0.311024963621",
+        "ci90_low": "0.292838959979",
+        "ci95_high": "0.3127105774",
+        "ci95_low": "0.291119728651",
+        "decision": "exploratory",
+        "estimate": "0.301834708521",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalSizeReal": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "0.166",
+      "row": {
+        "ci90_high": "0.172131962692",
+        "ci90_low": "0.159260989879",
+        "ci95_high": "0.17357413503",
+        "ci95_low": "0.158082854641",
+        "decision": "exploratory",
+        "estimate": "0.165638573198",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.165638573198
+    },
+    "BaoLocalSizeRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.158, 0.174]",
+      "row": {
+        "ci90_high": "0.172131962692",
+        "ci90_low": "0.159260989879",
+        "ci95_high": "0.17357413503",
+        "ci95_low": "0.158082854641",
+        "decision": "exploratory",
+        "estimate": "0.165638573198",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoLocalSizeRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities.csv",
+      "rendered": "[0.159, 0.172]",
+      "row": {
+        "ci90_high": "0.172131962692",
+        "ci90_low": "0.159260989879",
+        "ci95_high": "0.17357413503",
+        "ci95_low": "0.158082854641",
+        "decision": "exploratory",
+        "estimate": "0.165638573198",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoMainImages": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "47,356",
+      "selection": "all rows",
+      "value": 47356
+    },
+    "BaoOrigJpegGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.321",
+      "row": {
+        "ci90_high": "0.331563610076",
+        "ci90_low": "0.31064026513",
+        "ci95_high": "0.333472309169",
+        "ci95_low": "0.308751137105",
+        "decision": "relies",
+        "estimate": "0.320813386165",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.320813386165
+    },
+    "BaoOrigJpegGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.309, 0.333]",
+      "row": {
+        "ci90_high": "0.331563610076",
+        "ci90_low": "0.31064026513",
+        "ci95_high": "0.333472309169",
+        "ci95_low": "0.308751137105",
+        "decision": "relies",
+        "estimate": "0.320813386165",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoOrigJpegGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.311, 0.332]",
+      "row": {
+        "ci90_high": "0.331563610076",
+        "ci90_low": "0.31064026513",
+        "ci95_high": "0.333472309169",
+        "ci95_low": "0.308751137105",
+        "decision": "relies",
+        "estimate": "0.320813386165",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoOrigJpegReal": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.224",
+      "row": {
+        "ci90_high": "0.231796263628",
+        "ci90_low": "0.216424951345",
+        "ci95_high": "0.233316680797",
+        "ci95_low": "0.215079095518",
+        "decision": "relies",
+        "estimate": "0.223933074708",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.223933074708
+    },
+    "BaoOrigJpegRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.215, 0.233]",
+      "row": {
+        "ci90_high": "0.231796263628",
+        "ci90_low": "0.216424951345",
+        "ci95_high": "0.233316680797",
+        "ci95_low": "0.215079095518",
+        "decision": "relies",
+        "estimate": "0.223933074708",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoOrigJpegRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.216, 0.232]",
+      "row": {
+        "ci90_high": "0.231796263628",
+        "ci90_low": "0.216424951345",
+        "ci95_high": "0.233316680797",
+        "ci95_low": "0.215079095518",
+        "decision": "relies",
+        "estimate": "0.223933074708",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoOrigSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.442",
+      "row": {
+        "ci90_high": "0.452537988092",
+        "ci90_low": "0.432233482417",
+        "ci95_high": "0.45455869324",
+        "ci95_low": "0.430182874702",
+        "decision": "relies",
+        "estimate": "0.442376591527",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.442376591527
+    },
+    "BaoOrigSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.430, 0.455]",
+      "row": {
+        "ci90_high": "0.452537988092",
+        "ci90_low": "0.432233482417",
+        "ci95_high": "0.45455869324",
+        "ci95_low": "0.430182874702",
+        "decision": "relies",
+        "estimate": "0.442376591527",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoOrigSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.432, 0.453]",
+      "row": {
+        "ci90_high": "0.452537988092",
+        "ci90_low": "0.432233482417",
+        "ci95_high": "0.45455869324",
+        "ci95_low": "0.430182874702",
+        "decision": "relies",
+        "estimate": "0.442376591527",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoOrigSizeImdbGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.191",
+      "row": {
+        "ci90_high": "0.195780645396",
+        "ci90_low": "0.185330632968",
+        "ci95_high": "0.1968737029",
+        "ci95_low": "0.184231534642",
+        "decision": "relies",
+        "estimate": "0.190528749132",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "value": 0.190528749132
+    },
+    "BaoOrigSizeImdbGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.184, 0.197]",
+      "row": {
+        "ci90_high": "0.195780645396",
+        "ci90_low": "0.185330632968",
+        "ci95_high": "0.1968737029",
+        "ci95_low": "0.184231534642",
+        "decision": "relies",
+        "estimate": "0.190528749132",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      }
+    },
+    "BaoOrigSizeImdbGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.185, 0.196]",
+      "row": {
+        "ci90_high": "0.195780645396",
+        "ci90_low": "0.185330632968",
+        "ci95_high": "0.1968737029",
+        "ci95_low": "0.184231534642",
+        "decision": "relies",
+        "estimate": "0.190528749132",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      }
+    },
+    "BaoOrigSizeReal": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "0.251",
+      "row": {
+        "ci90_high": "0.25840870698",
+        "ci90_low": "0.242813382841",
+        "ci95_high": "0.260034089752",
+        "ci95_low": "0.241366442555",
+        "decision": "relies",
+        "estimate": "0.250588133822",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.250588133822
+    },
+    "BaoOrigSizeRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.241, 0.260]",
+      "row": {
+        "ci90_high": "0.25840870698",
+        "ci90_low": "0.242813382841",
+        "ci95_high": "0.260034089752",
+        "ci95_low": "0.241366442555",
+        "decision": "relies",
+        "estimate": "0.250588133822",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoOrigSizeRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities.csv",
+      "rendered": "[0.243, 0.258]",
+      "row": {
+        "ci90_high": "0.25840870698",
+        "ci90_low": "0.242813382841",
+        "ci95_high": "0.260034089752",
+        "ci95_low": "0.241366442555",
+        "decision": "relies",
+        "estimate": "0.250588133822",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoPilotOverlap": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "4,451",
+      "selection": "intersection by image_id with aiface_pilot_v1.csv",
+      "value": 4451
+    },
+    "BaoRealImages": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "23,678",
+      "selection": "label=0",
+      "value": 23678
+    },
+    "BaoReduction": {
+      "column": "estimate",
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "0.202",
+      "row": {
+        "ci90_high": "0.206086451061",
+        "ci90_low": "0.197584562011",
+        "ci95_high": "0.206975749803",
+        "ci95_low": "0.19657132203",
+        "decision": "reduced",
+        "estimate": "0.201947811419",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "value": 0.201947811419
+    },
+    "BaoReductionCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "[0.197, 0.207]",
+      "row": {
+        "ci90_high": "0.206086451061",
+        "ci90_low": "0.197584562011",
+        "ci95_high": "0.206975749803",
+        "ci95_low": "0.19657132203",
+        "decision": "reduced",
+        "estimate": "0.201947811419",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoReductionNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "[0.198, 0.206]",
+      "row": {
+        "ci90_high": "0.206086451061",
+        "ci90_low": "0.197584562011",
+        "ci95_high": "0.206975749803",
+        "ci95_low": "0.19657132203",
+        "decision": "reduced",
+        "estimate": "0.201947811419",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "0",
+        "n_positive": "4",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoRetention": {
+      "column": "estimate",
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "0.001",
+      "row": {
+        "ci90_high": "0.00337817343195",
+        "ci90_low": "-0.00144865351473",
+        "ci95_high": "0.003800819347",
+        "ci95_low": "-0.00188898577763",
+        "decision": "retained",
+        "estimate": "0.00102881026698",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "2",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "value": 0.00102881026698
+    },
+    "BaoRetentionCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "[-0.002, 0.004]",
+      "row": {
+        "ci90_high": "0.00337817343195",
+        "ci90_low": "-0.00144865351473",
+        "ci95_high": "0.003800819347",
+        "ci95_low": "-0.00188898577763",
+        "decision": "retained",
+        "estimate": "0.00102881026698",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "2",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoRetentionNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/intervention_quantities.csv",
+      "rendered": "[-0.001, 0.003]",
+      "row": {
+        "ci90_high": "0.00337817343195",
+        "ci90_low": "-0.00144865351473",
+        "ci95_high": "0.003800819347",
+        "ci95_low": "-0.00188898577763",
+        "decision": "retained",
+        "estimate": "0.00102881026698",
+        "fold_group": "0",
+        "n_groups": "4",
+        "n_negative": "2",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityBalancedSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.137",
+      "row": {
+        "ci90_high": "0.143931350734",
+        "ci90_low": "0.129544789177",
+        "ci95_high": "0.145153822986",
+        "ci95_low": "0.128171096828",
+        "decision": "descriptive",
+        "estimate": "0.136908223471",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.136908223471
+    },
+    "BaoSensitivityBalancedSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.128, 0.145]",
+      "row": {
+        "ci90_high": "0.143931350734",
+        "ci90_low": "0.129544789177",
+        "ci95_high": "0.145153822986",
+        "ci95_low": "0.128171096828",
+        "decision": "descriptive",
+        "estimate": "0.136908223471",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityBalancedSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.130, 0.144]",
+      "row": {
+        "ci90_high": "0.143931350734",
+        "ci90_low": "0.129544789177",
+        "ci95_high": "0.145153822986",
+        "ci95_low": "0.128171096828",
+        "decision": "descriptive",
+        "estimate": "0.136908223471",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "balanced_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityFourierSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.057",
+      "row": {
+        "ci90_high": "0.0776308828712",
+        "ci90_low": "0.03631477625",
+        "ci95_high": "0.0816900152831",
+        "ci95_low": "0.032876191765",
+        "decision": "inconclusive",
+        "estimate": "0.0573724553067",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "3",
+        "n_negative": "2",
+        "n_positive": "1",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.0573724553067
+    },
+    "BaoSensitivityFourierSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.033, 0.082]",
+      "row": {
+        "ci90_high": "0.0776308828712",
+        "ci90_low": "0.03631477625",
+        "ci95_high": "0.0816900152831",
+        "ci95_low": "0.032876191765",
+        "decision": "inconclusive",
+        "estimate": "0.0573724553067",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "3",
+        "n_negative": "2",
+        "n_positive": "1",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityFourierSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.036, 0.078]",
+      "row": {
+        "ci90_high": "0.0776308828712",
+        "ci90_low": "0.03631477625",
+        "ci95_high": "0.0816900152831",
+        "ci95_low": "0.032876191765",
+        "decision": "inconclusive",
+        "estimate": "0.0573724553067",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "3",
+        "n_negative": "2",
+        "n_positive": "1",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityFourierSizeReal": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "-0.037",
+      "row": {
+        "ci90_high": "-0.0190716682138",
+        "ci90_low": "-0.0554347403134",
+        "ci95_high": "-0.0160632920737",
+        "ci95_low": "-0.0590433662113",
+        "decision": "inconclusive",
+        "estimate": "-0.0367618006007",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "3",
+        "n_negative": "2",
+        "n_positive": "1",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": -0.0367618006007
+    },
+    "BaoSensitivityFourierSizeRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[-0.059, -0.016]",
+      "row": {
+        "ci90_high": "-0.0190716682138",
+        "ci90_low": "-0.0554347403134",
+        "ci95_high": "-0.0160632920737",
+        "ci95_low": "-0.0590433662113",
+        "decision": "inconclusive",
+        "estimate": "-0.0367618006007",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "3",
+        "n_negative": "2",
+        "n_positive": "1",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityFourierSizeRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[-0.055, -0.019]",
+      "row": {
+        "ci90_high": "-0.0190716682138",
+        "ci90_low": "-0.0554347403134",
+        "ci95_high": "-0.0160632920737",
+        "ci95_low": "-0.0590433662113",
+        "decision": "inconclusive",
+        "estimate": "-0.0367618006007",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "n_groups": "3",
+        "n_negative": "2",
+        "n_positive": "1",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "fourier",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLinkSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.326",
+      "row": {
+        "ci90_high": "0.335086045566",
+        "ci90_low": "0.317053905282",
+        "ci95_high": "0.336609492838",
+        "ci95_low": "0.315473415363",
+        "decision": "descriptive",
+        "estimate": "0.326416449089",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.326416449089
+    },
+    "BaoSensitivityLinkSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.315, 0.337]",
+      "row": {
+        "ci90_high": "0.335086045566",
+        "ci90_low": "0.317053905282",
+        "ci95_high": "0.336609492838",
+        "ci95_low": "0.315473415363",
+        "decision": "descriptive",
+        "estimate": "0.326416449089",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLinkSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.317, 0.335]",
+      "row": {
+        "ci90_high": "0.335086045566",
+        "ci90_low": "0.317053905282",
+        "ci95_high": "0.336609492838",
+        "ci95_low": "0.315473415363",
+        "decision": "descriptive",
+        "estimate": "0.326416449089",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "link_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalJpegGap": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "0.123",
+      "row": {
+        "ci90_high": "0.127649821384",
+        "ci90_low": "0.117973296312",
+        "ci95_high": "0.128461294515",
+        "ci95_low": "0.117090645729",
+        "decision": "exploratory",
+        "estimate": "0.12288055234",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "1",
+        "n_positive": "2",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.12288055234
+    },
+    "BaoSensitivityLocalJpegGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.117, 0.128]",
+      "row": {
+        "ci90_high": "0.127649821384",
+        "ci90_low": "0.117973296312",
+        "ci95_high": "0.128461294515",
+        "ci95_low": "0.117090645729",
+        "decision": "exploratory",
+        "estimate": "0.12288055234",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "1",
+        "n_positive": "2",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalJpegGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.118, 0.128]",
+      "row": {
+        "ci90_high": "0.127649821384",
+        "ci90_low": "0.117973296312",
+        "ci95_high": "0.128461294515",
+        "ci95_low": "0.117090645729",
+        "decision": "exploratory",
+        "estimate": "0.12288055234",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "1",
+        "n_positive": "2",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalJpegReal": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "0.094",
+      "row": {
+        "ci90_high": "0.09826983254",
+        "ci90_low": "0.0902832357091",
+        "ci95_high": "0.0989235849032",
+        "ci95_low": "0.0894304854426",
+        "decision": "exploratory",
+        "estimate": "0.0942954966375",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.0942954966375
+    },
+    "BaoSensitivityLocalJpegRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.089, 0.099]",
+      "row": {
+        "ci90_high": "0.09826983254",
+        "ci90_low": "0.0902832357091",
+        "ci95_high": "0.0989235849032",
+        "ci95_low": "0.0894304854426",
+        "decision": "exploratory",
+        "estimate": "0.0942954966375",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalJpegRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.090, 0.098]",
+      "row": {
+        "ci90_high": "0.09826983254",
+        "ci90_low": "0.0902832357091",
+        "ci95_high": "0.0989235849032",
+        "ci95_low": "0.0894304854426",
+        "decision": "exploratory",
+        "estimate": "0.0942954966375",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalSizeGap": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "0.304",
+      "row": {
+        "ci90_high": "0.313417603558",
+        "ci90_low": "0.294138650428",
+        "ci95_high": "0.315271381269",
+        "ci95_low": "0.292457427388",
+        "decision": "exploratory",
+        "estimate": "0.303896785413",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.303896785413
+    },
+    "BaoSensitivityLocalSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.292, 0.315]",
+      "row": {
+        "ci90_high": "0.313417603558",
+        "ci90_low": "0.294138650428",
+        "ci95_high": "0.315271381269",
+        "ci95_low": "0.292457427388",
+        "decision": "exploratory",
+        "estimate": "0.303896785413",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.294, 0.313]",
+      "row": {
+        "ci90_high": "0.313417603558",
+        "ci90_low": "0.294138650428",
+        "ci95_high": "0.315271381269",
+        "ci95_low": "0.292457427388",
+        "decision": "exploratory",
+        "estimate": "0.303896785413",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalSizeReal": {
+      "column": "estimate",
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "0.159",
+      "row": {
+        "ci90_high": "0.164704799738",
+        "ci90_low": "0.152299921119",
+        "ci95_high": "0.166241991005",
+        "ci95_low": "0.151366120236",
+        "decision": "exploratory",
+        "estimate": "0.158735099974",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.158735099974
+    },
+    "BaoSensitivityLocalSizeRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.151, 0.166]",
+      "row": {
+        "ci90_high": "0.164704799738",
+        "ci90_low": "0.152299921119",
+        "ci95_high": "0.166241991005",
+        "ci95_low": "0.151366120236",
+        "decision": "exploratory",
+        "estimate": "0.158735099974",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityLocalSizeRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/local/stats/swap_quantities_sensitivity.csv",
+      "rendered": "[0.152, 0.165]",
+      "row": {
+        "ci90_high": "0.164704799738",
+        "ci90_low": "0.152299921119",
+        "ci95_high": "0.166241991005",
+        "ci95_low": "0.151366120236",
+        "decision": "exploratory",
+        "estimate": "0.158735099974",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "local_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigJpegGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.307",
+      "row": {
+        "ci90_high": "0.317569234466",
+        "ci90_low": "0.296675909205",
+        "ci95_high": "0.319978440806",
+        "ci95_low": "0.295036195465",
+        "decision": "relies",
+        "estimate": "0.307059235613",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.307059235613
+    },
+    "BaoSensitivityOrigJpegGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.295, 0.320]",
+      "row": {
+        "ci90_high": "0.317569234466",
+        "ci90_low": "0.296675909205",
+        "ci95_high": "0.319978440806",
+        "ci95_low": "0.295036195465",
+        "decision": "relies",
+        "estimate": "0.307059235613",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigJpegGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.297, 0.318]",
+      "row": {
+        "ci90_high": "0.317569234466",
+        "ci90_low": "0.296675909205",
+        "ci95_high": "0.319978440806",
+        "ci95_low": "0.295036195465",
+        "decision": "relies",
+        "estimate": "0.307059235613",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigJpegReal": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.213",
+      "row": {
+        "ci90_high": "0.220300592149",
+        "ci90_low": "0.205213979558",
+        "ci95_high": "0.221803331031",
+        "ci95_low": "0.203908973036",
+        "decision": "relies",
+        "estimate": "0.212714693289",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.212714693289
+    },
+    "BaoSensitivityOrigJpegRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.204, 0.222]",
+      "row": {
+        "ci90_high": "0.220300592149",
+        "ci90_low": "0.205213979558",
+        "ci95_high": "0.221803331031",
+        "ci95_low": "0.203908973036",
+        "decision": "relies",
+        "estimate": "0.212714693289",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigJpegRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.205, 0.220]",
+      "row": {
+        "ci90_high": "0.220300592149",
+        "ci90_low": "0.205213979558",
+        "ci95_high": "0.221803331031",
+        "ci95_low": "0.203908973036",
+        "decision": "relies",
+        "estimate": "0.212714693289",
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "jpeg",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigSizeGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.455",
+      "row": {
+        "ci90_high": "0.464632050291",
+        "ci90_low": "0.444579008565",
+        "ci95_high": "0.466885527169",
+        "ci95_low": "0.442558426291",
+        "decision": "relies",
+        "estimate": "0.454879752293",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "value": 0.454879752293
+    },
+    "BaoSensitivityOrigSizeGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.443, 0.467]",
+      "row": {
+        "ci90_high": "0.464632050291",
+        "ci90_low": "0.444579008565",
+        "ci95_high": "0.466885527169",
+        "ci95_low": "0.442558426291",
+        "decision": "relies",
+        "estimate": "0.454879752293",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigSizeGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.445, 0.465]",
+      "row": {
+        "ci90_high": "0.464632050291",
+        "ci90_low": "0.444579008565",
+        "ci95_high": "0.466885527169",
+        "ci95_low": "0.442558426291",
+        "decision": "relies",
+        "estimate": "0.454879752293",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigSizeImdbGap": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.221",
+      "row": {
+        "ci90_high": "0.227305131193",
+        "ci90_low": "0.213870031195",
+        "ci95_high": "0.228742079749",
+        "ci95_low": "0.212725437169",
+        "decision": "relies",
+        "estimate": "0.22059034135",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "value": 0.22059034135
+    },
+    "BaoSensitivityOrigSizeImdbGapCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.213, 0.229]",
+      "row": {
+        "ci90_high": "0.227305131193",
+        "ci90_low": "0.213870031195",
+        "ci95_high": "0.228742079749",
+        "ci95_low": "0.212725437169",
+        "decision": "relies",
+        "estimate": "0.22059034135",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      }
+    },
+    "BaoSensitivityOrigSizeImdbGapNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.214, 0.227]",
+      "row": {
+        "ci90_high": "0.227305131193",
+        "ci90_low": "0.213870031195",
+        "ci95_high": "0.228742079749",
+        "ci95_low": "0.212725437169",
+        "decision": "relies",
+        "estimate": "0.22059034135",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "swap_gap",
+        "real_source": "imdb_wiki"
+      }
+    },
+    "BaoSensitivityOrigSizeReal": {
+      "column": "estimate",
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "0.245",
+      "row": {
+        "ci90_high": "0.252686710364",
+        "ci90_low": "0.237511714554",
+        "ci95_high": "0.254434230008",
+        "ci95_low": "0.236363093628",
+        "decision": "relies",
+        "estimate": "0.245356515403",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "value": 0.245356515403
+    },
+    "BaoSensitivityOrigSizeRealCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.236, 0.254]",
+      "row": {
+        "ci90_high": "0.252686710364",
+        "ci90_low": "0.237511714554",
+        "ci95_high": "0.254434230008",
+        "ci95_low": "0.236363093628",
+        "decision": "relies",
+        "estimate": "0.245356515403",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityOrigSizeRealNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/swap_quantities_sensitivity.csv",
+      "rendered": "[0.238, 0.253]",
+      "row": {
+        "ci90_high": "0.252686710364",
+        "ci90_low": "0.237511714554",
+        "ci95_high": "0.254434230008",
+        "ci95_low": "0.236363093628",
+        "decision": "relies",
+        "estimate": "0.245356515403",
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "factor": "size",
+        "fold_group": "0",
+        "head": "orig_head",
+        "quantity": "real_side",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityReduction": {
+      "column": "estimate",
+      "file": "results/swap/intervention_quantities_sensitivity.csv",
+      "rendered": "0.190",
+      "row": {
+        "ci90_high": "0.193965439573",
+        "ci90_low": "0.185015295313",
+        "ci95_high": "0.19477402703",
+        "ci95_low": "0.184316980428",
+        "decision": "reduced",
+        "estimate": "0.189508225617",
+        "fold_group": "0",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "value": 0.189508225617
+    },
+    "BaoSensitivityReductionCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/intervention_quantities_sensitivity.csv",
+      "rendered": "[0.184, 0.195]",
+      "row": {
+        "ci90_high": "0.193965439573",
+        "ci90_low": "0.185015295313",
+        "ci95_high": "0.19477402703",
+        "ci95_low": "0.184316980428",
+        "decision": "reduced",
+        "estimate": "0.189508225617",
+        "fold_group": "0",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityReductionNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/intervention_quantities_sensitivity.csv",
+      "rendered": "[0.185, 0.194]",
+      "row": {
+        "ci90_high": "0.193965439573",
+        "ci90_low": "0.185015295313",
+        "ci95_high": "0.19477402703",
+        "ci95_low": "0.184316980428",
+        "decision": "reduced",
+        "estimate": "0.189508225617",
+        "fold_group": "0",
+        "n_groups": "3",
+        "n_negative": "0",
+        "n_positive": "3",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "sensitivity_reduction",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityRetention": {
+      "column": "estimate",
+      "file": "results/swap/intervention_quantities_sensitivity.csv",
+      "rendered": "0.005",
+      "row": {
+        "ci90_high": "0.00712388523335",
+        "ci90_low": "0.00219646125518",
+        "ci95_high": "0.00778808614297",
+        "ci95_low": "0.00172868381487",
+        "decision": "retained",
+        "estimate": "0.00469927704114",
+        "fold_group": "0",
+        "n_groups": "3",
+        "n_negative": "1",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "value": 0.00469927704114
+    },
+    "BaoSensitivityRetentionCI": {
+      "columns": [
+        "ci95_low",
+        "ci95_high"
+      ],
+      "file": "results/swap/intervention_quantities_sensitivity.csv",
+      "rendered": "[0.002, 0.008]",
+      "row": {
+        "ci90_high": "0.00712388523335",
+        "ci90_low": "0.00219646125518",
+        "ci95_high": "0.00778808614297",
+        "ci95_low": "0.00172868381487",
+        "decision": "retained",
+        "estimate": "0.00469927704114",
+        "fold_group": "0",
+        "n_groups": "3",
+        "n_negative": "1",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoSensitivityRetentionNinetyCI": {
+      "columns": [
+        "ci90_low",
+        "ci90_high"
+      ],
+      "file": "results/swap/intervention_quantities_sensitivity.csv",
+      "rendered": "[0.002, 0.007]",
+      "row": {
+        "ci90_high": "0.00712388523335",
+        "ci90_low": "0.00219646125518",
+        "ci95_high": "0.00778808614297",
+        "ci95_low": "0.00172868381487",
+        "decision": "retained",
+        "estimate": "0.00469927704114",
+        "fold_group": "0",
+        "n_groups": "3",
+        "n_negative": "1",
+        "n_positive": "2",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      },
+      "selector": {
+        "fold_group": "0",
+        "quantity": "detection_retention",
+        "real_source": "ffhq"
+      }
+    },
+    "BaoStyleganImages": {
+      "file": "manifests/aiface_main.csv",
+      "rendered": "2,000",
+      "selector": {
+        "generator": "stylegan3",
+        "label": "1"
+      },
+      "value": 2000
+    }
+  },
+  "note": "Presentation only: saved estimates and intervals are copied, never refitted or bootstrapped.",
+  "table": {
+    "baselines": [
+      "extension",
+      "file_size",
+      "size_tree",
+      "metadata_tree"
+    ],
+    "file": "results/audit/table1_metadata_baselines.csv",
+    "rows": [
+      "AI-Face generator groups, imdb_wiki real",
+      "AI-Face format-balanced (imdb_wiki JPEG + FFHQ PNG)",
+      "AI-Face JPEG-only design",
+      "DeepFakeFace",
+      "ArtiFact"
+    ],
+    "statistic": "test_median_auroc"
+  }
+}

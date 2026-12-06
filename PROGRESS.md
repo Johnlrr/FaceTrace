@@ -10,7 +10,7 @@
 |---|---|---|
 | 16:26 thứ Sáu 04/12 | Khóa bước một của `PREREGISTRATION.md` | Commit `6a161f8` |
 | 21:25 thứ Sáu 04/12 | Đăng ký OSF (embargo) | Mã `fb4kx`, mục 11 của `PREREGISTRATION.md` |
-| Thứ Bảy 05/12 | Trích đặc trưng toàn bộ: 122.290 cặp (ảnh, bản xử lý) trên RTX Pro 6000, mất 120 giây; mọi kiểm tra kỹ thuật đạt | `runs/experiments/exp_0007` |
+| Tối thứ Sáu 04/12 (trước đăng ký OSF) | Trích đặc trưng toàn bộ: 122.290 cặp (ảnh, bản xử lý) trên RTX Pro 6000, mất 120 giây; mọi kiểm tra kỹ thuật đạt | `runs/experiments/exp_0007` |
 | Thứ Bảy 05/12 | Trích bản JPEG của STARGAN cho chạy thử trên lượt 5 | `runs/experiments/exp_0008` |
 | Thứ Bảy 05/12 | Trích đặc trưng patch cho đầu Local; Nguyên chọn cách gộp `topk32` chỉ trên dữ liệu phát triển | `runs/experiments/exp_0009`, mục 12 |
 | 22:51 thứ Bảy 05/12 | **Khóa bước hai** | Commit `ddbcd7c`, mục 9 và mục 11 |
@@ -46,19 +46,23 @@ Xem `results/swap/README.md`. Tóm tắt:
 
 ### Việc còn lại
 
-**Bảo, làm được ngay:**
+**Bản nháp phần Bảo đã soạn trong phiên 06/12; chờ tác giả duyệt.** Đã điền tiêu đề, tóm tắt, mở bài, thiết lập và chỉ số, kiểm toán/Bảng 1, thảo luận (kể cả Local), giới hạn, kết luận và khai báo GenAI. Số liệu sinh bằng `scripts/paper_bao_numbers.py`; `paper/numbers/bao_provenance.json` ghi nguồn và hash cho từng macro. Không thay đổi thí nghiệm hay đăng ký trước. Phần của Linh/Nguyên vẫn để nguyên. Hỗ trợ soạn nội dung bằng GenAI được ghi đúng trong khai báo; tính tương thích với chính sách WISTP cần được Bảo xử lý trước khi nộp. Danh sách duyệt chi tiết và nguồn đối chiếu nằm ở `paper/TODO.md`.
+
+**Sau phản hồi kiểm duyệt cùng ngày:** Bảo đã đối chiếu từng câu có số liệu/khẳng định với kết quả gốc. Đã thu hẹp nhận định giữ nguyên nhãn về đầu gốc và can thiệp; bổ sung đoạn kết quả Fourier kích thước/FFHQ vào `swap.tex` để Linh tích hợp (khoảng hoán đổi ròng nhỏ, hiệu phía ảnh thật ngược chiều; cả hai thành chưa kết luận ở dòng độ nhạy). Đã rút gọn khai báo GenAI, cắt các đoạn lặp và đổi trích dẫn Karras sang CVPR 2019. Các phần còn lại của Linh/Nguyên chưa được điền; vẫn chờ link OSF ẩn danh.
+
+**Bảo, cần làm tiếp:**
 
 | Việc | Ghi chú |
 |---|---|
-| Kiểm tra EDAS: tài khoản tác giả, WISTP có cần đăng ký tóm tắt trước không | Làm sớm nhất |
+| Kiểm tra EDAS: tài khoản tác giả, WISTP có cần đăng ký tóm tắt trước không | Lịch công khai chỉ ghi hạn bài; trang EDAS chưa truy cập được bằng công cụ web, tài khoản chưa xác minh |
 | Lấy link OSF view-only ẩn danh cho `fb4kx` | Dùng trong mục thiết lập |
-| Viết `intro.tex`, `setup.tex`, `audit.tex`; chọn dòng và cột cho Bảng 1 | Lẽ ra xong thứ Bảy 05/12 |
-| Viết tiêu đề, tóm tắt (bản đầu), khai báo dùng GenAI | |
-| Viết đoạn về đầu Local khám phá trong phần thảo luận | Báo dù kết quả theo chiều nào (mục 12) |
+| Duyệt `intro.tex`, `setup.tex`, `audit.tex` và Bảng 1 | Bản nháp đã có; bảng gồm năm thiết lập, bốn baseline, trung vị AUROC theo nguồn |
+| Duyệt tiêu đề, tóm tắt, khai báo dùng GenAI và mọi trích dẫn | Bản nháp đã có; không xem việc tác giả duyệt là ngoại lệ cho chính sách hội nghị |
+| Duyệt đoạn Local khám phá trong thảo luận | Đã báo kết quả và khoảng tin cậy, không áp quy tắc xác nhận |
 
 **Bảo, làm được một phần:**
-- Thảo luận, giới hạn, kết luận: viết được ngay, cần đọc lại sau khi Linh xong mục hoán đổi.
-- Phần chỉ số đánh giá trong thiết lập: cần thống nhất cách trình bày với Nguyên.
+- Thảo luận, giới hạn, kết luận: bản nháp đã có, cần đọc lại sau khi Linh xong mục hoán đổi.
+- Phần chỉ số đánh giá trong thiết lập: đã có định nghĩa, cần thống nhất cách trình bày với Nguyên.
 
 **Bảo, bị chặn:**
 

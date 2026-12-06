@@ -1,5 +1,27 @@
 % Phụ trách: Bảo. Ngân sách: ~0,9 trang (gồm đóng góp).
 \section{Introduction}\label{sec:intro}
-\todo{motivation and question -- Bao}
+Detecting generated faces used for impersonation requires generalization beyond
+training generators. Results with frozen DINOv3 classifiers motivate examining
+what such generalization measures~\cite{huang2025rethinking}. In the AI-Face files
+we study~\cite{lin2025aiface}, IMDB-WIKI real images are JPEG $244\times244$,
+whereas fake sources have other format--resolution combinations. Holding out a
+generator can preserve this relationship. Pixel-based detectors do not receive
+filenames, but compression and resizing can leave signals in their inputs.
+Metadata predictability alone does not establish that a detector uses these signals.
 
-\todo{contributions -- Bao}
+Grommelt et al. already document JPEG and resolution
+biases~\cite{grommelt2024fake}; BIAS-ID distinguishes transformation bias from
+robustness and evaluates combinations of real and fake JPEG
+quality~\cite{ricker2026biasid}. We apply these ideas to processing relationships
+present in a face benchmark, with generators excluded from each fitted head's
+training. We claim neither a new detector nor a new idea of processing the
+classes separately.
+
+Our contributions are a metadata audit across held-out generators; a paired,
+preregistered JPEG and resolution swap test on the same images from four held-out
+PNG face sources, including effects from real-image processing alone; and a
+training intervention that changes only weights on fixed resolution variants
+of the same images. The intervention reduces resolution sensitivity while
+retaining discrimination under matched processing, but leaves measurable
+dependence. The evaluation addresses both fake images saved to resemble real
+inputs and real images subjected to a different processing path.
