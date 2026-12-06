@@ -1,0 +1,3136 @@
+{
+  "cell_order": [
+    "benchmark",
+    "reversed",
+    "same_R",
+    "same_F"
+  ],
+  "generator_sha256": "65e1c079fa94eb924062e1b39e996e02b3d78b6eeb802ab289ac2e9e7a6361f6",
+  "hash_encoding": "SHA-256 with CRLF normalized to LF",
+  "head_order": [
+    "orig_head",
+    "link_head",
+    "balanced_head"
+  ],
+  "inputs_sha256": {
+    "paper/numbers/swap.tex": "36bfa2516c0cc669b5cc807e166853ed3b013c185d40f2bf26fbdea22b0c9808",
+    "paper/numbers/swap_provenance.json": "6dc142f05368d95244d94daf84c76f21d2e143c7d01b13edf00625201d6b6cb9",
+    "results/swap/figures/table2.csv": "fcf0c15a6c6902b039fb10c843e90c4766e9fa9616a7adceb38f19e0d667811b",
+    "results/swap/intervention_quantities.csv": "675038b63853d18185a123904433b3fbcaab2a6105cad4ef411b72b929a7cf1c",
+    "results/swap/intervention_quantities_sensitivity.csv": "c136824f8d9229d453c45e8e3fa7aad07acde6b236a700c66f713f349ff3e95f",
+    "results/swap/stats_cells.csv": "c591f5d38dfe68c0c3a440c9fbbc71003c9a33e21dfa102e2564ada1ed3a38ba",
+    "results/swap/stats_cells_sensitivity.csv": "8ede832ef2cec27a07c4ce7d71447362322fce4fe83da2a206a316a0f27247f9",
+    "results/swap/stats_report.json": "cb81321b1837cd2ccfb35cd66e6a65f0fa078cfb1df257ac9755476202a1c5ce",
+    "results/swap/swap_quantities.csv": "39d5ed37d514938e445ff56695f768cf405626dfa89636df8d0c80928be0c746",
+    "results/swap/swap_quantities_sensitivity.csv": "7af23280bd50fd0e814aa0d9c46d59832767e530e0aa8de6643af859a9510850"
+  },
+  "note": "All 32 saved rows and 96 AUROC/95% CI pairs; no new estimates or interpretation.",
+  "rows": [
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupOneAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupOneAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.894",
+            "[0.879, 0.908]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/1/benchmark/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.893815822002",
+            "ci_high": "0.908225710754",
+            "ci_low": "0.878980067985",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupOneAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupOneAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.934",
+            "[0.923, 0.945]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/1/benchmark/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.934043263288",
+            "ci_high": "0.944664616811",
+            "ci_low": "0.923108498146",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupOneAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupOneAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.946",
+            "[0.936, 0.956]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/1/benchmark/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.946320148331",
+            "ci_high": "0.955597064277",
+            "ci_low": "0.936267985167",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupOneAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupOneAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.525",
+            "[0.497, 0.552]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/1/reversed/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.525092707046",
+            "ci_high": "0.551773918418",
+            "ci_low": "0.496707941904",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupOneAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupOneAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.347",
+            "[0.321, 0.372]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/1/reversed/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.346588380717",
+            "ci_high": "0.372298114957",
+            "ci_low": "0.320511402967",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupOneAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupOneAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.304",
+            "[0.279, 0.328]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/1/reversed/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.304061804697",
+            "ci_high": "0.327768850433",
+            "ci_low": "0.278589709518",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupOneAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupOneAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.749",
+            "[0.726, 0.771]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/1/same_R/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.748907292954",
+            "ci_high": "0.771270797281",
+            "ci_low": "0.726388349815",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupOneAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupOneAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.723",
+            "[0.699, 0.746]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/1/same_R/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.722831891224",
+            "ci_high": "0.746281829419",
+            "ci_low": "0.699351112485",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupOneAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupOneAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.704",
+            "[0.680, 0.726]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/1/same_R/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.70387144623",
+            "ci_high": "0.726482385661",
+            "ci_low": "0.679662113721",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupOneAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupOneAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.716",
+            "[0.692, 0.740]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/1/same_F/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.716446229913",
+            "ci_high": "0.739715358467",
+            "ci_low": "0.692301174289",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupOneAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupOneAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.672",
+            "[0.646, 0.695]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/1/same_F/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.671733003708",
+            "ci_high": "0.695376143387",
+            "ci_low": "0.646351297899",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupOneAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupOneAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.684",
+            "[0.659, 0.708]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/1/same_F/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.684108776267",
+            "ci_high": "0.707800834363",
+            "ci_low": "0.658806983931",
+            "n_fake": "809.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupTwoAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupTwoAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.956",
+            "[0.949, 0.964]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/2/benchmark/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.956384",
+            "ci_high": "0.963524",
+            "ci_low": "0.9485729625",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupTwoAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupTwoAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.985",
+            "[0.982, 0.989]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/2/benchmark/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.9854565",
+            "ci_high": "0.9887945625",
+            "ci_low": "0.9816528625",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupTwoAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupTwoAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.989",
+            "[0.986, 0.992]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/2/benchmark/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.9890095",
+            "ci_high": "0.9916181625",
+            "ci_low": "0.986165975",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupTwoAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupTwoAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.931",
+            "[0.921, 0.941]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/2/reversed/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.9310735",
+            "ci_high": "0.94059495",
+            "ci_low": "0.9214135625",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupTwoAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupTwoAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.828",
+            "[0.812, 0.844]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/2/reversed/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.827601",
+            "ci_high": "0.843528175",
+            "ci_low": "0.8119817125",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupTwoAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupTwoAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.751",
+            "[0.733, 0.770]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/2/reversed/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.7514295",
+            "ci_high": "0.7704697625",
+            "ci_low": "0.732885725",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupTwoAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupTwoAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.953",
+            "[0.945, 0.961]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/2/same_R/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.953351",
+            "ci_high": "0.960629125",
+            "ci_low": "0.9451639",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupTwoAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupTwoAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.946",
+            "[0.938, 0.954]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/2/same_R/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.94635",
+            "ci_high": "0.954111825",
+            "ci_low": "0.938028575",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupTwoAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupTwoAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.931",
+            "[0.922, 0.940]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/2/same_R/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.931164",
+            "ci_high": "0.9404385375",
+            "ci_low": "0.921828275",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupTwoAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupTwoAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.935",
+            "[0.926, 0.944]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/2/same_F/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.935294",
+            "ci_high": "0.944248375",
+            "ci_low": "0.925817325",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupTwoAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupTwoAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.932",
+            "[0.922, 0.941]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/2/same_F/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.9317775",
+            "ci_high": "0.941187125",
+            "ci_low": "0.9222366375",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupTwoAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupTwoAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.922",
+            "[0.912, 0.932]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/2/same_F/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.922396",
+            "ci_high": "0.93246775",
+            "ci_low": "0.9118937625",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupThreeAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupThreeAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.413",
+            "[0.390, 0.435]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/3/benchmark/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.4127615",
+            "ci_high": "0.434809924164",
+            "ci_low": "0.39008275268",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupThreeAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupThreeAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.555",
+            "[0.533, 0.578]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/3/benchmark/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.5551715",
+            "ci_high": "0.577521739868",
+            "ci_low": "0.533178060597",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupThreeAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupThreeAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.707",
+            "[0.686, 0.727]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/3/benchmark/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.706537",
+            "ci_high": "0.726712801891",
+            "ci_low": "0.685928556808",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupThreeAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupThreeAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.397",
+            "[0.376, 0.419]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/3/reversed/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.396944",
+            "ci_high": "0.419133309634",
+            "ci_low": "0.375968120557",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupThreeAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupThreeAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.322",
+            "[0.303, 0.343]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/3/reversed/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.3222285",
+            "ci_high": "0.343209925963",
+            "ci_low": "0.303146284065",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupThreeAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupThreeAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.221",
+            "[0.204, 0.240]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/3/reversed/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.221251",
+            "ci_high": "0.239528227831",
+            "ci_low": "0.204375716848",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupThreeAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupThreeAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.436",
+            "[0.414, 0.458]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/3/same_R/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.436085",
+            "ci_high": "0.458098207297",
+            "ci_low": "0.413798525526",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupThreeAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupThreeAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.477",
+            "[0.455, 0.499]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/3/same_R/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.476843",
+            "ci_high": "0.499091846737",
+            "ci_low": "0.455363091383",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupThreeAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupThreeAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.476",
+            "[0.454, 0.498]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/3/same_R/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.4759865",
+            "ci_high": "0.497690256986",
+            "ci_low": "0.454297215343",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupThreeAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupThreeAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.373",
+            "[0.351, 0.395]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/3/same_F/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.372568",
+            "ci_high": "0.394743995365",
+            "ci_low": "0.351179238038",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupThreeAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupThreeAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.384",
+            "[0.363, 0.407]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/3/same_F/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.384288",
+            "ci_high": "0.406539661805",
+            "ci_low": "0.363310249809",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupThreeAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupThreeAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.397",
+            "[0.375, 0.420]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/3/same_F/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.396548",
+            "ci_high": "0.41950518492",
+            "ci_low": "0.374744788244",
+            "n_fake": "2000.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupFourAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupFourAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.669",
+            "[0.648, 0.689]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/4/benchmark/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.669109684323",
+            "ci_high": "0.688917914771",
+            "ci_low": "0.648088669649",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupFourAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupFourAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.793",
+            "[0.776, 0.808]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/4/benchmark/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.792685393258",
+            "ci_high": "0.808454952914",
+            "ci_low": "0.776173328877",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupFourAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupFourAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.838",
+            "[0.823, 0.853]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/4/benchmark/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.838240770465",
+            "ci_high": "0.852983565174",
+            "ci_low": "0.822833646807",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupFourAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupFourAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.642",
+            "[0.622, 0.662]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/4/reversed/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.641743713216",
+            "ci_high": "0.661927635202",
+            "ci_low": "0.62153112375",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupFourAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupFourAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.526",
+            "[0.504, 0.548]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/4/reversed/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.525930444088",
+            "ci_high": "0.547505932592",
+            "ci_low": "0.504328317226",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupFourAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupFourAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.434",
+            "[0.412, 0.456]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/4/reversed/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.433858747994",
+            "ci_high": "0.45586191495",
+            "ci_low": "0.412448717224",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupFourAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupFourAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.687",
+            "[0.667, 0.707]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/4/same_R/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.687151952916",
+            "ci_high": "0.706976161976",
+            "ci_low": "0.666811316179",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupFourAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupFourAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.715",
+            "[0.695, 0.733]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/4/same_R/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.714578919208",
+            "ci_high": "0.732817988102",
+            "ci_low": "0.695014777024",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupFourAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupFourAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.714",
+            "[0.695, 0.733]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/4/same_R/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.714360620653",
+            "ci_high": "0.733075240513",
+            "ci_low": "0.694805157942",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeFfhqGroupFourAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeFfhqGroupFourAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.621",
+            "[0.601, 0.642]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/ffhq/4/same_F/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.621234884965",
+            "ci_high": "0.642149790486",
+            "ci_low": "0.600735241591",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeFfhqGroupFourAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeFfhqGroupFourAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.614",
+            "[0.594, 0.635]"
+          ],
+          "stats_row": "main/cells/link_head/size/ffhq/4/same_F/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.614405564473",
+            "ci_high": "0.635439172912",
+            "ci_low": "0.593640022437",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeFfhqGroupFourAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeFfhqGroupFourAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.587",
+            "[0.565, 0.609]"
+          ],
+          "stats_row": "main/cells/orig_head/size/ffhq/4/same_F/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.587131086142",
+            "ci_high": "0.608776383225",
+            "ci_low": "0.565344934582",
+            "n_fake": "1869.0",
+            "n_real": "1000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "ffhq"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupOneAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupOneAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.825",
+            "[0.810, 0.839]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/1/benchmark/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.824847857248",
+            "ci_high": "0.839192893077",
+            "ci_low": "0.80965898874",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupOneAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupOneAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.934",
+            "[0.925, 0.942]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/1/benchmark/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.933692273293",
+            "ci_high": "0.941841758488",
+            "ci_low": "0.924546156487",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupOneAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupOneAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.971",
+            "[0.965, 0.976]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/1/benchmark/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.970925344015",
+            "ci_high": "0.976146746403",
+            "ci_low": "0.965350001223",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupOneAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupOneAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.623",
+            "[0.601, 0.645]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/1/reversed/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.623119207939",
+            "ci_high": "0.644787950023",
+            "ci_low": "0.601471162104",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupOneAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupOneAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.544",
+            "[0.522, 0.565]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/1/reversed/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.544021202792",
+            "ci_high": "0.565085410872",
+            "ci_low": "0.522448448046",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupOneAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupOneAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.554",
+            "[0.532, 0.575]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/1/reversed/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.553620483138",
+            "ci_high": "0.57542049172",
+            "ci_low": "0.532227349834",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupOneAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupOneAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.661",
+            "[0.641, 0.681]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/1/same_R/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.660529466188",
+            "ci_high": "0.68092317837",
+            "ci_low": "0.640545381957",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupOneAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupOneAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.726",
+            "[0.707, 0.745]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/1/same_R/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.72590030573",
+            "ci_high": "0.744955340933",
+            "ci_low": "0.707187001874",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupOneAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupOneAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.789",
+            "[0.772, 0.806]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/1/same_R/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.78893655356",
+            "ci_high": "0.805978705435",
+            "ci_low": "0.771659245876",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupOneAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupOneAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.795",
+            "[0.779, 0.811]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/1/same_F/commercial_tools",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.795449655539",
+            "ci_high": "0.810997938801",
+            "ci_low": "0.779494326183",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupOneAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupOneAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.827",
+            "[0.813, 0.842]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/1/same_F/commercial_tools",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.827320694173",
+            "ci_high": "0.841506016395",
+            "ci_low": "0.812705210104",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupOneAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupOneAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.861",
+            "[0.848, 0.874]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/1/same_F/commercial_tools",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.861321552851",
+            "ci_high": "0.874383333119",
+            "ci_low": "0.847851929954",
+            "n_fake": "809.0",
+            "n_real": "3809.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "commercial_tools",
+        "fold_group": "1",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupTwoAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupTwoAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.997",
+            "[0.996, 0.998]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/2/benchmark/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.99676225",
+            "ci_high": "0.997543922489",
+            "ci_low": "0.995879600476",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupTwoAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupTwoAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.999",
+            "[0.999, 1.000]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/2/benchmark/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.999269",
+            "ci_high": "0.999568006967",
+            "ci_low": "0.998928210128",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupTwoAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupTwoAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "1.000",
+            "[1.000, 1.000]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/2/benchmark/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.999931583333",
+            "ci_high": "0.999968684922",
+            "ci_low": "0.999883585306",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupTwoAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupTwoAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.995",
+            "[0.994, 0.996]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/2/reversed/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.9950165",
+            "ci_high": "0.996034117731",
+            "ci_low": "0.993964212474",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupTwoAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupTwoAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.983",
+            "[0.980, 0.985]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/2/reversed/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.982572333333",
+            "ci_high": "0.985028742687",
+            "ci_low": "0.980177762117",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupTwoAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupTwoAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.972",
+            "[0.968, 0.975]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/2/reversed/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.971760583333",
+            "ci_high": "0.975350963838",
+            "ci_low": "0.968176158487",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupTwoAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupTwoAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.996",
+            "[0.995, 0.997]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/2/same_R/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.996254",
+            "ci_high": "0.997136632555",
+            "ci_low": "0.995277941953",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupTwoAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupTwoAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.996",
+            "[0.995, 0.997]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/2/same_R/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.996082",
+            "ci_high": "0.996972150257",
+            "ci_low": "0.995125928103",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupTwoAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupTwoAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.998",
+            "[0.998, 0.999]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/2/same_R/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.998458",
+            "ci_high": "0.998874316667",
+            "ci_low": "0.997966015022",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupTwoAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupTwoAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.996",
+            "[0.995, 0.997]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/2/same_F/stylegan3",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.995730833333",
+            "ci_high": "0.996623509038",
+            "ci_low": "0.994705651919",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupTwoAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupTwoAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.996",
+            "[0.996, 0.997]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/2/same_F/stylegan3",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.99637725",
+            "ci_high": "0.997119364947",
+            "ci_low": "0.99556346659",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupTwoAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupTwoAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.996",
+            "[0.996, 0.997]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/2/same_F/stylegan3",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.996344416667",
+            "ci_high": "0.997117342489",
+            "ci_low": "0.995527647412",
+            "n_fake": "2000.0",
+            "n_real": "6000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "stylegan3",
+        "fold_group": "2",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupThreeAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupThreeAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.963",
+            "[0.959, 0.967]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/3/benchmark/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.962905625",
+            "ci_high": "0.967187131264",
+            "ci_low": "0.958692001671",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupThreeAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupThreeAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.985",
+            "[0.983, 0.988]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/3/benchmark/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.985445",
+            "ci_high": "0.987909659895",
+            "ci_low": "0.982989696718",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupThreeAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupThreeAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.995",
+            "[0.994, 0.997]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/3/benchmark/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.995418375",
+            "ci_high": "0.99672210727",
+            "ci_low": "0.993901178539",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupThreeAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupThreeAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.954",
+            "[0.949, 0.959]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/3/reversed/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.9542215",
+            "ci_high": "0.959239072921",
+            "ci_low": "0.949137087081",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupThreeAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupThreeAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.917",
+            "[0.910, 0.924]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/3/reversed/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.916754875",
+            "ci_high": "0.924248083784",
+            "ci_low": "0.909521143192",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupThreeAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupThreeAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.779",
+            "[0.766, 0.792]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/3/reversed/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.779086",
+            "ci_high": "0.792281436789",
+            "ci_low": "0.765896165333",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupThreeAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupThreeAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.966",
+            "[0.962, 0.970]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/3/same_R/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.96563275",
+            "ci_high": "0.969797282234",
+            "ci_low": "0.961601885236",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupThreeAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupThreeAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.971",
+            "[0.968, 0.975]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/3/same_R/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.9711555",
+            "ci_high": "0.974880734435",
+            "ci_low": "0.9676753091",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupThreeAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupThreeAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.972",
+            "[0.968, 0.975]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/3/same_R/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.971582375",
+            "ci_high": "0.975379155462",
+            "ci_low": "0.967949198239",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupThreeAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupThreeAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.951",
+            "[0.945, 0.956]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/3/same_F/StableDiffusion1.5",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.950607",
+            "ci_high": "0.955870216573",
+            "ci_low": "0.945445908462",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupThreeAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupThreeAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.952",
+            "[0.946, 0.957]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/3/same_F/StableDiffusion1.5",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.951669125",
+            "ci_high": "0.956910727071",
+            "ci_low": "0.946420854743",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupThreeAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupThreeAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.920",
+            "[0.912, 0.928]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/3/same_F/StableDiffusion1.5",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.920039125",
+            "ci_high": "0.927517584826",
+            "ci_low": "0.912338686831",
+            "n_fake": "2000.0",
+            "n_real": "4000.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "StableDiffusion1.5",
+        "fold_group": "3",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupFourAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupFourAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.978",
+            "[0.974, 0.982]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/4/benchmark/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.978126169654",
+            "ci_high": "0.981580644804",
+            "ci_low": "0.974197922621",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupFourAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupFourAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.992",
+            "[0.990, 0.994]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/4/benchmark/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.992032316822",
+            "ci_high": "0.993854723553",
+            "ci_low": "0.989933478597",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupFourAurocBenchCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupFourAurocBench",
+          "interval_level": 95,
+          "rendered": [
+            "0.995",
+            "[0.994, 0.997]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/4/benchmark/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.995486894183",
+            "ci_high": "0.996823418678",
+            "ci_low": "0.993834773852",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "benchmark",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupFourAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupFourAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.972",
+            "[0.967, 0.976]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/4/reversed/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.97185780136",
+            "ci_high": "0.975966189861",
+            "ci_low": "0.96720973054",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupFourAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupFourAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.944",
+            "[0.936, 0.950]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/4/reversed/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.943596061364",
+            "ci_high": "0.950016514865",
+            "ci_low": "0.936484558385",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupFourAurocRevCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupFourAurocRev",
+          "interval_level": 95,
+          "rendered": [
+            "0.895",
+            "[0.885, 0.905]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/4/reversed/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.895180133532",
+            "ci_high": "0.904834004566",
+            "ci_low": "0.885052083253",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "reversed",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupFourAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupFourAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.979",
+            "[0.975, 0.982]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/4/same_R/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.978566663701",
+            "ci_high": "0.981965572912",
+            "ci_low": "0.974691429307",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupFourAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupFourAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.982",
+            "[0.979, 0.985]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/4/same_R/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.982319255241",
+            "ci_high": "0.985285158562",
+            "ci_low": "0.978970997708",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupFourAurocSameRCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupFourAurocSameR",
+          "interval_level": 95,
+          "rendered": [
+            "0.985",
+            "[0.982, 0.988]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/4/same_R/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.985212678247",
+            "ci_high": "0.987877486887",
+            "ci_low": "0.982198937478",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_R",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "imdb_wiki"
+      }
+    },
+    {
+      "heads": {
+        "balanced_head": {
+          "ci_macro": "swapBalancedSizeImdbGroupFourAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapBalancedSizeImdbGroupFourAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.971",
+            "[0.966, 0.975]"
+          ],
+          "stats_row": "main/cells/balanced_head/size/imdb_wiki/4/same_F/StableDiffusion_Inpainting",
+          "table_columns": [
+            "balanced_head_auroc",
+            "balanced_head_ci_low",
+            "balanced_head_ci_high",
+            "balanced_head_n_real",
+            "balanced_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.970997140892",
+            "ci_high": "0.975320048259",
+            "ci_low": "0.966250486333",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "link_head": {
+          "ci_macro": "swapLinkSizeImdbGroupFourAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapLinkSizeImdbGroupFourAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.969",
+            "[0.965, 0.974]"
+          ],
+          "stats_row": "main/cells/link_head/size/imdb_wiki/4/same_F/StableDiffusion_Inpainting",
+          "table_columns": [
+            "link_head_auroc",
+            "link_head_ci_low",
+            "link_head_ci_high",
+            "link_head_n_real",
+            "link_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.969494948026",
+            "ci_high": "0.973900952292",
+            "ci_low": "0.964538776722",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        },
+        "orig_head": {
+          "ci_macro": "swapOrigSizeImdbGroupFourAurocSameFCI",
+          "columns": [
+            "auroc",
+            "ci_low",
+            "ci_high"
+          ],
+          "estimate_macro": "swapOrigSizeImdbGroupFourAurocSameF",
+          "interval_level": 95,
+          "rendered": [
+            "0.952",
+            "[0.946, 0.958]"
+          ],
+          "stats_row": "main/cells/orig_head/size/imdb_wiki/4/same_F/StableDiffusion_Inpainting",
+          "table_columns": [
+            "orig_head_auroc",
+            "orig_head_ci_low",
+            "orig_head_ci_high",
+            "orig_head_n_real",
+            "orig_head_n_fake"
+          ],
+          "values": {
+            "auroc": "0.952032771862",
+            "ci_high": "0.957899870663",
+            "ci_low": "0.945839226342",
+            "n_fake": "1869.0",
+            "n_real": "2869.0"
+          }
+        }
+      },
+      "selector": {
+        "cell": "same_F",
+        "fake_source": "StableDiffusion_Inpainting",
+        "fold_group": "4",
+        "real_source": "imdb_wiki"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source_scores_sha256": "019645d7f2fadb9f5f531324a7c9a18806794126bdaecd7ba7ae4a9a6243539e"
+}
