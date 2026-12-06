@@ -1,0 +1,42 @@
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dinhbaobao/facetrace-score
+dinhbaobao/facetrace-score has status "KernelWorkerStatus.COMPLETE"
+[{"stream_name":"stdout","time":638.596261519,"data":"{\n"}
+,{"stream_name":"stdout","time":638.596447722,"data":" \"mode\": \"official\",\n"}
+,{"stream_name":"stdout","time":638.596455802,"data":" \"versions\": {\n"}
+,{"stream_name":"stdout","time":638.596460679,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":638.596465308,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":638.596469338,"data":"  \"pandas\": \"2.3.3\",\n"}
+,{"stream_name":"stdout","time":638.596474002,"data":"  \"scipy\": \"1.16.3\",\n"}
+,{"stream_name":"stdout","time":638.596478811,"data":"  \"scikit-learn\": \"1.6.1\"\n"}
+,{"stream_name":"stdout","time":638.596484007,"data":" },\n"}
+,{"stream_name":"stdout","time":638.59648868,"data":" \"input_sha256\": {\n"}
+,{"stream_name":"stdout","time":638.596493566,"data":"  \"cls.npy\": \"4b2486fc865183a39f4a450db21fe36b9384122bdc4db800a492a5b28febfdab\",\n"}
+,{"stream_name":"stdout","time":638.596498182,"data":"  \"fourier.npy\": \"96ffd64030e5057679b731c4148632e4e6e85214f7db428cb19374780643accc\",\n"}
+,{"stream_name":"stdout","time":638.596502607,"data":"  \"index.csv.gz\": \"cfb10275964bb780edf5dab36cc582f83adf58c29a65e251d51d90a649a7a033\"\n"}
+,{"stream_name":"stdout","time":638.596506836,"data":" },\n"}
+,{"stream_name":"stdout","time":638.596510608,"data":" \"fit_seconds\": 589.5,\n"}
+,{"stream_name":"stdout","time":638.596514504,"data":" \"fits\": 24,\n"}
+,{"stream_name":"stdout","time":638.59651847,"data":" \"all_converged\": true,\n"}
+,{"stream_name":"stdout","time":638.596524605,"data":" \"max_n_iter\": 1646,\n"}
+,{"stream_name":"stdout","time":638.596534696,"data":" \"score_seconds\": 14.3,\n"}
+,{"stream_name":"stdout","time":638.596537385,"data":" \"score_check\": {\n"}
+,{"stream_name":"stdout","time":638.596540105,"data":"  \"rows\": 1241568,\n"}
+,{"stream_name":"stdout","time":638.596542865,"data":"  \"duplicates\": 0,\n"}
+,{"stream_name":"stdout","time":638.596545508,"data":"  \"missing\": 0,\n"}
+,{"stream_name":"stdout","time":638.596548159,"data":"  \"extra\": 0,\n"}
+,{"stream_name":"stdout","time":638.596550859,"data":"  \"non_finite\": 0\n"}
+,{"stream_name":"stdout","time":638.596553481,"data":" },\n"}
+,{"stream_name":"stdout","time":638.596556564,"data":" \"output_sha256\": {\n"}
+,{"stream_name":"stdout","time":638.596582584,"data":"  \"fits.csv\": \"c0dcc0fc19cd19f011419d98fb038e94e7d5f30c05d6ea3eb9c90e77e25bed8d\",\n"}
+,{"stream_name":"stdout","time":638.596588097,"data":"  \"scores.csv\": \"019645d7f2fadb9f5f531324a7c9a18806794126bdaecd7ba7ae4a9a6243539e\"\n"}
+,{"stream_name":"stdout","time":638.596592779,"data":" },\n"}
+,{"stream_name":"stdout","time":638.596596604,"data":" \"stage\": \"done\",\n"}
+,{"stream_name":"stdout","time":638.596601308,"data":" \"cpu_count\": 4\n"}
+,{"stream_name":"stdout","time":638.59660587,"data":"}\n"}
+,{"stream_name":"stderr","time":642.235308577,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":642.235366915,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":642.642483117,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":642.642520815,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":645.153218878,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":646.651938211,"data":"[NbConvertApp] Writing 276973 bytes to __results__.html\n"}
+]

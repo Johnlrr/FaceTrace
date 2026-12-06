@@ -1,0 +1,94 @@
+{
+  "run_id": "exp_0010",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-score",
+  "git_commit": "7024fdcbe2411d515f2483db8a110c21d5a7c2bd",
+  "requested_hardware": null,
+  "internet": false,
+  "started_at": "2026-12-05T15:52:50.017558+00:00",
+  "finished_at": "2026-12-05T16:04:16.847852+00:00",
+  "git_dirty": true,
+  "submitted_code_sha256": "746b488d534f9a2038215d4da9c8882abd7bd5e3ea5b8738dd566f6fd73cfdbe",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/model_score",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/model_score/run.py",
+  "source_sha256": "80cd312193479dab838ff8b964452fd682ee70c28107797794ed88cf266d193b",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-score",
+    "title": "FaceTrace Score",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": null,
+    "expected_hardware_contains": null,
+    "dataset_sources": [
+      "dinhbaobao/facetrace-code"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [
+      "dinhbaobao/facetrace-extract"
+    ],
+    "model_sources": [],
+    "timeout_seconds": 3600,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 30,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [
+      {
+        "kernel": "dinhbaobao/facetrace-extract",
+        "version": 1,
+        "manifest": "result.json",
+        "manifest_sha256": "a754a500c85caac3cbc7fa5b19120081af66f35fe4c096998f385b0bb37e9423"
+      }
+    ],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "fits.csv",
+      "scores.csv"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "stage",
+        "op": "eq",
+        "value": "done"
+      },
+      {
+        "path": "all_converged",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "fits",
+        "op": "eq",
+        "value": 24
+      },
+      {
+        "path": "score_check.missing",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "path": "score_check.duplicates",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "parameters": {
+      "mode": "official"
+    }
+  },
+  "error": null,
+  "kernel_version": 1,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": null,
+  "expected_hardware_contains": null,
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}

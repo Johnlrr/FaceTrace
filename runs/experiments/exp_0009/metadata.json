@@ -1,0 +1,98 @@
+{
+  "run_id": "exp_0009",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-extract-local",
+  "git_commit": "8cdd4484ba3cad217f014809f184aa80f344b56b",
+  "requested_hardware": "NvidiaRtxPro6000",
+  "internet": false,
+  "started_at": "2026-12-05T02:59:47.096549+00:00",
+  "finished_at": "2026-12-05T03:06:24.162556+00:00",
+  "git_dirty": true,
+  "submitted_code_sha256": "e3d7b0892f7a124e0dea17038666331c506e063ee3f35252eefd144c01a1a6c7",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/model_extract",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/model_extract/run.py",
+  "source_sha256": "b8db6ed73b61c321a5d03d27ddfb102b8e1509f0d47c659430d4bfcfe1d33795",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-extract-local",
+    "title": "FaceTrace Extract Local",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaRtxPro6000",
+    "expected_hardware_contains": "RTX PRO 6000",
+    "dataset_sources": [
+      "dinhbaobao/aiface-v2-raw",
+      "dinhbaobao/aiface-v2-raw-extra",
+      "rahulbhalley/ffhq-1024x1024",
+      "dinhbaobao/facetrace-code",
+      "dinhbaobao/dinov3-vitb16"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "kernel_sources": [],
+    "model_sources": [],
+    "timeout_seconds": 7200,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 30,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "local.npy",
+      "index.csv.gz",
+      "errors.csv"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "stage",
+        "op": "eq",
+        "value": "done"
+      },
+      {
+        "path": "errors",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "path": "checks.all_extracted",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.features_finite",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.patch_mean_matches_dinov3_py",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "patch_tokens",
+        "op": "eq",
+        "value": 196
+      }
+    ],
+    "parameters": {
+      "features": "patch",
+      "job_set": "main_and_dev_trial"
+    }
+  },
+  "error": null,
+  "kernel_version": 1,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "expected_hardware_contains": "RTX PRO 6000",
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}

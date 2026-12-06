@@ -1,0 +1,33 @@
+{
+ "mode": "official",
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "scikit-learn": "1.6.1"
+ },
+ "input_sha256": {
+  "cls.npy": "4b2486fc865183a39f4a450db21fe36b9384122bdc4db800a492a5b28febfdab",
+  "fourier.npy": "96ffd64030e5057679b731c4148632e4e6e85214f7db428cb19374780643accc",
+  "index.csv.gz": "cfb10275964bb780edf5dab36cc582f83adf58c29a65e251d51d90a649a7a033"
+ },
+ "fit_seconds": 589.5,
+ "fits": 24,
+ "all_converged": true,
+ "max_n_iter": 1646,
+ "score_seconds": 14.3,
+ "score_check": {
+  "rows": 1241568,
+  "duplicates": 0,
+  "missing": 0,
+  "extra": 0,
+  "non_finite": 0
+ },
+ "output_sha256": {
+  "fits.csv": "c0dcc0fc19cd19f011419d98fb038e94e7d5f30c05d6ea3eb9c90e77e25bed8d",
+  "scores.csv": "019645d7f2fadb9f5f531324a7c9a18806794126bdaecd7ba7ae4a9a6243539e"
+ },
+ "stage": "done",
+ "cpu_count": 4
+}

@@ -1,0 +1,55 @@
+{
+ "stage": "done",
+ "parameters": {
+  "features": "patch",
+  "job_set": "main_and_dev_trial"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "cuda_available": true,
+ "driver_cuda": "13.0",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "pillow": "13.0.0",
+ "libjpeg": "6.2",
+ "zlib": "1.3",
+ "model_revision": "5931719e67bbdb9737e363e781fb0c67687896bc",
+ "model_safetensors_sha256": "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b",
+ "cpu_count": 48,
+ "jobs_total": 124290,
+ "jobs_by_variant": {
+  "jpeg244": 9978,
+  "orig": 47356,
+  "png112": 48656,
+  "png244": 18300
+ },
+ "poolings": [
+  "mean",
+  "max",
+  "topk8",
+  "topk32",
+  "cls_attention"
+ ],
+ "patch_tokens": 196,
+ "timing": {
+  "gpu_seconds": 131.765718460083,
+  "total_seconds": 134.15174174308777
+ },
+ "images_per_second": 926.4881572542394,
+ "checks": {
+  "all_extracted": true,
+  "variant_sizes_ok": true,
+  "png_variants_are_png": true,
+  "jpeg244_quality_95": true,
+  "jpeg244_subsampling_420": true,
+  "jpeg244_baseline": true,
+  "features_finite": true,
+  "patch_mean_matches_dinov3_py_max_abs_diff": 0.0019121170043945312,
+  "patch_mean_matches_dinov3_py": true
+ },
+ "errors": 0,
+ "files": {
+  "local.npy": "ac2de92f9b7506e29d6f748f121a5039d6ca7f6426036a2125e190b086ed8180",
+  "index.csv.gz": "ca807dff0d9dfc6767866e128830786618427b26e39b83f8b013d9f02cce7fbb"
+ }
+}

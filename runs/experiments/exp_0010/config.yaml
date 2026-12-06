@@ -1,0 +1,49 @@
+id: dinhbaobao/facetrace-score
+title: FaceTrace Score
+code_file: run.py
+kernel_type: script
+language: python
+is_private: true
+enable_gpu: false
+enable_internet: false
+machine_shape: null
+expected_hardware_contains: null
+dataset_sources:
+- dinhbaobao/facetrace-code
+competition_sources: []
+kernel_sources:
+- dinhbaobao/facetrace-extract
+model_sources: []
+timeout_seconds: 3600
+wait_timeout_seconds: null
+poll_interval_seconds: 30
+immutable_kernel: false
+kernel_source_expectations:
+- kernel: dinhbaobao/facetrace-extract
+  version: 1
+  manifest: result.json
+  manifest_sha256: a754a500c85caac3cbc7fa5b19120081af66f35fe4c096998f385b0bb37e9423
+fetch_files: []
+required_outputs:
+- result.json
+- fits.csv
+- scores.csv
+metrics_file: result.json
+json_checks:
+- path: stage
+  op: eq
+  value: done
+- path: all_converged
+  op: eq
+  value: true
+- path: fits
+  op: eq
+  value: 24
+- path: score_check.missing
+  op: eq
+  value: 0
+- path: score_check.duplicates
+  op: eq
+  value: 0
+parameters:
+  mode: official

@@ -1,0 +1,47 @@
+{
+ "stage": "done",
+ "parameters": {
+  "job_set": "dev_trial"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "cuda_available": true,
+ "driver_cuda": "13.0",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "pillow": "13.0.0",
+ "libjpeg": "6.2",
+ "zlib": "1.3",
+ "model_revision": "5931719e67bbdb9737e363e781fb0c67687896bc",
+ "model_safetensors_sha256": "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b",
+ "cpu_count": 48,
+ "jobs_total": 2000,
+ "jobs_by_variant": {
+  "jpeg244": 2000
+ },
+ "timing": {
+  "gpu_seconds": 5.969776630401611,
+  "total_seconds": 11.337193489074707
+ },
+ "images_per_second": 176.41050246935774,
+ "checks": {
+  "all_extracted": true,
+  "variant_sizes_ok": true,
+  "png_variants_are_png": true,
+  "jpeg244_quality_95": true,
+  "jpeg244_subsampling_420": true,
+  "jpeg244_baseline": true,
+  "features_finite": true,
+  "png_of_jpeg_images": 300,
+  "png_of_jpeg_pixel_equal": 300,
+  "png_of_jpeg_ok": true,
+  "cls_matches_last_hidden_state_max_abs_diff": 0.0009522438049316406,
+  "cls_matches_last_hidden_state": true
+ },
+ "errors": 0,
+ "files": {
+  "cls.npy": "b04ca55e903eac62fd8bb1a75ad6a7ea4d0e37e7334aa811beff56618074073e",
+  "fourier.npy": "440fadc03a2887d9f13748a574a6959f031dbe8f26210a2e421a07072c8dc86e",
+  "index.csv.gz": "2fd7bb92467142a990c5de2b94402e7e289d0ef31f781047bec83895cd15da91"
+ }
+}

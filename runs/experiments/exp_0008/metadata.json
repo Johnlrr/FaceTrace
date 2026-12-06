@@ -1,0 +1,123 @@
+{
+  "run_id": "exp_0008",
+  "status": "SUCCESS",
+  "executor": "kaggle",
+  "kernel": "dinhbaobao/facetrace-extract-dev-trial",
+  "git_commit": "f800c9f2069f279752a75c8b7e4d49c19582df0a",
+  "requested_hardware": "NvidiaRtxPro6000",
+  "internet": false,
+  "started_at": "2026-12-05T02:09:29.902030+00:00",
+  "finished_at": "2026-12-05T02:11:19.203052+00:00",
+  "git_dirty": true,
+  "submitted_code_sha256": "335001a053e4442195b9b337e0832d849ac882fe38763d89dc16f76413a4d93d",
+  "source_dir": "/home/toska/code/aio/FaceTrace/kaggle_jobs/model_extract",
+  "source_path": "/home/toska/code/aio/FaceTrace/kaggle_jobs/model_extract/run.py",
+  "source_sha256": "4f9c5b8a64b3f3fc089d8eee0cf9ee8d5a5d9c1ac07b0a700f995e1d105ffe8f",
+  "source_git_tracked": true,
+  "config": {
+    "id": "dinhbaobao/facetrace-extract-dev-trial",
+    "title": "FaceTrace Extract Dev Trial",
+    "code_file": "run.py",
+    "kernel_type": "script",
+    "language": "python",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaRtxPro6000",
+    "expected_hardware_contains": "RTX PRO 6000",
+    "dataset_sources": [
+      "dinhbaobao/aiface-v2-raw",
+      "dinhbaobao/aiface-v2-raw-extra",
+      "rahulbhalley/ffhq-1024x1024",
+      "dinhbaobao/facetrace-code",
+      "dinhbaobao/dinov3-vitb16"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "kernel_sources": [],
+    "model_sources": [],
+    "timeout_seconds": 3600,
+    "wait_timeout_seconds": null,
+    "poll_interval_seconds": 30,
+    "immutable_kernel": false,
+    "kernel_source_expectations": [],
+    "fetch_files": [],
+    "required_outputs": [
+      "result.json",
+      "cls.npy",
+      "fourier.npy",
+      "index.csv.gz",
+      "errors.csv"
+    ],
+    "metrics_file": "result.json",
+    "json_checks": [
+      {
+        "path": "stage",
+        "op": "eq",
+        "value": "done"
+      },
+      {
+        "path": "errors",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "path": "checks.all_extracted",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.variant_sizes_ok",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.png_variants_are_png",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.jpeg244_quality_95",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.jpeg244_subsampling_420",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.jpeg244_baseline",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.features_finite",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.cls_matches_last_hidden_state",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "path": "checks.png_of_jpeg_ok",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "parameters": {
+      "job_set": "dev_trial"
+    }
+  },
+  "error": null,
+  "kernel_version": 1,
+  "remote_status": "KernelWorkerStatus.COMPLETE",
+  "remote_failure_message": null,
+  "observed_hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "expected_hardware_contains": "RTX PRO 6000",
+  "remote_artifacts": null,
+  "account": "dinhbaobao"
+}
