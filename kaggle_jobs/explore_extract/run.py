@@ -2,10 +2,12 @@
 
 Parameters (RESEARCH_HARNESS_PARAMETERS):
   backbone   dinov3_vitb16 | clip_vitl14 | dinov2_vitl14 | dinov3_vitl16   -> feats.npy (CLS-type vector)
-             univfd | npr                                                -> feats.npy (1 column: fake logit)
+             univfd | npr | sp_dinov3lin                                 -> feats.npy (1 column: fake logit)
   job_sets   comma list of: main (official pairs), grid (15 new paths of the test images),
              sdxl / sdxl_defense (SDXL-Turbo test paths, plain / input-canonicalized),
              defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo)
+  eval_only  keep only the (image, variant) pairs the detector analysis scores: test images and FFHQ
+             on the 18 paths (plus orig), group-6 real originals (threshold), SDXL-Turbo
   fraction   seeded subsample for smoke runs (default 1.0)
   out_subdir write outputs under /kaggle/working/<out_subdir> (default: directly)
   sdxl_dir   directory of SDXL-Turbo PNGs for the sdxl job set (default: the one under /kaggle/input)
@@ -31,7 +33,7 @@ OUT = Path("/kaggle/working") / PARAMETERS.get("out_subdir", "")
 OUT.mkdir(parents=True, exist_ok=True)
 ROOTS = {"raw": "/kaggle/input", "ffhq": "/kaggle/input"}
 CHUNK_IMAGES = 100
-DETECTORS = ("univfd", "npr")
+DETECTORS = ("univfd", "npr", "sp_dinov3lin")
 
 
 def find(pattern: str, kind: str = "any") -> Path:
@@ -100,6 +102,13 @@ def build_jobs(job_sets: list[str]):
         else:
             raise ValueError(f"unknown job set {job_set!r}")
     jobs = pd.concat(parts, ignore_index=True)[cols]
+    if PARAMETERS.get("eval_only"):
+        from src.swaptest.explore_variants import PATHS
+        test_ids = set(images.image_id)
+        val_reals = set(main.loc[(main.fold_group == 6) & (main.label == 0), "image_id"])
+        keep = ((jobs.image_id.isin(test_ids) & jobs.variant.isin([*PATHS, "orig"]))
+                | (jobs.image_id.isin(val_reals) & (jobs.variant == "orig")) | (jobs.source == "sdxl_turbo"))
+        jobs = jobs[keep].reset_index(drop=True)
     if jobs.duplicated(["image_id", "variant"]).any():
         raise ValueError("duplicate (image, variant) pairs")
     return jobs
@@ -191,6 +200,53 @@ class Backbone:
             mean, std = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
             self.forward = lambda x: self.model(x).reshape(-1, 1)
             self.info["checkpoint_sha256"] = sha256(ckpt)
+        elif name == "sp_dinov3lin":
+            # Simplicity Prevails DINOv3-Linear: frozen DINOv3 ViT-7B/16, CLS of last_hidden_state, linear head
+            # to 2 logits (models.py, _ClsTokenLinearModel), fp32 like test_vfm_baselines.py. Score = fake - real logit.
+            from safetensors.torch import load_file
+            from transformers import DINOv3ViTConfig, DINOv3ViTModel
+            d0 = find("sp_dinov3lin/shard0.safetensors").parent
+            d1 = find("sp_dinov3lin/shard1.safetensors").parent
+            config = DINOv3ViTConfig.from_pretrained(str(d0))
+
+            class SPLinear(torch.nn.Module):
+                def __init__(self):
+                    super().__init__()
+                    self.backbone = DINOv3ViTModel(config)
+                    self.head = torch.nn.Linear(config.hidden_size, 2)
+
+            with torch.device("cuda"):
+                model = SPLinear()
+            state = {**load_file(str(d0 / "shard0.safetensors"), device="cuda"),
+                     **load_file(str(d1 / "shard1.safetensors"), device="cuda")}
+            loaded = model.load_state_dict(state, strict=False)
+            self.info.update(missing_keys=list(loaded.missing_keys), unexpected_keys=list(loaded.unexpected_keys),
+                             n_state=len(state), attn_implementation=getattr(config, "_attn_implementation", None))
+            if loaded.missing_keys:
+                raise RuntimeError(f"checkpoint lacks {len(loaded.missing_keys)} keys: {loaded.missing_keys[:5]}")
+            del state
+            torch.cuda.empty_cache()
+            self.model = model.eval()
+            mean, std = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
+
+            def forward(x):
+                feats = self.model.backbone(pixel_values=x).last_hidden_state[:, 0].float()
+                logits = self.model.head(feats)
+                return (logits[:, 1] - logits[:, 0]).reshape(-1, 1)
+
+            self.forward = forward
+            # Config check: the conversion script's expected CLS values for the pretrained ViT-7B/16 on its
+            # COCO test image (ToTensor, Resize((224, 224)), Normalize); holds if the frozen backbone is intact.
+            from PIL import Image
+            from torchvision import transforms
+            tf = transforms.Compose([transforms.ToTensor(), transforms.Resize((224, 224), antialias=True),
+                                     transforms.Normalize(mean, std)])
+            img = tf(Image.open(d0 / "coco_000000039769.jpg").convert("RGB")).unsqueeze(0).to(self.device)
+            with torch.inference_mode():
+                cls5 = self.model.backbone(pixel_values=img).last_hidden_state[0, 0, :5].float().cpu().tolist()
+            expected = json.loads((d0 / "expected_cls5.json").read_text())
+            self.info.update(coco_cls5=cls5, coco_cls5_max_abs_diff=max(abs(a - b) for a, b in zip(cls5, expected)))
+            self.info["backbone_matches_pretrained"] = self.info["coco_cls5_max_abs_diff"] < 1e-3
         else:
             raise ValueError(f"unknown backbone {name!r}")
         self.mean = torch.tensor(mean, device=self.device).view(1, 3, 1, 1)
@@ -213,7 +269,9 @@ def detector_reference_check(encoder: Backbone, images) -> float:
 
     from src.swaptest.explore_variants import detector_input
 
-    first = transforms.Resize((256, 256)) if encoder.name == "npr" else transforms.CenterCrop(224)
+    first = {"npr": transforms.Resize((256, 256)),
+             "sp_dinov3lin": transforms.Compose([transforms.Resize(256, interpolation=transforms.InterpolationMode.BICUBIC),
+                                                 transforms.CenterCrop(224)])}.get(encoder.name, transforms.CenterCrop(224))
     tf = transforms.Compose([first, transforms.ToTensor(),
                              transforms.Normalize(encoder.info["mean"], encoder.info["std"])])
     batch = torch.stack([tf(Image.fromarray(a)) for a in images]).to(encoder.device)

@@ -117,9 +117,15 @@ def detector_input(image: Image.Image, detector: str) -> Image.Image:
     univfd: CenterCrop(224) (validate.py); images smaller than 224 px are first resized to
             224 (bicubic) instead of zero-padded, a documented deviation.
     npr:    Resize((256, 256)) without crop (test.py, settings for mixed image sizes).
+    sp_dinov3lin: Resize(256, bicubic) then CenterCrop(224) (Simplicity Prevails models.py, DINO transform),
+            with torchvision's own functions on the PIL image.
     """
     if detector == "npr":
         return image.resize((256, 256), resample=Image.Resampling.BILINEAR)
+    if detector == "sp_dinov3lin":
+        from torchvision.transforms import InterpolationMode
+        from torchvision.transforms import functional as TF
+        return TF.center_crop(TF.resize(image, 256, interpolation=InterpolationMode.BICUBIC), 224)
     if detector != "univfd":
         raise ValueError(f"unknown detector {detector!r}")
     if min(image.size) < MODEL_SIZE:
