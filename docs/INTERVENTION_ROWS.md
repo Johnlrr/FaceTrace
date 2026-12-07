@@ -10,7 +10,7 @@ Chạy từ gốc repo:
 
 Script sinh hai file hàng LaTeX trong `paper/numbers/`: `intervention_ffhq_rows.tex` và `intervention_imdb_wiki_rows.tex`. Mỗi file giữ đủ bốn nguồn ảnh giả × bốn ô, theo thứ tự benchmark, reversed, same_R, same_F. Ba cột số theo thứ tự đầu gốc, đầu liên kết kích thước và đầu cân bằng. Mỗi ô hiển thị AUROC và khoảng 95% đã lưu trên hai dòng, thông qua macro `\swap...` có sẵn.
 
-Hai file đầy đủ dùng trong phụ lục `paper/supplement.tex`. Script không sửa nội dung các mục bài, không tạo caption hoặc kết luận. Hai nguồn ảnh thật tách riêng; không có hàng trung bình mới, phép lọc mới, hoặc khoảng 90%. Các điểm vận hành do Nguyên phụ trách không nằm trong hai file này.
+Hai file đầy đủ dùng trong `paper/sections/appendix.tex` của bản tích hợp và bản phụ lục độc lập `paper/supplement.tex`. Script không sửa nội dung các mục bài, không tạo caption hoặc kết luận. Hai nguồn ảnh thật tách riêng; không có hàng trung bình mới, phép lọc mới, hoặc khoảng 90%. Các điểm vận hành do Nguyên phụ trách không nằm trong hai file này.
 
 Ví dụ nạp một file (đường dẫn tính từ `paper/`):
 
@@ -63,6 +63,6 @@ Held-out fake source & Original & Linked & Balanced \\
 
 `intervention_ffhq_gap_ci_rows.tex` và bản `imdb_wiki` giữ thêm khoảng 95% ghép cặp của G và dòng trung bình đã lưu (không lấy trung bình các cận). Trường `gap_rows` trong provenance có 10 bản ghi: bốn nhóm và trung bình của mỗi nguồn thật, mỗi bản ghi đủ ba đầu. Trường `rows` và hai file AUROC đầy đủ giữ nguyên để tương thích.
 
-Biên dịch `cd paper; latexmk -pdf supplement.tex` để tạo bảng S1–S4: hai bảng AUROC bốn ô và hai bảng khoảng hoán đổi có khoảng 95%. Bản phụ lục để ẩn danh; người điều phối cần upload file lên OSF và cung cấp đúng link view-only của phụ lục. Link đăng ký trước không tự chứa phụ lục mới; không thay TODO trong caption bằng link đó khi chưa xác nhận file đã được upload.
+Trong bản tích hợp ngày 07/12, `main.tex` nạp `sections/appendix.tex` sau tài liệu tham khảo, chứa đủ bảng S1–S4: hai bảng AUROC bốn ô và hai bảng khoảng hoán đổi có khoảng 95%. Caption Bảng 2 dẫn trực tiếp đến phụ lục trong cùng PDF, không còn cần link OSF cho các bảng này. Biên dịch từ `paper/` bằng `latexmk -pdf main.tex` để lấy toàn bộ bản thảo và phụ lục.
 
-PDF đã chuẩn bị ở `results/swap/figures/table2_supplement.pdf`, cùng manifest hash của PDF và các nguồn ở `table2_supplement_manifest.json`. Sau khi thay nguồn hoặc các hàng sinh tự động, cần biên dịch lại PDF và cập nhật manifest trước khi upload. Các bảng trong PDF là S1/S2: toàn bộ ô AUROC, S3/S4: khoảng hoán đổi và khoảng 95% ghép cặp, lần lượt cho FFHQ/IMDB-WIKI.
+Bản độc lập `paper/supplement.tex`, PDF ở `results/swap/figures/table2_supplement.pdf` và manifest đi kèm chỉ giữ để tham khảo lần chuẩn bị phụ lục; không dùng PDF này thay cho phần phụ lục trong bản nộp. Nếu cần dựng lại bản độc lập, chạy `latexmk -pdf supplement.tex` và cập nhật PDF/manifest tương ứng. Các bảng S1/S2 là toàn bộ ô AUROC, S3/S4 là khoảng hoán đổi và khoảng 95% ghép cặp, lần lượt cho FFHQ/IMDB-WIKI.
