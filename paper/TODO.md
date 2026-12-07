@@ -50,7 +50,7 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 - [x] Linh đã kiểm tra lại toàn bộ phần hoán đổi và can thiệp; nguồn đối chiếu ở `docs/LINH_DRAFT_REVIEW.md`.
 - [x] Rút Bảng 2 theo review ngày 07/12: một dòng mỗi nguồn, đủ ba đầu, báo khoảng hoán đổi có dấu từ macro đã lưu. Phụ lục `paper/supplement.tex` giữ đủ AUROC bốn ô và các khoảng 95%; đã ghép thử PR #16, giảm khoảng 0,62 trang.
 - [x] Bảng đầy đủ (S1–S4) đặt thành phụ lục sau tài liệu tham khảo (`sections/appendix.tex`), vì OSF đang tắt tạo dự án và EDAS chỉ có một ô tải bản thảo (07/12). Phần nội dung vẫn kết thúc ở trang 8. `supplement.tex` và `results/swap/figures/table2_supplement.pdf` không còn dùng khi nộp.
-- [ ] Đo lại số trang và rà bản tích hợp sau khi ghép phần Nguyên.
+- [x] Đã đo và rà bản tích hợp `e944bb2` sau khi ghép phần Nguyên: 8 trang nội dung, 1 trang tài liệu tham khảo, 3 trang phụ lục; PDF không có TODO hiển thị, tràn dòng hoặc tham chiếu thiếu, Author metadata rỗng. Qua 67 test của các bộ macro, hàng bảng và sơ đồ.
 
 ## Nguyên (@nguyentrann0703)
 
