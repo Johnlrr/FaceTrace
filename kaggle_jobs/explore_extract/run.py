@@ -6,6 +6,7 @@ Parameters (RESEARCH_HARNESS_PARAMETERS):
   job_sets   comma list of: main (official pairs), grid (15 new paths of the test images),
              defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo)
   fraction   seeded subsample for smoke runs (default 1.0)
+  out_subdir write outputs under /kaggle/working/<out_subdir> (default: directly)
   batch_size (default 256), workers (default CPU count - 2)
 Writes feats.npy (float32 for detectors, float16 otherwise), index.csv.gz, errors.csv, checks, result.json.
 """
@@ -23,10 +24,10 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-OUT = Path("/kaggle/working")
+PARAMETERS = json.loads(os.environ.get("RESEARCH_HARNESS_PARAMETERS", "{}"))
+OUT = Path("/kaggle/working") / PARAMETERS.get("out_subdir", "")
 OUT.mkdir(parents=True, exist_ok=True)
 ROOTS = {"raw": "/kaggle/input", "ffhq": "/kaggle/input"}
-PARAMETERS = json.loads(os.environ.get("RESEARCH_HARNESS_PARAMETERS", "{}"))
 CHUNK_IMAGES = 100
 DETECTORS = ("univfd", "npr")
 
