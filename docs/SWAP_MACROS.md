@@ -62,3 +62,5 @@ Ví dụ: `\swapInterventionFfhqReduction{}`, `\swapInterventionFfhqReductionCI{
 - Nếu nguồn thiếu, trùng khóa, sai số nhóm, khoảng không hợp lệ hoặc hash không khớp, generator dừng trước khi ghi output. Không sửa file số liệu chính thức để làm cho bước kiểm tra qua.
 
 Nội dung nghiên cứu và cách lựa chọn số liệu để trình bày do tác giả viết. Generator không sửa các mục bài hoặc đoạn Fourier đã bàn giao.
+
+Để sinh các hàng AUROC từ `figures/table2.csv` bằng chính các macro này, xem [INTERVENTION_ROWS.md](INTERVENTION_ROWS.md).
