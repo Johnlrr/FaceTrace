@@ -16,7 +16,7 @@ kernel:
     - kernel: dinhbaobao/facetrace-explore-batch2
       version: 1
       manifest: result.json
-      manifest_sha256: BATCH2_SHA
+      manifest_sha256: 697ecdca6fe7c6c4a0c23d264e5b41e828c8d76b022cdbd3a68549e91678498b
     - kernel: dinhbaobao/facetrace-explore-batch3
       version: 1
       manifest: result.json
