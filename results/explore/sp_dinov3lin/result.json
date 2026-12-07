@@ -1,0 +1,11 @@
+{
+ "name": "sp_dinov3lin",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-sp/sp_dinov3lin:feats.npy": "67f3ab4c3702dc6c"
+ },
+ "score_rows": 443730,
+ "near_threshold_2e-4": 15,
+ "scored_rows": 443730,
+ "seconds": 136.6
+}

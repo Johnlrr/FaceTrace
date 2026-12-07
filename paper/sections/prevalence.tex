@@ -68,7 +68,25 @@ profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
 unprocessed AI-Face fakes and \ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo
 faces. Its insensitivity to storage comes with insensitivity to these
 generators.
-% TODO(SP): đoạn về Simplicity Prevails DINOv3-Linear 7B: khoảng hoán đổi, rửa, bôi nhọ, SDXL-Turbo.
+
+The DINOv3-Linear detector of Simplicity Prevails, a frozen ViT-7B/16 with a
+linear head trained on GenImage, behaves differently again. It passes the swap
+test: its gaps are close to zero or slightly negative
+(\ExSpOrigSizeFfhqGap{} for resolution, \ExSpOrigJpegFfhqGap{} for JPEG), and
+genuine faces are hard to discredit (worst-path BPCER
+\ExSpOrigImdbBpcerWorst{}, \ExSpOrigImdbBpcerWorstPath{}; downscaling flips
+\ExSpOrigImdbToFakeSize{}). It catches most unprocessed SDXL-Turbo fakes
+(APCER \ExSpOrigSdxlApcerNative{}). Yet laundering works through stronger
+compression: downscaling to 112 pixels followed by JPEG~75 raises APCER from
+\ExSpOrigFakeApcerNative{} to \ExSpOrigFakeApcerWorst{} on AI-Face fakes and
+from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo,
+and an adaptive attacker succeeds on \ExSpOrigFakeAnyAcceptAnyPath{} and
+\ExSpOrigSdxlAnyAcceptAnyPath{}. Compression lowers the scores of real images
+too, so this is not a learned class--storage link but a one-sided drift
+towards ``real'' under degradation, consistent with the weakness to
+transmission that its authors report~\cite{zhou2026simplicity}. The swap test
+does not reveal it because its levels, JPEG~95 and 112 pixels, barely move this
+detector's scores; the drift appears at JPEG~80 and below.
 
 \paragraph{A Generator Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
@@ -90,9 +108,12 @@ and an adaptive attacker launders \ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath{} and
 of them through on some path.
 
 \paragraph{Summary.}
-No system we tested is both insensitive to storage and good at catching
-unprocessed fakes. Detectors that catch most fakes do so partly by recognizing
-storage, and the one detector that ignores storage misses most fakes. The
-attacker's best move differs by system, laundering for NPR and discrediting for
-CLIP, but against every system except UnivFD a single fixed path, chosen without
-any query, pushes false rejections far above the 5\% target.
+Every system we tested is open to at least one of the two attacks at its
+operating threshold. Systems that learned a class--storage link (the frozen
+backbone heads and NPR) can be discredited with a single fixed path, chosen
+without any query, that pushes false rejections far above the 5\% target.
+The two systems that resist discrediting can be laundered: UnivFD because it
+misses many fakes to begin with, and the 7B detector because strong compression
+moves every score towards ``real''. A swap test at benchmark-like levels
+detects the first weakness; the second shows only in fixed-threshold rates on
+more strongly processed fakes.

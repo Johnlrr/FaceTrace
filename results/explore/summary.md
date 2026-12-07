@@ -1,28 +1,28 @@
 ## Swap gap and weight sweep
 
-name                            dinov3_vitb16_full              clip_vitl14            dinov2_vitl14            dinov3_vitl16                   npr                   univfd         clip_vitl14_sdxl       dinov3_vitb16_sdxl       dinov2_vitl14_sdxl       dinov3_vitl16_sdxl
-G size ffhq                   0.442 [0.430, 0.455]     0.447 [0.436, 0.458]     0.107 [0.100, 0.115]     0.190 [0.181, 0.200]  0.760 [0.747, 0.773]     0.022 [0.016, 0.027]     0.447 [0.436, 0.458]     0.442 [0.431, 0.454]     0.107 [0.100, 0.114]     0.190 [0.181, 0.200]
-matched size ffhq                            0.677                    0.521                    0.815                    0.878                 0.554                    0.919                    0.521                    0.677                    0.815                    0.878
-G size imdb_wiki              0.191 [0.184, 0.197]     0.253 [0.246, 0.260]     0.051 [0.049, 0.054]     0.075 [0.071, 0.079]  0.683 [0.674, 0.692]  -0.019 [-0.023, -0.015]     0.253 [0.246, 0.260]     0.191 [0.184, 0.197]     0.051 [0.049, 0.054]     0.075 [0.071, 0.080]
-matched size imdb_wiki                       0.934                    0.959                    0.952                    0.979                 0.791                    0.873                    0.959                    0.934                    0.952                    0.979
-G jpeg ffhq                   0.321 [0.309, 0.333]     0.830 [0.822, 0.837]     0.092 [0.086, 0.097]     0.121 [0.114, 0.128]  0.764 [0.750, 0.777]     0.026 [0.022, 0.029]     0.830 [0.822, 0.838]     0.321 [0.309, 0.333]     0.092 [0.086, 0.097]     0.121 [0.115, 0.128]
-matched jpeg ffhq                            0.770                    0.517                    0.863                    0.907                 0.589                    0.941                    0.517                    0.770                    0.863                    0.907
-D ffhq                        0.412 [0.402, 0.423]     0.256 [0.250, 0.263]     0.239 [0.229, 0.248]     0.203 [0.194, 0.212]                   NaN                      NaN     0.256 [0.250, 0.263]     0.412 [0.403, 0.423]     0.239 [0.230, 0.248]     0.203 [0.194, 0.212]
-G w90 ffhq                    0.311 [0.301, 0.321]  -0.022 [-0.030, -0.014]     0.164 [0.156, 0.172]     0.123 [0.116, 0.130]                   NaN                      NaN  -0.022 [-0.029, -0.014]     0.311 [0.301, 0.321]     0.164 [0.156, 0.172]     0.123 [0.116, 0.130]
-matched w90 ffhq                             0.683                    0.677                    0.786                    0.877                   NaN                      NaN                    0.677                    0.683                    0.786                    0.877
-G w10 ffhq                 -0.101 [-0.109, -0.094]  -0.278 [-0.289, -0.268]  -0.075 [-0.081, -0.070]  -0.080 [-0.086, -0.075]                   NaN                      NaN  -0.278 [-0.288, -0.268]  -0.101 [-0.109, -0.094]  -0.075 [-0.081, -0.070]  -0.080 [-0.086, -0.075]
-matched w10 ffhq                             0.692                    0.695                    0.823                    0.885                   NaN                      NaN                    0.695                    0.692                    0.823                    0.885
-w10 sources < 0 ffhq         3/4 (CI), 3/4 (point)    4/4 (CI), 4/4 (point)    2/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)                   NaN                      NaN    4/4 (CI), 4/4 (point)    3/4 (CI), 3/4 (point)    2/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)
-D imdb_wiki                   0.171 [0.166, 0.177]     0.016 [0.015, 0.018]     0.131 [0.127, 0.136]     0.071 [0.066, 0.075]                   NaN                      NaN     0.016 [0.015, 0.018]     0.171 [0.166, 0.177]     0.131 [0.127, 0.136]     0.071 [0.066, 0.075]
-G w90 imdb_wiki               0.131 [0.126, 0.136]     0.010 [0.009, 0.012]     0.088 [0.085, 0.092]     0.043 [0.040, 0.046]                   NaN                      NaN     0.010 [0.009, 0.012]     0.131 [0.126, 0.136]     0.088 [0.085, 0.092]     0.043 [0.040, 0.046]
-matched w90 imdb_wiki                        0.928                    0.995                    0.938                    0.977                   NaN                      NaN                    0.995                    0.928                    0.938                    0.977
-G w10 imdb_wiki            -0.041 [-0.044, -0.037]  -0.006 [-0.007, -0.005]  -0.043 [-0.045, -0.041]  -0.028 [-0.030, -0.026]                   NaN                      NaN  -0.006 [-0.007, -0.005]  -0.041 [-0.044, -0.038]  -0.043 [-0.045, -0.041]  -0.028 [-0.030, -0.026]
-matched w10 imdb_wiki                        0.899                    0.994                    0.955                    0.976                   NaN                      NaN                    0.994                    0.899                    0.955                    0.976
-w10 sources < 0 imdb_wiki    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)                   NaN                      NaN    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)
-SDXL G size ffhq                               NaN                      NaN                      NaN                      NaN  0.930 [0.918, 0.941]     0.171 [0.155, 0.186]     0.142 [0.129, 0.157]     0.576 [0.557, 0.594]     0.034 [0.029, 0.038]     0.174 [0.161, 0.188]
-SDXL matched size ffhq                         NaN                      NaN                      NaN                      NaN                 0.625                    0.662                    0.951                    0.762                    0.964                    0.927
-SDXL G jpeg ffhq                               NaN                      NaN                      NaN                      NaN  0.952 [0.942, 0.961]     0.176 [0.163, 0.188]     0.649 [0.627, 0.669]     0.271 [0.254, 0.288]     0.067 [0.059, 0.075]     0.061 [0.054, 0.069]
-SDXL matched jpeg ffhq                         NaN                      NaN                      NaN                      NaN                 0.462                    0.641                    0.938                    0.802                    0.967                    0.952
+name                            dinov3_vitb16_full              clip_vitl14            dinov2_vitl14            dinov3_vitl16                   npr                   univfd             sp_dinov3lin         clip_vitl14_sdxl       dinov3_vitb16_sdxl       dinov2_vitl14_sdxl       dinov3_vitl16_sdxl
+G size ffhq                   0.442 [0.430, 0.455]     0.447 [0.436, 0.458]     0.107 [0.100, 0.115]     0.190 [0.181, 0.200]  0.760 [0.747, 0.773]     0.022 [0.016, 0.027]  -0.027 [-0.031, -0.024]     0.447 [0.436, 0.458]     0.442 [0.431, 0.454]     0.107 [0.100, 0.114]     0.190 [0.181, 0.200]
+matched size ffhq                            0.677                    0.521                    0.815                    0.878                 0.554                    0.919                    0.900                    0.521                    0.677                    0.815                    0.878
+G size imdb_wiki              0.191 [0.184, 0.197]     0.253 [0.246, 0.260]     0.051 [0.049, 0.054]     0.075 [0.071, 0.079]  0.683 [0.674, 0.692]  -0.019 [-0.023, -0.015]  -0.004 [-0.005, -0.002]     0.253 [0.246, 0.260]     0.191 [0.184, 0.197]     0.051 [0.049, 0.054]     0.075 [0.071, 0.080]
+matched size imdb_wiki                       0.934                    0.959                    0.952                    0.979                 0.791                    0.873                    0.931                    0.959                    0.934                    0.952                    0.979
+G jpeg ffhq                   0.321 [0.309, 0.333]     0.830 [0.822, 0.837]     0.092 [0.086, 0.097]     0.121 [0.114, 0.128]  0.764 [0.750, 0.777]     0.026 [0.022, 0.029]    0.000 [-0.002, 0.003]     0.830 [0.822, 0.838]     0.321 [0.309, 0.333]     0.092 [0.086, 0.097]     0.121 [0.115, 0.128]
+matched jpeg ffhq                            0.770                    0.517                    0.863                    0.907                 0.589                    0.941                    0.895                    0.517                    0.770                    0.863                    0.907
+D ffhq                        0.412 [0.402, 0.423]     0.256 [0.250, 0.263]     0.239 [0.229, 0.248]     0.203 [0.194, 0.212]                   NaN                      NaN                      NaN     0.256 [0.250, 0.263]     0.412 [0.403, 0.423]     0.239 [0.230, 0.248]     0.203 [0.194, 0.212]
+G w90 ffhq                    0.311 [0.301, 0.321]  -0.022 [-0.030, -0.014]     0.164 [0.156, 0.172]     0.123 [0.116, 0.130]                   NaN                      NaN                      NaN  -0.022 [-0.029, -0.014]     0.311 [0.301, 0.321]     0.164 [0.156, 0.172]     0.123 [0.116, 0.130]
+matched w90 ffhq                             0.683                    0.677                    0.786                    0.877                   NaN                      NaN                      NaN                    0.677                    0.683                    0.786                    0.877
+G w10 ffhq                 -0.101 [-0.109, -0.094]  -0.278 [-0.289, -0.268]  -0.075 [-0.081, -0.070]  -0.080 [-0.086, -0.075]                   NaN                      NaN                      NaN  -0.278 [-0.288, -0.268]  -0.101 [-0.109, -0.094]  -0.075 [-0.081, -0.070]  -0.080 [-0.086, -0.075]
+matched w10 ffhq                             0.692                    0.695                    0.823                    0.885                   NaN                      NaN                      NaN                    0.695                    0.692                    0.823                    0.885
+w10 sources < 0 ffhq         3/4 (CI), 3/4 (point)    4/4 (CI), 4/4 (point)    2/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)                   NaN                      NaN                      NaN    4/4 (CI), 4/4 (point)    3/4 (CI), 3/4 (point)    2/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)
+D imdb_wiki                   0.171 [0.166, 0.177]     0.016 [0.015, 0.018]     0.131 [0.127, 0.136]     0.071 [0.066, 0.075]                   NaN                      NaN                      NaN     0.016 [0.015, 0.018]     0.171 [0.166, 0.177]     0.131 [0.127, 0.136]     0.071 [0.066, 0.075]
+G w90 imdb_wiki               0.131 [0.126, 0.136]     0.010 [0.009, 0.012]     0.088 [0.085, 0.092]     0.043 [0.040, 0.046]                   NaN                      NaN                      NaN     0.010 [0.009, 0.012]     0.131 [0.126, 0.136]     0.088 [0.085, 0.092]     0.043 [0.040, 0.046]
+matched w90 imdb_wiki                        0.928                    0.995                    0.938                    0.977                   NaN                      NaN                      NaN                    0.995                    0.928                    0.938                    0.977
+G w10 imdb_wiki            -0.041 [-0.044, -0.037]  -0.006 [-0.007, -0.005]  -0.043 [-0.045, -0.041]  -0.028 [-0.030, -0.026]                   NaN                      NaN                      NaN  -0.006 [-0.007, -0.005]  -0.041 [-0.044, -0.038]  -0.043 [-0.045, -0.041]  -0.028 [-0.030, -0.026]
+matched w10 imdb_wiki                        0.899                    0.994                    0.955                    0.976                   NaN                      NaN                      NaN                    0.994                    0.899                    0.955                    0.976
+w10 sources < 0 imdb_wiki    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)                   NaN                      NaN                      NaN    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)    4/4 (CI), 4/4 (point)
+SDXL G size ffhq                               NaN                      NaN                      NaN                      NaN  0.930 [0.918, 0.941]     0.171 [0.155, 0.186]  -0.018 [-0.021, -0.014]     0.142 [0.129, 0.157]     0.576 [0.557, 0.594]     0.034 [0.029, 0.038]     0.174 [0.161, 0.188]
+SDXL matched size ffhq                         NaN                      NaN                      NaN                      NaN                 0.625                    0.662                    0.978                    0.951                    0.762                    0.964                    0.927
+SDXL G jpeg ffhq                               NaN                      NaN                      NaN                      NaN  0.952 [0.942, 0.961]     0.176 [0.163, 0.188]  -0.011 [-0.014, -0.009]     0.649 [0.627, 0.669]     0.271 [0.254, 0.288]     0.067 [0.059, 0.075]     0.061 [0.054, 0.069]
+SDXL matched jpeg ffhq                         NaN                      NaN                      NaN                      NaN                 0.462                    0.641                    0.986                    0.938                    0.802                    0.967                    0.952
 
 ## Worst-path error rates (mean over sources; differences are paired)
 
@@ -187,6 +187,10 @@ dinov3_vitb16_full    canon_joint-orig_head  imdb_wiki  bpcer -0.534 [-0.542, -0
             univfd                 detector sdxl_turbo  apcer    0.994 [0.990, 0.998]          png64    0.994 [0.990, 0.998]
             univfd                 detector       ffhq  bpcer    0.028 [0.020, 0.039]        jpegq50    0.028 [0.020, 0.039]
             univfd                 detector  imdb_wiki  bpcer    0.093 [0.087, 0.099]        jpegq50    0.101 [0.093, 0.115]
+      sp_dinov3lin                 detector    aiface4  apcer    0.579 [0.567, 0.591] png112_jpegq75    0.579 [0.567, 0.591]
+      sp_dinov3lin                 detector sdxl_turbo  apcer    0.536 [0.505, 0.567] png112_jpegq75    0.536 [0.505, 0.567]
+      sp_dinov3lin                 detector       ffhq  bpcer    0.168 [0.145, 0.192]        webpq75    0.168 [0.145, 0.192]
+      sp_dinov3lin                 detector  imdb_wiki  bpcer    0.121 [0.115, 0.127]        webpq75    0.136 [0.126, 0.149]
   clip_vitl14_sdxl                orig_head    aiface4  apcer    0.190 [0.182, 0.199]        jpeg244    0.190 [0.182, 0.199]
   clip_vitl14_sdxl                orig_head sdxl_turbo  apcer    0.001 [0.000, 0.003]        jpeg244    0.002 [0.000, 0.003]
   clip_vitl14_sdxl                orig_head       ffhq  bpcer    1.000 [1.000, 1.000]         png112    1.000 [1.000, 1.000]
@@ -493,6 +497,8 @@ dinov3_vitb16_full                 canon_joint    aiface4                       
                npr                    detector sdxl_turbo                         1.000 [1.000, 1.000]
             univfd                    detector    aiface4                         0.872 [0.865, 0.880]
             univfd                    detector sdxl_turbo                         1.000 [1.000, 1.000]
+      sp_dinov3lin                    detector    aiface4                         0.629 [0.618, 0.641]
+      sp_dinov3lin                    detector sdxl_turbo                         0.554 [0.524, 0.585]
   clip_vitl14_sdxl                         w90    aiface4    0.124 [0.117, 0.132]                     
   clip_vitl14_sdxl            orig_head|vs:w90    aiface4    0.216 [0.207, 0.226]                     
   clip_vitl14_sdxl                         w90 sdxl_turbo    0.001 [0.000, 0.001]                     
@@ -1713,6 +1719,41 @@ dinov3_vitb16_full    canon_joint png160_jpegq85      ffhq 0.683 [0.668, 0.698] 
             univfd       detector png112_jpegq75      ffhq 0.851 [0.840, 0.862]                        
             univfd       detector png160_jpegq85 imdb_wiki 0.829 [0.821, 0.836]                        
             univfd       detector png160_jpegq85      ffhq 0.872 [0.861, 0.882]                        
+      sp_dinov3lin       detector         png244 imdb_wiki 0.932 [0.928, 0.936]                        
+      sp_dinov3lin       detector         png244      ffhq 0.890 [0.881, 0.900]                        
+      sp_dinov3lin       detector        jpeg244      ffhq 0.900 [0.891, 0.908]                        
+      sp_dinov3lin       detector         png112 imdb_wiki 0.930 [0.926, 0.934]                        
+      sp_dinov3lin       detector         png112      ffhq 0.909 [0.901, 0.917]                        
+      sp_dinov3lin       detector       jpegq100 imdb_wiki 0.935 [0.931, 0.939]                        
+      sp_dinov3lin       detector       jpegq100      ffhq 0.912 [0.904, 0.920]                        
+      sp_dinov3lin       detector        jpegq90 imdb_wiki 0.925 [0.921, 0.929]                        
+      sp_dinov3lin       detector        jpegq90      ffhq 0.902 [0.893, 0.911]                        
+      sp_dinov3lin       detector        jpegq80 imdb_wiki 0.902 [0.897, 0.906]                        
+      sp_dinov3lin       detector        jpegq80      ffhq 0.904 [0.895, 0.913]                        
+      sp_dinov3lin       detector        jpegq70 imdb_wiki 0.885 [0.880, 0.890]                        
+      sp_dinov3lin       detector        jpegq70      ffhq 0.893 [0.884, 0.903]                        
+      sp_dinov3lin       detector        jpegq60 imdb_wiki 0.880 [0.875, 0.886]                        
+      sp_dinov3lin       detector        jpegq60      ffhq 0.890 [0.880, 0.900]                        
+      sp_dinov3lin       detector        jpegq50 imdb_wiki 0.879 [0.874, 0.885]                        
+      sp_dinov3lin       detector        jpegq50      ffhq 0.885 [0.874, 0.894]                        
+      sp_dinov3lin       detector        webpq90 imdb_wiki 0.928 [0.924, 0.932]                        
+      sp_dinov3lin       detector        webpq90      ffhq 0.882 [0.873, 0.892]                        
+      sp_dinov3lin       detector        webpq75 imdb_wiki 0.875 [0.869, 0.881]                        
+      sp_dinov3lin       detector        webpq75      ffhq 0.840 [0.829, 0.852]                        
+      sp_dinov3lin       detector        webpq50 imdb_wiki 0.856 [0.849, 0.862]                        
+      sp_dinov3lin       detector        webpq50      ffhq 0.829 [0.817, 0.841]                        
+      sp_dinov3lin       detector          png64 imdb_wiki 0.907 [0.903, 0.912]                        
+      sp_dinov3lin       detector          png64      ffhq 0.880 [0.870, 0.890]                        
+      sp_dinov3lin       detector          png96 imdb_wiki 0.926 [0.922, 0.931]                        
+      sp_dinov3lin       detector          png96      ffhq 0.902 [0.893, 0.911]                        
+      sp_dinov3lin       detector         png160 imdb_wiki 0.932 [0.928, 0.936]                        
+      sp_dinov3lin       detector         png160      ffhq 0.919 [0.911, 0.927]                        
+      sp_dinov3lin       detector         png200 imdb_wiki 0.933 [0.930, 0.937]                        
+      sp_dinov3lin       detector         png200      ffhq 0.919 [0.910, 0.927]                        
+      sp_dinov3lin       detector png112_jpegq75 imdb_wiki 0.873 [0.867, 0.879]                        
+      sp_dinov3lin       detector png112_jpegq75      ffhq 0.861 [0.850, 0.872]                        
+      sp_dinov3lin       detector png160_jpegq85 imdb_wiki 0.900 [0.895, 0.905]                        
+      sp_dinov3lin       detector png160_jpegq85      ffhq 0.902 [0.893, 0.911]                        
   clip_vitl14_sdxl      orig_head         png244 imdb_wiki 0.999 [0.999, 0.999]                        
   clip_vitl14_sdxl      orig_head         png244      ffhq 0.546 [0.534, 0.559]                        
   clip_vitl14_sdxl      orig_head        jpeg244      ffhq 0.489 [0.474, 0.504]                        

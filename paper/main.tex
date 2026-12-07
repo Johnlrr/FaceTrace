@@ -54,9 +54,9 @@ moves the bias monotonically on four frozen backbones and, with IMDB-WIKI reals,
 reverses its sign on all four. It is not confined to our detectors: re-saving
 fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the published
 NPR detector, and downscaling makes it flag \ExNprOrigImdbToFakeSize{} of genuine
-faces, whereas UnivFD is almost insensitive to storage but misses
-\ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo faces.
-% TODO(SP): một câu về Simplicity Prevails DINOv3-Linear (ViT-7B) khi có kết quả.
+faces. Even a 7B-parameter DINOv3 detector that passes the swap test accepts
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo faces after downscaling and JPEG
+compression, up from \ExSpOrigSdxlApcerNative{}.
 Canonicalizing inputs at intake cuts the worst false-rejection rate by
 \ExDinoBCanonJointDiffImdbBpcerWorstAbs{} points and lowers an adaptive
 attacker's success on SDXL-Turbo faces from

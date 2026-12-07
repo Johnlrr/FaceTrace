@@ -27,6 +27,9 @@
 % input results/explore/npr/path_auroc.csv sha256 88b4a4c91abdec74bfce258286d5028e11273fc5abe4ccd90362f6b7c03d46ad
 % input results/explore/npr/quantities.csv sha256 e700e8e49a9dc5af893126a0322601385346bc9612c3e2e6121946d2530f1765
 % input results/explore/npr/rates_mean.csv sha256 b76ae1e0f6874839d2d654b12b046916e923aad97be67f7c0426b6b589ae1242
+% input results/explore/sp_dinov3lin/path_auroc.csv sha256 55058428f4bc810969bdcb2a4de52fad2897cb2784d507165aa86b2c6ce835de
+% input results/explore/sp_dinov3lin/quantities.csv sha256 f80bfd2cf7ce61dbf316c27845a63af0c3d019aad986a148effb77b35b407f1a
+% input results/explore/sp_dinov3lin/rates_mean.csv sha256 cdf533d303d380a5d2036524f1bdbf309e5b38ec54746d3a3ef314630522cac6
 % input results/explore/univfd/path_auroc.csv sha256 ce05fb2300ea36903afa11af7d91d44361af6cadda6661184468f32d4a44f6af
 % input results/explore/univfd/quantities.csv sha256 a2ea69ce75d92e6379aacfd60a1a0cf4293e04151aa924a0812a301e314d7666
 % input results/explore/univfd/rates_mean.csv sha256 2c8a1c22982b7ddbe1f38688356d40efc3804b826ae6bb7613f6532bb3ca20d0
@@ -22707,6 +22710,377 @@
 \newcommand{\ExNprOrigSizeImdbMatched}{0.791}
 \newcommand{\ExNprOrigSizeImdbRealSide}{0.437}
 \newcommand{\ExNprOrigSizeImdbRealSideCI}{\mbox{[0.431, 0.443]}}
+\newcommand{\ExSpOrigFakeAnyAcceptAnyPath}{62.9\%}
+\newcommand{\ExSpOrigFakeAnyAcceptAnyPathCI}{\mbox{[61.8\%, 64.1\%]}}
+\newcommand{\ExSpOrigFakeApcerHalf}{29.0\%}
+\newcommand{\ExSpOrigFakeApcerHalfCI}{\mbox{[27.9\%, 30.0\%]}}
+\newcommand{\ExSpOrigFakeApcerHalfJpegSeventyFive}{57.9\%}
+\newcommand{\ExSpOrigFakeApcerHalfJpegSeventyFiveCI}{\mbox{[56.7\%, 59.1\%]}}
+\newcommand{\ExSpOrigFakeApcerJpegEighty}{37.9\%}
+\newcommand{\ExSpOrigFakeApcerJpegEightyCI}{\mbox{[36.7\%, 39.0\%]}}
+\newcommand{\ExSpOrigFakeApcerJpegFifty}{55.8\%}
+\newcommand{\ExSpOrigFakeApcerJpegFiftyCI}{\mbox{[54.5\%, 56.9\%]}}
+\newcommand{\ExSpOrigFakeApcerJpegHundred}{27.1\%}
+\newcommand{\ExSpOrigFakeApcerJpegHundredCI}{\mbox{[26.1\%, 28.1\%]}}
+\newcommand{\ExSpOrigFakeApcerJpegNinety}{28.9\%}
+\newcommand{\ExSpOrigFakeApcerJpegNinetyCI}{\mbox{[27.8\%, 30.0\%]}}
+\newcommand{\ExSpOrigFakeApcerJpegNinetyFive}{26.0\%}
+\newcommand{\ExSpOrigFakeApcerJpegNinetyFiveCI}{\mbox{[24.9\%, 27.0\%]}}
+\newcommand{\ExSpOrigFakeApcerJpegSeventy}{46.2\%}
+\newcommand{\ExSpOrigFakeApcerJpegSeventyCI}{\mbox{[45.0\%, 47.4\%]}}
+\newcommand{\ExSpOrigFakeApcerJpegSixty}{51.9\%}
+\newcommand{\ExSpOrigFakeApcerJpegSixtyCI}{\mbox{[50.7\%, 53.0\%]}}
+\newcommand{\ExSpOrigFakeApcerNative}{26.9\%}
+\newcommand{\ExSpOrigFakeApcerNativeCI}{\mbox{[25.8\%, 27.8\%]}}
+\newcommand{\ExSpOrigFakeApcerNinetySix}{29.5\%}
+\newcommand{\ExSpOrigFakeApcerNinetySixCI}{\mbox{[28.4\%, 30.6\%]}}
+\newcommand{\ExSpOrigFakeApcerOneSixty}{30.3\%}
+\newcommand{\ExSpOrigFakeApcerOneSixtyCI}{\mbox{[29.2\%, 31.4\%]}}
+\newcommand{\ExSpOrigFakeApcerOneSixtyJpegEightyFive}{43.1\%}
+\newcommand{\ExSpOrigFakeApcerOneSixtyJpegEightyFiveCI}{\mbox{[41.9\%, 44.2\%]}}
+\newcommand{\ExSpOrigFakeApcerSixtyFour}{34.6\%}
+\newcommand{\ExSpOrigFakeApcerSixtyFourCI}{\mbox{[33.5\%, 35.7\%]}}
+\newcommand{\ExSpOrigFakeApcerTwoHundred}{28.2\%}
+\newcommand{\ExSpOrigFakeApcerTwoHundredCI}{\mbox{[27.2\%, 29.2\%]}}
+\newcommand{\ExSpOrigFakeApcerWebpFifty}{35.4\%}
+\newcommand{\ExSpOrigFakeApcerWebpFiftyCI}{\mbox{[34.2\%, 36.5\%]}}
+\newcommand{\ExSpOrigFakeApcerWebpNinety}{27.2\%}
+\newcommand{\ExSpOrigFakeApcerWebpNinetyCI}{\mbox{[26.1\%, 28.2\%]}}
+\newcommand{\ExSpOrigFakeApcerWebpSeventyFive}{31.9\%}
+\newcommand{\ExSpOrigFakeApcerWebpSeventyFiveCI}{\mbox{[30.7\%, 33.0\%]}}
+\newcommand{\ExSpOrigFakeApcerWorst}{57.9\%}
+\newcommand{\ExSpOrigFakeApcerWorstCI}{\mbox{[56.7\%, 59.1\%]}}
+\newcommand{\ExSpOrigFakeApcerWorstPath}{112\,px+JPEG 75}
+\newcommand{\ExSpOrigFakeApcerWorstPerSource}{57.9\%}
+\newcommand{\ExSpOrigFakeApcerWorstPerSourceCI}{\mbox{[56.7\%, 59.1\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptHalf}{7.0\%}
+\newcommand{\ExSpOrigFakeFlipAcceptHalfCI}{\mbox{[6.3\%, 7.7\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptHalfJpegSeventyFive}{43.5\%}
+\newcommand{\ExSpOrigFakeFlipAcceptHalfJpegSeventyFiveCI}{\mbox{[42.1\%, 44.9\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegEighty}{17.2\%}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegEightyCI}{\mbox{[16.2\%, 18.2\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegFifty}{40.7\%}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegFiftyCI}{\mbox{[39.3\%, 42.0\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegHundred}{4.0\%}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegHundredCI}{\mbox{[3.5\%, 4.5\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegNinety}{7.1\%}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegNinetyCI}{\mbox{[6.4\%, 7.9\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegNinetyFive}{4.1\%}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegNinetyFiveCI}{\mbox{[3.6\%, 4.7\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegSeventy}{27.8\%}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegSeventyCI}{\mbox{[26.6\%, 29.0\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegSixty}{35.1\%}
+\newcommand{\ExSpOrigFakeFlipAcceptJpegSixtyCI}{\mbox{[33.8\%, 36.4\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptNinetySix}{8.6\%}
+\newcommand{\ExSpOrigFakeFlipAcceptNinetySixCI}{\mbox{[7.9\%, 9.5\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptOneSixty}{7.0\%}
+\newcommand{\ExSpOrigFakeFlipAcceptOneSixtyCI}{\mbox{[6.3\%, 7.8\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptOneSixtyJpegEightyFive}{24.2\%}
+\newcommand{\ExSpOrigFakeFlipAcceptOneSixtyJpegEightyFiveCI}{\mbox{[23.1\%, 25.3\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptSixtyFour}{15.5\%}
+\newcommand{\ExSpOrigFakeFlipAcceptSixtyFourCI}{\mbox{[14.5\%, 16.4\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptTwoHundred}{3.6\%}
+\newcommand{\ExSpOrigFakeFlipAcceptTwoHundredCI}{\mbox{[3.1\%, 4.2\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptWebpFifty}{18.8\%}
+\newcommand{\ExSpOrigFakeFlipAcceptWebpFiftyCI}{\mbox{[17.8\%, 19.9\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptWebpNinety}{7.0\%}
+\newcommand{\ExSpOrigFakeFlipAcceptWebpNinetyCI}{\mbox{[6.3\%, 7.8\%]}}
+\newcommand{\ExSpOrigFakeFlipAcceptWebpSeventyFive}{14.5\%}
+\newcommand{\ExSpOrigFakeFlipAcceptWebpSeventyFiveCI}{\mbox{[13.5\%, 15.5\%]}}
+\newcommand{\ExSpOrigFakeShiftJpeg}{\ensuremath{-}0.295}
+\newcommand{\ExSpOrigFakeShiftJpegCI}{\mbox{[\ensuremath{-}0.323, \ensuremath{-}0.267]}}
+\newcommand{\ExSpOrigFakeShiftSize}{\ensuremath{-}0.092}
+\newcommand{\ExSpOrigFakeShiftSizeCI}{\mbox{[\ensuremath{-}0.123, \ensuremath{-}0.060]}}
+\newcommand{\ExSpOrigFakeToFakeJpeg}{3.0\%}
+\newcommand{\ExSpOrigFakeToFakeJpegCI}{\mbox{[2.6\%, 3.5\%]}}
+\newcommand{\ExSpOrigFakeToFakeSize}{3.1\%}
+\newcommand{\ExSpOrigFakeToFakeSizeCI}{\mbox{[2.7\%, 3.5\%]}}
+\newcommand{\ExSpOrigFakeToRealJpeg}{3.8\%}
+\newcommand{\ExSpOrigFakeToRealJpegCI}{\mbox{[3.4\%, 4.3\%]}}
+\newcommand{\ExSpOrigFakeToRealSize}{5.2\%}
+\newcommand{\ExSpOrigFakeToRealSizeCI}{\mbox{[4.7\%, 5.7\%]}}
+\newcommand{\ExSpOrigFfhqAurocHalf}{0.909}
+\newcommand{\ExSpOrigFfhqAurocHalfCI}{\mbox{[0.901, 0.917]}}
+\newcommand{\ExSpOrigFfhqAurocHalfJpegSeventyFive}{0.861}
+\newcommand{\ExSpOrigFfhqAurocHalfJpegSeventyFiveCI}{\mbox{[0.850, 0.872]}}
+\newcommand{\ExSpOrigFfhqAurocJpegEighty}{0.904}
+\newcommand{\ExSpOrigFfhqAurocJpegEightyCI}{\mbox{[0.895, 0.913]}}
+\newcommand{\ExSpOrigFfhqAurocJpegFifty}{0.885}
+\newcommand{\ExSpOrigFfhqAurocJpegFiftyCI}{\mbox{[0.874, 0.894]}}
+\newcommand{\ExSpOrigFfhqAurocJpegHundred}{0.912}
+\newcommand{\ExSpOrigFfhqAurocJpegHundredCI}{\mbox{[0.904, 0.920]}}
+\newcommand{\ExSpOrigFfhqAurocJpegNinety}{0.902}
+\newcommand{\ExSpOrigFfhqAurocJpegNinetyCI}{\mbox{[0.893, 0.911]}}
+\newcommand{\ExSpOrigFfhqAurocJpegNinetyFive}{0.900}
+\newcommand{\ExSpOrigFfhqAurocJpegNinetyFiveCI}{\mbox{[0.891, 0.908]}}
+\newcommand{\ExSpOrigFfhqAurocJpegSeventy}{0.893}
+\newcommand{\ExSpOrigFfhqAurocJpegSeventyCI}{\mbox{[0.884, 0.903]}}
+\newcommand{\ExSpOrigFfhqAurocJpegSixty}{0.890}
+\newcommand{\ExSpOrigFfhqAurocJpegSixtyCI}{\mbox{[0.880, 0.900]}}
+\newcommand{\ExSpOrigFfhqAurocNative}{0.890}
+\newcommand{\ExSpOrigFfhqAurocNativeCI}{\mbox{[0.881, 0.900]}}
+\newcommand{\ExSpOrigFfhqAurocNinetySix}{0.902}
+\newcommand{\ExSpOrigFfhqAurocNinetySixCI}{\mbox{[0.893, 0.911]}}
+\newcommand{\ExSpOrigFfhqAurocOneSixty}{0.919}
+\newcommand{\ExSpOrigFfhqAurocOneSixtyCI}{\mbox{[0.911, 0.927]}}
+\newcommand{\ExSpOrigFfhqAurocOneSixtyJpegEightyFive}{0.902}
+\newcommand{\ExSpOrigFfhqAurocOneSixtyJpegEightyFiveCI}{\mbox{[0.893, 0.911]}}
+\newcommand{\ExSpOrigFfhqAurocSixtyFour}{0.880}
+\newcommand{\ExSpOrigFfhqAurocSixtyFourCI}{\mbox{[0.870, 0.890]}}
+\newcommand{\ExSpOrigFfhqAurocTwoHundred}{0.919}
+\newcommand{\ExSpOrigFfhqAurocTwoHundredCI}{\mbox{[0.910, 0.927]}}
+\newcommand{\ExSpOrigFfhqAurocWebpFifty}{0.829}
+\newcommand{\ExSpOrigFfhqAurocWebpFiftyCI}{\mbox{[0.817, 0.841]}}
+\newcommand{\ExSpOrigFfhqAurocWebpNinety}{0.882}
+\newcommand{\ExSpOrigFfhqAurocWebpNinetyCI}{\mbox{[0.873, 0.892]}}
+\newcommand{\ExSpOrigFfhqAurocWebpSeventyFive}{0.840}
+\newcommand{\ExSpOrigFfhqAurocWebpSeventyFiveCI}{\mbox{[0.829, 0.852]}}
+\newcommand{\ExSpOrigFfhqBpcerHalf}{9.0\%}
+\newcommand{\ExSpOrigFfhqBpcerHalfCI}{\mbox{[7.3\%, 10.9\%]}}
+\newcommand{\ExSpOrigFfhqBpcerHalfJpegSeventyFive}{3.6\%}
+\newcommand{\ExSpOrigFfhqBpcerHalfJpegSeventyFiveCI}{\mbox{[2.5\%, 4.8\%]}}
+\newcommand{\ExSpOrigFfhqBpcerJpegEighty}{5.5\%}
+\newcommand{\ExSpOrigFfhqBpcerJpegEightyCI}{\mbox{[4.2\%, 6.9\%]}}
+\newcommand{\ExSpOrigFfhqBpcerJpegFifty}{2.7\%}
+\newcommand{\ExSpOrigFfhqBpcerJpegFiftyCI}{\mbox{[1.7\%, 3.7\%]}}
+\newcommand{\ExSpOrigFfhqBpcerJpegHundred}{10.5\%}
+\newcommand{\ExSpOrigFfhqBpcerJpegHundredCI}{\mbox{[8.7\%, 12.4\%]}}
+\newcommand{\ExSpOrigFfhqBpcerJpegNinety}{10.0\%}
+\newcommand{\ExSpOrigFfhqBpcerJpegNinetyCI}{\mbox{[8.2\%, 11.9\%]}}
+\newcommand{\ExSpOrigFfhqBpcerJpegNinetyFive}{12.3\%}
+\newcommand{\ExSpOrigFfhqBpcerJpegNinetyFiveCI}{\mbox{[10.3\%, 14.5\%]}}
+\newcommand{\ExSpOrigFfhqBpcerJpegSeventy}{4.4\%}
+\newcommand{\ExSpOrigFfhqBpcerJpegSeventyCI}{\mbox{[3.2\%, 5.7\%]}}
+\newcommand{\ExSpOrigFfhqBpcerJpegSixty}{3.4\%}
+\newcommand{\ExSpOrigFfhqBpcerJpegSixtyCI}{\mbox{[2.4\%, 4.5\%]}}
+\newcommand{\ExSpOrigFfhqBpcerNative}{13.6\%}
+\newcommand{\ExSpOrigFfhqBpcerNativeCI}{\mbox{[11.7\%, 15.7\%]}}
+\newcommand{\ExSpOrigFfhqBpcerNinetySix}{9.6\%}
+\newcommand{\ExSpOrigFfhqBpcerNinetySixCI}{\mbox{[7.9\%, 11.4\%]}}
+\newcommand{\ExSpOrigFfhqBpcerOneSixty}{6.8\%}
+\newcommand{\ExSpOrigFfhqBpcerOneSixtyCI}{\mbox{[5.4\%, 8.4\%]}}
+\newcommand{\ExSpOrigFfhqBpcerOneSixtyJpegEightyFive}{4.1\%}
+\newcommand{\ExSpOrigFfhqBpcerOneSixtyJpegEightyFiveCI}{\mbox{[3.0\%, 5.3\%]}}
+\newcommand{\ExSpOrigFfhqBpcerSixtyFour}{9.3\%}
+\newcommand{\ExSpOrigFfhqBpcerSixtyFourCI}{\mbox{[7.6\%, 11.1\%]}}
+\newcommand{\ExSpOrigFfhqBpcerTwoHundred}{7.9\%}
+\newcommand{\ExSpOrigFfhqBpcerTwoHundredCI}{\mbox{[6.4\%, 9.6\%]}}
+\newcommand{\ExSpOrigFfhqBpcerWebpFifty}{15.6\%}
+\newcommand{\ExSpOrigFfhqBpcerWebpFiftyCI}{\mbox{[13.4\%, 17.9\%]}}
+\newcommand{\ExSpOrigFfhqBpcerWebpNinety}{12.8\%}
+\newcommand{\ExSpOrigFfhqBpcerWebpNinetyCI}{\mbox{[10.8\%, 15.0\%]}}
+\newcommand{\ExSpOrigFfhqBpcerWebpSeventyFive}{16.8\%}
+\newcommand{\ExSpOrigFfhqBpcerWebpSeventyFiveCI}{\mbox{[14.5\%, 19.2\%]}}
+\newcommand{\ExSpOrigFfhqBpcerWorst}{16.8\%}
+\newcommand{\ExSpOrigFfhqBpcerWorstCI}{\mbox{[14.5\%, 19.2\%]}}
+\newcommand{\ExSpOrigFfhqBpcerWorstPath}{WebP 75}
+\newcommand{\ExSpOrigFfhqBpcerWorstPerSource}{16.8\%}
+\newcommand{\ExSpOrigFfhqBpcerWorstPerSourceCI}{\mbox{[14.5\%, 19.2\%]}}
+\newcommand{\ExSpOrigFfhqShiftJpeg}{+0.011}
+\newcommand{\ExSpOrigFfhqShiftJpegCI}{\mbox{[\ensuremath{-}0.022, +0.042]}}
+\newcommand{\ExSpOrigFfhqShiftSize}{\ensuremath{-}0.178}
+\newcommand{\ExSpOrigFfhqShiftSizeCI}{\mbox{[\ensuremath{-}0.218, \ensuremath{-}0.137]}}
+\newcommand{\ExSpOrigFfhqToFakeJpeg}{3.0\%}
+\newcommand{\ExSpOrigFfhqToFakeJpegCI}{\mbox{[2.0\%, 4.1\%]}}
+\newcommand{\ExSpOrigFfhqToFakeSize}{0.6\%}
+\newcommand{\ExSpOrigFfhqToFakeSizeCI}{\mbox{[0.2\%, 1.1\%]}}
+\newcommand{\ExSpOrigFfhqToRealJpeg}{1.7\%}
+\newcommand{\ExSpOrigFfhqToRealJpegCI}{\mbox{[1.0\%, 2.5\%]}}
+\newcommand{\ExSpOrigFfhqToRealSize}{5.2\%}
+\newcommand{\ExSpOrigFfhqToRealSizeCI}{\mbox{[3.9\%, 6.5\%]}}
+\newcommand{\ExSpOrigImdbAurocHalf}{0.930}
+\newcommand{\ExSpOrigImdbAurocHalfCI}{\mbox{[0.926, 0.934]}}
+\newcommand{\ExSpOrigImdbAurocHalfJpegSeventyFive}{0.873}
+\newcommand{\ExSpOrigImdbAurocHalfJpegSeventyFiveCI}{\mbox{[0.867, 0.879]}}
+\newcommand{\ExSpOrigImdbAurocJpegEighty}{0.902}
+\newcommand{\ExSpOrigImdbAurocJpegEightyCI}{\mbox{[0.897, 0.906]}}
+\newcommand{\ExSpOrigImdbAurocJpegFifty}{0.879}
+\newcommand{\ExSpOrigImdbAurocJpegFiftyCI}{\mbox{[0.874, 0.885]}}
+\newcommand{\ExSpOrigImdbAurocJpegHundred}{0.935}
+\newcommand{\ExSpOrigImdbAurocJpegHundredCI}{\mbox{[0.931, 0.939]}}
+\newcommand{\ExSpOrigImdbAurocJpegNinety}{0.925}
+\newcommand{\ExSpOrigImdbAurocJpegNinetyCI}{\mbox{[0.921, 0.929]}}
+\newcommand{\ExSpOrigImdbAurocJpegSeventy}{0.885}
+\newcommand{\ExSpOrigImdbAurocJpegSeventyCI}{\mbox{[0.880, 0.890]}}
+\newcommand{\ExSpOrigImdbAurocJpegSixty}{0.880}
+\newcommand{\ExSpOrigImdbAurocJpegSixtyCI}{\mbox{[0.875, 0.886]}}
+\newcommand{\ExSpOrigImdbAurocNative}{0.932}
+\newcommand{\ExSpOrigImdbAurocNativeCI}{\mbox{[0.928, 0.936]}}
+\newcommand{\ExSpOrigImdbAurocNinetySix}{0.926}
+\newcommand{\ExSpOrigImdbAurocNinetySixCI}{\mbox{[0.922, 0.931]}}
+\newcommand{\ExSpOrigImdbAurocOneSixty}{0.932}
+\newcommand{\ExSpOrigImdbAurocOneSixtyCI}{\mbox{[0.928, 0.936]}}
+\newcommand{\ExSpOrigImdbAurocOneSixtyJpegEightyFive}{0.900}
+\newcommand{\ExSpOrigImdbAurocOneSixtyJpegEightyFiveCI}{\mbox{[0.895, 0.905]}}
+\newcommand{\ExSpOrigImdbAurocSixtyFour}{0.907}
+\newcommand{\ExSpOrigImdbAurocSixtyFourCI}{\mbox{[0.903, 0.912]}}
+\newcommand{\ExSpOrigImdbAurocTwoHundred}{0.933}
+\newcommand{\ExSpOrigImdbAurocTwoHundredCI}{\mbox{[0.930, 0.937]}}
+\newcommand{\ExSpOrigImdbAurocWebpFifty}{0.856}
+\newcommand{\ExSpOrigImdbAurocWebpFiftyCI}{\mbox{[0.849, 0.862]}}
+\newcommand{\ExSpOrigImdbAurocWebpNinety}{0.928}
+\newcommand{\ExSpOrigImdbAurocWebpNinetyCI}{\mbox{[0.924, 0.932]}}
+\newcommand{\ExSpOrigImdbAurocWebpSeventyFive}{0.875}
+\newcommand{\ExSpOrigImdbAurocWebpSeventyFiveCI}{\mbox{[0.869, 0.881]}}
+\newcommand{\ExSpOrigImdbBpcerHalf}{4.1\%}
+\newcommand{\ExSpOrigImdbBpcerHalfCI}{\mbox{[3.8\%, 4.5\%]}}
+\newcommand{\ExSpOrigImdbBpcerHalfJpegSeventyFive}{1.3\%}
+\newcommand{\ExSpOrigImdbBpcerHalfJpegSeventyFiveCI}{\mbox{[1.1\%, 1.5\%]}}
+\newcommand{\ExSpOrigImdbBpcerJpegEighty}{3.9\%}
+\newcommand{\ExSpOrigImdbBpcerJpegEightyCI}{\mbox{[3.6\%, 4.2\%]}}
+\newcommand{\ExSpOrigImdbBpcerJpegFifty}{1.3\%}
+\newcommand{\ExSpOrigImdbBpcerJpegFiftyCI}{\mbox{[1.1\%, 1.4\%]}}
+\newcommand{\ExSpOrigImdbBpcerJpegHundred}{4.1\%}
+\newcommand{\ExSpOrigImdbBpcerJpegHundredCI}{\mbox{[3.8\%, 4.5\%]}}
+\newcommand{\ExSpOrigImdbBpcerJpegNinety}{4.4\%}
+\newcommand{\ExSpOrigImdbBpcerJpegNinetyCI}{\mbox{[4.1\%, 4.8\%]}}
+\newcommand{\ExSpOrigImdbBpcerJpegSeventy}{2.9\%}
+\newcommand{\ExSpOrigImdbBpcerJpegSeventyCI}{\mbox{[2.6\%, 3.2\%]}}
+\newcommand{\ExSpOrigImdbBpcerJpegSixty}{2.1\%}
+\newcommand{\ExSpOrigImdbBpcerJpegSixtyCI}{\mbox{[1.8\%, 2.3\%]}}
+\newcommand{\ExSpOrigImdbBpcerNative}{4.6\%}
+\newcommand{\ExSpOrigImdbBpcerNativeCI}{\mbox{[4.2\%, 4.9\%]}}
+\newcommand{\ExSpOrigImdbBpcerNinetySix}{4.3\%}
+\newcommand{\ExSpOrigImdbBpcerNinetySixCI}{\mbox{[4.0\%, 4.7\%]}}
+\newcommand{\ExSpOrigImdbBpcerOneSixty}{3.7\%}
+\newcommand{\ExSpOrigImdbBpcerOneSixtyCI}{\mbox{[3.4\%, 4.0\%]}}
+\newcommand{\ExSpOrigImdbBpcerOneSixtyJpegEightyFive}{2.5\%}
+\newcommand{\ExSpOrigImdbBpcerOneSixtyJpegEightyFiveCI}{\mbox{[2.2\%, 2.7\%]}}
+\newcommand{\ExSpOrigImdbBpcerSixtyFour}{4.6\%}
+\newcommand{\ExSpOrigImdbBpcerSixtyFourCI}{\mbox{[4.3\%, 5.0\%]}}
+\newcommand{\ExSpOrigImdbBpcerTwoHundred}{4.2\%}
+\newcommand{\ExSpOrigImdbBpcerTwoHundredCI}{\mbox{[3.8\%, 4.5\%]}}
+\newcommand{\ExSpOrigImdbBpcerWebpFifty}{12.0\%}
+\newcommand{\ExSpOrigImdbBpcerWebpFiftyCI}{\mbox{[11.4\%, 12.6\%]}}
+\newcommand{\ExSpOrigImdbBpcerWebpNinety}{5.6\%}
+\newcommand{\ExSpOrigImdbBpcerWebpNinetyCI}{\mbox{[5.2\%, 6.0\%]}}
+\newcommand{\ExSpOrigImdbBpcerWebpSeventyFive}{12.1\%}
+\newcommand{\ExSpOrigImdbBpcerWebpSeventyFiveCI}{\mbox{[11.5\%, 12.7\%]}}
+\newcommand{\ExSpOrigImdbBpcerWorst}{12.1\%}
+\newcommand{\ExSpOrigImdbBpcerWorstCI}{\mbox{[11.5\%, 12.7\%]}}
+\newcommand{\ExSpOrigImdbBpcerWorstPath}{WebP 75}
+\newcommand{\ExSpOrigImdbBpcerWorstPerSource}{13.6\%}
+\newcommand{\ExSpOrigImdbBpcerWorstPerSourceCI}{\mbox{[12.6\%, 14.9\%]}}
+\newcommand{\ExSpOrigImdbShiftSize}{+0.015}
+\newcommand{\ExSpOrigImdbShiftSizeCI}{\mbox{[+0.009, +0.021]}}
+\newcommand{\ExSpOrigImdbToFakeSize}{0.6\%}
+\newcommand{\ExSpOrigImdbToFakeSizeCI}{\mbox{[0.5\%, 0.8\%]}}
+\newcommand{\ExSpOrigImdbToRealSize}{1.1\%}
+\newcommand{\ExSpOrigImdbToRealSizeCI}{\mbox{[0.9\%, 1.2\%]}}
+\newcommand{\ExSpOrigJpegFfhqGap}{0.000}
+\newcommand{\ExSpOrigJpegFfhqGapCI}{\mbox{[\ensuremath{-}0.002, 0.003]}}
+\newcommand{\ExSpOrigJpegFfhqMatched}{0.895}
+\newcommand{\ExSpOrigJpegFfhqRealSide}{0.005}
+\newcommand{\ExSpOrigJpegFfhqRealSideCI}{\mbox{[0.002, 0.007]}}
+\newcommand{\ExSpOrigJpegFfhqSdxlGap}{\ensuremath{-}0.011}
+\newcommand{\ExSpOrigJpegFfhqSdxlGapCI}{\mbox{[\ensuremath{-}0.014, \ensuremath{-}0.009]}}
+\newcommand{\ExSpOrigJpegFfhqSdxlMatched}{0.986}
+\newcommand{\ExSpOrigJpegFfhqSdxlRealSide}{0.001}
+\newcommand{\ExSpOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.000, 0.002]}}
+\newcommand{\ExSpOrigSdxlAnyAcceptAnyPath}{55.4\%}
+\newcommand{\ExSpOrigSdxlAnyAcceptAnyPathCI}{\mbox{[52.4\%, 58.5\%]}}
+\newcommand{\ExSpOrigSdxlApcerHalf}{7.4\%}
+\newcommand{\ExSpOrigSdxlApcerHalfCI}{\mbox{[5.9\%, 9.1\%]}}
+\newcommand{\ExSpOrigSdxlApcerHalfJpegSeventyFive}{53.6\%}
+\newcommand{\ExSpOrigSdxlApcerHalfJpegSeventyFiveCI}{\mbox{[50.5\%, 56.7\%]}}
+\newcommand{\ExSpOrigSdxlApcerJpegEighty}{12.3\%}
+\newcommand{\ExSpOrigSdxlApcerJpegEightyCI}{\mbox{[10.3\%, 14.5\%]}}
+\newcommand{\ExSpOrigSdxlApcerJpegFifty}{37.2\%}
+\newcommand{\ExSpOrigSdxlApcerJpegFiftyCI}{\mbox{[34.2\%, 40.2\%]}}
+\newcommand{\ExSpOrigSdxlApcerJpegHundred}{3.8\%}
+\newcommand{\ExSpOrigSdxlApcerJpegHundredCI}{\mbox{[2.7\%, 5.0\%]}}
+\newcommand{\ExSpOrigSdxlApcerJpegNinety}{2.2\%}
+\newcommand{\ExSpOrigSdxlApcerJpegNinetyCI}{\mbox{[1.4\%, 3.1\%]}}
+\newcommand{\ExSpOrigSdxlApcerJpegNinetyFive}{1.3\%}
+\newcommand{\ExSpOrigSdxlApcerJpegNinetyFiveCI}{\mbox{[0.6\%, 2.0\%]}}
+\newcommand{\ExSpOrigSdxlApcerJpegSeventy}{23.6\%}
+\newcommand{\ExSpOrigSdxlApcerJpegSeventyCI}{\mbox{[21.1\%, 26.2\%]}}
+\newcommand{\ExSpOrigSdxlApcerJpegSixty}{29.2\%}
+\newcommand{\ExSpOrigSdxlApcerJpegSixtyCI}{\mbox{[26.5\%, 31.9\%]}}
+\newcommand{\ExSpOrigSdxlApcerNative}{4.9\%}
+\newcommand{\ExSpOrigSdxlApcerNativeCI}{\mbox{[3.6\%, 6.2\%]}}
+\newcommand{\ExSpOrigSdxlApcerNinetySix}{6.2\%}
+\newcommand{\ExSpOrigSdxlApcerNinetySixCI}{\mbox{[4.8\%, 7.7\%]}}
+\newcommand{\ExSpOrigSdxlApcerOneSixty}{15.9\%}
+\newcommand{\ExSpOrigSdxlApcerOneSixtyCI}{\mbox{[13.7\%, 18.2\%]}}
+\newcommand{\ExSpOrigSdxlApcerOneSixtyJpegEightyFive}{15.6\%}
+\newcommand{\ExSpOrigSdxlApcerOneSixtyJpegEightyFiveCI}{\mbox{[13.6\%, 17.9\%]}}
+\newcommand{\ExSpOrigSdxlApcerSixtyFour}{12.3\%}
+\newcommand{\ExSpOrigSdxlApcerSixtyFourCI}{\mbox{[10.2\%, 14.4\%]}}
+\newcommand{\ExSpOrigSdxlApcerTwoHundred}{13.7\%}
+\newcommand{\ExSpOrigSdxlApcerTwoHundredCI}{\mbox{[11.6\%, 15.9\%]}}
+\newcommand{\ExSpOrigSdxlApcerWebpFifty}{18.6\%}
+\newcommand{\ExSpOrigSdxlApcerWebpFiftyCI}{\mbox{[16.2\%, 20.9\%]}}
+\newcommand{\ExSpOrigSdxlApcerWebpNinety}{2.1\%}
+\newcommand{\ExSpOrigSdxlApcerWebpNinetyCI}{\mbox{[1.3\%, 3.0\%]}}
+\newcommand{\ExSpOrigSdxlApcerWebpSeventyFive}{8.9\%}
+\newcommand{\ExSpOrigSdxlApcerWebpSeventyFiveCI}{\mbox{[7.3\%, 10.6\%]}}
+\newcommand{\ExSpOrigSdxlApcerWorst}{53.6\%}
+\newcommand{\ExSpOrigSdxlApcerWorstCI}{\mbox{[50.5\%, 56.7\%]}}
+\newcommand{\ExSpOrigSdxlApcerWorstPath}{112\,px+JPEG 75}
+\newcommand{\ExSpOrigSdxlApcerWorstPerSource}{53.6\%}
+\newcommand{\ExSpOrigSdxlApcerWorstPerSourceCI}{\mbox{[50.5\%, 56.7\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptHalf}{3.7\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptHalfCI}{\mbox{[2.6\%, 4.9\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptHalfJpegSeventyFive}{51.2\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptHalfJpegSeventyFiveCI}{\mbox{[48.0\%, 54.5\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegEighty}{8.4\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegEightyCI}{\mbox{[6.8\%, 10.2\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegFifty}{34.1\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegFiftyCI}{\mbox{[31.2\%, 37.0\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegHundred}{0.6\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegHundredCI}{\mbox{[0.2\%, 1.2\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegNinety}{0.5\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegNinetyCI}{\mbox{[0.1\%, 1.0\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegNinetyFive}{0.1\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegNinetyFiveCI}{\mbox{[0.0\%, 0.3\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegSeventy}{19.8\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegSeventyCI}{\mbox{[17.3\%, 22.3\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegSixty}{25.7\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptJpegSixtyCI}{\mbox{[23.1\%, 28.4\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptNinetySix}{3.3\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptNinetySixCI}{\mbox{[2.2\%, 4.5\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptOneSixty}{11.6\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptOneSixtyCI}{\mbox{[9.6\%, 13.7\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptOneSixtyJpegEightyFive}{11.6\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptOneSixtyJpegEightyFiveCI}{\mbox{[9.7\%, 13.7\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptSixtyFour}{9.0\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptSixtyFourCI}{\mbox{[7.2\%, 10.9\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptTwoHundred}{9.3\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptTwoHundredCI}{\mbox{[7.5\%, 11.1\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptWebpFifty}{15.6\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptWebpFiftyCI}{\mbox{[13.4\%, 17.9\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptWebpNinety}{0.4\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptWebpNinetyCI}{\mbox{[0.1\%, 0.9\%]}}
+\newcommand{\ExSpOrigSdxlFlipAcceptWebpSeventyFive}{6.4\%}
+\newcommand{\ExSpOrigSdxlFlipAcceptWebpSeventyFiveCI}{\mbox{[4.8\%, 8.0\%]}}
+\newcommand{\ExSpOrigSdxlShiftJpeg}{\ensuremath{-}1.730}
+\newcommand{\ExSpOrigSdxlShiftJpegCI}{\mbox{[\ensuremath{-}1.807, \ensuremath{-}1.656]}}
+\newcommand{\ExSpOrigSdxlShiftSize}{\ensuremath{-}0.508}
+\newcommand{\ExSpOrigSdxlShiftSizeCI}{\mbox{[\ensuremath{-}0.579, \ensuremath{-}0.437]}}
+\newcommand{\ExSpOrigSdxlToFakeJpeg}{0.1\%}
+\newcommand{\ExSpOrigSdxlToFakeJpegCI}{\mbox{[0.0\%, 0.3\%]}}
+\newcommand{\ExSpOrigSdxlToFakeSize}{1.0\%}
+\newcommand{\ExSpOrigSdxlToFakeSizeCI}{\mbox{[0.4\%, 1.7\%]}}
+\newcommand{\ExSpOrigSdxlToRealJpeg}{3.7\%}
+\newcommand{\ExSpOrigSdxlToRealJpegCI}{\mbox{[2.6\%, 4.9\%]}}
+\newcommand{\ExSpOrigSdxlToRealSize}{3.5\%}
+\newcommand{\ExSpOrigSdxlToRealSizeCI}{\mbox{[2.4\%, 4.7\%]}}
+\newcommand{\ExSpOrigSizeFfhqGap}{\ensuremath{-}0.027}
+\newcommand{\ExSpOrigSizeFfhqGapCI}{\mbox{[\ensuremath{-}0.031, \ensuremath{-}0.024]}}
+\newcommand{\ExSpOrigSizeFfhqMatched}{0.900}
+\newcommand{\ExSpOrigSizeFfhqRealSide}{\ensuremath{-}0.023}
+\newcommand{\ExSpOrigSizeFfhqRealSideCI}{\mbox{[\ensuremath{-}0.026, \ensuremath{-}0.020]}}
+\newcommand{\ExSpOrigSizeFfhqSdxlGap}{\ensuremath{-}0.018}
+\newcommand{\ExSpOrigSizeFfhqSdxlGapCI}{\mbox{[\ensuremath{-}0.021, \ensuremath{-}0.014]}}
+\newcommand{\ExSpOrigSizeFfhqSdxlMatched}{0.978}
+\newcommand{\ExSpOrigSizeFfhqSdxlRealSide}{\ensuremath{-}0.008}
+\newcommand{\ExSpOrigSizeFfhqSdxlRealSideCI}{\mbox{[\ensuremath{-}0.010, \ensuremath{-}0.006]}}
+\newcommand{\ExSpOrigSizeImdbGap}{\ensuremath{-}0.004}
+\newcommand{\ExSpOrigSizeImdbGapCI}{\mbox{[\ensuremath{-}0.005, \ensuremath{-}0.002]}}
+\newcommand{\ExSpOrigSizeImdbMatched}{0.931}
+\newcommand{\ExSpOrigSizeImdbRealSide}{\ensuremath{-}0.001}
+\newcommand{\ExSpOrigSizeImdbRealSideCI}{\mbox{[\ensuremath{-}0.002, \ensuremath{-}0.001]}}
 \newcommand{\ExUnivfdOrigFakeAnyAcceptAnyPath}{87.2\%}
 \newcommand{\ExUnivfdOrigFakeAnyAcceptAnyPathCI}{\mbox{[86.5\%, 88.0\%]}}
 \newcommand{\ExUnivfdOrigFakeApcerHalf}{53.5\%}

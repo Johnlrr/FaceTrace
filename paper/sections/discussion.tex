@@ -7,17 +7,19 @@ fixed threshold the ranking matters less than the level: even the least
 sensitive backbone rejects \ExDinoTwoLOrigImdbBpcerWorst{} of genuine faces on
 one storage path. Small shifts of the score distribution become large shifts in
 decisions when the threshold sits in a dense region of real scores, which is
-where a 5\% BPCER target puts it. Bias studies that report AUROC or accuracy
-should add fixed-threshold error rates on processed inputs of \emph{both}
-classes.
+where a 5\% BPCER target puts it. Conversely, a swap test at mild levels can miss a weakness entirely:
+the 7B detector passes it, yet downscaling and JPEG~75 launder
+\ExSpOrigSdxlFlipAcceptHalfJpegSeventyFive{} of the SDXL-Turbo fakes it catches
+unprocessed (Sect.~\ref{sec:prevalence}). Bias studies that
+report AUROC or accuracy should add fixed-threshold error rates on processed
+inputs of \emph{both} classes.
 
 \paragraph{Discrediting Is the Neglected Attack.}
 Robustness work asks whether fakes survive processing. Our results show that
-genuine photos are at least as exposed: on four of the six systems with
-results, downscaling alone moves between \ExDinoThreeLOrigImdbToFakeSize{} and
+genuine photos are at least as exposed: on four of the seven systems,
+downscaling alone moves between \ExDinoThreeLOrigImdbToFakeSize{} and
 \ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces to ``fake'', and
-platforms downscale photos routinely.
-% TODO(SP): đếm lại "bốn trên sáu" khi có Simplicity Prevails. A detector that brands
+platforms downscale photos routinely. A detector that brands
 authentic images as generated harms the people in them, and lets anyone
 dismiss inconvenient evidence. Evaluations should report BPCER under processing
 as a first-class security metric.
