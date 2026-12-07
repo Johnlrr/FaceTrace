@@ -149,8 +149,22 @@ class Backbone:
             repo = find("repos/UniversalFakeDetect", "dir")
             cache = Path.home() / ".cache/clip"
             cache.mkdir(parents=True, exist_ok=True)
-            os.symlink(find("models/openai-clip/ViT-L-14.pt"), cache / "ViT-L-14.pt")
+            if not (cache / "ViT-L-14.pt").exists():
+                os.symlink(find("models/openai-clip/ViT-L-14.pt"), cache / "ViT-L-14.pt")
             sys.path.insert(0, str(repo))
+            # The repo's CLIP code imports ftfy (text tokenizer) and pkg_resources.packaging (version
+            # check); neither is on the image path. Shim them when the offline image lacks them.
+            import importlib.util
+            import types
+            if importlib.util.find_spec("ftfy") is None:
+                sys.modules["ftfy"] = types.SimpleNamespace(fix_text=lambda text: text)
+                self.info["shim_ftfy"] = True
+            try:
+                import pkg_resources  # noqa: F401
+            except ImportError:
+                import packaging.version
+                sys.modules["pkg_resources"] = types.SimpleNamespace(packaging=packaging)
+                self.info["shim_pkg_resources"] = True
             from models import get_model
             self.model = get_model("CLIP:ViT-L/14")
             state = torch.load(repo / "pretrained_weights/fc_weights.pth", map_location="cpu")
