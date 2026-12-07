@@ -1,0 +1,10 @@
+{
+ "name": "dinov3_vitl16",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch2/dinov3_vitl16:feats.npy": "84972848935713e4"
+ },
+ "score_rows": 2949594,
+ "all_converged": true,
+ "seconds": 1076.4
+}
