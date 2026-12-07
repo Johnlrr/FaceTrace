@@ -1,0 +1,18 @@
+# Simplicity Prevails DINOv3-Linear checkpoint, half 1 of the tensors (unchanged fp32), for offline RTX runs.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_sp_pack/kernel_b.yaml --source kaggle_jobs/explore_sp_pack
+kernel:
+  id: dinhbaobao/facetrace-sp-pack-b
+  title: FaceTrace SP Pack B
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: true
+  immutable_kernel: true
+  dataset_sources: []
+  parameters: {shard: 1}
+  timeout_seconds: 7200
+  poll_interval_seconds: 30
+  required_outputs: [result.json, artifact_manifest.json, sp_dinov3lin/shard1.safetensors]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
