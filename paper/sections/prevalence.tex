@@ -79,9 +79,15 @@ remain (\ExClipLSdxlOrigSizeFfhqSdxlGap{} for resolution and
 side is the genuine photo. The DINOv3 ViT-B/16 head shows large gaps on these
 fakes as well (\ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution and
 \ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG) and lets
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them through on some path. NPR misses only \ExNprOrigSdxlApcerNative{} of
-unprocessed SDXL-Turbo fakes, yet lets every one of them through on some path.
-% TODO(SDXL): DINOv2-L và DINOv3-L (batch3) khi có kết quả.
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them through on some path. The larger
+DINO backbones are more robust here: their gaps are smaller but still positive
+(DINOv2 ViT-L: \ExDinoTwoLSdxlOrigSizeFfhqSdxlGap{} and
+\ExDinoTwoLSdxlOrigJpegFfhqSdxlGap{}; DINOv3 ViT-L:
+\ExDinoThreeLSdxlOrigSizeFfhqSdxlGap{} and \ExDinoThreeLSdxlOrigJpegFfhqSdxlGap{}),
+and an adaptive attacker launders \ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath{} and
+\ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath{} of the fakes. NPR misses only
+\ExNprOrigSdxlApcerNative{} of unprocessed SDXL-Turbo fakes, yet lets every one
+of them through on some path.
 
 \paragraph{Summary.}
 No system we tested is both insensitive to storage and good at catching
