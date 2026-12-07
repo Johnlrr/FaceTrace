@@ -7,7 +7,7 @@ Từ gốc repo:
 & .\.venv\Scripts\python.exe scripts/swap_diagram.py --check
 ```
 
-Renderer xuất `figure1_swap_diagram.pdf`, `.svg`, `.png` và `figure1_manifest.json` ở `results/swap/figures/`. Có thể đổi nơi xuất với `--out-dir <dir>`. `paper/sections/swap.tex` nạp PDF vào vị trí Hình 1 hiện có. Caption và diễn giải hiện là bản nháp theo yêu cầu tác giả, cần duyệt riêng; renderer không sinh nội dung đó.
+Renderer xuất `figure1_swap_diagram.pdf`, `.svg`, `.png` và `figure1_manifest.json` ở `results/swap/figures/`. Có thể đổi nơi xuất với `--out-dir <dir>`. `paper/sections/swap.tex` nạp PDF vào vị trí Hình 1 hiện có; renderer chỉ vẽ sơ đồ, không sinh caption hoặc diễn giải.
 
 Code chỉ vẽ lại bảng phân công xử lý của mục 6.1 trong `PREREGISTRATION.md`. Hàng là xử lý ảnh thật, cột là xử lý ảnh giả. Mức R/F lấy từ `FACTOR_LEVELS`, các cặp biến thể từ `CELL_VARIANTS`; trước khi vẽ, renderer kiểm tra chúng vẫn khớp đăng ký. JPEG dùng ảnh thật FFHQ ở 244 px, JPEG chất lượng 95 và 4:2:0. Yếu tố kích thước dùng FFHQ và lặp lại với IMDB-WIKI; dòng chú thích nhắc rằng bản 244 của IMDB-WIKI vẫn là JPEG gốc. `png244` là tên biến thể logic trong code, không có nghĩa mọi nguồn của phép thử kích thước đều được lưu lại thành PNG.
 

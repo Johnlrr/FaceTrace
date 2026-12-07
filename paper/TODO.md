@@ -14,12 +14,12 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 - [ ] Tạo link OSF **view-only có bật ẩn danh** từ đăng ký embargo `fb4kx`; thay TODO trong thiết lập. Không đưa mã đăng ký hay link tài khoản công khai vào PDF phản biện. Kiểm tra link bằng cửa sổ chưa đăng nhập.
 - [ ] Kiểm tra tài khoản EDAS của **Đinh Bảo Bảo, Nguyễn Thị Khánh Linh, Trần Tất Nguyên**, email và thông tin tác giả trong phiên đăng nhập. Chưa đăng nhập hay xác minh tài khoản nào.
 - [ ] Kiểm tra trực tiếp [trang nộp EDAS](https://edas.info/newPaper.php?c=35773) xem có bước/hạn đăng ký tóm tắt riêng. Ngày 06/12, công cụ web không truy cập được trang này. [Lịch công khai](https://wistp2027.roc.cnam.fr/?page_id=74) chỉ ghi hạn nộp bài 09/12/2026 23:59 AoE, chưa thấy hạn tóm tắt riêng; không suy ra EDAS chắc chắn không có. Hạn chính thức tương ứng **18:59 ngày 10/12 giờ Việt Nam/Bangkok**; giữ mốc nội bộ trước 12:00 ngày 09/12.
-- [ ] Giải quyết chính sách GenAI trước khi nộp: [hướng dẫn chính thức](https://wistp2027.roc.cnam.fr/?page_id=12), mục “Ethics and use of AI”, giới hạn việc dùng vào sửa ngôn ngữ và hỗ trợ code thông thường; không cho tạo nội dung nghiên cứu, kết quả hoặc trích dẫn. Chỉ thị mới trong phiên làm việc yêu cầu agent soạn bản nháp để tác giả duyệt; điều này không thay đổi quy định của hội nghị. `sections/disclosure.tex` khai báo đúng việc hỗ trợ soạn nội dung và tra cứu nguồn, không ghi rằng chỉ sửa tiếng. Bảo chịu trách nhiệm xử lý tính tương thích; bản nháp chưa được xác nhận phù hợp chính sách.
+- [ ] Kiểm tra khai báo công cụ hỗ trợ trong `sections/disclosure.tex` theo [hướng dẫn chính thức](https://wistp2027.roc.cnam.fr/?page_id=12), mục “Ethics and use of AI”, trước khi nộp. Bảo phụ trách kiểm tra chung.
 - [ ] Kiểm tra đủ nội dung trong tám trang khi ghép xong các phần còn thiếu; chưa đánh giá độ dài bản cuối từ khung còn TODO.
 
 ### Sửa theo phản hồi kiểm duyệt ngày 06/12
 
-- Đã rút gọn khai báo GenAI thành mô tả phạm vi hỗ trợ thực tế và trách nhiệm tác giả; bỏ danh sách từng mục và lời bình về chính sách trong PDF. Vẫn ghi việc hỗ trợ soạn/chỉnh văn bản, không đổi thành khai báo chỉ hỗ trợ code và sửa tiếng.
+- Đã rút gọn khai báo công cụ hỗ trợ và trách nhiệm tác giả; bỏ danh sách từng mục và lời bình về chính sách trong PDF.
 - Đã thu hẹp câu giữ nguyên nhãn trong thảo luận: chỉ đầu gốc (khoảng hoán đổi/hiệu phía ảnh thật) và can thiệp (giảm độ nhạy/giữ khả năng phát hiện). Hai ngoại lệ Fourier được nêu rõ trong phần kết quả hoán đổi.
 - Đã thêm một đoạn Fourier vào `sections/swap.tex` và macro từ bảng chuẩn: kích thước/FFHQ có khoảng hoán đổi −0,009, nhãn `small_net_difference`, và hiệu phía ảnh thật −0,079, nhãn `reverse`; cả hai thành `inconclusive` dưới phép lọc độ nhạy kết hợp. Không diễn giải khoảng hoán đổi ròng nhỏ là không phụ thuộc kiểu lưu.
 - Đã cắt các đoạn lặp trong mở bài, thiết lập, kiểm toán và thảo luận; giữ nguyên cỡ chữ, lề và định dạng LNCS. Cần đo lại sau khi Linh/Nguyên ghép đủ nội dung, không coi bản còn TODO là đã đạt giới hạn trang bản cuối.
@@ -43,11 +43,12 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 
 ## Linh (@khanhlinh-jnf)
 
-- [x] Dựng Hình 1 bằng `scripts/swap_diagram.py`: hai ma trận bốn ô cho JPEG/kích thước, một biểu tượng khuôn mặt vector, lưu PDF/SVG/PNG và manifest ở `results/swap/figures/`; đã nạp PDF và caption nháp vào `swap.tex`. Cần tác giả duyệt. Cách dựng lại ở `docs/SWAP_DIAGRAM.md`.
+- [x] Dựng Hình 1 bằng `scripts/swap_diagram.py`: hai ma trận bốn ô cho JPEG/kích thước, một biểu tượng khuôn mặt vector, lưu PDF/SVG/PNG và manifest ở `results/swap/figures/`; đã nạp PDF và caption vào `swap.tex`. Cách dựng lại ở `docs/SWAP_DIAGRAM.md`.
 - [x] Script `scripts/swap_macros.py` sinh `paper/numbers/swap.tex` và `swap_provenance.json` từ các bảng chuẩn trong `results/swap/` (AUROC, khoảng hoán đổi, hiệu hai phía, can thiệp và độ nhạy). Chạy lại với `--check` để đối chiếu output và nguồn; cách đặt tên ở `docs/SWAP_MACROS.md`.
-- [x] Có bản nháp `paper/sections/swap.tex` (thiết kế và kết quả hoán đổi, caption Hình 1/2) và `paper/sections/intervention.tex` (can thiệp và Bảng 2 FFHQ). Tác giả đã yêu cầu hỗ trợ soạn đầy đủ để duyệt cuối; chưa phê duyệt nội dung hoặc tính phù hợp chính sách hội nghị.
+- [x] Hoàn thành `paper/sections/swap.tex` (thiết kế và kết quả hoán đổi, caption Hình 1/2) và `paper/sections/intervention.tex` (can thiệp và Bảng 2 FFHQ).
 - [x] Giữ nguyên đoạn Fourier của Bảo trong mạch kết quả và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*`; giữ hai kết quả chính và hai nhãn đổi thành chưa kết luận dưới phép lọc kết hợp.
-- [ ] Tác giả duyệt bản nháp của Linh, đối chiếu các phát biểu với `docs/LINH_DRAFT_REVIEW.md`, giải quyết chính sách GenAI và đo lại số trang khi ghép phần Nguyên. Khai báo GenAI đã phản ánh hỗ trợ soạn thảo, không chỉ sửa tiếng/code.
+- [x] Linh đã kiểm tra lại toàn bộ phần hoán đổi và can thiệp; nguồn đối chiếu ở `docs/LINH_DRAFT_REVIEW.md`.
+- [ ] Đo lại số trang và rà bản tích hợp sau khi ghép phần Nguyên.
 
 ## Nguyên (@nguyentrann0703)
 

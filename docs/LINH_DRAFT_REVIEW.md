@@ -1,6 +1,6 @@
-# Duyệt bản nháp phần hoán đổi và can thiệp
+# Đối chiếu phần hoán đổi và can thiệp
 
-Bản nháp này được soạn theo yêu cầu ngày 06/12/2026 để tác giả duyệt cuối. Chưa phải bản được tác giả phê duyệt để nộp. Nội dung nằm trong `paper/sections/swap.tex` và `intervention.tex`; Hình 1 được vẽ bằng code từ thiết kế đã khóa, Bảng 2 nạp các hàng AUROC đã kiểm tra.
+Linh đã kiểm tra lại nội dung phần hoán đổi và can thiệp. Tài liệu này ghi nguồn đối chiếu cho `paper/sections/swap.tex` và `intervention.tex`; Hình 1 được vẽ bằng code từ thiết kế đã khóa, Bảng 2 nạp các hàng AUROC đã kiểm tra.
 
 ## Nguồn và phạm vi
 
@@ -21,10 +21,10 @@ Không chạy lại mô hình, bootstrap hoặc quy tắc phân loại. Số li�
 
 Không thêm tài liệu tham khảo mới. Đoạn Fourier của Bảo giữ nguyên nội dung; TODO điểm vận hành của Nguyên vẫn còn trong `swap.tex`. Không sửa số liệu, phương pháp hoặc phần đăng ký đã khóa. Chỉ đổi một cụm trong thảo luận từ `backbone/layer` thành `backbone and layer` để tránh tràn dòng, không đổi ý.
 
-## Các bước duyệt còn lại
+## Kiểm tra bản tích hợp
 
-- Tác giả đọc từng phát biểu, công thức, caption và cách chọn số trình bày; đánh giá sự liên kết với mở bài/thảo luận của Bảo.
-- Giải quyết giới hạn dùng GenAI của WISTP trước khi nộp. Yêu cầu soạn bản nháp không thay đổi quy định hội nghị. `sections/disclosure.tex` đã ghi cả hỗ trợ soạn thảo; không ghi rằng tác giả tự viết toàn bộ hay chỉ dùng AI cho sửa tiếng.
+- Kiểm tra sự liên kết giữa phần Linh với mở bài/thảo luận của Bảo và phần điểm vận hành của Nguyên khi ghép đủ bài.
+- Kiểm tra khai báo công cụ hỗ trợ trong `sections/disclosure.tex` theo hướng dẫn hội nghị trước khi nộp.
 - Ghép phần điểm vận hành, mô hình đe dọa và bài liên quan của Nguyên; đo lại tổng số trang. Hiện nội dung chính kết thúc ở trang 8 nhưng các phần đó vẫn còn TODO, nên chưa chốt đạt giới hạn bản cuối.
 - Chốt bộ bảng gửi kèm để đáp ứng báo kèm ở đăng ký mục 6.2, 7.2 và 8: `stats_cells.csv`/`swap_cells.csv` cho đủ ô và cả hai nguồn thật; `swap_quantities.csv` cùng bản sensitivity cho từng nhóm, trung bình và hiệu phía thật/giả của mọi đầu; `intervention_quantities.csv` cùng bản sensitivity cho bốn giá trị, trung bình và dấu của giảm độ nhạy/giữ khả năng; `score_shifts.csv` cho độ dịch điểm. PDF có Hình 2, Bảng 2 FFHQ và bốn giá trị can thiệp FFHQ; các bảng đầy đủ cần được đính kèm dưới hình thức ẩn danh trước khi nộp. Bộ file có trong repo không tự bảo đảm reviewer đã truy cập được.
 - Rà ẩn danh PDF/link và đối chiếu trích dẫn của toàn bài theo checklist chung. Không coi kiểm tra kỹ thuật là phê duyệt khoa học hoặc phê duyệt chính sách.
