@@ -37,7 +37,7 @@ The face icon is schematic.}\label{fig:swap-design}
 \end{figure}
 
 \subsection{Results}\label{sec:swap-results}
-\paragraph{Original head.}
+\paragraph{Original Head.}
 On FFHQ, mean gaps are \swapOrigJpegFfhqSwapGap{} (95\% CI
 \swapOrigJpegFfhqSwapGapCI{}) for JPEG and \swapOrigSizeFfhqSwapGap{}
 (\swapOrigSizeFfhqSwapGapCI{}) for resolution, positive in
@@ -53,7 +53,7 @@ erasing their synthesis traces cannot explain these effects. The Fourier JPEG ga
 \swapFourierJpegFfhqSwapGap{} (\swapFourierJpegFfhqSwapGapCI{}), positive in
 all four groups, so Fourier serves as a sensitivity control for JPEG.
 
-\paragraph{Replication and exclusions.}
+\paragraph{Replication and Exclusions.}
 With IMDB-WIKI real images, the original resolution gap is
 \swapOrigSizeImdbSwapGap{} (95\% CI \swapOrigSizeImdbSwapGapCI{}) and its
 real-side effect is \swapOrigSizeImdbRealSide{}
@@ -63,7 +63,7 @@ and remaining pilot overlap preserves these original-head decisions, with all
 three retained groups positive. The two exclusions cannot be separated.
 
 % Added during the 06/12 review; Linh to integrate with the surrounding results.
-\paragraph{Fourier control: resolution on FFHQ.}\label{sec:fourier-control}
+\paragraph{Fourier Control: Resolution on FFHQ.}\label{sec:fourier-control}
 The Fourier head has a mean swap gap of \BaoFourierSizeGap{} (90\% CI
 \BaoFourierSizeGapNinetyCI{}), meeting the numerical small-net-difference criterion.
 Group gaps are \BaoFourierSizeGapGroupOne{}, \BaoFourierSizeGapGroupTwo{},
@@ -79,7 +79,7 @@ Under the predefined combined source/pilot exclusion, the gap becomes
 the real-side effect \BaoSensitivityFourierSizeReal{} (\BaoSensitivityFourierSizeRealCI{});
 both decisions become inconclusive.
 
-\paragraph{Operating points.}\label{sec:operating-points}
+\paragraph{Operating Points.}\label{sec:operating-points}
 At \opThreshTargetBpcerPct{} validation BPCER (Sect.~\ref{sec:metrics}),
 moving from $(R,F)$ to $(F,R)$ raises the original head's FFHQ APCER/BPCER from
 \opOrigJpegFfhqApcerBenchPct{}/\opOrigJpegFfhqBpcerBenchPct{} to
@@ -97,8 +97,8 @@ to \opBalancedSizeFfhqBpcerRevPct{}).
 
 \begin{figure}[t]
 \centering
-\IfFileExists{../results/swap/figures/figure2_effects.pdf}{\includegraphics[width=\linewidth]{figure2_effects}}{\todo{Figure 2}}
+\includegraphics[width=\linewidth]{figure2_paper}
 \caption{Original CLS and radial Fourier swap gaps (left) and real-side effects
-(right). Each panel shows the four fixed sources and their equal group mean
+(right), in AUROC. Each panel shows the four fixed sources and their equal group mean
 with paired 95\% bootstrap intervals, conditional on the fitted heads.}\label{fig:swap-results}
 \end{figure}

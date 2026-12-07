@@ -1,0 +1,15 @@
+{
+ "inputs_sha256": {
+  "results/swap/figures/figure2_effects.csv": "f0cd041bab73cab4a8423b3bc0420dc6b8f231b96d4ba791e8910b72235c23fd",
+  "scripts/figure2_paper.py": "5813dd6c7aacb68d62bbc3df56ba9287041f1257e199c669ab94b737f1f8cfd4",
+  "scripts/stats_render.py": "9b7a4a19aeb3c23f4c8560afa909d16df5fde41a58f73aad0d58c47cb4c40f83"
+ },
+ "matplotlib_version": "3.11.2",
+ "min_font_pt": 6.5,
+ "output": "results/swap/figures/figure2_paper.pdf",
+ "output_sha256": "8a6e918fdc0fc3c1f8eb8b8f705df31e511f81f1e17d0daacee07fc8d9deebb8",
+ "size_mm": [
+  122,
+  100
+ ]
+}
