@@ -1,11 +1,8 @@
 % Phụ trách: Linh. Câu hỏi 3.
 % Bảng 2: results/swap/figures/table2.csv.
 \section{Training-Time Intervention}\label{sec:intervention}
-Linked and balanced heads share training images, both resolution variants and
-equal-weight standardization (Sect.~\ref{sec:heads}). Only variant weights
-change; each image's total weight stays one. Table~\ref{tab:intervention}
-compares their signed swap gaps with the original head; the full resolution
-cells are in the supplementary tables.
+Linked and balanced heads differ only in variant weights (Sect.~\ref{sec:heads}).
+Table~\ref{tab:intervention} compares their signed swap gaps with the original head.
 
 For each group, sensitivity reduction is
 $\Delta_k=|G_k^{\mathrm{linked}}|-|G_k^{\mathrm{balanced}}|$.
@@ -15,8 +12,8 @@ over the two matched cells:
 T_k=\tfrac12\sum_{z\in\{R,F\}}
 [A_k^{\mathrm{balanced}}(z,z)-A_k^{\mathrm{linked}}(z,z)].
 \end{equation}
-Reduction requires mean $\Delta\geq0.05$, 95\% lower bound $>0$, and at least
-three positive groups; retention requires the mean $T$'s 90\% lower bound
+Reduction applies the positive-direction rule of Sect.~\ref{sec:swap-design}
+to $\Delta$; retention requires the mean $T$'s 90\% lower bound
 $>-0.02$. Removal additionally requires the balanced gap's 90\% interval
 strictly inside $(-0.05,0.05)$.
 
@@ -33,15 +30,12 @@ Mean retention \swapInterventionFfhqRetention{} (90\% CI
 The balanced gap's 90\% interval \swapBalancedSizeFfhqSwapGapNinetyCI{}
 does not meet the small-gap criterion: removal is not demonstrated.
 
-In Table~\ref{tab:intervention}'s source order, $\Delta_k$ values are
-\swapInterventionFfhqGroupOneReduction{}, \swapInterventionFfhqGroupTwoReduction{},
-\swapInterventionFfhqGroupThreeReduction{} and \swapInterventionFfhqGroupFourReduction{};
-$T_k$ values are \swapInterventionFfhqGroupOneRetention{},
+In Table~\ref{tab:intervention}'s source order, $T_k$ values are \swapInterventionFfhqGroupOneRetention{},
 \swapInterventionFfhqGroupTwoRetention{}, \swapInterventionFfhqGroupThreeRetention{}
 and \swapInterventionFfhqGroupFourRetention{}.
 
-IMDB-WIKI gives $\Delta=$\swapInterventionImdbReduction{} (95\% CI
-\swapInterventionImdbReductionCI{}) and $T=$\swapInterventionImdbRetention{}
+IMDB-WIKI gives $\Delta=\swapInterventionImdbReduction{}$ (95\% CI
+\swapInterventionImdbReductionCI{}) and $T=\swapInterventionImdbRetention{}$
 (90\% CI \swapInterventionImdbRetentionNinetyCI{}), meeting both criteria
 despite negative $T$. The combined source/pilot exclusion retains both decisions.
 Linked weights do not reproduce benchmark frequencies; neither head erases

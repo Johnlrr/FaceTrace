@@ -395,8 +395,8 @@
     "balanced_head"
   ],
   "inputs_sha256": {
-    "paper/numbers/swap.tex": "36bfa2516c0cc669b5cc807e166853ed3b013c185d40f2bf26fbdea22b0c9808",
-    "paper/numbers/swap_provenance.json": "6dc142f05368d95244d94daf84c76f21d2e143c7d01b13edf00625201d6b6cb9",
+    "paper/numbers/swap.tex": "182fd1554c52d03d8e4691b4addd5a47dc71d09e624fd9d27006bc53c7026aa2",
+    "paper/numbers/swap_provenance.json": "a21079507cc2a5cba89a11b92af5b68a65758cf60b4e113ab5b297d622a2bf5f",
     "results/swap/figures/table2.csv": "fcf0c15a6c6902b039fb10c843e90c4766e9fa9616a7adceb38f19e0d667811b",
     "results/swap/intervention_quantities.csv": "675038b63853d18185a123904433b3fbcaab2a6105cad4ef411b72b929a7cf1c",
     "results/swap/intervention_quantities_sensitivity.csv": "c136824f8d9229d453c45e8e3fa7aad07acde6b236a700c66f713f349ff3e95f",

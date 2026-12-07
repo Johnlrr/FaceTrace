@@ -23,7 +23,7 @@ processing. Neither apportions performance to shortcuts.
 
 For $G$ and $E$, the preregistered positive-direction rule requires mean
 $\geq0.05$, 95\% lower bound $>0$, and at least three positive groups; the
-negative rule is symmetric. Otherwise, a 90\% interval strictly inside
+negative-direction rule is symmetric. Otherwise, a 90\% interval strictly inside
 $(-0.05,0.05)$ gives a small net difference; remaining cases are inconclusive.
 Without a directional Fourier gap, a small original-head gap is descriptive
 only. Folds are not independent generator replications.
@@ -40,10 +40,9 @@ The face icon is schematic.}\label{fig:swap-design}
 \paragraph{Original head.}
 On FFHQ, mean gaps are \swapOrigJpegFfhqSwapGap{} (95\% CI
 \swapOrigJpegFfhqSwapGapCI{}) for JPEG and \swapOrigSizeFfhqSwapGap{}
-(\swapOrigSizeFfhqSwapGapCI{}) for resolution. Positive group counts are
-\swapOrigJpegFfhqSwapGapPositiveGroups{} and
-\swapOrigSizeFfhqSwapGapPositiveGroups{}, respectively; both meet the
-directional rule (Fig.~\ref{fig:swap-results}). Processing changes alter AUROC
+(\swapOrigSizeFfhqSwapGapCI{}) for resolution, positive in
+\swapOrigJpegFfhqSwapGapPositiveGroups{} and \swapOrigSizeFfhqSwapGapPositiveGroups{}
+groups; both meet the directional rule (Fig.~\ref{fig:swap-results}). Processing changes alter AUROC
 on held-out sources, without identifying how the dependence was learned.
 
 Changing only real-image processing gives mean effects of
@@ -52,14 +51,14 @@ and \swapOrigSizeFfhqRealSide{} (\swapOrigSizeFfhqRealSideCI{}) for resolution;
 both meet the directional rule. Fakes are unchanged within each contrast, so
 erasing their synthesis traces cannot explain these effects. The Fourier JPEG gap is
 \swapFourierJpegFfhqSwapGap{} (\swapFourierJpegFfhqSwapGapCI{}), positive in
-all four groups, meeting the sensitivity-control criterion.
+all four groups, so Fourier serves as a sensitivity control for JPEG.
 
 \paragraph{Replication and exclusions.}
 With IMDB-WIKI real images, the original resolution gap is
 \swapOrigSizeImdbSwapGap{} (95\% CI \swapOrigSizeImdbSwapGapCI{}) and its
 real-side effect is \swapOrigSizeImdbRealSide{}
 (\swapOrigSizeImdbRealSideCI{}); both meet the same directional rule.
-The sources have different processing histories. Jointly excluding Inpainting
+The two real-image sources have different processing histories. Jointly excluding Inpainting
 and remaining pilot overlap preserves these original-head decisions, with all
 three retained groups positive. The two exclusions cannot be separated.
 
@@ -71,47 +70,30 @@ Group gaps are \BaoFourierSizeGapGroupOne{}, \BaoFourierSizeGapGroupTwo{},
 \BaoFourierSizeGapGroupThree{}, and \BaoFourierSizeGapGroupFour{} for groups 1--4.
 Its mean real-side effect is \BaoFourierSizeReal{} (95\% CI
 \BaoFourierSizeRealCI{}), with negative effects in three of four groups, satisfying
-the reverse-direction rule. The small net gap therefore does not establish
+the negative-direction rule. The small net gap therefore does not establish
 insensitivity to processing. Because Fourier does not show a directional
 swap gap here, it does not serve as a sensitivity control for this factor;
 the original head's result is unaffected, as its label is not a small net difference.
 Under the predefined combined source/pilot exclusion, the gap becomes
 \BaoSensitivityFourierSizeGap{} (95\% CI \BaoSensitivityFourierSizeGapCI{}) and
 the real-side effect \BaoSensitivityFourierSizeReal{} (\BaoSensitivityFourierSizeRealCI{});
-both decisions become inconclusive. These changes qualify the sensitivity analysis
-without changing the original head's resolution result.
+both decisions become inconclusive.
 
 \paragraph{Operating points.}\label{sec:operating-points}
 At \opThreshTargetBpcerPct{} validation BPCER (Sect.~\ref{sec:metrics}),
-$(R,F)\!\to\!(F,R)$ causes large original-head swings: FFHQ JPEG shifts APCER
-\opOrigJpegFfhqApcerBenchPct{} $\to$ \opOrigJpegFfhqApcerRevPct{} and BPCER
-\opOrigJpegFfhqBpcerBenchPct{} $\to$ \opOrigJpegFfhqBpcerRevPct{}; size shifts
-APCER \opOrigSizeFfhqApcerBenchPct{} $\to$ \opOrigSizeFfhqApcerRevPct{} and
-BPCER \opOrigSizeFfhqBpcerBenchPct{} $\to$ \opOrigSizeFfhqBpcerRevPct{}.
-Domain shift (plus uncompressed PNG on size) lifts FFHQ BPCER above target, while IMDB-WIKI
-matches it (\opOrigSizeImdbBpcerBenchPct{}) yet jumps to
-\opOrigSizeImdbBpcerRevPct{} (APCER \opOrigSizeImdbApcerBenchPct{} $\to$
-\opOrigSizeImdbApcerRevPct{}), not an FFHQ artifact.
-Real shifts $R\!\to\!F$ ($\mathrm{logit}(F)-\mathrm{logit}(R)$) mean
-$\opShiftOrigJpegFfhqRealMean{}$ (FFHQ JPEG,
-\opShiftOrigJpegFfhqRealFlipRtoFPct{} real-to-fake),
-$\opShiftOrigSizeFfhqRealMean{}$ (FFHQ size,
-\opShiftOrigSizeFfhqRealFlipRtoFPct{}), and $\opShiftOrigSizeImdbRealMean{}$
-(IMDB-WIKI, \opShiftOrigSizeImdbRealFlipRtoFPct{}); fake shifts $F\!\to\!R$
-($\mathrm{logit}(R)-\mathrm{logit}(F)$) mean $\opShiftOrigJpegFakeMean{}$
-(JPEG, \opShiftOrigJpegFakeFlipFtoRPct{} fake-to-real) and
-$\opShiftOrigSizeFakeMean{}$ (size, \opShiftOrigSizeFakeFlipFtoRPct{}),
-confounded with trace loss.
-On size, the balanced head curbs IMDB-WIKI BPCER
-\opBalancedSizeImdbBpcerBenchPct{} $\to$ \opBalancedSizeImdbBpcerRevPct{} (FFHQ
-APCER \opBalancedSizeFfhqApcerBenchPct{} $\to$
-\opBalancedSizeFfhqApcerRevPct{}, BPCER \opBalancedSizeFfhqBpcerBenchPct{} $\to$
-\opBalancedSizeFfhqBpcerRevPct{}), cutting IMDB-WIKI real shifts to
-$\opShiftBalancedSizeImdbRealMean{}$ (\opShiftBalancedSizeImdbRealFlipRtoFPct{};
-FFHQ $\opShiftBalancedSizeFfhqRealMean{}$,
-\opShiftBalancedSizeFfhqRealFlipRtoFPct{}) and fake to
-$\opShiftBalancedSizeFakeMean{}$ (\opShiftBalancedSizeFakeFlipFtoRPct{}),
-dampening without removing swings (descriptive, not calibrated).
+moving from $(R,F)$ to $(F,R)$ raises the original head's FFHQ APCER/BPCER from
+\opOrigJpegFfhqApcerBenchPct{}/\opOrigJpegFfhqBpcerBenchPct{} to
+\opOrigJpegFfhqApcerRevPct{}/\opOrigJpegFfhqBpcerRevPct{} for JPEG and from
+\opOrigSizeFfhqApcerBenchPct{}/\opOrigSizeFfhqBpcerBenchPct{} to
+\opOrigSizeFfhqApcerRevPct{}/\opOrigSizeFfhqBpcerRevPct{} for resolution.
+FFHQ BPCER exceeds the target even under benchmark processing; IMDB-WIKI
+BPCER matches it (\opOrigSizeImdbBpcerBenchPct{}) but rises to
+\opOrigSizeImdbBpcerRevPct{}, so the swing is not specific to FFHQ. The balanced
+head narrows but does not remove these swings
+(IMDB-WIKI BPCER \opBalancedSizeImdbBpcerBenchPct{} to
+\opBalancedSizeImdbBpcerRevPct{}; FFHQ APCER \opBalancedSizeFfhqApcerBenchPct{}
+to \opBalancedSizeFfhqApcerRevPct{}, BPCER \opBalancedSizeFfhqBpcerBenchPct{}
+to \opBalancedSizeFfhqBpcerRevPct{}).
 
 \begin{figure}[t]
 \centering

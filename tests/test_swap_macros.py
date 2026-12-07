@@ -71,7 +71,7 @@ def test_macros_copy_saved_main_sensitivity_cells_and_paired_intervals(inputs):
     }
     for name, value in expected.items():
         assert proof["macros"][name]["rendered"] == value
-        assert f"\\newcommand{{\\{name}}}{{{value}}}" in output["swap.tex"]
+        assert f"\\newcommand{{\\{name}}}{{{generator().tex_value(value)}}}" in output["swap.tex"]
     mean = proof["macros"]["swapOrigJpegFfhqSwapGapCI"]
     assert mean["columns"] == ["ci95_low", "ci95_high"]
     assert proof["rows"][mean["row"]]["selector"]["fold_group"] == "0"
