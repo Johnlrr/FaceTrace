@@ -1,0 +1,30 @@
+# DINOv2-L and DINOv3-L (main, grid), one saved RTX session (docs/ADDENDUM_20261207.md section 2).
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_extract/kernel_batch2.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: dinhbaobao/facetrace-explore-batch2
+  title: FaceTrace Explore Batch2
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-pack
+  parameters:
+    runs:
+      - {backbone: dinov2_vitl14, job_sets: "main,grid"}
+      - {backbone: dinov3_vitl16, job_sets: "main,grid"}
+  timeout_seconds: 21600
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, dinov2_vitl14/feats.npy, dinov3_vitl16/feats.npy]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

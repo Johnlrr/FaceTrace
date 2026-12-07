@@ -1,0 +1,36 @@
+# SDXL-Turbo generation (offline weights) + NPR and UnivFD (main, grid, sdxl) + SDXL features of
+# DINOv3-B and CLIP-L, one saved RTX session (docs/ADDENDUM_20261207.md sections 2, 5, 6).
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_extract/kernel_batch1.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: dinhbaobao/facetrace-explore-batch1
+  title: FaceTrace Explore Batch1
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+    - dinhbaobao/dinov3-vitb16
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-pack
+    - dinhbaobao/facetrace-explore-sdxl-pack
+  parameters:
+    runs:
+      - {job: sdxl_generate, n_images: 1000, out_subdir: sdxl_gen}
+      - {backbone: npr, job_sets: "main,grid,sdxl", sdxl_dir: /kaggle/working/sdxl_gen/sdxl_turbo}
+      - {backbone: dinov3_vitb16, job_sets: sdxl, sdxl_dir: /kaggle/working/sdxl_gen/sdxl_turbo, out_subdir: sdxl_dinov3_vitb16}
+      - {backbone: clip_vitl14, job_sets: sdxl, sdxl_dir: /kaggle/working/sdxl_gen/sdxl_turbo, out_subdir: sdxl_clip_vitl14}
+      - {backbone: univfd, job_sets: "main,grid,sdxl", sdxl_dir: /kaggle/working/sdxl_gen/sdxl_turbo}
+  timeout_seconds: 21600
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, sdxl_gen/prompts.csv, npr/feats.npy, univfd/feats.npy, sdxl_dinov3_vitb16/feats.npy, sdxl_clip_vitl14/feats.npy]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
