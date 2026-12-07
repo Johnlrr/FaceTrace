@@ -13,16 +13,18 @@ robustness, tracks per-image shifts, and builds a two-class JPEG grid (Fig.~1)
 using a synthetic RAISE-1k/FLUX shortcut on the same generator, without faces
 or a size grid.
 Stay-Positive~\cite{rajan2025staypositive} shows detectors exploit spurious
-real cues (e.g., compression), motivating objectives that ignore real features
-and explaining why removing real storage cues shifts real faces toward fake.
+real cues (e.g., compression), motivating objectives that ignore real
+features---consistent with our finding that removing real storage cues shifts
+real faces toward fake.
 
 \paragraph{Frozen DINOv3 detectors.}
 Frozen DINOv3 features generalize across generators without fine-tuning under
 standard checks that do not isolate carried class--processing
 links~\cite{huang2025rethinking}.
-Linear probes on frozen visual foundation models (including DINOv3) match
+Linear probes on frozen foundation models (e.g., DINOv3) match
 specialized detectors and boost in-the-wild accuracy, yet remain vulnerable to
-recapture, transmission, and localized artifacts~\cite{zhou2026simplicity}.
+recapture, transmission, VAE reconstruction, and localized
+editing~\cite{zhou2026simplicity}.
 When train and test share a class--processing link, one-sided edits confound
 fake storage shifts with altered traces, whereas real edits isolate storage
 cues.
