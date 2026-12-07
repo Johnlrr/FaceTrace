@@ -1,5 +1,5 @@
-% Phụ trách: Bảo (thiết lập), Nguyên (mô hình đe dọa, sections/threat.tex). Ngân sách: ~1,2 trang.
-\section{Setup and Threat Model}\label{sec:setup}
+% Phụ trách: Bảo. Ngân sách: ~1,6 trang.
+\section{Experimental Setup}\label{sec:setup}
 
 \subsection{Data and Folds}\label{sec:data}
 The manifest contains \BaoMainImages{} images, equally split between IMDB-WIKI
@@ -46,12 +46,58 @@ original files for original/Fourier, 244-pixel variants for intervention heads.
 APCER is the fake fraction with $s\leq t$; BPCER the real fraction with $s>t$.
 Thresholds stay fixed across test cells; test BPCER need not equal 5\%.
 
+\subsection{Further Systems, Generator and Defenses}\label{sec:systems}
+\emph{Backbones.} We repeat the original head and a sweep of resolution weights
+on frozen CLIP ViT-L/14~\cite{radford2021clip} (projected image embedding),
+DINOv2 ViT-L/14~\cite{oquab2024dinov2} and DINOv3 ViT-L/16 (final CLS), with the
+same images, folds, preprocessing and logistic regression. Sweep head
+$w\in\{0.9,0.7,0.5,0.3,0.1\}$ gives real images weight $w$ on the 244-pixel
+variant and $1-w$ on the 112-pixel variant, and fakes the reverse; $w=0.9$ and
+$w=0.5$ are the linked and balanced heads, and $w=0.1$ reverses the link
+(``small means real'').
+
+\emph{Published detectors.} NPR~\cite{tan2024npr} and
+UnivFD~\cite{ojha2023univfd} are scored with their released weights and the
+preprocessing of their official test scripts, and
+% TODO(SP): bỏ ghi chú khi có kết quả Simplicity Prevails.
+the DINOv3-Linear detector of Simplicity Prevails~\cite{zhou2026simplicity}
+(frozen ViT-7B/16 and a linear head) with its released checkpoint. They were
+not trained on AI-Face, so they measure how deployed systems respond to
+storage, not the effect of AI-Face's link. Their threshold is the 95th
+percentile of real validation scores (IMDB-WIKI originals of group six).
+
+\emph{Out-of-benchmark generator.} We generate 1,000 SDXL-Turbo~\cite{sauer2023add}
+portraits (one step, seeds 0--999, 36 prompt templates crossing age, gender and
+ethnicity), resize them to $244\times244$ PNG, and score them with all four
+fold heads, none of which saw this generator.
+
+\emph{Defenses.} On DINOv3 ViT-B/16 we cross storage-balanced training (four
+variants per training image, PNG and JPEG~95 at 244 and 112 pixels, weight 0.25
+each) with intake canonicalization $C$ (downscale to 112 pixels, JPEG~90,
+applied to training images and, at test time, after the attacker's path).
+Thresholds follow each head's own preprocessing of validation reals.
+
+\subsection{Attack Metrics}\label{sec:attack-metrics}
+At each head's fixed threshold we compute, per path, APCER on the four held-out
+PNG sources (equally averaged) and BPCER on test IMDB-WIKI and FFHQ. The
+\emph{worst path} is the single path with the highest mean rate; the
+\emph{per-source worst} lets each source take its own path. \emph{Adaptive
+success} is the fraction of fakes accepted on at least one of the 18 paths.
+Defenses are compared on the fakes that both the defended and the original head
+detect without processing, with paired differences. \emph{Same-path AUROC}
+passes reals and fakes through the same path; it separates loss of
+discrimination from a shifted operating point. Intervals use the cluster
+bootstrap above, with draws shared across heads and systems.
+
 \paragraph{Preregistration.}\label{sec:prereg}
 Design lock and embargoed OSF registration on 4 December 2026 preceded fitting
 and scoring; feature extraction preceded registration. Implementation lock
 followed on 5 December. The registration is available through an anonymous view-only link: \url{https://osf.io/fb4kx/overview?view_only=2611c9477ff44c13ac45a1112149b1ee}.
 The design followed a pilot and metadata audit; \BaoPilotOverlap{} images overlap
 the pilot. Predefined sensitivity analyses exclude Inpainting and remaining pilot
-overlap without refitting. Local pooling, added after the first lock, is exploratory.
+overlap without refitting. Local pooling, added after the first lock, is exploratory, as are the
+analyses of Sects.~\ref{sec:systems} and~\ref{sec:attack-metrics}. These were specified in a dated
+addendum to the registration before their test scores were computed. The per-source worst path, the
+adaptive comparison and same-path AUROC were added to the addendum after the DINOv3 ViT-B/16 and
+CLIP results had been seen, but before any other system was scored.
 
-\input{sections/threat}

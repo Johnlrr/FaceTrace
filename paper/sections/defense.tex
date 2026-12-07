@@ -1,0 +1,84 @@
+% Phụ trách: Bảo. Phân tích khám phá (phụ lục đăng ký 07/12/2026, mục 1, 4, 8.1). Ngân sách: ~1,3 trang.
+\section{Defenses Under Attack}\label{sec:defense}
+A defender can change what the detector learns or what it sees. We evaluate
+both on DINOv3 ViT-B/16 against the adaptive attacker of
+Sect.~\ref{sec:threat}, who knows the defense and picks the best of 18 paths for
+each image, with canonicalization applied after the attacker's path
+(Table~\ref{tab:defense}).
+
+\begin{table}[t]
+\centering
+\caption{Defenses on DINOv3 ViT-B/16, each at its own threshold. APCER: mean of
+four held-out sources, on unprocessed fakes and on each source's worst path.
+Adaptive: accepted on at least one of 18 paths. Evasion: adaptive success on the
+fakes that both this head and the original head detect unprocessed, as a paired
+difference to the original head in percentage points (95\% interval). BPCER on
+the worst shared path. AUROC with reals and fakes on the same path (JPEG~95, FFHQ
+reals).}\label{tab:defense}
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l rrr r rr r@{}}
+\toprule
+& \multicolumn{3}{c}{Laundering} & \multicolumn{1}{c}{Evasion} & \multicolumn{2}{c}{Worst BPCER} & AUROC \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(l){8-8}
+Head & PNG & worst & adapt. & vs.\ original & IMDB & FFHQ & JPEG 95 \\
+\midrule
+Original & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & --- & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigFfhqBpcerWorst} & \ex{ExDinoBOrigFfhqAurocJpegNinetyFive} \\
+Reweighted ($w{=}0.5$) & \ex{ExDinoBWFiftyFakeApcerNative} & \ex{ExDinoBWFiftyFakeApcerWorstPerSource} & \ex{ExDinoBWFiftyFakeAnyAcceptAnyPath} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyImdbBpcerWorst} & \ex{ExDinoBWFiftyFfhqBpcerWorst} & \ex{ExDinoBWFiftyFfhqAurocJpegNinetyFive} \\
+Reversed ($w{=}0.1$) & \ex{ExDinoBWTenFakeApcerNative} & \ex{ExDinoBWTenFakeApcerWorstPerSource} & \ex{ExDinoBWTenFakeAnyAcceptAnyPath} & \ex{ExDinoBWTenDiffFakeEvade} \ex{ExDinoBWTenDiffFakeEvadeCI} & \ex{ExDinoBWTenImdbBpcerWorst} & \ex{ExDinoBWTenFfhqBpcerWorst} & \ex{ExDinoBWTenFfhqAurocJpegNinetyFive} \\
+Storage-balanced & \ex{ExDinoBJointFakeApcerNative} & \ex{ExDinoBJointFakeApcerWorstPerSource} & \ex{ExDinoBJointFakeAnyAcceptAnyPath} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointImdbBpcerWorst} & \ex{ExDinoBJointFfhqBpcerWorst} & \ex{ExDinoBJointFfhqAurocJpegNinetyFive} \\
+Canonicalized & \ex{ExDinoBCanonFakeApcerNative} & \ex{ExDinoBCanonFakeApcerWorstPerSource} & \ex{ExDinoBCanonFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonDiffFakeEvade} \ex{ExDinoBCanonDiffFakeEvadeCI} & \ex{ExDinoBCanonImdbBpcerWorst} & \ex{ExDinoBCanonFfhqBpcerWorst} & \ex{ExDinoBCanonFfhqAurocJpegNinetyFive} \\
+Canon.\ + balanced & \ex{ExDinoBCanonJointFakeApcerNative} & \ex{ExDinoBCanonJointFakeApcerWorstPerSource} & \ex{ExDinoBCanonJointFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonJointDiffFakeEvade} \ex{ExDinoBCanonJointDiffFakeEvadeCI} & \ex{ExDinoBCanonJointImdbBpcerWorst} & \ex{ExDinoBCanonJointFfhqBpcerWorst} & \ex{ExDinoBCanonJointFfhqAurocJpegNinetyFive} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\paragraph{Changing What the Detector Learns.}
+Reweighting removes most of the resolution swap gap (\ExDinoBWFiftySizeFfhqGap{}
+remains of \ExDinoBOrigSizeFfhqGap{}; Sect.~\ref{sec:intervention}), but it
+does not close the channel. The worst path still rejects
+\ExDinoBWFiftyImdbBpcerWorst{} of genuine IMDB-WIKI faces, and the adaptive
+attacker does \emph{better}: on fakes that both heads detect, evasion rises from
+\ExDinoBWFiftyOrigOnFakeEvadeRate{} to \ExDinoBWFiftyFakeEvadeRate{}
+(\ExDinoBWFiftyDiffFakeEvade{} points, \ExDinoBWFiftyDiffFakeEvadeCI{}), and by
+\ExDinoBWTenDiffFakeEvadeAbs{} points when the link is reversed. Reweighting
+changes \emph{which} storage the head associates with real faces; it does not
+make the head ignore storage, and the attacker simply chooses another path.
+Balancing JPEG and resolution together lowers the worst-path BPCER on
+IMDB-WIKI to \ExDinoBJointImdbBpcerWorst{}, but raises the per-source worst
+APCER by \ExDinoBJointDiffFakeApcerWorstPerSource{} points
+(\ExDinoBJointDiffFakeApcerWorstPerSourceCI{}) and leaves evasion unchanged.
+Which conclusion one draws about this head depends on how the worst path is
+defined: with one path shared by all sources, its worst APCER is
+\emph{lower} than the original's. We therefore report the per-source and
+per-image versions, which are what an attacker can achieve.
+
+\paragraph{Changing What the Detector Sees.}
+Canonicalization maps every input to the same storage before scoring. It closes
+the resolution channel by construction (both resolution levels map to the same
+file; swap gap \ExDinoBCanonJointSizeFfhqGap{}) and removes most of the
+discrediting risk on IMDB-WIKI: the worst-path BPCER falls from
+\ExDinoBOrigImdbBpcerWorst{} to \ExDinoBCanonJointImdbBpcerWorst{}
+(\ExDinoBCanonJointDiffImdbBpcerWorst{} points,
+\ExDinoBCanonJointDiffImdbBpcerWorstCI{}). It also lowers evasion on jointly
+detected fakes (\ExDinoBCanonJointDiffFakeEvade{} points,
+\ExDinoBCanonJointDiffFakeEvadeCI{}). The price is detection. Unprocessed fakes
+are missed more often (\ExDinoBCanonJointFakeApcerNative{} against
+\ExDinoBOrigFakeApcerNative{}), discrimination of FFHQ photographs from fakes on
+the JPEG~95 path drops by \ExDinoBCanonJointFfhqAurocJpegNinetyFiveDiff{} AUROC
+(\ExDinoBCanonJointFfhqAurocJpegNinetyFiveDiffCI{}), and FFHQ photographs are
+still rejected at \ExDinoBCanonJointFfhqBpcerWorst{} on the worst path. Because
+the defense loses about as many unprocessed fakes as it saves from processing,
+the adaptive attacker's overall success is almost unchanged
+(\ExDinoBCanonJointFakeAnyAcceptAnyPath{} against
+\ExDinoBOrigFakeAnyAcceptAnyPath{}).
+
+\paragraph{What the Defenses Buy.}
+Canonicalization is the only defense that reduces both attacks, and it is
+cheap to deploy; it should be the default at intake. It is not a fix: it trades
+storage cues for a lower ceiling on detection, and it protects only against the
+storage operations that it overwrites. Training-side debiasing, the remedy
+suggested by prior bias studies~\cite{grommelt2024fake}, lowers AUROC-based
+bias measures while increasing what an attacker can achieve, which is why
+defenses for detectors should be evaluated against an adaptive attacker at a
+fixed threshold rather than by swap gaps alone.

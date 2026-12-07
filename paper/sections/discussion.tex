@@ -1,33 +1,78 @@
-% Phụ trách: Bảo. Ngân sách: ~0,9 trang.
+% Phụ trách: Bảo. Viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~1,2 trang.
 \section{Discussion and Limitations}\label{sec:discussion}
-\paragraph{A Useful but Incomplete Intervention.}
-Reweighting meets the reduction and retention rules, yet one group's retention
-(\BaoRetentionMinGroup{}) lies below the margin and the balanced gap stays
-outside the small-gap range (Sect.~\ref{sec:intervention}).
+\paragraph{AUROC Understates the Risk.}
+Swap gaps measured in AUROC rank the frozen backbones from CLIP and DINOv3
+ViT-B/16 (large gaps) to DINOv2 ViT-L/14 (\ExDinoTwoLOrigSizeFfhqGap{}). At a
+fixed threshold the ranking matters less than the level: even the least
+sensitive backbone rejects \ExDinoTwoLOrigImdbBpcerWorst{} of genuine faces on
+one storage path. Small shifts of the score distribution become large shifts in
+decisions when the threshold sits in a dense region of real scores, which is
+where a 5\% BPCER target puts it. Bias studies that report AUROC or accuracy
+should add fixed-threshold error rates on processed inputs of \emph{both}
+classes.
 
-\paragraph{Exploratory Patch Features.}
-Local pooling (top-32 patch activations, selected on development data) gives
-FFHQ gaps of \BaoLocalJpegGap{} (95\% CI \BaoLocalJpegGapCI{}) for JPEG and
-\BaoLocalSizeGap{} (\BaoLocalSizeGapCI{}) for resolution, with real-side effects
-of \BaoLocalJpegReal{} and \BaoLocalSizeReal{}. Smaller point estimates than CLS
-neither establish an advantage nor eliminate processing sensitivity.
+\paragraph{Discrediting Is the Neglected Attack.}
+Robustness work asks whether fakes survive processing. Our results show that
+genuine photos are at least as exposed: on four of the six systems with
+results, downscaling alone moves between \ExDinoThreeLOrigImdbToFakeSize{} and
+\ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces to ``fake'', and
+platforms downscale photos routinely.
+% TODO(SP): đếm lại "bốn trên sáu" khi có Simplicity Prevails. A detector that brands
+authentic images as generated harms the people in them, and lets anyone
+dismiss inconvenient evidence. Evaluations should report BPCER under processing
+as a first-class security metric.
+
+\paragraph{Recommendations.}
+(i)~Report swap tests, in which storage is crossed between classes on fixed
+images, next to cross-generator results. (ii)~Report APCER and BPCER on
+processed inputs at the deployment threshold, with the per-source and per-image
+worst paths, not only a shared worst path, which can reverse conclusions
+(Sect.~\ref{sec:defense}). (iii)~Evaluate defenses against an attacker who
+knows them. (iv)~Canonicalize inputs at intake, and accept that this lowers the
+ceiling on detection rather than closing the channel. (v)~Balance benchmark
+storage across classes, or at least document it, so that held-out generators
+do not inherit the training link.
+
+\paragraph{A Useful but Incomplete Intervention.}
+In the preregistered analysis, reweighting meets the reduction and retention
+rules, yet one group's retention (\BaoRetentionMinGroup{}) lies below the
+margin and the balanced gap stays outside the small-gap range
+(Sect.~\ref{sec:intervention}). Exploratory local pooling (top-32 patch
+activations) gives smaller point estimates than CLS (FFHQ gaps
+\BaoLocalJpegGap{} and \BaoLocalSizeGap{}) without establishing an advantage.
 
 \paragraph{Scope and Uncertainty.}
-Scope: four PNG sources at 244 pixels, one backbone and layer, fixed processing
-levels. Folds share training data and FFHQ images; intervals capture image
-sampling with fixed heads, not independent generator replications. The combined
-source/pilot exclusion changes only Fourier's FFHQ resolution decisions
-(Sect.~\ref{sec:fourier-control}).
+All heads are trained on one benchmark, and the four held-out sources share its
+storage conventions. The published detectors and the out-of-benchmark
+generator extend the scope but are themselves limited: the detectors were not
+trained on AI-Face, and the SDXL-Turbo portraits are not aligned like FFHQ. FFHQ and IMDB-WIKI differ in
+more than storage, so unprocessed FFHQ error rates mix storage with other
+shifts; the swap test and real-side effects isolate storage, the rates do not.
+Folds share training data and FFHQ images; intervals capture image sampling
+with fixed heads, not independent generator replications. Our 18 paths are a
+small, fixed set of benign operations, so the attack rates are lower bounds for
+an attacker with more options, and the per-image attacker assumes either score
+feedback or a surrogate. The analyses beyond the preregistered ones were
+specified in a dated addendum before scoring and are exploratory.
 
-\paragraph{Security Implications.}
-An adversary who saves fakes with real-like processing exploits exactly this
-dependence, and genuine users whose photos follow a different processing path
-face more false rejections. We report only aggregates, keep image-level outputs
-private, and follow dataset research-use terms.
+\paragraph{Ethics.}
+The attacks we describe need no tools beyond an image editor and are already
+available to anyone; we release aggregate results only, keep image-level outputs
+private, and follow the research-use terms of the datasets. We have not tested
+commercial detection services.
+% TODO(tác giả): WISTP yêu cầu lỗ hổng phải được công bố có trách nhiệm trước khi nộp. Báo cho tác giả
+% NPR, UnivFD và Simplicity Prevails (email hoặc issue) rồi mới thêm câu "We informed the authors of ...".
+
 
 \section{Conclusion}\label{sec:conclusion}
-For a linear head on frozen DINOv3 features, AUROC on four held-out PNG
-generators changes when JPEG or resolution is swapped between classes.
-Reweighting reduces but does not remove the resolution dependence. We recommend
-reporting processing interventions on both classes alongside cross-generator
-results.
+Detectors of AI-generated faces that generalize across generators can do so by
+recognizing how files are stored. On AI-Face this dependence is causal and
+learned: swapping storage between classes changes AUROC on held-out generators,
+and changing only the class--storage link in training moves and reverses the
+bias. It is also widespread, from frozen-backbone probes to published
+detectors. Whoever submits a file controls its storage, so this dependence is an
+attack surface: fakes can be laundered and genuine faces discredited with a
+single save. Canonicalization narrows the surface at a price, and debiasing the
+training data can widen it. Detectors should be tested against
+attacker-chosen storage, at their operating threshold, before they are trusted
+as gates.

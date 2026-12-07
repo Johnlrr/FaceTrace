@@ -1,16 +1,70 @@
-% Phụ trách: Nguyên. Ngân sách: ~0,25 trang.
-% Bản nháp theo yêu cầu tác giả; cần duyệt khoa học và chính sách trước khi dùng để nộp.
-\subsection{Threat Model}\label{sec:threat}
-We consider a synthetic-face screener using a frozen DINOv3 linear head on RGB
-pixels only (no filenames, paths, or metadata) at threshold $t$ fixed at 5\%
-validation BPCER (Sect.~\ref{sec:metrics}).
-Writing cells $(\text{real},\text{fake})$ over real-like ($R$) and fake-like
-($F$) paths (Sect.~\ref{sec:swap}), two black-box risks arise:
-(i)~\emph{adversarial evasion}, re-saving unseen fakes as $R$ (JPEG~95 or
-$244\times244$) without changing appearance, seeking $s\leq t$ and higher APCER
-($(R,R),(F,R)$ vs.\ $(R,F)$); and (ii)~\emph{benign shift}, real photos from
-another path (PNG or $112\times112$), risking $s>t$ and higher BPCER (real-side
-shifts; $(F,F),(F,R)$ vs.\ $(R,F)$).
-White-box, physical, or header-spoofing attacks and online recalibration are
-out of scope; fixed-threshold rates measure sensitivity, not deployment
-calibration.
+% Phụ trách: Nguyên (bản đầu), Bảo viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~0,8 trang.
+\section{Threat Model}\label{sec:threat}
+\paragraph{System.}
+A screener receives an image file, decodes it to RGB pixels and scores it with a
+detector $s(\cdot)$; larger scores mean ``generated''. The file is rejected if
+$s>t$. The threshold $t$ is fixed once, on validation real images in their
+original storage, at 5\% false rejection (BPCER), and is not adapted to the
+input. The detector reads pixels only: no filenames, metadata or container
+fields. This is the setting in which detectors are evaluated, and the setting in
+which they are sold as storage-agnostic.
+
+\paragraph{Attacker.}
+The attacker submits files and controls how each one is saved. Formally, the
+attacker applies a processing path $\pi\in\Pi$ before submission, where $\Pi$
+contains everyday storage operations: re-encoding as JPEG (quality 50--100) or
+WebP (quality 50--90), downscaling (to 64--200 pixels), and their combinations
+(Table~\ref{tab:paths}). These operations do not alter facial content, need no
+skill, and are indistinguishable from what upload pipelines, messengers and
+thumbnailers do to honest photos. The attacker knows neither the model nor its
+gradients and does not optimize pixels. We consider two strengths:
+a \emph{fixed-path} attacker who applies one path chosen in advance (zero
+queries), and an \emph{adaptive} attacker who may try all $|\Pi|=18$ paths on
+an image and keep any that succeeds (at most 18 queries, or a surrogate
+detector).
+
+\paragraph{Goals.}
+\emph{Laundering}: for a generated face $x_f$, find $\pi$ with
+$s(\pi(x_f))\leq t$. We report APCER per path, the worst path shared by all
+sources and each source's own worst path, and the adaptive success rate, the
+fraction of fakes accepted on at least one path. To compare two detectors
+fairly, we also report adaptive success on the fakes that both detect without
+processing. \emph{Discrediting}: for a genuine face $x_r$, find $\pi$ with
+$s(\pi(x_r))>t$, so that an authentic photo is branded as generated. We report
+BPCER per path and the fraction of genuine faces that a single storage change
+moves from ``real'' to ``fake''. Discrediting also has a benign twin: the same
+paths applied by platforms raise false rejections without any adversary.
+
+\paragraph{Defender.}
+The defender may change training or intake but not the threshold rule. We
+evaluate three options (Sect.~\ref{sec:defense}): training on storage-balanced
+variants, reweighting training to remove the resolution--label link, and
+canonicalizing every input at intake (downscale to 112 pixels, re-encode as
+JPEG~90) before scoring.
+
+\paragraph{Out of Scope.}
+Pixel-level adversarial perturbations, white-box attacks, recapture, metadata
+forgery (the detector reads no metadata) and per-input threshold recalibration.
+Our attacker is deliberately weak: every success reported here is available to
+anyone with an image editor.
+
+\begin{table}[t]
+\centering
+\caption{The 18 processing paths $\Pi$. Paths start from the $244\times244$
+version of an image (PNG for fakes and FFHQ, the original JPEG file for
+IMDB-WIKI). Resizing is bicubic; JPEG is baseline 4:2:0; downscaled images are
+stored as PNG unless JPEG is listed.}\label{tab:paths}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Family & Paths \\
+\midrule
+Unchanged & PNG 244 \\
+JPEG re-encoding & quality 100, 95, 90, 80, 70, 60, 50 \\
+WebP re-encoding & quality 90, 75, 50 \\
+Downscaling & 200, 160, 112, 96, 64 pixels \\
+Combined & 160\,px + JPEG 85; 112\,px + JPEG 75 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

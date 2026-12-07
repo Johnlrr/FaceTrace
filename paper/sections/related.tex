@@ -1,36 +1,43 @@
-% Phụ trách: Nguyên. Ngân sách: ~0,6 trang (chốt Issue #12).
-% Bản nháp theo yêu cầu tác giả; cần duyệt khoa học và chính sách trước khi dùng để nộp.
+% Phụ trách: Nguyên (bản đầu), Bảo viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~0,8 trang.
+% Mọi khẳng định về bài khác giữ đúng phạm vi đã đối chiếu (paper/TODO.md, bảng nguồn).
 \section{Related Work}\label{sec:related}
 
-\paragraph{Processing and Storage Biases.}
+\paragraph{Storage Biases in Fake-Image Detection.}
 Grommelt et al.~\cite{grommelt2024fake} showed JPEG and size biases on
 GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy, and Sect.~4.2
 filtered real images to 450--550\,px ($\sim$320k to $\sim$75k) with JPEG~96
-and crop/resize on end-to-end ResNet-50 and Swin-T---unlike weight-only
-reweighting on fixed images and a frozen backbone.
-BIAS-ID~\cite{ricker2026biasid} separates transformation bias from low
-robustness, tracks per-image shifts, and builds a two-class JPEG grid (Fig.~1)
-using a synthetic RAISE-1k/FLUX shortcut on the same generator, without faces
-or a size grid.
-Stay-Positive~\cite{rajan2025staypositive} shows detectors exploit spurious
-real cues (e.g., compression), motivating objectives that ignore real
-features---consistent with our finding that removing real storage cues shifts
-real faces toward fake.
+and crop/resize on end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
+separates transformation bias from low robustness, tracks per-image score
+shifts, and builds a two-class JPEG grid using a synthetic RAISE-1k/FLUX
+shortcut on the same generator, without faces or a size grid.
+Stay-Positive~\cite{rajan2025staypositive} shows that detectors exploit
+spurious real-image cues such as compression and proposes objectives that
+ignore real-image features. These works establish that storage biases exist and
+measure them as accuracy or score shifts. They do not model an adversary who
+chooses storage, report error rates at a fixed operating threshold, or evaluate
+defenses against an attacker who adapts to them. We build on their
+observations and claim neither the biases nor the idea of processing the classes
+separately as new.
 
-\paragraph{Frozen DINOv3 Detectors.}
-Frozen DINOv3 features generalize across generators without fine-tuning under
-standard checks that do not isolate carried class--processing
-links~\cite{huang2025rethinking}.
-Linear probes on frozen foundation models (e.g., DINOv3) match
-specialized detectors and boost in-the-wild accuracy, yet remain vulnerable to
-recapture, transmission, VAE reconstruction, and localized
-editing~\cite{zhou2026simplicity}.
-When train and test share a class--processing link, one-sided edits confound
-fake storage shifts with altered traces, whereas real edits isolate storage
-cues.
+\paragraph{Frozen Foundation-Model Detectors.}
+Linear probes on frozen foundation models are strong cross-generator
+detectors: UnivFD~\cite{ojha2023univfd} on CLIP features, frozen
+DINOv3~\cite{huang2025rethinking}, and DINOv3-Linear in Simplicity
+Prevails~\cite{zhou2026simplicity}, which matches specialized detectors and
+improves in-the-wild accuracy, yet remains vulnerable to recapture,
+transmission, VAE reconstruction and localized editing. Pagon et
+al.~\cite{pagon2026benchmarks} use frozen self-supervised probes to audit
+deepfake benchmarks and argue that their scores partly reflect what generic
+representations already separate. Our study asks a complementary question
+about the same family of detectors: not how well they generalize across
+generators, but what they generalize \emph{on}, and whether an attacker can
+use it.
 
-\paragraph{Positioning.}
-We combine a frozen DINOv3 head trained on AI-Face~\cite{lin2025aiface}
-itself, paired two-class JPEG and resolution swaps on held-out face generators,
-real-side effects, fixed-threshold APCER/BPCER, and weight-only reweighting on
-fixed variants.
+\paragraph{Robustness Versus Shortcut.}
+Robustness evaluations degrade fakes by compression or resizing and report the
+loss of detection. Such one-sided edits confound two effects: removing the
+generator's traces and moving the fake's storage towards that of the training
+reals. Processing real images alone isolates the second effect, and the swap
+test crosses both. This distinction matters for security: a robustness failure
+is fixed by better features, whereas a learned storage shortcut is a channel
+the attacker can steer in either direction, including against genuine photos.
