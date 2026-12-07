@@ -35,7 +35,7 @@ kernel:
     - kernel: dinhbaobao/facetrace-explore-batch4
       version: 1
       manifest: result.json
-      manifest_sha256: BATCH4_SHA
+      manifest_sha256: 2244c050e15acc470f3ee4c1dbf4bf0a4e1670e7616677af9e262b1989eed3bd
   parameters:
     runs:
       - {name: dinov3_vitb16_sdxl, features: [facetrace-extract/cls.npy, facetrace-explore-dinov3b/feats.npy, facetrace-explore-batch1/sdxl_dinov3_vitb16/feats.npy, facetrace-explore-batch4/sdxl_canon_dinov3_vitb16/feats.npy]}
