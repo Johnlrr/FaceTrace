@@ -22,7 +22,7 @@ def fmt(row) -> str:
 
 
 def main(names: list[str]) -> None:
-    swap, rates = [], []
+    swap, rates, evade = [], [], []
     for name in names:
         q = pd.read_csv(ROOT / name / "quantities.csv")
         q = q[q.fake == "aiface4"] if "fake" in q else q
@@ -47,15 +47,44 @@ def main(names: list[str]) -> None:
         path = ROOT / name / "rates_mean.csv"
         if path.exists():
             r = pd.read_csv(path)
-            r = r[(r.path == "worst") & r.metric.isin(["apcer", "bpcer"])]
-            for x in r.itertuples(index=False):
-                rates.append(dict(name=name, head=x.head, pop=x.pop, metric=x.metric, worst=fmt(x),
-                                  worst_path=getattr(x, "worst_path", "")))
+            w = r[r.path.isin(["worst", "worst_per_source"]) & r.metric.isin(["apcer", "bpcer"])]
+            for (head, pop, metric), g in w.groupby(["head", "pop", "metric"], sort=False):
+                one = g.set_index("path")
+                row = dict(name=name, head=head, pop=pop, metric=metric, worst=fmt(one.loc["worst"]),
+                           worst_path=one.loc["worst"].get("worst_path", ""))
+                if "worst_per_source" in one.index:
+                    row["worst_per_source"] = fmt(one.loc["worst_per_source"])
+                rates.append(row)
+            e = r[r.metric == "evade_given_both_detected"]
+            for x in e.itertuples(index=False):
+                evade.append(dict(name=name, head=x.head, pop=x.pop, evade=fmt(x)))
+            a = r[(r.metric == "any_accept") & (r.path == "any_first_18")]
+            for x in a.itertuples(index=False):
+                evade.append(dict(name=name, head=x.head, pop=x.pop, any_first_18=fmt(x)))
     print("## Swap gap and weight sweep\n")
     print(pd.DataFrame(swap).set_index("name").T.to_string())
     if rates:
         print("\n## Worst-path error rates (mean over sources; differences are paired)\n")
-        print(pd.DataFrame(rates).to_string(index=False))
+        print("worst: one path shared by all sources; worst_per_source: each source's own worst path\n")
+        print(pd.DataFrame(rates).fillna("").to_string(index=False))
+    if evade:
+        print("\n## Evasion over the 18 paths (per image)\n")
+        print("evade: share of fakes caught at png244 by both this head and the original head that some path"
+              " lets through; any_first_18: unconditional\n")
+        print(pd.DataFrame(evade).fillna("").to_string(index=False))
+    pa = []
+    for name in names:
+        path = ROOT / name / "path_auroc.csv"
+        if path.exists():
+            t = pd.read_csv(path)
+            for x in t.itertuples(index=False):
+                pa.append(dict(name=name, head=x.head, path=x.path, real=x.real_source, auroc=fmt(
+                    pd.Series(dict(estimate=x.auroc, ci95_low=x.ci95_low, ci95_high=x.ci95_high))),
+                    diff_vs_orig="" if pd.isna(getattr(x, "diff_vs_orig", float("nan"))) else
+                    f"{x.diff_vs_orig:+.3f} [{x.diff_ci95_low:+.3f}, {x.diff_ci95_high:+.3f}]"))
+    if pa:
+        print("\n## AUROC with fakes and reals on the same path (mean over sources)\n")
+        print(pd.DataFrame(pa).to_string(index=False))
 
 
 if __name__ == "__main__":
