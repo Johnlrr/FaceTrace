@@ -1,0 +1,33 @@
+# Exploratory extraction, docs/ADDENDUM_20261207.md. backbone=npr, job_sets=main,grid.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_extract/kernel_npr.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: dinhbaobao/facetrace-explore-npr
+  title: FaceTrace Explore NPR
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-pack
+  parameters:
+    backbone: npr
+    job_sets: main,grid
+    fraction: 1.0
+  timeout_seconds: 21600
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, feats.npy, index.csv.gz, errors.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
+    - {path: errors, op: eq, value: 0}
+    - {path: checks.all_extracted, op: eq, value: true}
+    - {path: checks.features_finite, op: eq, value: true}
