@@ -49,7 +49,7 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 - [x] Giữ nguyên đoạn Fourier của Bảo trong mạch kết quả và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*`; giữ hai kết quả chính và hai nhãn đổi thành chưa kết luận dưới phép lọc kết hợp.
 - [x] Linh đã kiểm tra lại toàn bộ phần hoán đổi và can thiệp; nguồn đối chiếu ở `docs/LINH_DRAFT_REVIEW.md`.
 - [x] Rút Bảng 2 theo review ngày 07/12: một dòng mỗi nguồn, đủ ba đầu, báo khoảng hoán đổi có dấu từ macro đã lưu. Phụ lục `paper/supplement.tex` giữ đủ AUROC bốn ô và các khoảng 95%; đã ghép thử PR #16, giảm khoảng 0,62 trang.
-- [ ] Khi nộp trên EDAS, tải `results/swap/figures/table2_supplement.pdf` (Bảng S1–S4, đã kiểm tra không có tên tác giả) lên làm tài liệu bổ sung. OSF đang tắt chức năng tạo dự án (07/12) nên không đặt trên OSF; chú thích Bảng 2 ghi "submitted as supplementary material".
+- [x] Bảng đầy đủ (S1–S4) đặt thành phụ lục sau tài liệu tham khảo (`sections/appendix.tex`), vì OSF đang tắt tạo dự án và EDAS chỉ có một ô tải bản thảo (07/12). Phần nội dung vẫn kết thúc ở trang 8. `supplement.tex` và `results/swap/figures/table2_supplement.pdf` không còn dùng khi nộp.
 - [ ] Đo lại số trang và rà bản tích hợp sau khi ghép phần Nguyên.
 
 ## Nguyên (@nguyentrann0703)
