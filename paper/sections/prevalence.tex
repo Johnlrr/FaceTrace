@@ -76,9 +76,12 @@ from the benchmark's. The CLIP head detects them regardless of storage
 (adaptive success \ExClipLSdxlOrigSdxlAnyAcceptAnyPath{}), yet its swap gaps
 remain (\ExClipLSdxlOrigSizeFfhqSdxlGap{} for resolution and
 \ExClipLSdxlOrigJpegFfhqSdxlGap{} for JPEG): with these fakes, the vulnerable
-side is the genuine photo. NPR misses only \ExNprOrigSdxlApcerNative{} of
+side is the genuine photo. The DINOv3 ViT-B/16 head shows large gaps on these
+fakes as well (\ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution and
+\ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG) and lets
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them through on some path. NPR misses only \ExNprOrigSdxlApcerNative{} of
 unprocessed SDXL-Turbo fakes, yet lets every one of them through on some path.
-% TODO(SDXL): DINOv3-B (sdxlb), DINOv2-L và DINOv3-L (batch3) khi có kết quả.
+% TODO(SDXL): DINOv2-L và DINOv3-L (batch3) khi có kết quả.
 
 \paragraph{Summary.}
 No system we tested is both insensitive to storage and good at catching

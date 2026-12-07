@@ -1,0 +1,13 @@
+{
+ "name": "dinov3_vitb16_sdxl",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-extract:cls.npy": "d47feeabe7951b3c",
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-dinov3b:feats.npy": "d2ca8748bbf282d5",
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch1/sdxl_dinov3_vitb16:feats.npy": "89fd1f840d9f9115",
+  "/kaggle/input/facetrace-explore-batch4/sdxl_canon_dinov3_vitb16:feats.npy": "0f716f1a5d1c4d8b"
+ },
+ "score_rows": 5222493,
+ "all_converged": true,
+ "seconds": 1760.6
+}

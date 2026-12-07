@@ -58,15 +58,21 @@ side of the coin: it is almost insensitive to storage (swap gaps of
 \ExUnivfdOrigFakeApcerNative{} of unprocessed fakes.
 % TODO(SP): một câu về Simplicity Prevails DINOv3-Linear (ViT-7B) khi có kết quả.
 
-Defenses help less than one would hope. Canonicalizing every input at intake
-(downscale and re-encode before scoring) removes most of the discrediting risk,
-cutting the worst-path false-rejection rate by
-\ExDinoBCanonJointDiffImdbBpcerWorstAbs{} points, but it misses more
-unprocessed fakes (\ExDinoBCanonJointFakeApcerNative{} against
-\ExDinoBOrigFakeApcerNative{}) and leaves an attacker who tries every path about
-as successful as before (\ExDinoBCanonJointFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}). Reweighting the training data to remove the
-resolution link instead \emph{increases} that attacker's success.
+Defenses help, but not where one would measure them by default.
+Canonicalizing every input at intake (downscale and re-encode before scoring)
+cuts the worst-path false-rejection rate by
+\ExDinoBCanonJointDiffImdbBpcerWorstAbs{} points and, on SDXL-Turbo fakes,
+lowers an attacker's success with all 18 paths from
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
+\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath{}. On the benchmark's own held-out
+sources, however, it misses more unprocessed fakes
+(\ExDinoBCanonJointFakeApcerNative{} against \ExDinoBOrigFakeApcerNative{}) and
+leaves that attacker about as successful as before
+(\ExDinoBCanonJointFakeAnyAcceptAnyPath{} against
+\ExDinoBOrigFakeAnyAcceptAnyPath{}), and reweighting the training data to remove
+the resolution link \emph{increases} the attacker's success there. A defense
+judged on held-out sources from the training benchmark is judged partly on
+storage.
 
 \paragraph{Contributions.}
 \begin{itemize}

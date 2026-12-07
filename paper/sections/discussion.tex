@@ -28,7 +28,7 @@ images, next to cross-generator results. (ii)~Report APCER and BPCER on
 processed inputs at the deployment threshold, with the per-source and per-image
 worst paths, not only a shared worst path, which can reverse conclusions
 (Sect.~\ref{sec:defense}). (iii)~Evaluate defenses against an attacker who
-knows them. (iv)~Canonicalize inputs at intake, and accept that this lowers the
+knows them, and on generators from outside the training benchmark. (iv)~Canonicalize inputs at intake, and accept that this lowers the
 ceiling on detection rather than closing the channel. (v)~Balance benchmark
 storage across classes, or at least document it, so that held-out generators
 do not inherit the training link.
@@ -72,7 +72,8 @@ and changing only the class--storage link in training moves and reverses the
 bias. It is also widespread, from frozen-backbone probes to published
 detectors. Whoever submits a file controls its storage, so this dependence is an
 attack surface: fakes can be laundered and genuine faces discredited with a
-single save. Canonicalization narrows the surface at a price, and debiasing the
-training data can widen it. Detectors should be tested against
+single save. Canonicalization narrows the surface, at a price in detection on
+the benchmark's own sources, and debiasing the training data can widen it
+there. Detectors should be tested against
 attacker-chosen storage, at their operating threshold, before they are trusted
 as gates.

@@ -14,22 +14,23 @@ Adaptive: accepted on at least one of 18 paths. Evasion: adaptive success on the
 fakes that both this head and the original head detect unprocessed, as a paired
 difference to the original head in percentage points (95\% interval). BPCER on
 the worst shared path. AUROC with reals and fakes on the same path (JPEG~95, FFHQ
-reals).}\label{tab:defense}
+reals). SDXL-Turbo: APCER unprocessed and adaptive success.}\label{tab:defense}
 \begingroup\scriptsize\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}l rrr r rr r@{}}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l rrr r rr r rr@{}}
 \toprule
-& \multicolumn{3}{c}{Laundering} & \multicolumn{1}{c}{Evasion} & \multicolumn{2}{c}{Worst BPCER} & AUROC \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(l){8-8}
-Head & PNG & worst & adapt. & vs.\ original & IMDB & FFHQ & JPEG 95 \\
+& \multicolumn{3}{c}{Laundering} & \multicolumn{1}{c}{Evasion} & \multicolumn{2}{c}{Worst BPCER} & AUROC & \multicolumn{2}{c}{SDXL-Turbo} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}\cmidrule(l){9-10}
+Head & PNG & worst & adapt. & vs.\ original & IMDB & FFHQ & JPEG 95 & PNG & adapt. \\
 \midrule
-Original & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & --- & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigFfhqBpcerWorst} & \ex{ExDinoBOrigFfhqAurocJpegNinetyFive} \\
-Reweighted ($w{=}0.5$) & \ex{ExDinoBWFiftyFakeApcerNative} & \ex{ExDinoBWFiftyFakeApcerWorstPerSource} & \ex{ExDinoBWFiftyFakeAnyAcceptAnyPath} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyImdbBpcerWorst} & \ex{ExDinoBWFiftyFfhqBpcerWorst} & \ex{ExDinoBWFiftyFfhqAurocJpegNinetyFive} \\
-Reversed ($w{=}0.1$) & \ex{ExDinoBWTenFakeApcerNative} & \ex{ExDinoBWTenFakeApcerWorstPerSource} & \ex{ExDinoBWTenFakeAnyAcceptAnyPath} & \ex{ExDinoBWTenDiffFakeEvade} \ex{ExDinoBWTenDiffFakeEvadeCI} & \ex{ExDinoBWTenImdbBpcerWorst} & \ex{ExDinoBWTenFfhqBpcerWorst} & \ex{ExDinoBWTenFfhqAurocJpegNinetyFive} \\
-Storage-balanced & \ex{ExDinoBJointFakeApcerNative} & \ex{ExDinoBJointFakeApcerWorstPerSource} & \ex{ExDinoBJointFakeAnyAcceptAnyPath} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointImdbBpcerWorst} & \ex{ExDinoBJointFfhqBpcerWorst} & \ex{ExDinoBJointFfhqAurocJpegNinetyFive} \\
-Canonicalized & \ex{ExDinoBCanonFakeApcerNative} & \ex{ExDinoBCanonFakeApcerWorstPerSource} & \ex{ExDinoBCanonFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonDiffFakeEvade} \ex{ExDinoBCanonDiffFakeEvadeCI} & \ex{ExDinoBCanonImdbBpcerWorst} & \ex{ExDinoBCanonFfhqBpcerWorst} & \ex{ExDinoBCanonFfhqAurocJpegNinetyFive} \\
-Canon.\ + balanced & \ex{ExDinoBCanonJointFakeApcerNative} & \ex{ExDinoBCanonJointFakeApcerWorstPerSource} & \ex{ExDinoBCanonJointFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonJointDiffFakeEvade} \ex{ExDinoBCanonJointDiffFakeEvadeCI} & \ex{ExDinoBCanonJointImdbBpcerWorst} & \ex{ExDinoBCanonJointFfhqBpcerWorst} & \ex{ExDinoBCanonJointFfhqAurocJpegNinetyFive} \\
+Original & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & --- & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigFfhqBpcerWorst} & \ex{ExDinoBOrigFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
+Reweighted ($w{=}0.5$) & \ex{ExDinoBWFiftyFakeApcerNative} & \ex{ExDinoBWFiftyFakeApcerWorstPerSource} & \ex{ExDinoBWFiftyFakeAnyAcceptAnyPath} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyImdbBpcerWorst} & \ex{ExDinoBWFiftyFfhqBpcerWorst} & \ex{ExDinoBWFiftyFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWFiftySdxlApcerNative} & \ex{ExDinoBSdxlWFiftySdxlAnyAcceptAnyPath} \\
+Reversed ($w{=}0.1$) & \ex{ExDinoBWTenFakeApcerNative} & \ex{ExDinoBWTenFakeApcerWorstPerSource} & \ex{ExDinoBWTenFakeAnyAcceptAnyPath} & \ex{ExDinoBWTenDiffFakeEvade} \ex{ExDinoBWTenDiffFakeEvadeCI} & \ex{ExDinoBWTenImdbBpcerWorst} & \ex{ExDinoBWTenFfhqBpcerWorst} & \ex{ExDinoBWTenFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWTenSdxlApcerNative} & \ex{ExDinoBSdxlWTenSdxlAnyAcceptAnyPath} \\
+Storage-balanced & \ex{ExDinoBJointFakeApcerNative} & \ex{ExDinoBJointFakeApcerWorstPerSource} & \ex{ExDinoBJointFakeAnyAcceptAnyPath} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointImdbBpcerWorst} & \ex{ExDinoBJointFfhqBpcerWorst} & \ex{ExDinoBJointFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlJointSdxlApcerNative} & \ex{ExDinoBSdxlJointSdxlAnyAcceptAnyPath} \\
+Canonicalized & \ex{ExDinoBCanonFakeApcerNative} & \ex{ExDinoBCanonFakeApcerWorstPerSource} & \ex{ExDinoBCanonFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonDiffFakeEvade} \ex{ExDinoBCanonDiffFakeEvadeCI} & \ex{ExDinoBCanonImdbBpcerWorst} & \ex{ExDinoBCanonFfhqBpcerWorst} & \ex{ExDinoBCanonFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlCanonSdxlApcerNative} & \ex{ExDinoBSdxlCanonSdxlAnyAcceptAnyPath} \\
+Canon.\ + balanced & \ex{ExDinoBCanonJointFakeApcerNative} & \ex{ExDinoBCanonJointFakeApcerWorstPerSource} & \ex{ExDinoBCanonJointFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonJointDiffFakeEvade} \ex{ExDinoBCanonJointDiffFakeEvadeCI} & \ex{ExDinoBCanonJointImdbBpcerWorst} & \ex{ExDinoBCanonJointFfhqBpcerWorst} & \ex{ExDinoBCanonJointFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlCanonJointSdxlApcerNative} & \ex{ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \endgroup
 \end{table}
 
@@ -73,12 +74,30 @@ the adaptive attacker's overall success is almost unchanged
 (\ExDinoBCanonJointFakeAnyAcceptAnyPath{} against
 \ExDinoBOrigFakeAnyAcceptAnyPath{}).
 
+\paragraph{A Generator Outside the Benchmark.}
+The picture changes on SDXL-Turbo fakes, which none of the heads saw and whose
+storage history differs from the benchmark's sources. Here every defense lowers
+evasion on jointly detected fakes, the reweighted head by
+\ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{} points (\ExDinoBSdxlWFiftyDiffSdxlEvadeCI{})
+and canonicalization with balanced training by
+\ExDinoBSdxlCanonJointDiffSdxlEvadeAbs{} points
+(\ExDinoBSdxlCanonJointDiffSdxlEvadeCI{}). Canonicalization also misses fewer
+unprocessed SDXL-Turbo fakes (\ExDinoBSdxlCanonJointSdxlApcerNative{} against
+\ExDinoBSdxlOrigSdxlApcerNative{}), and the adaptive attacker's success falls
+from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
+\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath{}. Whether a defense helps
+therefore depends on the generator it meets: on the benchmark's own held-out
+sources, part of what the original head detects is their storage, and a
+defense that removes storage cues gives up that part.
+
 \paragraph{What the Defenses Buy.}
-Canonicalization is the only defense that reduces both attacks, and it is
-cheap to deploy; it should be the default at intake. It is not a fix: it trades
-storage cues for a lower ceiling on detection, and it protects only against the
-storage operations that it overwrites. Training-side debiasing, the remedy
-suggested by prior bias studies~\cite{grommelt2024fake}, lowers AUROC-based
-bias measures while increasing what an attacker can achieve, which is why
-defenses for detectors should be evaluated against an adaptive attacker at a
-fixed threshold rather than by swap gaps alone.
+Canonicalization is the only defense that reduces both attacks on both kinds of
+fakes we tested, and it is cheap to deploy; it should be the default at intake.
+It is not a complete fix: on the benchmark's sources it trades storage cues for
+a lower ceiling on detection, and it protects only against the storage
+operations that it overwrites. Training-side debiasing, the remedy suggested by
+prior bias studies~\cite{grommelt2024fake}, lowers AUROC-based bias measures
+in every case but raises what an attacker achieves on the benchmark's
+sources. Defenses for detectors should therefore be evaluated against an
+adaptive attacker at a fixed threshold, and on generators from outside the
+training benchmark, rather than by swap gaps alone.

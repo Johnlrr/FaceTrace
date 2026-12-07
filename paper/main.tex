@@ -57,11 +57,14 @@ NPR detector, and downscaling makes it flag \ExNprOrigImdbToFakeSize{} of genuin
 faces, whereas UnivFD is almost insensitive to storage but misses
 \ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo faces.
 % TODO(SP): một câu về Simplicity Prevails DINOv3-Linear (ViT-7B) khi có kết quả.
-Canonicalizing inputs at intake removes the swap gaps and cuts the worst
-false-rejection rate by \ExDinoBCanonJointDiffImdbBpcerWorstAbs{} points, but misses
-more unprocessed fakes and barely slows an attacker who tries every path;
-debiasing the training data instead helps that attacker. Detectors should be tested against
-attacker-chosen storage, not only against unseen generators.
+Canonicalizing inputs at intake cuts the worst false-rejection rate by
+\ExDinoBCanonJointDiffImdbBpcerWorstAbs{} points and lowers an adaptive
+attacker's success on SDXL-Turbo faces from
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
+\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath{}, yet on the benchmark's own
+held-out sources it barely slows that attacker, and debiasing the training data
+helps the attacker there. Detectors and their defenses should be tested against
+attacker-chosen storage and on generators from outside the training benchmark.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 
