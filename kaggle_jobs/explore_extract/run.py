@@ -7,6 +7,7 @@ Parameters (RESEARCH_HARNESS_PARAMETERS):
              defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo)
   fraction   seeded subsample for smoke runs (default 1.0)
   out_subdir write outputs under /kaggle/working/<out_subdir> (default: directly)
+  sdxl_dir   directory of SDXL-Turbo PNGs for the sdxl job set (default: the one under /kaggle/input)
   batch_size (default 256), workers (default CPU count - 2)
 Writes feats.npy (float32 for detectors, float16 otherwise), index.csv.gz, errors.csv, checks, result.json.
 """
@@ -87,7 +88,7 @@ def build_jobs(job_sets: list[str]):
             canon.append(images.merge(pd.DataFrame({"variant": [f"canon__{v}" for v in GRID]}), how="cross"))
             parts += extra + canon
         elif job_set == "sdxl":
-            root = find("sdxl_turbo", "dir")
+            root = Path(PARAMETERS["sdxl_dir"]) if PARAMETERS.get("sdxl_dir") else find("sdxl_turbo", "dir")
             files = sorted(root.glob("*.png"))
             sd = pd.DataFrame({"image_id": [f"sdxl_turbo/{p.name}" for p in files], "package": "file",
                                "path": [str(p) for p in files], "source": "sdxl_turbo"})
@@ -291,12 +292,13 @@ def main() -> dict:
     if detector_mode:
         from src.swaptest.explore_variants import make
         sample = jobs[(jobs.variant == "orig") & (jobs.source == "StableDiffusion1.5")].head(32)
-        reader = PackageReader(ROOTS)
-        check = [np.asarray(make(reader.read(p, q), "orig", s).image) for p, q, s in
-                 zip(sample.package, sample.path, sample.source)]
-        reader.close()
-        checks["adapter_vs_official_transform_max_abs_diff"] = detector_reference_check(encoder, check)
-        checks["adapter_matches_official"] = checks["adapter_vs_official_transform_max_abs_diff"] < 1e-4
+        if len(sample):  # job sets without AI-Face images (sdxl only) skip the check
+            reader = PackageReader(ROOTS)
+            check = [np.asarray(make(reader.read(p, q), "orig", s).image) for p, q, s in
+                     zip(sample.package, sample.path, sample.source)]
+            reader.close()
+            checks["adapter_vs_official_transform_max_abs_diff"] = detector_reference_check(encoder, check)
+            checks["adapter_matches_official"] = checks["adapter_vs_official_transform_max_abs_diff"] < 1e-4
     result["checks"] = checks
     result["errors"] = len(errors)
     result["stage"] = "write"

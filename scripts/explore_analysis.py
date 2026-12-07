@@ -158,6 +158,7 @@ def main() -> None:
     native = set(main_df.loc[(main_df.width == 244) & (main_df.height == 244), "image_id"])
     store = Store(parts, native)
     sdxl_ids = sorted(i for i in store.row.index.get_level_values(0).unique() if str(i).startswith("sdxl_turbo/"))
+    store.native |= set(sdxl_ids)  # SDXL-Turbo orig is already the 244 px PNG
     pools = explore.populations(main_df, ffhq, {"sdxl_turbo": sdxl_ids} if sdxl_ids else None)
     roles = fold_roles(folds)
 

@@ -23,7 +23,7 @@ print(f"running {hits[0]}", flush=True)
 params = json.loads(os.environ.get("RESEARCH_HARNESS_PARAMETERS", "{}"))
 for one in params.get("runs", [params]):
     if "runs" in params:
-        one = {"out_subdir": one["backbone"], **one}
+        one = {"out_subdir": one["backbone"], **one}  # an explicit out_subdir wins
     os.environ["RESEARCH_HARNESS_PARAMETERS"] = json.dumps(one)
     print(f"=== {one}", flush=True)
     runpy.run_path(hits[0], run_name="__main__")

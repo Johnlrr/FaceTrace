@@ -1,0 +1,10 @@
+{
+ "name": "clip_vitl14",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-clip:feats.npy": "84f544741d64aafb"
+ },
+ "score_rows": 2949594,
+ "all_converged": true,
+ "seconds": 576.1
+}
