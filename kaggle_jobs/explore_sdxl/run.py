@@ -10,9 +10,10 @@ import time
 import traceback
 from pathlib import Path
 
-OUT = Path("/kaggle/working")
-IMAGES = OUT / "sdxl_turbo"
 PARAMETERS = json.loads(os.environ.get("RESEARCH_HARNESS_PARAMETERS", "{}"))
+OUT = Path("/kaggle/working") / PARAMETERS.get("out_subdir", "")
+IMAGES = OUT / "sdxl_turbo"
+OUT.mkdir(parents=True, exist_ok=True)
 AGES = ("young adult", "middle-aged", "elderly")
 GENDERS = ("man", "woman")
 GROUPS = ("Asian", "Black", "White", "Indian", "Middle Eastern", "Latino")
@@ -32,9 +33,17 @@ def main() -> dict:
         age, gender, group = combos[seed % len(combos)]
         rows.append(dict(seed=seed, file=f"{seed:04d}.png", prompt=TEMPLATE.format(age=age, gender=gender, group=group)))
     prompts = pd.DataFrame(rows)
-    revision = HfApi().model_info("stabilityai/sdxl-turbo").sha
-    pipe = AutoPipelineForText2Image.from_pretrained("stabilityai/sdxl-turbo", revision=revision,
-                                                     torch_dtype=torch.float16, variant="fp16").to("cuda")
+    import glob
+    local = sorted({h for d in range(6) for h in glob.glob("/kaggle/input/" + "*/" * d + "models/sdxl-turbo/model_index.json")})
+    if local:  # offline (RTX): weights packed by kaggle_jobs/explore_sdxl_pack
+        source = str(Path(local[0]).parent)
+        revision = (Path(source) / "REVISION").read_text().strip()
+        pipe = AutoPipelineForText2Image.from_pretrained(source, torch_dtype=torch.float16, variant="fp16")
+    else:
+        revision = HfApi().model_info("stabilityai/sdxl-turbo").sha
+        pipe = AutoPipelineForText2Image.from_pretrained("stabilityai/sdxl-turbo", revision=revision,
+                                                         torch_dtype=torch.float16, variant="fp16")
+    pipe = pipe.to("cuda")
     pipe.set_progress_bar_config(disable=True)
     pipe.vae.enable_slicing()
     IMAGES.mkdir(parents=True, exist_ok=True)
