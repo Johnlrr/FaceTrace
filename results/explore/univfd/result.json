@@ -1,0 +1,11 @@
+{
+ "name": "univfd",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch1/univfd:feats.npy": "0bb01a007c687265"
+ },
+ "score_rows": 443730,
+ "near_threshold_2e-4": 11,
+ "scored_rows": 443730,
+ "seconds": 138.4
+}

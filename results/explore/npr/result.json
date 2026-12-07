@@ -1,0 +1,11 @@
+{
+ "name": "npr",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch1/npr:feats.npy": "aab4ff389934e7a5"
+ },
+ "score_rows": 443730,
+ "near_threshold_2e-4": 1,
+ "scored_rows": 443730,
+ "seconds": 142.4
+}
