@@ -4,6 +4,7 @@ Parameters (RESEARCH_HARNESS_PARAMETERS):
   backbone   dinov3_vitb16 | clip_vitl14 | dinov2_vitl14 | dinov3_vitl16   -> feats.npy (CLS-type vector)
              univfd | npr                                                -> feats.npy (1 column: fake logit)
   job_sets   comma list of: main (official pairs), grid (15 new paths of the test images),
+             sdxl / sdxl_defense (SDXL-Turbo test paths, plain / input-canonicalized),
              defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo)
   fraction   seeded subsample for smoke runs (default 1.0)
   out_subdir write outputs under /kaggle/working/<out_subdir> (default: directly)
@@ -87,12 +88,14 @@ def build_jobs(job_sets: list[str]):
                 pd.DataFrame({"variant": [f"canon__{v}" for v in ("png244", "jpeg244", "png112")]}), how="cross"))
             canon.append(images.merge(pd.DataFrame({"variant": [f"canon__{v}" for v in GRID]}), how="cross"))
             parts += extra + canon
-        elif job_set == "sdxl":
+        elif job_set in ("sdxl", "sdxl_defense"):
             root = Path(PARAMETERS["sdxl_dir"]) if PARAMETERS.get("sdxl_dir") else find("sdxl_turbo", "dir")
             files = sorted(root.glob("*.png"))
             sd = pd.DataFrame({"image_id": [f"sdxl_turbo/{p.name}" for p in files], "package": "file",
                                "path": [str(p) for p in files], "source": "sdxl_turbo"})
             variants = ["orig", "jpeg244", "png112", *GRID]
+            if job_set == "sdxl_defense":  # input canonicalization of every test path (addendum sections 4 and 6)
+                variants = [f"canon__{v}" for v in variants]
             parts.append(sd.merge(pd.DataFrame({"variant": variants}), how="cross"))
         else:
             raise ValueError(f"unknown job set {job_set!r}")

@@ -1,4 +1,4 @@
-# SDXL-Turbo as an external fake source (docs/ADDENDUM_20261207.md section 6) for DINOv3-B and CLIP-L. Separate names so the earlier runs keep their bootstrap draws.
+# SDXL-Turbo as an external fake source (docs/ADDENDUM_20261207.md section 6) for DINOv3-B (CLIP-L done in version 1), defense heads included. Separate names so the earlier runs keep their bootstrap draws.
 #   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_analysis/kernel_sdxlb.yaml --source kaggle_jobs/explore_analysis
 kernel:
   id: dinhbaobao/facetrace-explore-analysis-sdxlb
@@ -14,6 +14,7 @@ kernel:
     - dinhbaobao/facetrace-explore-dinov3b
     - dinhbaobao/facetrace-explore-clip
     - dinhbaobao/facetrace-explore-batch1
+    - dinhbaobao/facetrace-explore-batch4
   kernel_source_expectations:
     - kernel: dinhbaobao/facetrace-extract
       version: 1
@@ -31,13 +32,16 @@ kernel:
       version: 1
       manifest: result.json
       manifest_sha256: 0e0ef1372b72a5dcb665f655b211070d2f9c9aca4946edbc7952af2dde6e580f
+    - kernel: dinhbaobao/facetrace-explore-batch4
+      version: 1
+      manifest: result.json
+      manifest_sha256: BATCH4_SHA
   parameters:
     runs:
-      - {name: dinov3_vitb16_sdxl, features: [facetrace-extract/cls.npy, facetrace-explore-dinov3b/feats.npy, facetrace-explore-batch1/sdxl_dinov3_vitb16/feats.npy]}
-      - {name: clip_vitl14_sdxl, features: [facetrace-explore-clip/feats.npy, facetrace-explore-batch1/sdxl_clip_vitl14/feats.npy]}
+      - {name: dinov3_vitb16_sdxl, features: [facetrace-extract/cls.npy, facetrace-explore-dinov3b/feats.npy, facetrace-explore-batch1/sdxl_dinov3_vitb16/feats.npy, facetrace-explore-batch4/sdxl_canon_dinov3_vitb16/feats.npy]}
   timeout_seconds: 10800
   poll_interval_seconds: 60
-  required_outputs: [result.json, dinov3_vitb16_sdxl/rates_mean.csv, clip_vitl14_sdxl/rates_mean.csv]
+  required_outputs: [result.json, dinov3_vitb16_sdxl/rates_mean.csv]
   metrics_file: result.json
   json_checks:
     - {path: stage, op: eq, value: done}
