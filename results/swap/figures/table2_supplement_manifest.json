@@ -1,0 +1,26 @@
+{
+  "artifact": "results/swap/figures/table2_supplement.pdf",
+  "author_metadata": "",
+  "face_data_included": false,
+  "input_hash_encoding": "SHA-256 with CRLF normalized to LF",
+  "inputs_sha256": {
+    "paper/numbers/intervention_ffhq_gap_ci_rows.tex": "e609415ae5b1f8788e58270e65b6597ce49ead1f8ea2d6ced74211f9f57ee8c4",
+    "paper/numbers/intervention_ffhq_rows.tex": "5685a341d291a1434d8603a72fa4f44e79311387baed9b42e7d421b9dfd95f07",
+    "paper/numbers/intervention_imdb_wiki_gap_ci_rows.tex": "4806314738a39a62ac3fee136d84ac9cddc668c28a75bbfc459dfd0c630046bd",
+    "paper/numbers/intervention_imdb_wiki_rows.tex": "285b43827390f88d0799ec6bad896b12b62937bd9dff1992fa528c5e706899af",
+    "paper/numbers/swap.tex": "36bfa2516c0cc669b5cc807e166853ed3b013c185d40f2bf26fbdea22b0c9808",
+    "paper/supplement.tex": "fefff07da89fbbc8c662823de5fc0c3ba85f764b5fa0236c3b51fe9bd9bb3981",
+    "results/swap/stats_cells.csv": "c591f5d38dfe68c0c3a440c9fbbc71003c9a33e21dfa102e2564ada1ed3a38ba",
+    "results/swap/stats_report.json": "cb81321b1837cd2ccfb35cd66e6a65f0fa078cfb1df257ac9755476202a1c5ce",
+    "results/swap/swap_quantities.csv": "39d5ed37d514938e445ff56695f768cf405626dfa89636df8d0c80928be0c746",
+    "scripts/intervention_rows.py": "dbec3a41f48de9ac9622aaf506f7a4aa80a571c78cb06aff366d629c6f4f9da3"
+  },
+  "schema_version": 1,
+  "sha256": "bcc2b62ffc3acce66a2ca802cf7362ad55275e85d3c98daa394b737793c02313",
+  "tables": [
+    "S1: FFHQ four cells",
+    "S2: IMDB-WIKI four cells",
+    "S3: FFHQ signed gaps and saved mean",
+    "S4: IMDB-WIKI signed gaps and saved mean"
+  ]
+}

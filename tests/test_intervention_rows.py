@@ -168,6 +168,49 @@ def test_committed_rows_and_provenance_are_current():
         assert (ROOT / "paper/numbers" / name).read_text(encoding="utf-8") == content
 
 
+def test_compact_table_uses_all_saved_signed_gaps_and_paired_gap_intervals(inputs):
+    output = module().generate(inputs)
+    proof = json.loads(output["intervention_rows_provenance.json"])
+    numbers = json.loads((inputs / "paper/numbers/swap_provenance.json").read_text(encoding="utf-8"))
+    assert len(proof["gap_rows"]) == 10  # Four groups plus the saved mean, for each real source.
+    for real in ("ffhq", "imdb_wiki"):
+        lines = [s for s in output[f"intervention_{real}_compact_rows.tex"].splitlines() if not s.startswith("%")]
+        assert len(lines) == 4 and all(s.count(" & ") == 3 for s in lines)
+        refs = re.findall(r"\\(swap[A-Za-z]+)\{\}", "\n".join(lines))
+        assert len(refs) == len(set(refs)) == 12
+        for group, line in enumerate(lines, 1):
+            row_refs = re.findall(r"\\(swap[A-Za-z]+)\{\}", line)
+            for head, name in zip(("orig_head", "link_head", "balanced_head"), row_refs):
+                selector = numbers["rows"][numbers["macros"][name]["row"]]["selector"]
+                assert selector["head"] == head and selector["fold_group"] == str(group)
+        expected = {(head, str(group)) for head in ("orig_head", "link_head", "balanced_head") for group in range(1, 5)}
+        actual = set()
+        for name in refs:
+            record = numbers["macros"][name]
+            source = numbers["rows"][record["row"]]
+            assert record["columns"] == ["estimate"]
+            assert source["selector"]["quantity"] == "swap_gap"
+            assert source["selector"]["factor"] == "size" and source["selector"]["real_source"] == real
+            actual.add((source["selector"]["head"], source["selector"]["fold_group"]))
+        assert actual == expected
+        full = output[f"intervention_{real}_gap_ci_rows.tex"]
+        assert len([s for s in full.splitlines() if not s.startswith("%")]) == 5
+        ci_refs = re.findall(r"\\(swap[A-Za-z]+CI)\{\}", full)
+        assert len(ci_refs) == 15
+        assert all(numbers["macros"][name]["columns"] == ["ci95_low", "ci95_high"] for name in ci_refs)
+    for row in proof["gap_rows"]:
+        assert row["selector"]["fold_group"] in {"0", "1", "2", "3", "4"}
+        for head, record in row["heads"].items():
+            estimate, interval = [numbers["macros"][record[key]] for key in ("estimate_macro", "ci_macro")]
+            assert estimate["row"] == interval["row"]
+            assert interval["columns"] == ["ci95_low", "ci95_high"]
+            source = numbers["rows"][estimate["row"]]
+            assert source["file"] == "results/swap/swap_quantities.csv"
+            assert source["selector"] == {"head": head, "factor": "size", "real_source": row["selector"]["real_source"],
+                                           "quantity": "swap_gap", "fold_group": row["selector"]["fold_group"]}
+            assert record["rendered"] == [estimate["rendered"], interval["rendered"]]
+
+
 def test_documented_example_compiles_both_populations_within_lncs_width(tmp_path):
     executable = shutil.which("pdflatex")
     if not executable:
@@ -176,13 +219,14 @@ def test_documented_example_compiles_both_populations_within_lncs_width(tmp_path
             pytest.skip("Optional TeX integration check requires pdflatex")
         executable = str(candidate)
     document = (ROOT / "docs/INTERVENTION_ROWS.md").read_text(encoding="utf-8")
-    snippet = re.search(r"```tex\n(.*?)```", document, re.S).group(1)
+    snippets = re.findall(r"```tex\n(.*?)```", document, re.S)
     blocks = []
-    for real in ("ffhq", "imdb_wiki"):
-        body = snippet.replace("intervention_ffhq_rows", f"intervention_{real}_rows")
-        blocks.append(r"\setbox0=\hbox{" + body + "}\n" +
-                      r"\ifdim\wd0>\textwidth\errmessage{Table exceeds LNCS width}\fi" +
-                      r"\noindent\box0\newpage")
+    for snippet in snippets:
+        for real in ("ffhq", "imdb_wiki"):
+            body = snippet.replace("intervention_ffhq", f"intervention_{real}")
+            blocks.append(r"\setbox0=\hbox{" + body + "}\n" +
+                          r"\ifdim\wd0>\textwidth\errmessage{Table exceeds LNCS width}\fi" +
+                          r"\noindent\box0\newpage")
     source = tmp_path / "table-smoke.tex"
     source.write_text(r"\documentclass{llncs}\usepackage[T1]{fontenc}\usepackage{lmodern}" +
                       r"\usepackage{booktabs}\input{numbers/swap}\begin{document}" +
