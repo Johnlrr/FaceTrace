@@ -14,12 +14,12 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 - [ ] Tạo link OSF **view-only có bật ẩn danh** từ đăng ký embargo `fb4kx`; thay TODO trong thiết lập. Không đưa mã đăng ký hay link tài khoản công khai vào PDF phản biện. Kiểm tra link bằng cửa sổ chưa đăng nhập.
 - [ ] Kiểm tra tài khoản EDAS của **Đinh Bảo Bảo, Nguyễn Thị Khánh Linh, Trần Tất Nguyên**, email và thông tin tác giả trong phiên đăng nhập. Chưa đăng nhập hay xác minh tài khoản nào.
 - [ ] Kiểm tra trực tiếp [trang nộp EDAS](https://edas.info/newPaper.php?c=35773) xem có bước/hạn đăng ký tóm tắt riêng. Ngày 06/12, công cụ web không truy cập được trang này. [Lịch công khai](https://wistp2027.roc.cnam.fr/?page_id=74) chỉ ghi hạn nộp bài 09/12/2026 23:59 AoE, chưa thấy hạn tóm tắt riêng; không suy ra EDAS chắc chắn không có. Hạn chính thức tương ứng **18:59 ngày 10/12 giờ Việt Nam/Bangkok**; giữ mốc nội bộ trước 12:00 ngày 09/12.
-- [ ] Giải quyết chính sách GenAI trước khi nộp: [hướng dẫn chính thức](https://wistp2027.roc.cnam.fr/?page_id=12), mục “Ethics and use of AI”, giới hạn việc dùng vào sửa ngôn ngữ và hỗ trợ code thông thường; không cho tạo nội dung nghiên cứu, kết quả hoặc trích dẫn. Chỉ thị mới trong phiên làm việc yêu cầu agent soạn bản nháp để tác giả duyệt; điều này không thay đổi quy định của hội nghị. `sections/disclosure.tex` khai báo đúng việc hỗ trợ soạn nội dung và tra cứu nguồn, không ghi rằng chỉ sửa tiếng. Bảo chịu trách nhiệm xử lý tính tương thích; bản nháp chưa được xác nhận phù hợp chính sách.
+- [x] Khai báo GenAI (07/12, Bảo chốt): tác giả tự viết bài; GenAI chỉ dùng sửa câu chữ và hỗ trợ code thông thường (script sinh macro số liệu). Theo [hướng dẫn WISTP](https://wistp2027.roc.cnam.fr/?page_id=12), mục “Ethics and use of AI”, mọi việc dùng ngoài sửa ngôn ngữ phải khai ở cuối bài, nên giữ đoạn ngắn trong `sections/disclosure.tex`, mở đầu bằng “The authors wrote the manuscript.” Khi ghép PR #15 và #16, giữ bản này.
 - [ ] Kiểm tra đủ nội dung trong tám trang khi ghép xong các phần còn thiếu; chưa đánh giá độ dài bản cuối từ khung còn TODO.
 
 ### Sửa theo phản hồi kiểm duyệt ngày 06/12
 
-- Đã rút gọn khai báo GenAI thành mô tả phạm vi hỗ trợ thực tế và trách nhiệm tác giả; bỏ danh sách từng mục và lời bình về chính sách trong PDF. Vẫn ghi việc hỗ trợ soạn/chỉnh văn bản, không đổi thành khai báo chỉ hỗ trợ code và sửa tiếng.
+- Đã rút gọn khai báo công cụ hỗ trợ và trách nhiệm tác giả; bỏ danh sách từng mục và lời bình về chính sách trong PDF.
 - Đã thu hẹp câu giữ nguyên nhãn trong thảo luận: chỉ đầu gốc (khoảng hoán đổi/hiệu phía ảnh thật) và can thiệp (giảm độ nhạy/giữ khả năng phát hiện). Hai ngoại lệ Fourier được nêu rõ trong phần kết quả hoán đổi.
 - Đã thêm một đoạn Fourier vào `sections/swap.tex` và macro từ bảng chuẩn: kích thước/FFHQ có khoảng hoán đổi −0,009, nhãn `small_net_difference`, và hiệu phía ảnh thật −0,079, nhãn `reverse`; cả hai thành `inconclusive` dưới phép lọc độ nhạy kết hợp. Không diễn giải khoảng hoán đổi ròng nhỏ là không phụ thuộc kiểu lưu.
 - Đã cắt các đoạn lặp trong mở bài, thiết lập, kiểm toán và thảo luận; giữ nguyên cỡ chữ, lề và định dạng LNCS. Cần đo lại sau khi Linh/Nguyên ghép đủ nội dung, không coi bản còn TODO là đã đạt giới hạn trang bản cuối.
@@ -43,14 +43,18 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 
 ## Linh (@khanhlinh-jnf)
 
-- [ ] Hình 1: sơ đồ phép thử hoán đổi (bốn ô, một khuôn mặt minh họa), lưu ở `results/swap/figures/`. Hiện chưa có file nào.
+- [x] Dựng Hình 1 bằng `scripts/swap_diagram.py`: hai ma trận bốn ô cho JPEG/kích thước, một biểu tượng khuôn mặt vector, lưu PDF/SVG/PNG và manifest ở `results/swap/figures/`; đã nạp PDF và caption vào `swap.tex`. Cách dựng lại ở `docs/SWAP_DIAGRAM.md`.
 - [x] Script `scripts/swap_macros.py` sinh `paper/numbers/swap.tex` và `swap_provenance.json` từ các bảng chuẩn trong `results/swap/` (AUROC, khoảng hoán đổi, hiệu hai phía, can thiệp và độ nhạy). Chạy lại với `--check` để đối chiếu output và nguồn; cách đặt tên ở `docs/SWAP_MACROS.md`.
-- [ ] Viết `paper/sections/swap.tex` (phần thiết kế và kết quả hoán đổi) và `paper/sections/intervention.tex` (Bảng 2).
-- [ ] Tích hợp đoạn Fourier mới trong phần kết quả `swap.tex` và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*` (đang được sinh trong `numbers/bao.tex`); giữ cả hai kết quả chính và hai lần đổi nhãn dưới phép lọc độ nhạy. Đây là ghi chú bàn giao trong repo, chưa liên hệ Linh bên ngoài.
+- [x] Hoàn thành `paper/sections/swap.tex` (thiết kế và kết quả hoán đổi, caption Hình 1/2) và `paper/sections/intervention.tex` (can thiệp và Bảng 2 FFHQ).
+- [x] Giữ nguyên đoạn Fourier của Bảo trong mạch kết quả và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*`; giữ hai kết quả chính và hai nhãn đổi thành chưa kết luận dưới phép lọc kết hợp.
+- [x] Linh đã kiểm tra lại toàn bộ phần hoán đổi và can thiệp; nguồn đối chiếu ở `docs/LINH_DRAFT_REVIEW.md`.
+- [x] Rút Bảng 2 theo review ngày 07/12: một dòng mỗi nguồn, đủ ba đầu, báo khoảng hoán đổi có dấu từ macro đã lưu. Phụ lục `paper/supplement.tex` giữ đủ AUROC bốn ô và các khoảng 95%; đã ghép thử PR #16, giảm khoảng 0,62 trang.
+- [x] Bảng đầy đủ (S1–S4) đặt thành phụ lục sau tài liệu tham khảo (`sections/appendix.tex`), vì OSF đang tắt tạo dự án và EDAS chỉ có một ô tải bản thảo (07/12). Phần nội dung vẫn kết thúc ở trang 8. `supplement.tex` và `results/swap/figures/table2_supplement.pdf` không còn dùng khi nộp.
+- [ ] Đo lại số trang và rà bản tích hợp sau khi ghép phần Nguyên.
 
 ## Nguyên (@nguyentrann0703)
 
-- [ ] Hướng dẫn tái lập: chạy lại từ code, manifest và đầu ra đã lưu (`docs/REPRODUCE.md`). Hiện chưa có.
-- [ ] Script sinh `paper/numbers/operating.tex` từ `results/swap/operating_cells.csv`, `thresholds.csv`, `score_shifts.csv`.
-- [ ] Viết `paper/sections/threat.tex` và `paper/sections/related.tex` (dùng mô tả đã kiểm tra lại ở mục 5 của `EXPERIMENTAL_DESIGN.md`); phần điểm vận hành trong `paper/sections/swap.tex`.
-- [ ] Rà ẩn danh toàn bài và link (OSF view-only ẩn danh).
+- [x] Hướng dẫn tái lập: chạy lại từ code, manifest và đầu ra đã lưu (`docs/REPRODUCE.md`, đã merge ở PR #11).
+- [x] Script sinh `paper/numbers/operating.tex` từ `results/swap/operating_cells.csv`, `thresholds.csv`, `score_shifts.csv` (`scripts/operating_macros.py`, nguồn ở PR #10 và script/macro đã merge ở PR #11; đối chiếu bằng `--check`).
+- [x] Soạn bản nháp `paper/sections/threat.tex`, `paper/sections/related.tex` (đo $0,570 \le 0,60$ trang; gồm 6 khóa đã chốt: bổ sung `rajan2025staypositive` và `zhou2026simplicity` vào `paper/references.bib` theo phê duyệt của tác giả từ bản ghi arXiv/PMLR; bỏ `Forensic Twins` và không lặp `simeoni2025dinov3`; đã chỉnh lại hai câu `rajan2025staypositive` và `zhou2026simplicity` theo góp ý PR #16 của Bảo) và phần điểm vận hành trong `paper/sections/swap.tex` (đo $\le 0,30$ trang) để duyệt khoa học và chính sách GenAI trước khi nộp; giữ nguyên `paper/sections/disclosure.tex` khớp `main` theo quyết định của Bảo ở PR #15/#16; xem bảng đối chiếu nguồn, công thức dấu và đo độ dài tại `docs/NGUYEN_DRAFT_REVIEW.md`.
+- [ ] Tác giả tự duyệt câu chữ cuối cùng, rà tính tương thích chính sách GenAI của WISTP 2027, đo lại tổng giới hạn 8 trang sau khi ghép PR #15 của Linh, và rà ẩn danh toàn bài cùng link OSF view-only ẩn danh trước khi nộp (toàn văn HTML của `huang2025rethinking`, `rajan2025staypositive`, và `zhou2026simplicity` đã đối chiếu trực tiếp ngày 07/12/2026 trong `docs/NGUYEN_DRAFT_REVIEW.md`).

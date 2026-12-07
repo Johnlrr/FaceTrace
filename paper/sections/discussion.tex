@@ -1,22 +1,9 @@
 % Phụ trách: Bảo. Ngân sách: ~0,9 trang.
 \section{Discussion and Limitations}\label{sec:discussion}
-\paragraph{What generalization establishes.}
-On FFHQ, changing only real-image processing shifts the original head's mean
-AUROC (over both fake-image levels) by \BaoOrigJpegReal{} (95\% CI
-\BaoOrigJpegRealCI{}) for JPEG and \BaoOrigSizeReal{} (\BaoOrigSizeRealCI{})
-for resolution; with fakes unchanged, these effects are not explained by erased
-synthesis traces. The full swap gap also alters fake processing, so it cannot
-apportion performance to file cues.
-
 \paragraph{A useful but incomplete intervention.}
-Reweighting reduces resolution sensitivity by \BaoReduction{}. The
-matched-processing AUROC difference, \BaoRetention{} (90\% CI
-\BaoRetentionNinetyCI{}), meets the $-0.02$ retention margin on average, with
-\BaoRetentionPositive{} groups positive, \BaoRetentionNegative{} negative, and
-the lowest at \BaoRetentionMinGroup{}. The balanced gap remains
-\BaoBalancedSizeGap{} (90\% CI \BaoBalancedSizeGapNinetyCI{}), outside the
-small-gap range. The linked condition does not reconstruct benchmark
-proportions; neither head removes earlier processing histories.
+Reweighting meets the reduction and retention rules, yet one group's retention
+(\BaoRetentionMinGroup{}) lies below the margin and the balanced gap stays
+outside the small-gap range (Sect.~\ref{sec:intervention}).
 
 \paragraph{Exploratory patch features.}
 Local pooling (top-32 patch activations, selected on development data) gives
@@ -26,18 +13,16 @@ of \BaoLocalJpegReal{} and \BaoLocalSizeReal{}. Smaller point estimates than CLS
 neither establish an advantage nor eliminate processing sensitivity.
 
 \paragraph{Scope and uncertainty.}
-Scope: four PNG sources at 244 pixels, one backbone/layer, fixed processing
+Scope: four PNG sources at 244 pixels, one backbone and layer, fixed processing
 levels. Folds share training data and FFHQ images; intervals capture image
-sampling with fixed heads, not independent generator replications. Jointly
-excluding sources and pilot images preserves the original head's and the
-intervention's decisions but changes Fourier's resolution decisions
-(Sect.~\ref{sec:fourier-control}); the two exclusions are not separable.
+sampling with fixed heads, not independent generator replications. The combined
+source/pilot exclusion changes only Fourier's FFHQ resolution decisions
+(Sect.~\ref{sec:fourier-control}).
 
 \paragraph{Security implications.}
 An adversary who saves fakes with real-like processing exploits exactly this
 dependence, and genuine users whose photos follow a different processing path
-face more false rejections. Fixed-threshold APCER/BPCER describe these errors,
-not deployment calibration. We report only aggregates, keep image-level outputs
+face more false rejections. We report only aggregates, keep image-level outputs
 private, and follow dataset research-use terms.
 
 \section{Conclusion}\label{sec:conclusion}

@@ -1,0 +1,54 @@
+% Appendix: full Table 2 cells. Same content as supplement.tex; numbers come from numbers/*.tex.
+\appendix
+\section{Full Resolution-Cell Tables}\label{app:tables}
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+Resolution levels are $R=244$ and $F=112$ pixels. Benchmark is real $R$/fake $F$;
+reversed is real $F$/fake $R$; same\_R and same\_F match both classes.
+Intervals are saved paired percentile 95\% bootstrap intervals, conditional on
+the fitted heads and fixed source groups. Tables do not use independent-generator
+replication intervals. The IMDB-WIKI 244-pixel files retain their original JPEG
+history. All values are copied from saved aggregate outputs; no estimates or
+intervals are recomputed for this appendix.
+
+\begin{table}[ht]
+\centering
+\caption{Full resolution-cell AUROC with FFHQ real images. Brackets give 95\% intervals.}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule Source & Cell & Original & Linked & Balanced \\\midrule
+\input numbers/intervention_ffhq_rows.tex
+\bottomrule
+\end{tabular}\endgroup
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Full resolution-cell AUROC with IMDB-WIKI real images. Brackets give 95\% intervals.}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule Source & Cell & Original & Linked & Balanced \\\midrule
+\input numbers/intervention_imdb_wiki_rows.tex
+\bottomrule
+\end{tabular}\endgroup
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Signed resolution swap gaps with FFHQ real images. Brackets give paired 95\% intervals;
+the equal group mean uses the saved joint resamples, not averaged interval endpoints.}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule Source & Original & Linked & Balanced \\\midrule
+\input numbers/intervention_ffhq_gap_ci_rows.tex
+\bottomrule
+\end{tabular}\endgroup
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Signed resolution swap gaps with IMDB-WIKI real images. Brackets give paired 95\% intervals.}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule Source & Original & Linked & Balanced \\\midrule
+\input numbers/intervention_imdb_wiki_gap_ci_rows.tex
+\bottomrule
+\end{tabular}\endgroup
+\end{table}

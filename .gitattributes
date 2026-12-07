@@ -1,6 +1,7 @@
 # Keep recorded artifact digests stable on Windows checkouts.
 results/swap/**/*.csv text eol=lf
 results/swap/**/*.json text eol=lf
+results/swap/**/*.svg text eol=lf
 # Preserve original execution logs, including progress-bar whitespace.
 runs/**/*.log -text -whitespace
 paper/numbers/*.tex text eol=lf
