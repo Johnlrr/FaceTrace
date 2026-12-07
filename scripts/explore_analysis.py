@@ -110,7 +110,7 @@ def fit_head(spec: dict, train: pd.DataFrame, store: Store):
         warnings.simplefilter("always", ConvergenceWarning)
         model.fit((x - mean) / scale, labels, sample_weight=weights)
     n_iter = int(np.max(model.n_iter_))
-    return (mean, scale, model), dict(n_iter=n_iter, rows=len(labels), converged=n_iter < MAX_ITER and not any(
+    return (mean, scale, model), dict(n_iter=n_iter, rows=len(labels), weight_sum=float(weights.sum()), converged=n_iter < MAX_ITER and not any(
         issubclass(w.category, ConvergenceWarning) for w in caught))
 
 
@@ -216,6 +216,10 @@ def main() -> None:
                                                       [fold] * len(ids)])).dropna().to_numpy()
         thr[head, fold] = float(np.quantile(v, explore.THRESHOLD_QUANTILE))
     pd.Series(thr).rename_axis(["head", "fold"]).rename("threshold").to_csv(out / "thresholds.csv")
+    if args.detector:  # addendum 8.1: scores within 2e-4 of the threshold (twice the adapter deviation)
+        t_all = scores.apply(lambda r: thr[r["head"], r["fold"]], axis=1).to_numpy()
+        result["near_threshold_2e-4"] = int((np.abs(scores.logit.to_numpy() - t_all) < 2e-4).sum())
+        result["scored_rows"] = len(scores)
 
     # ---------------------------------------------------------------- swap cells
     fold_of = (lambda g: 0) if args.detector else None
@@ -254,7 +258,7 @@ def main() -> None:
                      ci95_high=np.quantile(run.draws, .975, axis=0)).to_csv(out / "cells.csv", index=False)
 
     # ---------------------------------------------------------------- per-path error rates
-    flags, keys, meta = [], [], []
+    flags, keys, meta, mats = [], [], [], {}
     for head in heads:
         for fold in fold_list:
             t = thr[head, fold]
@@ -270,6 +274,17 @@ def main() -> None:
                         [ids, [path] * len(ids), [head] * len(ids), [fold] * len(ids)])).to_numpy()
                 is_fake = pop[0] != "ffhq" and pop[0] != "imdb_wiki"
                 group = pop[1] if pop[1] else fold
+                mats[head, fold, pop] = mat
+                for factor, lv in LEVELS.items():  # addendum 8.1: paired logit shift F - R per class
+                    jr, jf = PATHS.index(lv["R"]), PATHS.index(lv["F"])
+                    both = ~np.isnan(mat[:, jr]) & ~np.isnan(mat[:, jf])
+                    if not both.all():
+                        continue
+                    r_, f_ = mat[:, jr], mat[:, jf]
+                    for metric, values in (("shift_mean", f_ - r_), ("to_fake", ((r_ <= t) & (f_ > t)).astype(float)),
+                                           ("to_real", ((r_ > t) & (f_ <= t)).astype(float))):
+                        flags.append(values); keys.append(pop)
+                        meta.append(dict(head=head, fold=fold, group=group, pop=pop[0], path=factor, metric=metric))
                 for j, path in enumerate(PATHS):
                     if np.isnan(mat[:, j]).all():
                         continue
@@ -288,6 +303,21 @@ def main() -> None:
                         flags.append(acc[:, :k].any(axis=1).astype(float)); keys.append(pop)
                         meta.append(dict(head=head, fold=fold, group=group, pop=pop[0], path=f"any_first_{k}",
                                          metric="any_accept"))
+    if "orig_head" in heads:  # addendum 8.1: per-image best of 18 paths, on fakes both heads catch at png244
+        for head in heads:
+            if head == "orig_head":
+                continue
+            for (h, fold, pop), mat in list(mats.items()):
+                if h != head or pop[0] in ("ffhq", "imdb_wiki"):
+                    continue
+                ref, t, t0_ = mats["orig_head", fold, pop], thr[head, fold], thr["orig_head", fold]
+                both = (mat[:, 0] > t) & (ref[:, 0] > t0_)
+                ev_h = (np.nan_to_num(mat, nan=np.inf) <= t).any(axis=1) & both
+                ev_o = (np.nan_to_num(ref, nan=np.inf) <= t0_).any(axis=1) & both
+                for name, ev in ((head, ev_h), (f"orig_head|vs:{head}", ev_o)):
+                    flags.append((ev.astype(float), both.astype(float))); keys.append(pop)
+                    meta.append(dict(head=name, fold=fold, group=pop[1] if pop[1] else fold, pop=pop[0],
+                                     path=f"vs:{head}", metric="evade_given_both_detected"))
     point = np.array([_ratio(f, np.ones(len(f[0] if isinstance(f, tuple) else f))) for f in flags])
     draws = rate_draws(flags, pools, keys, args.replicates, 2026)
     rates = pd.DataFrame(meta).assign(estimate=point, ci95_low=np.nanquantile(draws, .025, axis=0),
@@ -323,7 +353,71 @@ def main() -> None:
                 agg.append(dict(head=f"{head}-orig_head", pop=pop_kind, metric=metric, path="worst",
                                 estimate=worst_pt - ref_pt, ci95_low=np.quantile(diff, .025),
                                 ci95_high=np.quantile(diff, .975)))
+    kind = np.where(meta_df["pop"].isin(["ffhq", "imdb_wiki", "sdxl_turbo"]), meta_df["pop"], "aiface4")
+    meta_df = meta_df.assign(pop_kind=kind, unit=meta_df["fold"].astype(str) + "/" + meta_df["pop"])
+
+    def per_source_worst(head, pop_kind, metric):
+        sub = meta_df[(meta_df["head"] == head) & (meta_df.pop_kind == pop_kind) & (meta_df.metric == metric)]
+        pts, drs = [], []
+        for _, u in sub.groupby("unit"):
+            idx = u.index.to_numpy()
+            pts.append(point[idx].max()); drs.append(draws[:, idx].max(axis=1))
+        return (np.mean(pts), np.mean(drs, axis=0)) if pts else (None, None)
+
+    for (head, pop_kind, metric), _ in meta_df[meta_df.metric.isin(["apcer", "bpcer"])].groupby(
+            ["head", "pop_kind", "metric"], sort=False):  # addendum 8.1 (ii)
+        pt, dr = per_source_worst(head, pop_kind, metric)
+        agg.append(dict(head=head, pop=pop_kind, metric=metric, path="worst_per_source", estimate=pt,
+                        ci95_low=np.quantile(dr, .025), ci95_high=np.quantile(dr, .975)))
+        if head != "orig_head" and "orig_head" in heads:
+            rpt, rdr = per_source_worst("orig_head", pop_kind, metric)
+            agg.append(dict(head=f"{head}-orig_head", pop=pop_kind, metric=metric, path="worst_per_source",
+                            estimate=pt - rpt, ci95_low=np.quantile(dr - rdr, .025), ci95_high=np.quantile(dr - rdr, .975)))
+    ev = meta_df[meta_df.metric == "evade_given_both_detected"]
+    for (path, pop_kind), sub in ev.groupby(["path", "pop_kind"], sort=False):
+        head = path[3:]
+        a = sub.index[sub["head"] == head].to_numpy(); b = sub.index[sub["head"] == f"orig_head|vs:{head}"].to_numpy()
+        da, db = np.nanmean(draws[:, a], axis=1), np.nanmean(draws[:, b], axis=1)
+        agg.append(dict(head=f"{head}-orig_head", pop=pop_kind, metric="evade_given_both_detected", path=path,
+                        estimate=np.nanmean(point[a]) - np.nanmean(point[b]), ci95_low=np.nanquantile(da - db, .025),
+                        ci95_high=np.nanquantile(da - db, .975)))
     pd.DataFrame(agg).to_csv(out / "rates_mean.csv", index=False)
+
+    # ---------------------------------------------------------------- AUROC on the same path (addendum 8.1)
+    def present(pop, path, head, fold):
+        ids = pools[pop][0]
+        v = logits.reindex(pd.MultiIndex.from_arrays([ids, [path] * len(ids), [head] * len(ids), [fold] * len(ids)]))
+        return bool(np.isfinite(v.to_numpy(dtype=float)).all())
+
+    prows = []
+    for head in heads:
+        for path in PATHS:
+            for g in GROUPS:
+                fold = 0 if args.detector else g
+                fake = (SOURCE_BY_GROUP[g], g)
+                for rs, rg in (("imdb_wiki", g), ("ffhq", 0)):
+                    if present(fake, path, head, fold) and present((rs, rg), path, head, fold):
+                        prows.append(dict(head=head, path=path, real_source=rs, fold_group=g, fold=fold,
+                                          real_pop=rs, real_group=rg, real_variant=path, fake_pop=fake[0],
+                                          fake_group=g, fake_variant=path))
+    pspecs = pd.DataFrame(prows)
+    prun = explore.auroc_cells(logits, pspecs, pools, replicates=args.replicates)
+    pagg = []
+    for (head, path, rs), sub in prun.cells.groupby(["head", "path", "real_source"], sort=False):
+        if len(sub) != len(GROUPS):
+            continue
+        idx = sub.index.to_numpy()
+        pt, dr = prun.point[idx].mean(), prun.draws[:, idx].mean(axis=1)
+        row = dict(head=head, path=path, real_source=rs, auroc=pt, ci95_low=np.quantile(dr, .025),
+                   ci95_high=np.quantile(dr, .975))
+        ref = prun.cells.index[(prun.cells["head"] == "orig_head") & (prun.cells.path == path)
+                               & (prun.cells.real_source == rs)].to_numpy()
+        if head != "orig_head" and len(ref) == len(GROUPS):
+            d = dr - prun.draws[:, ref].mean(axis=1)
+            row.update(diff_vs_orig=pt - prun.point[ref].mean(), diff_ci95_low=np.quantile(d, .025),
+                       diff_ci95_high=np.quantile(d, .975))
+        pagg.append(row)
+    pd.DataFrame(pagg).to_csv(out / "path_auroc.csv", index=False)
     result["seconds"] = round(time.time() - t0, 1)
     (out / "result.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result, indent=1))
