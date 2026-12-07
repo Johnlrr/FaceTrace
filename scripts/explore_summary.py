@@ -24,7 +24,9 @@ def fmt(row) -> str:
 def main(names: list[str]) -> None:
     swap, rates, evade = [], [], []
     for name in names:
-        q = pd.read_csv(ROOT / name / "quantities.csv")
+        q = pd.read_csv(ROOT / name / "quantities.csv").drop_duplicates()  # detector runs repeat fold 0
+        sdxl = q[(q.fake == "sdxl_turbo") & (q.fold_group == 0)].set_index(
+            ["head", "factor", "real_source", "quantity"]) if "fake" in q else None
         q = q[q.fake == "aiface4"] if "fake" in q else q
         mean = q[q.fold_group == 0].set_index(["head", "factor", "real_source", "quantity"])
         per = q[q.fold_group != 0]
@@ -34,6 +36,11 @@ def main(names: list[str]) -> None:
                 if (head, factor, rs, "swap_gap") in mean.index:
                     row[f"G {factor} {rs}"] = fmt(mean.loc[head, factor, rs, "swap_gap"])
                     row[f"matched {factor} {rs}"] = f"{mean.loc[head, factor, rs, 'matched_mean'].estimate:.3f}"
+        for head in ("orig_head", "detector") if sdxl is not None else ():
+            for factor in ("size", "jpeg"):  # SDXL-Turbo fakes against FFHQ reals
+                if (head, factor, "ffhq", "swap_gap") in sdxl.index:
+                    row[f"SDXL G {factor} ffhq"] = fmt(sdxl.loc[head, factor, "ffhq", "swap_gap"])
+                    row[f"SDXL matched {factor} ffhq"] = f"{sdxl.loc[head, factor, 'ffhq', 'matched_mean'].estimate:.3f}"
         for rs in ("ffhq", "imdb_wiki"):
             if ("w90-w10", "size", rs, "D") in mean.index:
                 row[f"D {rs}"] = fmt(mean.loc["w90-w10", "size", rs, "D"])
