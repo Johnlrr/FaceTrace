@@ -15,7 +15,7 @@ kernel:
     - kernel: dinhbaobao/facetrace-explore-batch1
       version: 1
       manifest: result.json
-      manifest_sha256: BATCH1_SHA
+      manifest_sha256: 0e0ef1372b72a5dcb665f655b211070d2f9c9aca4946edbc7952af2dde6e580f
   parameters:
     runs:
       - {name: npr, features: [facetrace-explore-batch1/npr/feats.npy], detector: true}
