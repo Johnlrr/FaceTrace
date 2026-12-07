@@ -36,10 +36,11 @@ def main() -> dict:
     pipe = AutoPipelineForText2Image.from_pretrained("stabilityai/sdxl-turbo", revision=revision,
                                                      torch_dtype=torch.float16, variant="fp16").to("cuda")
     pipe.set_progress_bar_config(disable=True)
+    pipe.vae.enable_slicing()
     IMAGES.mkdir(parents=True, exist_ok=True)
     start = time.time()
-    for i in range(0, n, 8):
-        part = prompts.iloc[i:i + 8]
+    for i in range(0, n, 4):
+        part = prompts.iloc[i:i + 4]
         generators = [torch.Generator("cuda").manual_seed(int(s)) for s in part.seed]
         images = pipe(prompt=part.prompt.tolist(), num_inference_steps=1, guidance_scale=0.0,
                       height=512, width=512, generator=generators).images
