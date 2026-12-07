@@ -48,6 +48,8 @@ Kết quả chuẩn để trích vào bài được liệt kê ở `results/swap
 - [x] Hoàn thành `paper/sections/swap.tex` (thiết kế và kết quả hoán đổi, caption Hình 1/2) và `paper/sections/intervention.tex` (can thiệp và Bảng 2 FFHQ).
 - [x] Giữ nguyên đoạn Fourier của Bảo trong mạch kết quả và các macro `BaoFourierSize*`/`BaoSensitivityFourierSize*`; giữ hai kết quả chính và hai nhãn đổi thành chưa kết luận dưới phép lọc kết hợp.
 - [x] Linh đã kiểm tra lại toàn bộ phần hoán đổi và can thiệp; nguồn đối chiếu ở `docs/LINH_DRAFT_REVIEW.md`.
+- [x] Rút Bảng 2 theo review ngày 07/12: một dòng mỗi nguồn, đủ ba đầu, báo khoảng hoán đổi có dấu từ macro đã lưu. Phụ lục `paper/supplement.tex` giữ đủ AUROC bốn ô và các khoảng 95%; đã ghép thử PR #16, giảm khoảng 0,62 trang.
+- [ ] Bảo upload phụ lục Bảng 2 lên OSF và cung cấp link view-only ẩn danh để thay TODO trong caption; PDF và bộ bảng nguồn đã chuẩn bị.
 - [ ] Đo lại số trang và rà bản tích hợp sau khi ghép phần Nguyên.
 
 ## Nguyên (@nguyentrann0703)

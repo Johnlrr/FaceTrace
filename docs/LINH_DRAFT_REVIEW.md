@@ -1,6 +1,6 @@
 # Đối chiếu phần hoán đổi và can thiệp
 
-Linh đã kiểm tra lại nội dung phần hoán đổi và can thiệp. Tài liệu này ghi nguồn đối chiếu cho `paper/sections/swap.tex` và `intervention.tex`; Hình 1 được vẽ bằng code từ thiết kế đã khóa, Bảng 2 nạp các hàng AUROC đã kiểm tra.
+Linh đã kiểm tra lại nội dung phần hoán đổi và can thiệp. Tài liệu này ghi nguồn đối chiếu cho `paper/sections/swap.tex` và `intervention.tex`; Hình 1 được vẽ bằng code từ thiết kế đã khóa. Bảng 2 rút gọn báo khoảng hoán đổi có dấu của ba đầu, một dòng mỗi nguồn; toàn bộ AUROC bốn ô và khoảng 95% nằm trong phụ lục S1–S4.
 
 ## Nguồn và phạm vi
 
@@ -17,7 +17,8 @@ Không chạy lại mô hình, bootstrap hoặc quy tắc phân loại. Số li�
 | Can thiệp giảm độ nhạy và giữ khả năng phát hiện theo tiêu chí đã khóa | `intervention_quantities.csv`, cả hai nguồn thật, fold_group 0; mục 7.2 | Giảm độ nhạy dùng khoảng 95%; giữ khả năng dùng cận dưới khoảng 90% và biên −0,02. T trung bình FFHQ có hai nhóm âm |
 | Chưa chứng minh loại bỏ phụ thuộc | `swap_quantities.csv`: balanced_head/size/ffhq, swap_gap; khoảng 90% | Cần toàn bộ khoảng trong (−0,05; +0,05), không chỉ mức giảm so với đầu liên kết |
 | Phép lọc giữ nhãn đầu gốc/can thiệp nhưng đổi nhãn Fourier | Hai CSV chính và hai CSV sensitivity tương ứng | Bỏ Inpainting và ảnh trùng pilot cùng lúc; không tách nguyên nhân. Các giá trị chi tiết vẫn có trong CSV và macro |
-| Bảng 2 thể hiện đủ ba đầu và bốn ô theo nguồn giả trên FFHQ | `figures/table2.csv`, đối chiếu `stats_cells.csv`; `intervention_rows_provenance.json` | Đây là khoảng từng ô, không phải khoảng của hiệu. IMDB-WIKI là kiểm tra lặp riêng, có bảng đủ trong repo |
+| Bảng 2 thể hiện khoảng hoán đổi của đủ ba đầu theo bốn nguồn giả FFHQ | `swap_quantities.csv`; trường `gap_rows` trong `intervention_rows_provenance.json` | G là hiệu AUROC có dấu đã lưu, không phải AUROC của một ô; không tính mới hoặc chọn một ô thuận lợi |
+| Phụ lục S1–S4 giữ toàn bộ ô và khoảng của hiệu | `figures/table2.csv`, `stats_cells.csv`, `swap_quantities.csv`; `paper/supplement.tex` | S1/S2 có 96 bộ AUROC/95% CI; S3/S4 có 30 bộ G/95% CI, gồm các trung bình đã lưu. Khoảng của hiệu là khoảng ghép cặp, không trừ cận của hai ô |
 
 Không thêm tài liệu tham khảo mới. Đoạn Fourier của Bảo giữ nguyên nội dung; TODO điểm vận hành của Nguyên vẫn còn trong `swap.tex`. Không sửa số liệu, phương pháp hoặc phần đăng ký đã khóa. Chỉ đổi một cụm trong thảo luận từ `backbone/layer` thành `backbone and layer` để tránh tràn dòng, không đổi ý.
 
@@ -25,6 +26,6 @@ Không thêm tài liệu tham khảo mới. Đoạn Fourier của Bảo giữ ng
 
 - Kiểm tra sự liên kết giữa phần Linh với mở bài/thảo luận của Bảo và phần điểm vận hành của Nguyên khi ghép đủ bài.
 - Kiểm tra khai báo công cụ hỗ trợ trong `sections/disclosure.tex` theo hướng dẫn hội nghị trước khi nộp.
-- Ghép phần điểm vận hành, mô hình đe dọa và bài liên quan của Nguyên; đo lại tổng số trang. Hiện nội dung chính kết thúc ở trang 8 nhưng các phần đó vẫn còn TODO, nên chưa chốt đạt giới hạn bản cuối.
-- Chốt bộ bảng gửi kèm để đáp ứng báo kèm ở đăng ký mục 6.2, 7.2 và 8: `stats_cells.csv`/`swap_cells.csv` cho đủ ô và cả hai nguồn thật; `swap_quantities.csv` cùng bản sensitivity cho từng nhóm, trung bình và hiệu phía thật/giả của mọi đầu; `intervention_quantities.csv` cùng bản sensitivity cho bốn giá trị, trung bình và dấu của giảm độ nhạy/giữ khả năng; `score_shifts.csv` cho độ dịch điểm. PDF có Hình 2, Bảng 2 FFHQ và bốn giá trị can thiệp FFHQ; các bảng đầy đủ cần được đính kèm dưới hình thức ẩn danh trước khi nộp. Bộ file có trong repo không tự bảo đảm reviewer đã truy cập được.
+- Đã ghép thử phần Nguyên từ PR #16 trong bản kiểm tra riêng, giữ disclosure khớp `origin/main` theo yêu cầu Bảo. Bảng gọn và rút các câu lặp giảm khoảng 0,62 trang tương đương khổ chữ LNCS; bản ghép còn nội dung trên trang 9, nên Bảo cần cắt phần còn lại. Phần Nguyên không được đưa vào nhánh Linh.
+- Chốt bộ bảng gửi kèm để đáp ứng báo kèm ở đăng ký mục 6.2, 7.2 và 8: `stats_cells.csv`/`swap_cells.csv` cho đủ ô và cả hai nguồn thật; `swap_quantities.csv` cùng bản sensitivity cho từng nhóm, trung bình và hiệu phía thật/giả của mọi đầu; `intervention_quantities.csv` cùng bản sensitivity cho bốn giá trị, trung bình và dấu của giảm độ nhạy/giữ khả năng; `score_shifts.csv` cho độ dịch điểm. Phụ lục Bảng 2 đã có PDF và bộ file ẩn danh sẵn upload, nhưng chưa có link OSF chứa file được xác nhận; cần Bảo upload và thay TODO trong caption. Bộ file trong repo không tự bảo đảm reviewer đã truy cập được.
 - Rà ẩn danh PDF/link và đối chiếu trích dẫn của toàn bài theo checklist chung. Không coi kiểm tra kỹ thuật là phê duyệt khoa học hoặc phê duyệt chính sách.
