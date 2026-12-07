@@ -25,7 +25,7 @@ kernel:
     - kernel: dinhbaobao/facetrace-sp-pack-a
       version: 1
       manifest: artifact_manifest.json
-      manifest_sha256: PACKA_SHA
+      manifest_sha256: 8f2e21998dc0dadd6808b84a1ceafcbd975b8572143ccb5d672e735e2cf7d836
     - kernel: dinhbaobao/facetrace-sp-pack-b
       version: 1
       manifest: artifact_manifest.json

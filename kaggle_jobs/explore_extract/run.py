@@ -219,11 +219,25 @@ class Backbone:
                 model = SPLinear()
             state = {**load_file(str(d0 / "shard0.safetensors"), device="cuda"),
                      **load_file(str(d1 / "shard1.safetensors"), device="cuda")}
-            loaded = model.load_state_dict(state, strict=False)
-            self.info.update(missing_keys=list(loaded.missing_keys), unexpected_keys=list(loaded.unexpected_keys),
-                             n_state=len(state), attn_implementation=getattr(config, "_attn_implementation", None))
-            if loaded.missing_keys:
-                raise RuntimeError(f"checkpoint lacks {len(loaded.missing_keys)} keys: {loaded.missing_keys[:5]}")
+            # The checkpoint keeps transformers' older layout, backbone.layer.N.*; transformers 5.x nests the
+            # blocks as backbone.model.layer.N.* (pack meta check: 687 keys each side, only this prefix differs).
+            expected = set(model.state_dict())
+            renamed = {}
+            for k, v in state.items():
+                if k not in expected and k.startswith("backbone.layer."):
+                    k = "backbone.model.layer." + k[len("backbone.layer."):]
+                renamed[k] = v
+            n_renamed = sum(a != b for a, b in zip(state, renamed))
+            state = renamed
+            missing, unexpected = sorted(expected - set(state)), sorted(set(state) - expected)
+            mismatch = [k for k in expected & set(state) if tuple(state[k].shape) != tuple(model.state_dict()[k].shape)]
+            self.info.update(missing_keys=missing, unexpected_keys=unexpected, shape_mismatch=mismatch,
+                             n_state=len(state), n_renamed=n_renamed,
+                             attn_implementation=getattr(config, "_attn_implementation", None))
+            if missing or unexpected or mismatch:
+                raise RuntimeError(f"checkpoint/model mismatch: missing {missing[:5]}, unexpected {unexpected[:5]}, "
+                                   f"shape {mismatch[:5]}")
+            model.load_state_dict(state, strict=True)
             del state
             torch.cuda.empty_cache()
             self.model = model.eval()
@@ -247,6 +261,8 @@ class Backbone:
             expected = json.loads((d0 / "expected_cls5.json").read_text())
             self.info.update(coco_cls5=cls5, coco_cls5_max_abs_diff=max(abs(a - b) for a, b in zip(cls5, expected)))
             self.info["backbone_matches_pretrained"] = self.info["coco_cls5_max_abs_diff"] < 1e-3
+            if not self.info["backbone_matches_pretrained"]:  # addendum 8.3: otherwise the detector is "not run"
+                raise RuntimeError(f"COCO CLS check failed: {cls5} vs {expected}")
         else:
             raise ValueError(f"unknown backbone {name!r}")
         self.mean = torch.tensor(mean, device=self.device).view(1, 3, 1, 1)
