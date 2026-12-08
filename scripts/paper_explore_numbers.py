@@ -41,17 +41,23 @@ SYSTEMS = {  # macro word -> (run directory, fake population of its main swap ro
 }
 HEADS = {"orig_head": "Orig", "detector": "Orig", "w90": "WNinety", "w70": "WSeventy", "w50": "WFifty",
          "w30": "WThirty", "w10": "WTen", "joint_balanced": "Joint", "canon_orig": "Canon",
-         "canon_joint": "CanonJoint"}
+         "canon_joint": "CanonJoint", "canon224_orig": "CanonLarge", "canon224_joint": "CanonLargeJoint"}
+RULES = {"q90": "QNinety", "q99": "QNinetyNine", "pooled": "Pooled", "ffhqdev": "FfhqDev"}  # alternative thresholds
+NUMBERS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+           "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen"]
 FACTORS = {"size": "Size", "jpeg": "Jpeg"}
 REALS = {"ffhq": "Ffhq", "imdb_wiki": "Imdb"}
-POPS = {"aiface4": "Fake", "sdxl_turbo": "Sdxl", "ffhq": "Ffhq", "imdb_wiki": "Imdb"}
+POPS = {"aiface4": "Fake", "sdxl_turbo": "Sdxl", "ffhq": "Ffhq", "imdb_wiki": "Imdb",
+        "sdxl_turbo_aligned": "SdxlAligned", "pixart_sigma_aligned": "Pixart"}
 PATHS = {"png244": "Native", "jpeg244": "JpegNinetyFive", "png112": "Half", "jpegq100": "JpegHundred",
          "jpegq90": "JpegNinety", "jpegq80": "JpegEighty", "jpegq70": "JpegSeventy", "jpegq60": "JpegSixty",
          "jpegq50": "JpegFifty", "webpq90": "WebpNinety", "webpq75": "WebpSeventyFive", "webpq50": "WebpFifty",
          "png64": "SixtyFour", "png96": "NinetySix", "png160": "OneSixty", "png200": "TwoHundred",
          "png112_jpegq75": "HalfJpegSeventyFive", "png160_jpegq85": "OneSixtyJpegEightyFive",
          "worst": "Worst", "worst_per_source": "WorstPerSource", "any_first_18": "AnyPath",
-         "any_first_2": "TwoTries", "size": "Size", "jpeg": "Jpeg"}
+         "any_first_2": "TwoTries", "size": "Size", "jpeg": "Jpeg", "worst_mild": "WorstMild",
+         "worst_per_source_mild": "WorstPerSourceMild", "any_mild": "AnyMild",
+         **{f"order_{k}": f"Order{NUMBERS[k]}" for k in range(1, 19)}}
 PATH_LABELS = {"png244": "PNG 244", "jpeg244": "JPEG 95", "png112": "112\\,px", "jpegq100": "JPEG 100",
                "jpegq90": "JPEG 90", "jpegq80": "JPEG 80", "jpegq70": "JPEG 70", "jpegq60": "JPEG 60",
                "jpegq50": "JPEG 50", "webpq90": "WebP 90", "webpq75": "WebP 75", "webpq50": "WebP 50",
@@ -132,14 +138,27 @@ def generate() -> tuple[str, dict]:
             continue
         r = read(rpath)
         for row in r.itertuples(index=False):
-            head_raw = row.head
-            diff = head_raw.endswith("-orig_head")
-            base = head_raw[: -len("-orig_head")] if diff else head_raw
-            if base not in HEADS or row.metric not in METRICS or row.path not in PATHS or row.pop not in POPS:
+            head_raw, rule = (row.head.split("@") + [""])[:2]
+            base, _, ref = head_raw.partition("-")
+            diff = bool(ref)
+            if not ref:
+                rword = ""
+            elif ref == "orig_head":
+                rword = "Diff"
+            elif ref in HEADS and ref != "detector":
+                rword = f"Minus{HEADS[ref]}"  # addendum 08/12 section 1: pairs of heads, shared draws
+            else:
+                rword = None
+            if (base not in HEADS or rword is None or row.metric not in METRICS or row.path not in PATHS
+                    or row.pop not in POPS or (rule and rule not in RULES)):
                 continue
-            if row.metric == "any_accept" and row.path not in ("any_first_18", "any_first_2"):
+            if row.metric == "any_accept" and not (row.path in ("any_first_18", "any_first_2", "any_mild")
+                                                   or row.path.startswith("order_")):
                 continue  # any_first_2: the unchanged file, then JPEG 95 (the first two paths in run order)
-            name = f"Ex{word}{HEADS[base]}{'Diff' if diff else ''}{POPS[row.pop]}{METRICS[row.metric]}{PATHS[row.path]}"
+            if row.metric == "evade_given_both_detected":
+                continue  # handled below
+            at = f"At{RULES[rule]}" if rule else ""
+            name = f"Ex{word}{HEADS[base]}{at}{rword}{POPS[row.pop]}{METRICS[row.metric]}{PATHS[row.path]}"
             src = dict(file=str(rpath.relative_to(ROOT)), head=head_raw, pop=row.pop, metric=row.metric,
                        path=row.path, estimate=row.estimate)
             if row.metric == "shift_mean":
@@ -154,19 +173,20 @@ def generate() -> tuple[str, dict]:
             if pd.notna(row.ci95_low):
                 add(name + "CI", interval(row.ci95_low, row.ci95_high, fmt), src | dict(ci95=[row.ci95_low, row.ci95_high]))
         # adaptive evaluation: the head's and the original head's evasion on the same subset
-        for row in r[(r.metric == "evade_given_both_detected") & r["head"].str.endswith("-orig_head")].itertuples(index=False):
-            base = row.head[: -len("-orig_head")]
-            if base in HEADS:
+        for row in r[(r.metric == "evade_given_both_detected") & r["head"].str.contains("-")].itertuples(index=False):
+            base, _, ref = row.head.partition("-")
+            if base in HEADS and ref in HEADS and row.pop in POPS:
+                rword = "Diff" if ref == "orig_head" else f"Minus{HEADS[ref]}"
                 src = dict(file=str(rpath.relative_to(ROOT)), head=row.head, pop=row.pop, path=row.path, estimate=row.estimate)
-                name = f"Ex{word}{HEADS[base]}Diff{POPS[row.pop]}Evade"
+                name = f"Ex{word}{HEADS[base]}{rword}{POPS[row.pop]}Evade"
                 add(name, pct(row.estimate, sign=True), src)
                 add(name + "Abs", f"{abs(100 * row.estimate):.1f}", src)
                 add(name + "CI", interval(row.ci95_low, row.ci95_high, lambda x: pct(x, sign=True)), src)
         # evasion of each head and of the original head on the same subset (fakes both heads catch at png244)
-        for row in r[(r.metric == "evade_given_both_detected") & ~r["head"].str.endswith("-orig_head")].itertuples(index=False):
+        for row in r[(r.metric == "evade_given_both_detected") & ~r["head"].str.contains("-")].itertuples(index=False):
             other = row.path[len("vs:"):]
-            if other not in HEADS:
-                continue
+            if other not in HEADS or row.pop not in POPS:
+                continue  # (rates against a reference other than the original head: only their differences are used)
             who = "OrigOn" if row.head.startswith("orig_head|") else ""
             src = dict(file=str(rpath.relative_to(ROOT)), head=row.head, pop=row.pop, path=row.path, estimate=row.estimate)
             name = f"Ex{word}{HEADS[other]}{who}{POPS[row.pop]}EvadeRate"
@@ -175,16 +195,26 @@ def generate() -> tuple[str, dict]:
         apath = RESULTS / run / "path_auroc.csv"
         if apath.exists():
             for row in read(apath).itertuples(index=False):
-                if row.head not in HEADS or row.path not in PATHS:
+                fake = getattr(row, "fake", "aiface4")
+                fake = "aiface4" if pd.isna(fake) else fake
+                if row.head not in HEADS or row.path not in PATHS or fake not in POPS:
                     continue
-                name = f"Ex{word}{HEADS[row.head]}{REALS[row.real_source]}Auroc{PATHS[row.path]}"
+                fword = "" if fake == "aiface4" else POPS[fake]
+                name = f"Ex{word}{HEADS[row.head]}{REALS[row.real_source]}{fword}Auroc{PATHS[row.path]}"
                 src = dict(file=str(apath.relative_to(ROOT)), head=row.head, path=row.path, real_source=row.real_source,
                            estimate=row.auroc)
                 add(name, three(row.auroc), src)
                 add(name + "CI", interval(row.ci95_low, row.ci95_high, three), src)
-                if pd.notna(getattr(row, "diff_vs_orig", float("nan"))):
-                    add(name + "Diff", signed(row.diff_vs_orig), src | dict(diff=row.diff_vs_orig))
-                    add(name + "DiffCI", interval(row.diff_ci95_low, row.diff_ci95_high, signed), src)
+                for col, suffix in (("orig", "Diff"), ("w90", "MinusWNinety")):
+                    d = getattr(row, f"diff_vs_{col}", float("nan"))
+                    if pd.isna(d):
+                        continue
+                    lo = getattr(row, f"diff_vs_{col}_ci95_low", None)  # 07/12 files: diff_ci95_low
+                    hi = getattr(row, f"diff_vs_{col}_ci95_high", None)
+                    if lo is None:
+                        lo, hi = row.diff_ci95_low, row.diff_ci95_high
+                    add(name + suffix, signed(d), src | dict(diff=d))
+                    add(name + suffix + "CI", interval(lo, hi, signed), src)
     # Post hoc (added 08/12/2026 after every system had been scored; the paper labels these as post hoc).
     # Blind attacker: on each target system, the path with the highest mean rate over the other six systems,
     # so the target's own scores play no part in the choice; its interval is the saved one for that path.

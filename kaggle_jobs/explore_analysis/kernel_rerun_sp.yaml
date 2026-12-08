@@ -1,0 +1,24 @@
+# Addendum 08/12 (docs/ADDENDUM_20261208.md, post hoc) on saved features: same heads, thresholds and bootstrap
+# populations as the 07/12 run (existing numbers reproduce), plus pairs, mild paths, target-blind order and
+# alternative thresholds.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_analysis/kernel_rerun_sp.yaml --source kaggle_jobs/explore_analysis
+kernel:
+  id: dinhbaobao/facetrace-rerun-sp
+  title: FaceTrace Rerun sp
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-sp
+  parameters:
+    runs:
+      - {name: sp_dinov3lin, features: [facetrace-explore-sp/sp_dinov3lin/feats.npy], detector: true, path_order: sp_dinov3lin}
+  timeout_seconds: 14400
+  poll_interval_seconds: 60
+  required_outputs: [result.json, sp_dinov3lin/quantities.csv, sp_dinov3lin/rates_mean.csv, sp_dinov3lin/path_auroc_cells.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

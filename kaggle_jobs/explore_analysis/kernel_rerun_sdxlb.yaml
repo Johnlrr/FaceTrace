@@ -1,0 +1,46 @@
+# Addendum 08/12 rerun (post hoc) of the SDXL-Turbo analysis with pairs, mild paths, target-blind order, thresholds.
+kernel:
+  id: dinhbaobao/facetrace-rerun-sdxlb
+  title: FaceTrace Rerun sdxlb
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-extract
+    - dinhbaobao/facetrace-explore-dinov3b
+    - dinhbaobao/facetrace-explore-clip
+    - dinhbaobao/facetrace-explore-batch1
+    - dinhbaobao/facetrace-explore-batch4
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-extract
+      version: 1
+      manifest: result.json
+      manifest_sha256: a754a500c85caac3cbc7fa5b19120081af66f35fe4c096998f385b0bb37e9423
+    - kernel: dinhbaobao/facetrace-explore-dinov3b
+      version: 1
+      manifest: result.json
+      manifest_sha256: 5dec1b301b046df2f4e840b1433496637b06bb0d36ba227d512d2fc8ce09a95b
+    - kernel: dinhbaobao/facetrace-explore-clip
+      version: 1
+      manifest: result.json
+      manifest_sha256: 17a036699a8743b4a9c3c6dbb79901afb9e841b8e1d5717ca8966f8f03f68d58
+    - kernel: dinhbaobao/facetrace-explore-batch1
+      version: 1
+      manifest: result.json
+      manifest_sha256: 0e0ef1372b72a5dcb665f655b211070d2f9c9aca4946edbc7952af2dde6e580f
+    - kernel: dinhbaobao/facetrace-explore-batch4
+      version: 1
+      manifest: result.json
+      manifest_sha256: 2244c050e15acc470f3ee4c1dbf4bf0a4e1670e7616677af9e262b1989eed3bd
+  parameters:
+    runs:
+      - {name: dinov3_vitb16_sdxl, features: [facetrace-extract/cls.npy, facetrace-explore-dinov3b/feats.npy, facetrace-explore-batch1/sdxl_dinov3_vitb16/feats.npy, facetrace-explore-batch4/sdxl_canon_dinov3_vitb16/feats.npy], path_order: dinov3_vitb16_full}
+  timeout_seconds: 10800
+  poll_interval_seconds: 60
+  required_outputs: [result.json, dinov3_vitb16_sdxl/rates_mean.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

@@ -2,7 +2,8 @@
 
 Parameters (RESEARCH_HARNESS_PARAMETERS):
   runs: [{"name": ..., "features": ["<path suffix under /kaggle/input>/<file>.npy", ...],
-          "detector": false, "replicates": 2000}, ...]
+          "detector": false, "replicates": 2000, "external": false,
+          "path_order": "<key of results/explore/path_order.json>"}, ...]
 Each run writes /kaggle/working/<name>/ (quantities, cells, rates, thresholds, fits, result.json).
 """
 
@@ -37,6 +38,11 @@ def main() -> dict:
             args += ["--features", f"{path.parent}:{path.name}"]
         if run.get("detector"):
             args.append("--detector")
+        if run.get("external"):
+            args.append("--external")
+        if run.get("path_order"):  # addendum 08/12 section 3: order fixed beforehand from saved aggregates
+            orders = json.loads((repo / "results/explore/path_order.json").read_text())
+            args += ["--path-order", ",".join(orders[run["path_order"]])]
         print(" ".join(args), flush=True)
         proc = subprocess.run(args, cwd=repo, capture_output=True, text=True)
         (OUT / f"{run['name']}.log").write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr)

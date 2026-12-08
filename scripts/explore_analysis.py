@@ -158,6 +158,7 @@ def main() -> None:
     p.add_argument("--detector", action="store_true")
     p.add_argument("--out", type=Path)
     p.add_argument("--replicates", type=int, default=2000)
+    p.add_argument("--external", action="store_true", help="score the external sources found in the features")
     p.add_argument("--path-order", default="", help="comma list: target-blind path order (addendum 08/12 section 3)")
     args = p.parse_args()
     out = args.out or REPO_ROOT / "results/explore" / args.name
@@ -179,7 +180,7 @@ def main() -> None:
     store = Store(parts, native)
     all_ids = store.row.index.get_level_values(0).unique()
     ext = {src: sorted(i for i in all_ids if str(i).startswith(src + "/")) for src in EXTERNAL_SOURCES}
-    ext = {src: ids for src, ids in ext.items() if ids}
+    ext = {src: ids for src, ids in ext.items() if ids and (args.external or src == "sdxl_turbo")}
     for ids in ext.values():
         store.native |= set(ids)  # external orig is already the 244 px PNG
     sdxl_ids = [i for ids in ext.values() for i in ids]
@@ -313,8 +314,8 @@ def main() -> None:
     mild_cols = [PATHS.index(q) for q in MILD]
     order_cols = [PATHS.index(q) for q in order]
 
-    def add(values, pop, **m):
-        flags.append(values); keys.append(pop); meta.append(m)
+    def add(values, key, **m):
+        flags.append(values); keys.append(key); meta.append(m)
 
     def threshold_rules(head, fold):
         rules = [("", thr[head, fold])]
