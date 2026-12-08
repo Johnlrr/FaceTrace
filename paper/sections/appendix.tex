@@ -116,9 +116,9 @@ Canon.\ 224 + four-var. & \ex{ExDinoThreeLCanonLargeJointFakeApcerNative} & \ex{
 rule that fixes the threshold on validation reals: the 90th, 95th (primary) and
 99th percentile of original reals, the 95th percentile of reals pooled over
 storage variants (DINOv3 heads only), and the 95th percentile of the 300 FFHQ
-development photographs. No rule keeps both adaptive laundering and worst-path
-discrediting low: on every system and rule the larger of the two is at least
-\ExMinMaxAttackAnyRule{}.}\label{tab:thresholds}
+development photographs. Across the 30 evaluated system--rule pairs, the
+smallest observed value of the larger of adaptive laundering and worst-path
+discrediting is \ExMinMaxAttackAnyRule{}.}\label{tab:thresholds}
 \begingroup\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}ll rrrrr@{}}
 \toprule
@@ -151,6 +151,34 @@ UnivFD & APCER, PNG & \ex{ExUnivfdOrigAtQNinetyFakeApcerNative} & \ex{ExUnivfdOr
 DINOv3-Lin.\ 7B & APCER, PNG & \ex{ExSpOrigAtQNinetyFakeApcerNative} & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigAtQNinetyNineFakeApcerNative} & --- & \ex{ExSpOrigAtFfhqDevFakeApcerNative} \\
  & Adaptive, 18 paths & \ex{ExSpOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExSpOrigFakeAnyAcceptAnyPath} & \ex{ExSpOrigAtQNinetyNineFakeAnyAcceptAnyPath} & --- & \ex{ExSpOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
  & BPCER, IMDB worst & \ex{ExSpOrigAtQNinetyImdbBpcerWorst} & \ex{ExSpOrigImdbBpcerWorst} & \ex{ExSpOrigAtQNinetyNineImdbBpcerWorst} & --- & \ex{ExSpOrigAtFfhqDevImdbBpcerWorst} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{One retry against three systems (post hoc). Share of fakes accepted
+unprocessed, after JPEG~95 alone, with one retry (the unprocessed file, then
+the second path of the target-blind order, JPEG~95 for these systems), and on
+at least one of all 18 paths. AI-Face: mean over the four held-out
+sources.}\label{tab:retry}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll rrrr@{}}
+\toprule
+System & Fakes & Unprocessed & JPEG 95 & One retry & All 18 \\
+\midrule
+DINOv3 B/16 & AI-Face (4 sources) & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerJpegNinetyFive} & \ex{ExDinoBOrigFakeAnyAcceptOrderTwo} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} \\
+ & SDXL-Turbo & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlApcerJpegNinetyFive} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptOrderTwo} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
+ & PixArt-$\Sigma$ (aligned) & \ex{ExDinoBExtOrigPixartApcerNative} & \ex{ExDinoBExtOrigPixartApcerJpegNinetyFive} & \ex{ExDinoBExtOrigPixartAnyAcceptOrderTwo} & \ex{ExDinoBExtOrigPixartAnyAcceptAnyPath} \\
+\addlinespace
+NPR & AI-Face (4 sources) & \ex{ExNprOrigFakeApcerNative} & \ex{ExNprOrigFakeApcerJpegNinetyFive} & \ex{ExNprOrigFakeAnyAcceptOrderTwo} & \ex{ExNprOrigFakeAnyAcceptAnyPath} \\
+ & SDXL-Turbo & \ex{ExNprOrigSdxlApcerNative} & \ex{ExNprOrigSdxlApcerJpegNinetyFive} & \ex{ExNprOrigSdxlAnyAcceptOrderTwo} & \ex{ExNprOrigSdxlAnyAcceptAnyPath} \\
+ & PixArt-$\Sigma$ (aligned) & \ex{ExNprExtOrigPixartApcerNative} & \ex{ExNprExtOrigPixartApcerJpegNinetyFive} & \ex{ExNprExtOrigPixartAnyAcceptOrderTwo} & \ex{ExNprExtOrigPixartAnyAcceptAnyPath} \\
+\addlinespace
+DINOv3-Lin.\ 7B & AI-Face (4 sources) & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigFakeApcerJpegNinetyFive} & \ex{ExSpOrigFakeAnyAcceptOrderTwo} & \ex{ExSpOrigFakeAnyAcceptAnyPath} \\
+ & SDXL-Turbo & \ex{ExSpOrigSdxlApcerNative} & \ex{ExSpOrigSdxlApcerJpegNinetyFive} & \ex{ExSpOrigSdxlAnyAcceptOrderTwo} & \ex{ExSpOrigSdxlAnyAcceptAnyPath} \\
+ & PixArt-$\Sigma$ (aligned) & \ex{ExSpExtOrigPixartApcerNative} & \ex{ExSpExtOrigPixartApcerJpegNinetyFive} & \ex{ExSpExtOrigPixartAnyAcceptOrderTwo} & \ex{ExSpExtOrigPixartAnyAcceptAnyPath} \\
 \bottomrule
 \end{tabular}
 \endgroup

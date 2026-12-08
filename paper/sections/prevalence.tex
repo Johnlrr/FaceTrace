@@ -129,10 +129,9 @@ the same retry raises the ViT-B/16 head's acceptance from
 \ExDinoBSdxlOrigSdxlAnyAcceptOrderOne{} to \ExDinoBSdxlOrigSdxlAnyAcceptOrderTwo{}
 on SDXL-Turbo but only from \ExDinoBExtOrigPixartAnyAcceptOrderOne{} to
 \ExDinoBExtOrigPixartAnyAcceptOrderTwo{} on PixArt-$\Sigma$, while NPR reaches
-\ExNprOrigSdxlAnyAcceptOrderTwo{} and \ExNprExtOrigPixartAnyAcceptOrderTwo{}. UnivFD and the 7B detector gain most
-beyond six submissions (\ExUnivfdOrigFakeAnyAcceptOrderSix{} and
-\ExSpOrigFakeAnyAcceptOrderSix{} after six, \ExUnivfdOrigFakeAnyAcceptAnyPath{}
-and \ExSpOrigFakeAnyAcceptAnyPath{} after 18). The eight mild paths bound what
+\ExNprOrigSdxlAnyAcceptOrderTwo{} and \ExNprExtOrigPixartAnyAcceptOrderTwo{} and
+the 7B detector barely moves (Table~\ref{tab:retry}). UnivFD and the 7B detector keep gaining
+beyond six submissions (Fig.~\ref{fig:attack-defense}a). The eight mild paths bound what
 such a gate admits (Sect.~\ref{sec:threat}); restricted to them, the per-source
 worst APCER is unchanged on the frozen-backbone heads, almost unchanged on NPR, and drops on UnivFD (per-source worst APCER
 \ExUnivfdOrigFakeApcerWorstPerSourceMild{} against
@@ -147,8 +146,8 @@ worst-path BPCER falls from \ExDinoBOrigAtQNinetyImdbBpcerWorst{} at the 90th
 percentile to \ExDinoBOrigAtFfhqDevImdbBpcerWorst{} when calibrated on FFHQ
 development photographs, while adaptive laundering rises from
 \ExDinoBOrigAtQNinetyFakeAnyAcceptAnyPath{} to
-\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}; for every system and rule, one of
-the two stays at or above \ExMinMaxAttackAnyRule{}. If the screener refuses files below 112
+\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}; over all 30 system--rule pairs, the
+larger of the two is never below \ExMinMaxAttackAnyRule{}. If the screener refuses files below 112
 pixels, the most damaging admissible path is at most \ExGateMaxDrop{} points
 less damaging than the worst shared path, for every system and both attacks.
 

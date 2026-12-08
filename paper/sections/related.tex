@@ -45,6 +45,6 @@ from forensic analysis~\cite{stamm2011antiforensics}. Our attacker needs neither
 and only chooses among routine storage operations. Robustness evaluations
 compress or resize test images~\cite{wang2020cnn,corvi2023detection} and report
 the loss of detection, but do not cross storage between the classes. The swap
-test does so on fixed images, which separates a detector that reads the
-generator's traces from one that reads how each class is stored, and we report
+test does so on fixed images, which measures how much a detector's ranking
+depends on how each class is stored, and we report
 class-wise errors at a threshold calibrated on genuine images.
