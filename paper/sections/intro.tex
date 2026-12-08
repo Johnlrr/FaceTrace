@@ -48,14 +48,10 @@ rate from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
 Re-saving fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the
 published NPR detector~\cite{tan2024npr}, and downscaling flips
 \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
-UnivFD~\cite{ojha2023univfd} has near-zero swap gaps, yet misses
-\ExUnivfdOrigFakeApcerNative{} of unprocessed fakes and
-\ExUnivfdOrigFakeApcerWorstPerSource{} on each source's worst path. The 7B-parameter
-DINOv3-Linear detector of Simplicity Prevails~\cite{zhou2026simplicity} passes
-the swap test (gaps of \ExSpOrigSizeFfhqGap{} and \ExSpOrigJpegFfhqGap{}) and
-resists discrediting, yet downscaling and JPEG compression raise the share of
-SDXL-Turbo fakes it accepts from \ExSpOrigSdxlApcerNative{} to
-\ExSpOrigSdxlApcerWorst{}.
+UnivFD~\cite{ojha2023univfd} and the 7B-parameter DINOv3-Linear detector of
+Simplicity Prevails~\cite{zhou2026simplicity} pass the swap test, yet
+processing raises the share of SDXL-Turbo fakes the latter accepts from
+\ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{}.
 
 Defenses help, but not where one would measure them by default.
 Canonicalizing images in training and at intake (downscale and re-encode before

@@ -60,6 +60,45 @@ shared across heads), conditional on the fitted heads.
 
 \input{sections/appendix_explore_tables}
 
+\begin{table}[tp]
+\centering
+\caption{Defenses on DINOv3 ViT-B/16, each at its own threshold. APCER: mean of
+four held-out sources, on unprocessed fakes and on each source's worst path.
+Adaptive: accepted on at least one of 18 paths. Evasion: adaptive success on the
+fakes that both this head and the original head detect unprocessed, as a paired
+difference to the original head in percentage points (95\% interval). BPCER on
+the worst shared path. AUROC with reals and fakes on the same path (JPEG~95, FFHQ
+reals). SDXL-Turbo: APCER unprocessed and adaptive success.}\label{tab:defense}
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l rrr r rr r rr@{}}
+\toprule
+& \multicolumn{3}{c}{Laundering} & \multicolumn{1}{c}{Evasion} & \multicolumn{2}{c}{Worst BPCER} & AUROC & \multicolumn{2}{c}{SDXL-Turbo} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}\cmidrule(l){9-10}
+Head & PNG & worst/src. & adapt. & vs.\ original & IMDB & FFHQ & JPEG 95 & PNG & adapt. \\
+\midrule
+Original & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & --- & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigFfhqBpcerWorst} & \ex{ExDinoBOrigFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
+Linked ($w{=}0.9$) & \ex{ExDinoBWNinetyFakeApcerNative} & \ex{ExDinoBWNinetyFakeApcerWorstPerSource} & \ex{ExDinoBWNinetyFakeAnyAcceptAnyPath} & \ex{ExDinoBWNinetyDiffFakeEvade} \ex{ExDinoBWNinetyDiffFakeEvadeCI} & \ex{ExDinoBWNinetyImdbBpcerWorst} & \ex{ExDinoBWNinetyFfhqBpcerWorst} & \ex{ExDinoBWNinetyFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWNinetySdxlApcerNative} & \ex{ExDinoBSdxlWNinetySdxlAnyAcceptAnyPath} \\
+Balanced ($w{=}0.5$) & \ex{ExDinoBWFiftyFakeApcerNative} & \ex{ExDinoBWFiftyFakeApcerWorstPerSource} & \ex{ExDinoBWFiftyFakeAnyAcceptAnyPath} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyImdbBpcerWorst} & \ex{ExDinoBWFiftyFfhqBpcerWorst} & \ex{ExDinoBWFiftyFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWFiftySdxlApcerNative} & \ex{ExDinoBSdxlWFiftySdxlAnyAcceptAnyPath} \\
+Reversed ($w{=}0.1$) & \ex{ExDinoBWTenFakeApcerNative} & \ex{ExDinoBWTenFakeApcerWorstPerSource} & \ex{ExDinoBWTenFakeAnyAcceptAnyPath} & \ex{ExDinoBWTenDiffFakeEvade} \ex{ExDinoBWTenDiffFakeEvadeCI} & \ex{ExDinoBWTenImdbBpcerWorst} & \ex{ExDinoBWTenFfhqBpcerWorst} & \ex{ExDinoBWTenFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWTenSdxlApcerNative} & \ex{ExDinoBSdxlWTenSdxlAnyAcceptAnyPath} \\
+Four-variant & \ex{ExDinoBJointFakeApcerNative} & \ex{ExDinoBJointFakeApcerWorstPerSource} & \ex{ExDinoBJointFakeAnyAcceptAnyPath} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointImdbBpcerWorst} & \ex{ExDinoBJointFfhqBpcerWorst} & \ex{ExDinoBJointFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlJointSdxlApcerNative} & \ex{ExDinoBSdxlJointSdxlAnyAcceptAnyPath} \\
+Canonicalized & \ex{ExDinoBCanonFakeApcerNative} & \ex{ExDinoBCanonFakeApcerWorstPerSource} & \ex{ExDinoBCanonFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonDiffFakeEvade} \ex{ExDinoBCanonDiffFakeEvadeCI} & \ex{ExDinoBCanonImdbBpcerWorst} & \ex{ExDinoBCanonFfhqBpcerWorst} & \ex{ExDinoBCanonFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlCanonSdxlApcerNative} & \ex{ExDinoBSdxlCanonSdxlAnyAcceptAnyPath} \\
+Canon.\ + four-variant & \ex{ExDinoBCanonJointFakeApcerNative} & \ex{ExDinoBCanonJointFakeApcerWorstPerSource} & \ex{ExDinoBCanonJointFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonJointDiffFakeEvade} \ex{ExDinoBCanonJointDiffFakeEvadeCI} & \ex{ExDinoBCanonJointImdbBpcerWorst} & \ex{ExDinoBCanonJointFfhqBpcerWorst} & \ex{ExDinoBCanonJointFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlCanonJointSdxlApcerNative} & \ex{ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath} \\
+\bottomrule
+\end{tabular}}
+\endgroup
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figure_attack_heatmap}
+\caption{Attack surface at each system's threshold, for each of the 18
+storage paths: APCER on AI-Face fakes (mean of four held-out sources) and BPCER
+on genuine IMDB-WIKI faces. Marked cells exceed the 5\% target. JPEG~95 is not
+applicable to IMDB-WIKI, whose files are already stored that way.}\label{fig:attack-heatmap}
+\end{figure}
+
+
 
 \section{Fourier Sensitivity Control}\label{app:fourier-control}
 The Fourier JPEG gap is

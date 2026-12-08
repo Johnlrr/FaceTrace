@@ -39,11 +39,9 @@ shifts; the swap test and real-side effects isolate storage, the rates do not.
 Folds share training data and FFHQ images; intervals capture image sampling
 with fixed heads, not independent generator replications. Our 18 paths are a
 small, fixed set of benign operations, so the attack rates are lower bounds for
-an attacker with more options and the same feedback; one retry already reaches
-most of the 18-path laundering rate on the frozen-backbone heads.
-The analyses beyond the swap test and the intervention are exploratory; three of
-their metrics were added after two systems had been scored, and the
-attacker-knowledge checks after all were (Sect.~\ref{sec:prereg}). Local pooling
+an attacker with more options and the same feedback. The analyses beyond the
+swap test and the intervention are exploratory, several of them post hoc
+(Sect.~\ref{sec:prereg}). Local pooling
 (top-32 patch activations) gives smaller point estimates than CLS (FFHQ gaps
 \BaoLocalJpegGap{} and \BaoLocalSizeGap{}) without establishing an advantage.
 
