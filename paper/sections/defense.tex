@@ -102,10 +102,14 @@ the largest drop in evasion (\ExDinoBCanonJointDiffFakeEvade{} points,
 \paragraph{A Generator Outside the Benchmark.}
 The picture changes on SDXL-Turbo fakes, which none of the heads saw and whose
 storage history differs from the benchmark's sources. Here every defense lowers
-evasion on jointly detected fakes, the balanced head by
-\ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{} points (\ExDinoBSdxlWFiftyDiffSdxlEvadeCI{})
-and canonicalization by \ExDinoBSdxlCanonDiffSdxlEvadeAbs{} points
-(\ExDinoBSdxlCanonDiffSdxlEvadeCI{}). Canonicalization also misses fewer
+evasion on jointly detected fakes relative to the original head, the balanced
+head by \ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{} points
+(\ExDinoBSdxlWFiftyDiffSdxlEvadeCI{}) and canonicalization by
+\ExDinoBSdxlCanonDiffSdxlEvadeAbs{} points (\ExDinoBSdxlCanonDiffSdxlEvadeCI{}).
+For reweighting the gain comes from the weighted training itself, not from
+removing the link: the balanced and linked heads differ by
+\ExDinoBSdxlWFiftyMinusWNinetySdxlEvade{} points
+(\ExDinoBSdxlWFiftyMinusWNinetySdxlEvadeCI{}). Canonicalization also misses fewer
 unprocessed SDXL-Turbo fakes (\ExDinoBSdxlCanonSdxlApcerNative{} against
 \ExDinoBSdxlOrigSdxlApcerNative{}), and the adaptive attacker's success falls
 from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
