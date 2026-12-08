@@ -1,0 +1,27 @@
+# Simplicity Prevails DINOv3-Linear 7B, inference only (docs/ADDENDUM_20261207.md sections 5 and 8.3), with SDXL-Turbo.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_analysis/kernel_sp.yaml --source kaggle_jobs/explore_analysis
+kernel:
+  id: dinhbaobao/facetrace-explore-analysis-sp
+  title: FaceTrace Explore Analysis SP
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-sp
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-explore-sp
+      version: 1
+      manifest: result.json
+      manifest_sha256: aff2a38c99c70abf751940b990ebf8628c67aaa8ea5281557d13bd43b209a16d
+  parameters:
+    runs:
+      - {name: sp_dinov3lin, features: [facetrace-explore-sp/sp_dinov3lin/feats.npy], detector: true}
+  timeout_seconds: 10800
+  poll_interval_seconds: 60
+  required_outputs: [result.json, sp_dinov3lin/rates_mean.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

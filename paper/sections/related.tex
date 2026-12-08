@@ -1,36 +1,50 @@
-% Phụ trách: Nguyên. Ngân sách: ~0,6 trang (chốt Issue #12).
-% Bản nháp theo yêu cầu tác giả; cần duyệt khoa học và chính sách trước khi dùng để nộp.
+% Phụ trách: Nguyên (bản đầu), Bảo viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~0,8 trang.
+% Mọi khẳng định về bài khác giữ đúng phạm vi đã đối chiếu (paper/TODO.md, bảng nguồn).
 \section{Related Work}\label{sec:related}
 
-\paragraph{Processing and Storage Biases.}
+\paragraph{Storage Biases in Fake-Image Detection.}
 Grommelt et al.~\cite{grommelt2024fake} showed JPEG and size biases on
 GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy, and Sect.~4.2
 filtered real images to 450--550\,px ($\sim$320k to $\sim$75k) with JPEG~96
-and crop/resize on end-to-end ResNet-50 and Swin-T---unlike weight-only
-reweighting on fixed images and a frozen backbone.
-BIAS-ID~\cite{ricker2026biasid} separates transformation bias from low
-robustness, tracks per-image shifts, and builds a two-class JPEG grid (Fig.~1)
-using a synthetic RAISE-1k/FLUX shortcut on the same generator, without faces
-or a size grid.
-Stay-Positive~\cite{rajan2025staypositive} shows detectors exploit spurious
-real cues (e.g., compression), motivating objectives that ignore real
-features---consistent with our finding that removing real storage cues shifts
-real faces toward fake.
+and crop/resize on end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
+separates transformation bias from low robustness and tracks per-image score
+shifts. In a synthetic RAISE-1k/FLUX example it trains detectors with either
+class compressed and reports accuracy at a 0.5 threshold over a grid of real
+and fake JPEG qualities, the closest precedent for our swap test and for
+reversing the training link; it also studies resizing, but not on faces.
+Stay-Positive~\cite{rajan2025staypositive} shows that detectors exploit
+spurious real-image cues such as compression and proposes objectives that
+ignore real-image features. Unlike Grommelt et al.\ and BIAS-ID, we show that a
+low AUROC swap gap gives a false sense of security versus class-wise errors
+(APCER/BPCER, Sect.~\ref{sec:threat}) at a fixed threshold calibrated to a
+target false-rejection rate, that discrediting genuine photos via storage
+changes is a distinct threat separate from laundering, and that defenses must
+be evaluated against an adaptive attacker choosing storage paths rather than
+static test processing. We claim neither the biases nor the idea of processing the classes
+separately as new.
 
-\paragraph{Frozen DINOv3 Detectors.}
-Frozen DINOv3 features generalize across generators without fine-tuning under
-standard checks that do not isolate carried class--processing
-links~\cite{huang2025rethinking}.
-Linear probes on frozen foundation models (e.g., DINOv3) match
-specialized detectors and boost in-the-wild accuracy, yet remain vulnerable to
-recapture, transmission, VAE reconstruction, and localized
-editing~\cite{zhou2026simplicity}.
-When train and test share a class--processing link, one-sided edits confound
-fake storage shifts with altered traces, whereas real edits isolate storage
-cues.
+\paragraph{Frozen Foundation-Model Detectors.}
+Linear probes on frozen foundation models are strong cross-generator
+detectors: UnivFD~\cite{ojha2023univfd} on CLIP features, frozen
+DINOv3~\cite{huang2025rethinking}, and DINOv3-Linear in Simplicity
+Prevails~\cite{zhou2026simplicity}, which matches specialized detectors and
+improves in-the-wild accuracy, yet remains vulnerable to recapture,
+transmission, VAE reconstruction and localized editing. Pagon et
+al.~\cite{pagon2026benchmarks} use frozen self-supervised probes to audit
+deepfake benchmarks and argue that their scores partly reflect what generic
+representations already separate. We ask a complementary question of these
+detectors: not how well they generalize across generators, but what they
+generalize \emph{on}, and whether an attacker can exploit it.
 
-\paragraph{Positioning.}
-We combine a frozen DINOv3 head trained on AI-Face~\cite{lin2025aiface}
-itself, paired two-class JPEG and resolution swaps on held-out face generators,
-real-side effects, fixed-threshold APCER/BPCER, and weight-only reweighting on
-fixed variants.
+\paragraph{Attacks and Robustness.}
+Adversarial perturbations evade deepfake detectors in white- and black-box
+settings~\cite{carlini2020evading,hussain2021adversarial}; Carlini and Farid
+also cause genuine images to be classified as fake, and motivate detection with
+the screening of profile photos. Anti-forensic processing can hide compression traces
+from forensic analysis~\cite{stamm2011antiforensics}. Our attacker needs neither
+and only chooses among routine storage operations. Robustness evaluations
+compress or resize test images~\cite{wang2020cnn,corvi2023detection} and report
+the loss of detection, but do not cross storage between the classes. The swap
+test does so on fixed images, which measures how much a detector's ranking
+depends on how each class is stored, and we report
+class-wise errors at a threshold calibrated on genuine images.

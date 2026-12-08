@@ -1,0 +1,152 @@
+{
+  "color_scale": [
+    0,
+    1
+  ],
+  "counts": {
+    "apcer": {
+      "above_5_percent": 87,
+      "finite": 126,
+      "missing": 0
+    },
+    "bpcer": {
+      "above_5_percent": 84,
+      "finite": 119,
+      "missing": 7
+    }
+  },
+  "finite_cells": 245,
+  "inputs_sha256": {
+    "results/explore/clip_vitl14/rates_mean.csv": "f0bc8fe7ee441890d7f8d49ce2a591211d1d4e07cb97950255fb5d243449ae88",
+    "results/explore/dinov2_vitl14/rates_mean.csv": "80d56638d6ff6a33570f7d223890ab1f933385f3964b18ffa8005f363daed61d",
+    "results/explore/dinov3_vitb16_full/rates_mean.csv": "df83c4e41c157baba720bcf6c5c3f540956ac2ed7425fef7ff8c59d1fc5fab72",
+    "results/explore/dinov3_vitl16/rates_mean.csv": "ee624126ca612a8fbb6f32d6fbf33587a592029b7861cfd8ec4e595a623d621c",
+    "results/explore/npr/rates_mean.csv": "3a0f876b4c1d48cb1072a31a2c54c478a418f8f51d451df26813dd743c082070",
+    "results/explore/sp_dinov3lin/rates_mean.csv": "bb8739e501e67c0d769db547f0dbb76eef8bb8e2742de725a613a65abe3061cf",
+    "results/explore/univfd/rates_mean.csv": "2256af168e3687a5ade51fcb66efafd11f4d73e8a45a980cdd1c1de33b77bcdb",
+    "scripts/figure_attack_heatmap.py": "cff464393f98926e5efd017a57440b1954835ce49e0eb0e3f9ed9be04749041f",
+    "scripts/paper_explore_numbers.py": "def72c9e2d9ebad04b436988454430246860ba9cb0d8eb7755da0f1556e9a0af",
+    "src/swaptest/explore_variants.py": "39ae3e9e233b298ab0240b4067a6ce04228a60c7a1c7243d05a68d81f26c6659"
+  },
+  "marker_rule": "estimate > 0.05 (not significance)",
+  "matplotlib_version": "3.9.2",
+  "min_font_pt": 6,
+  "missing_cells": 7,
+  "missing_note": "Blank JPEG 95 cells on IMDB-WIKI: its original files are already JPEG 95; the redundant path is omitted from the figure.",
+  "omitted_redundant_source_observations": [
+    {
+      "estimate": 0.0494428641726774,
+      "head": "orig_head",
+      "metric": "bpcer",
+      "path": "jpeg244",
+      "pop": "imdb_wiki",
+      "system": "dinov3_vitb16_full"
+    },
+    {
+      "estimate": 0.0513234934684575,
+      "head": "orig_head",
+      "metric": "bpcer",
+      "path": "jpeg244",
+      "pop": "imdb_wiki",
+      "system": "dinov3_vitl16"
+    }
+  ],
+  "outputs_sha256": {
+    "figure_attack_heatmap.pdf": "57a0f5fc46d02d7e42ec0d3998611b7726724d327f7b0c69fa91542b632cc119",
+    "figure_attack_heatmap.png": "4863119ce7df0c92d1ed2d9e0ffa9fb4ec954b5321023855c4c9393438da42aa"
+  },
+  "panels": [
+    {
+      "metric": "apcer",
+      "pop": "aiface4"
+    },
+    {
+      "metric": "bpcer",
+      "pop": "imdb_wiki"
+    }
+  ],
+  "path_labels": {
+    "jpeg244": "JPEG 95",
+    "jpegq100": "JPEG 100",
+    "jpegq50": "JPEG 50",
+    "jpegq60": "JPEG 60",
+    "jpegq70": "JPEG 70",
+    "jpegq80": "JPEG 80",
+    "jpegq90": "JPEG 90",
+    "png112": "112\\,px",
+    "png112_jpegq75": "112\\,px+JPEG 75",
+    "png160": "160\\,px",
+    "png160_jpegq85": "160\\,px+JPEG 85",
+    "png200": "200\\,px",
+    "png244": "PNG 244",
+    "png64": "64\\,px",
+    "png96": "96\\,px",
+    "webpq50": "WebP 50",
+    "webpq75": "WebP 75",
+    "webpq90": "WebP 90"
+  },
+  "paths": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+  ],
+  "size_mm": [
+    122,
+    40
+  ],
+  "source_absent_cells": 5,
+  "source_finite_cells": 247,
+  "systems": [
+    {
+      "directory": "dinov3_vitb16_full",
+      "head": "orig_head",
+      "label": "DINOv3-B/16"
+    },
+    {
+      "directory": "dinov3_vitl16",
+      "head": "orig_head",
+      "label": "DINOv3-L/16"
+    },
+    {
+      "directory": "dinov2_vitl14",
+      "head": "orig_head",
+      "label": "DINOv2-L/14"
+    },
+    {
+      "directory": "clip_vitl14",
+      "head": "orig_head",
+      "label": "CLIP-L/14"
+    },
+    {
+      "directory": "npr",
+      "head": "detector",
+      "label": "NPR"
+    },
+    {
+      "directory": "univfd",
+      "head": "detector",
+      "label": "UnivFD"
+    },
+    {
+      "directory": "sp_dinov3lin",
+      "head": "detector",
+      "label": "DINOv3-Linear 7B"
+    }
+  ],
+  "text_hash_normalization": "CRLF to LF"
+}

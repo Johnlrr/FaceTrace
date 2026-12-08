@@ -1,0 +1,35 @@
+{
+ "name": "sp_dinov3lin",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-sp/sp_dinov3lin:feats.npy": "67f3ab4c3702dc6c",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/ffhqdev_sp_dinov3lin:feats.npy": "9be666bf13ec31ca"
+ },
+ "external": {
+  "sdxl_turbo": 1000
+ },
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "webpq90",
+  "jpegq80",
+  "webpq75",
+  "webpq50",
+  "jpegq70",
+  "jpegq100",
+  "jpegq60",
+  "jpegq50",
+  "png160_jpegq85",
+  "png200",
+  "png160",
+  "png64",
+  "png96",
+  "png112",
+  "png112_jpegq75"
+ ],
+ "score_rows": 444030,
+ "near_threshold_2e-4": 15,
+ "scored_rows": 444030,
+ "seconds": 156.9
+}

@@ -1,0 +1,46 @@
+# Simplicity Prevails DINOv3-Linear (published frozen DINOv3 ViT-7B/16 + linear head), inference only
+# (docs/ADDENDUM_20261207.md sections 5 and 8.3): AI-Face test images and FFHQ on the 18 paths, group-6 real
+# originals for the threshold, and the SDXL-Turbo images of batch1. full run.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_extract/kernel_sp_full.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: dinhbaobao/facetrace-explore-sp
+  title: FaceTrace Explore SP
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-sp-pack-a
+    - dinhbaobao/facetrace-sp-pack-b
+    - dinhbaobao/facetrace-explore-batch1
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-sp-pack-a
+      version: 1
+      manifest: artifact_manifest.json
+      manifest_sha256: 8f2e21998dc0dadd6808b84a1ceafcbd975b8572143ccb5d672e735e2cf7d836
+    - kernel: dinhbaobao/facetrace-sp-pack-b
+      version: 1
+      manifest: artifact_manifest.json
+      manifest_sha256: 1baacdc15975a518ba79d41e0cb1ab8c3dc85eb781bd1f9c3ac6b25857e63f84
+    - kernel: dinhbaobao/facetrace-explore-batch1
+      version: 1
+      manifest: result.json
+      manifest_sha256: 0e0ef1372b72a5dcb665f655b211070d2f9c9aca4946edbc7952af2dde6e580f
+  parameters:
+    runs:
+      - {backbone: sp_dinov3lin, job_sets: "main,grid,sdxl", eval_only: true, batch_size: 128, out_subdir: sp_dinov3lin}
+  timeout_seconds: 43200
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, sp_dinov3lin/feats.npy]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

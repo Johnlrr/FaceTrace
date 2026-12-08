@@ -74,15 +74,29 @@ def test_registered_analysis_code_accepts_crlf_and_rejects_tampering(tmp_path):
 @pytest.mark.parametrize("name", ["src/swaptest/protocol.py", "scripts/stats_render.py", "PREREGISTRATION.md"])
 def test_post_lock_presentation_and_lock_record_are_also_pinned(tmp_path, name):
     module = job()
-    names = set(module.LOCKED_CODE) | set(module.APPROVED_CODE)
+    names = set(module.LOCKED_CODE) | set(module.APPROVED_CODE) | set(module.LOCKED_PREFIX)
     for item in names:
         path = tmp_path / item
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((ROOT / item).read_bytes())
+    module.verify_frozen_code(tmp_path)
     changed = tmp_path / name
-    changed.write_bytes(changed.read_bytes() + b"\n# changed\n")
+    # an edit inside the locked part (the start of the file) must be caught
+    changed.write_bytes(b"# changed\n" + changed.read_bytes())
     with pytest.raises(ValueError, match="frozen|approved|SHA"):
         module.verify_frozen_code(tmp_path)
+
+
+def test_preregistration_change_log_may_grow(tmp_path):
+    """Section 12 of PREREGISTRATION.md is the post-lock change log: appending to it keeps the lock valid."""
+    module = job()
+    for item in set(module.LOCKED_CODE) | set(module.APPROVED_CODE) | set(module.LOCKED_PREFIX):
+        path = tmp_path / item
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((ROOT / item).read_bytes())
+    prereg = tmp_path / "PREREGISTRATION.md"
+    prereg.write_bytes(prereg.read_bytes() + b"| 09/12/2026 | new row | reason |\n")
+    module.verify_frozen_code(tmp_path)
 
 
 def test_kaggle_main_without_file_global_reaches_statistics(tmp_path, monkeypatch):

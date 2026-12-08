@@ -1,0 +1,21 @@
+{
+  "inputs_sha256": {
+    "results/explore/clip_vitl14/quantities.csv": "09d685f182813c099acb6ba427ae547a5c3b08eee6179fb4ffc5486e07963bac",
+    "results/explore/dinov2_vitl14/quantities.csv": "b1a4313be744b722bf4df7d793672387db5c60e67606d425f73c0490272969ce",
+    "results/explore/dinov3_vitb16_full/quantities.csv": "a3621b0b17a0ebd42059603687ed38b64c50cb1437961ec197ca144a3846983c",
+    "results/explore/dinov3_vitl16/quantities.csv": "905fe46de2e6e9d6d1a49b432cae0dae4173f5586bb224cac0ee1b08f798b42f",
+    "scripts/figure_weight_sweep.py": "d70f34ffcadba350524a58a2f356fd45f0cfb922a989204cef76f30253cc4ae6"
+  },
+  "matplotlib_version": "3.9.2",
+  "min_font_pt": 6.5,
+  "outputs_sha256": {
+    "figure_weight_sweep.pdf": "7c7d2f3b9549a1c3509f9a9bc27c74eaa786bd93b85616d563b125ce3da2eaf7",
+    "figure_weight_sweep.png": "1c24d906626e03059c161f67c93beb89309cf2a301fbd3125b716033cf2dc536"
+  },
+  "rows": 40,
+  "size_mm": [
+    122,
+    28
+  ],
+  "text_hash_mode": "canonical_lf"
+}

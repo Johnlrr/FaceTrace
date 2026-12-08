@@ -1,0 +1,28 @@
+# Published detectors NPR and UnivFD, inference only (docs/ADDENDUM_20261207.md section 5), with SDXL-Turbo.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_analysis/kernel_detectors.yaml --source kaggle_jobs/explore_analysis
+kernel:
+  id: dinhbaobao/facetrace-explore-analysis-detectors
+  title: FaceTrace Explore Analysis Detectors
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-batch1
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-explore-batch1
+      version: 1
+      manifest: result.json
+      manifest_sha256: 0e0ef1372b72a5dcb665f655b211070d2f9c9aca4946edbc7952af2dde6e580f
+  parameters:
+    runs:
+      - {name: npr, features: [facetrace-explore-batch1/npr/feats.npy], detector: true}
+      - {name: univfd, features: [facetrace-explore-batch1/univfd/feats.npy], detector: true}
+  timeout_seconds: 10800
+  poll_interval_seconds: 60
+  required_outputs: [result.json, npr/rates_mean.csv, univfd/rates_mean.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

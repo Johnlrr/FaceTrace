@@ -1,4 +1,6 @@
-# Kế hoạch làm việc FaceTrace v2 cho WISTP 2027 (bài ngắn 8 trang)
+# Kế hoạch làm việc FaceTrace v2 cho WISTP 2027 (bài đầy đủ 16 trang)
+
+> Ngày 07/12/2026 nhóm chuyển từ bài ngắn 8 trang sang bài đầy đủ: tối đa 16 trang LNCS, không tính tài liệu tham khảo và phụ lục. Nộp ở hạng mục full paper. Các mốc "8 trang" trong lịch bên dưới là kế hoạch cũ.
 
 Thiết kế nghiên cứu nằm trong `EXPERIMENTAL_DESIGN.md`; những gì đã khóa nằm trong `PREREGISTRATION.md`. File này chỉ trả lời ba câu hỏi: ai làm gì, làm theo thứ tự nào, và bàn giao cho nhau lúc nào. Cách dùng GPU Kaggle xem `AGENTS.md`.
 

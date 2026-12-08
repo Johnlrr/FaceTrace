@@ -1,0 +1,20 @@
+# Offline inputs of the exploratory addendum (docs/ADDENDUM_20261207.md): weights of the
+# extra frozen backbones and of the two published detectors, downloaded on Kaggle (CPU,
+# internet on), with an artifact manifest (sha256 of every file).
+#
+#   python -m tools.kaggle kernel run --account dinhbaobao --kind experiment \
+#       --config kaggle_jobs/explore_pack/kernel.yaml --source kaggle_jobs/explore_pack
+kernel:
+  id: dinhbaobao/facetrace-explore-pack
+  title: FaceTrace Explore Pack
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: true
+  dataset_sources: []
+  timeout_seconds: 5400
+  poll_interval_seconds: 30
+  required_outputs: [result.json, artifact_manifest.json]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

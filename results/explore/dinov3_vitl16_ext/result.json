@@ -1,0 +1,40 @@
+{
+ "name": "dinov3_vitl16_ext",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch2/dinov3_vitl16:feats.npy": "84972848935713e4",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/def_dinov3_vitl16:feats.npy": "dbf2f037db6a30b8",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/def224_dinov3_vitl16:feats.npy": "884963cc5fbc5218",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/ffhqdev_dinov3_vitl16:feats.npy": "b7f99a29af925ae2",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5c/ext_dinov3_vitl16:feats.npy": "e21dbe94a4eb0221"
+ },
+ "external_images": {
+  "pixart_sigma_aligned": 826
+ },
+ "external": {
+  "pixart_sigma_aligned": 826
+ },
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "webpq90",
+  "jpegq80",
+  "jpegq50",
+  "jpegq70",
+  "jpegq60",
+  "webpq75",
+  "webpq50",
+  "jpegq100",
+  "png160_jpegq85",
+  "png200",
+  "png112_jpegq75",
+  "png64",
+  "png160",
+  "png96",
+  "png112"
+ ],
+ "score_rows": 6586888,
+ "all_converged": true,
+ "seconds": 2801.1
+}

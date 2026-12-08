@@ -1,0 +1,17 @@
+# Offline SDXL-Turbo weights (fp16) for generating the external source on RTX Pro 6000.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_sdxl_pack/kernel.yaml --source kaggle_jobs/explore_sdxl_pack
+kernel:
+  id: dinhbaobao/facetrace-explore-sdxl-pack
+  title: FaceTrace Explore SDXL Pack
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: true
+  immutable_kernel: true
+  dataset_sources: []
+  timeout_seconds: 3600
+  poll_interval_seconds: 30
+  required_outputs: [result.json, artifact_manifest.json]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

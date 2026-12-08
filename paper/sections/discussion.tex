@@ -1,33 +1,57 @@
-% Phụ trách: Bảo. Ngân sách: ~0,9 trang.
+% Phụ trách: Bảo. Viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~1,2 trang.
 \section{Discussion and Limitations}\label{sec:discussion}
-\paragraph{A Useful but Incomplete Intervention.}
-Reweighting meets the reduction and retention rules, yet one group's retention
-(\BaoRetentionMinGroup{}) lies below the margin and the balanced gap stays
-outside the small-gap range (Sect.~\ref{sec:intervention}).
+\paragraph{AUROC Understates the Risk.}
+Small swap gaps do not mean small error rates (Sect.~\ref{sec:prevalence}):
+the 7B detector has near-zero gaps, yet downscaling and JPEG~75 launder
+\ExSpOrigSdxlFlipAcceptHalfJpegSeventyFive{} of the SDXL-Turbo fakes it catches
+unprocessed. Bias studies should add fixed-threshold error rates on processed
+inputs of \emph{both} classes.
 
-\paragraph{Exploratory Patch Features.}
-Local pooling (top-32 patch activations, selected on development data) gives
-FFHQ gaps of \BaoLocalJpegGap{} (95\% CI \BaoLocalJpegGapCI{}) for JPEG and
-\BaoLocalSizeGap{} (\BaoLocalSizeGapCI{}) for resolution, with real-side effects
-of \BaoLocalJpegReal{} and \BaoLocalSizeReal{}. Smaller point estimates than CLS
-neither establish an advantage nor eliminate processing sensitivity.
+\paragraph{Discrediting Is the Neglected Attack.}
+Robustness work asks whether fakes survive processing, yet genuine photos are
+also exposed: on four of the seven systems, downscaling alone moves
+\ExDinoThreeLOrigImdbToFakeSize{} to \ExClipLOrigImdbToFakeSize{} of genuine
+IMDB-WIKI faces to ``fake'', a label that can harm the people in them and
+help dismiss inconvenient evidence.
+
+\paragraph{Recommendations.}
+(i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
+BPCER on processed inputs at the deployment threshold, per source and per
+image, not only on a shared worst path. (iii)~Evaluate defenses against an attacker who
+knows them, on outside generators and on more than one backbone. (iv)~Where false rejection of genuine photos is the main risk, canonicalize
+inputs in training and at intake, recalibrate the threshold, and measure both
+the fakes this lets through and the genuine photos still rejected. (v)~Balance benchmark
+storage across classes, or at least document it, so that held-out generators
+do not inherit the training link.
 
 \paragraph{Scope and Uncertainty.}
-Scope: four PNG sources at 244 pixels, one backbone and layer, fixed processing
-levels. Folds share training data and FFHQ images; intervals capture image
-sampling with fixed heads, not independent generator replications. The combined
-source/pilot exclusion changes only Fourier's FFHQ resolution decisions
-(Sect.~\ref{sec:fourier-control}).
+All heads we fit are trained on one benchmark, and the four held-out sources share its
+storage conventions. The published detectors and the out-of-benchmark
+generators extend the scope but are themselves limited: the detectors were not
+trained on AI-Face, the SDXL-Turbo portraits are not aligned like FFHQ, and the
+aligned PixArt-$\Sigma$ set keeps only crops inside the frame. FFHQ and IMDB-WIKI differ in
+more than storage, so unprocessed FFHQ error rates mix storage with other
+shifts; the swap test and real-side effects isolate storage, the rates do not.
+Intervals are pointwise and capture image sampling with fixed heads and
+thresholds, not independent replications; folds share training data, FFHQ
+images and the outside faces. Our 18 paths are a
+small, fixed set of benign operations, so the attack rates are lower bounds for
+an attacker with more options and the same feedback. The analyses beyond the
+swap test and the intervention are exploratory, several of them post hoc
+(Sect.~\ref{sec:prereg}). Local pooling
+is reported in Appendix~\ref{app:tables}.
 
-\paragraph{Security Implications.}
-An adversary who saves fakes with real-like processing exploits exactly this
-dependence, and genuine users whose photos follow a different processing path
-face more false rejections. We report only aggregates, keep image-level outputs
-private, and follow dataset research-use terms.
+\paragraph{Ethics.}
+The attacks need only an image editor. We release aggregate results only,
+follow the datasets' research-use terms, have not tested commercial services,
+and informed the authors of the three published detectors before submission.
+% Bảo gửi email cho tác giả NPR, UnivFD và Simplicity Prevails ngày 08/12/2026 (quy định đạo đức của WISTP).
+
 
 \section{Conclusion}\label{sec:conclusion}
-For a linear head on frozen DINOv3 features, AUROC on four held-out PNG
-generators changes when JPEG or resolution is swapped between classes.
-Reweighting reduces but does not remove the resolution dependence. We recommend
-reporting processing interventions on both classes alongside cross-generator
-results.
+Detectors of AI-generated faces can generalize across generators by
+recognizing how files are stored; on AI-Face, changing only the class--storage
+link in training moves this bias. Whoever submits a file controls its storage,
+and every system we tested could be laundered or discredited by re-saving
+files: detectors and their defenses should be tested against attacker-chosen
+storage at their threshold before they are trusted as gates.

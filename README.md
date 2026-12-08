@@ -2,7 +2,7 @@
 
 Phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face.
 
-**Bản v2 (bài ngắn nộp WISTP 2027):** khi detector DINOv3 đóng băng nhận ra ảnh từ một generator chưa gặp, nó nhận ra dấu vết sinh ảnh trên khuôn mặt hay nhận ra kiểu lưu của file? Trong AI-Face, mỗi nguồn ảnh có đúng một định dạng và một kích thước, và một cây quyết định chỉ đọc metadata đã đoán đúng nhãn ở 13/14 generator chưa gặp. Bài đo điều đó bằng phép thử hoán đổi kiểu lưu giữa hai lớp trên cùng ảnh, rồi can thiệp vào liên hệ kích thước–nhãn khi huấn luyện.
+**Bản v2 (bài đầy đủ 16 trang nộp WISTP 2027):** khi detector DINOv3 đóng băng nhận ra ảnh từ một generator chưa gặp, nó nhận ra dấu vết sinh ảnh trên khuôn mặt hay nhận ra kiểu lưu của file? Trong AI-Face, mỗi nguồn ảnh có đúng một định dạng và một kích thước, và một cây quyết định chỉ đọc metadata đã đoán đúng nhãn ở 13/14 generator chưa gặp. Bài đo điều đó bằng phép thử hoán đổi kiểu lưu giữa hai lớp trên cùng ảnh, rồi can thiệp vào liên hệ kích thước–nhãn khi huấn luyện.
 
 Tài liệu cần đọc: `EXPERIMENTAL_DESIGN.md` (thiết kế), `PREREGISTRATION.md` (phần đã khóa), `PLAN.md` (phân công và lịch), `AGENTS.md` (cách chạy trên Kaggle).
 

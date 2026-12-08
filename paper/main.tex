@@ -1,7 +1,8 @@
-% FaceTrace v2, bài ngắn WISTP 2027 (tối đa 8 trang, LNCS, ẩn danh khi phản biện).
+% FaceTrace v2, bài dài WISTP 2027 (tối đa 16 trang LNCS không tính tham khảo và phụ lục, ẩn danh khi phản biện).
+% Định vị (Bảo chốt 07/12): hướng bảo mật, kiểu lưu của file là một mặt tấn công.
 % Biên dịch: cd paper && latexmk -pdf main.tex
 % Bản nháp phần Bảo; các phần Linh/Nguyên và các mục cần tác giả duyệt còn đánh dấu TODO.
-% Sinh số liệu: .venv/bin/python scripts/paper_bao_numbers.py (từ thư mục gốc repo).
+% Sinh số liệu: .venv/bin/python scripts/paper_bao_numbers.py và scripts/paper_explore_numbers.py (từ thư mục gốc repo).
 \documentclass[runningheads]{llncs}
 
 \usepackage[T1]{fontenc}
@@ -11,7 +12,7 @@
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{hyperref}
-\hypersetup{pdfauthor={},pdftitle={Faces or Files?},pdfsubject={Anonymous review draft}}
+\hypersetup{pdfauthor={},pdftitle={Faces or Files? Storage Format as an Attack Surface for AI-Generated Face Detectors},pdfsubject={Anonymous review draft}}
 
 \graphicspath{{../results/swap/figures/}{figures/}}
 
@@ -22,11 +23,14 @@
 % Macro số liệu sinh tự động từ results/ (không gõ số bằng tay).
 \InputIfFileExists{numbers/swap}{}{}
 \InputIfFileExists{numbers/operating}{}{}
+\InputIfFileExists{numbers/explore}{}{}
+% \ex{Name}: số liệu khám phá; chưa có kết quả thì in dấu hỏi đỏ (phải hết trước khi nộp).
+\newcommand{\ex}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textcolor{red}{??}\fi}
 \input{numbers/bao}
 
 \begin{document}
 
-\title{Faces or Files? JPEG and Resolution Bias in Frozen DINOv3 Face Detection}
+\title{Faces or Files? Storage Format as an Attack Surface for AI-Generated Face Detectors}
 \titlerunning{Faces or Files?}
 \author{Anonymous Authors}
 \authorrunning{Anonymous}
@@ -35,35 +39,44 @@
 \maketitle
 
 \begin{abstract}
-Evaluating a face detector on unseen generators does not ensure that it encounters
-unseen relationships between image processing and class labels. We examine this
-problem on an AI-Face subset containing \BaoMainImages{} images from
-\BaoGeneratorCount{} generator sources and IMDB-WIKI real faces. Metadata alone
-provides strong discrimination across held-out generators, even after balancing
-file formats. We then test a frozen DINOv3 classifier on the same images from four
-held-out generator sources, crossing the processing applied to real and fake
-images. Swapping which class receives JPEG compression or reduced resolution
-changes mean AUROC by \BaoOrigJpegGap{} (95\% CI \BaoOrigJpegGapCI{}) and
-\BaoOrigSizeGap{} (\BaoOrigSizeGapCI{}), respectively, with FFHQ real images.
-Changing only the real images also changes AUROC, so degradation cannot be
-explained solely by damage to generated-image traces. A controlled training
-intervention keeps the images and their two resolution variants fixed while
-changing only their weights. Balancing the resolution--label relationship reduces
-sensitivity by \BaoReduction{} AUROC (95\% CI \BaoReductionCI{}) while meeting
-the preregistered criterion for retaining discrimination under matched processing.
-However, the balanced classifier retains a mean resolution swap gap of
-\BaoBalancedSizeGap{}. These results separate reduced processing dependence from
-its elimination and support reporting class-specific processing tests alongside
-cross-generator detection performance.
-\keywords{AI-generated faces \and Deepfake detection \and Dataset bias \and DINOv3 \and Image processing}
+Detectors of AI-generated faces receive files, and whoever submits a file decides
+how it is saved. We show that this choice is an attack surface. On AI-Face, we
+cross JPEG compression and resolution between real and fake images from held-out
+generators. In a preregistered test, swapping which class is compressed or
+downscaled changes the AUROC of a linear detector on frozen DINOv3 features by
+\ExDinoBOrigJpegFfhqGap{} and \ExDinoBOrigSizeFfhqGap{}, and the resolution
+bias follows the training data: balancing only the resolution--label link in
+training cuts it from \BaoLinkSizeGap{} to \BaoBalancedSizeGap{} (reduction
+\BaoReduction{}, 95\% interval \BaoReductionCI{}), though it does not remove it. Exploratory analyses at fixed
+operating thresholds show what an attacker gains. One of 18 everyday processing
+paths raises the false-rejection rate of genuine IMDB-WIKI faces from
+\ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}; re-saving fakes
+as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the published NPR
+detector; and a 7B-parameter DINOv3 detector with near-zero swap gaps accepts
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo faces after downscaling and JPEG
+compression, up from \ExSpOrigSdxlApcerNative{}. Defenses trade one attack for
+another. Canonicalizing images to 112 pixels in training and at intake cuts
+the ViT-B/16 head's worst false-rejection rate by
+\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and an adaptive attacker's success
+on SDXL-Turbo faces from
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
+\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, but on the benchmark's own held-out
+sources it misses more unprocessed fakes, and balancing the training data
+raises that attacker's success. Detectors and their defenses should be tested
+against attacker-chosen storage and on generators from outside the training
+benchmark.
+\keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 
 \input{sections/intro}
 \input{sections/related}
+\input{sections/threat}
 \input{sections/setup}
 \input{sections/audit}
 \input{sections/swap}
 \input{sections/intervention}
+\input{sections/prevalence}
+\input{sections/defense}
 \input{sections/discussion}
 \input{sections/disclosure}
 

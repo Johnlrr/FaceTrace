@@ -1,0 +1,33 @@
+{
+ "name": "dinov3_vitb16_full",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-extract:cls.npy": "d47feeabe7951b3c",
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-dinov3b:feats.npy": "d2ca8748bbf282d5",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/def224_dinov3_vitb16:feats.npy": "f4bb496cdebdcf91"
+ },
+ "external": {},
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "webpq90",
+  "jpegq50",
+  "jpegq80",
+  "jpegq60",
+  "jpegq70",
+  "webpq50",
+  "webpq75",
+  "jpegq100",
+  "png160_jpegq85",
+  "png112_jpegq75",
+  "png200",
+  "png64",
+  "png160",
+  "png96",
+  "png112"
+ ],
+ "score_rows": 5932696,
+ "all_converged": true,
+ "seconds": 1943.3
+}

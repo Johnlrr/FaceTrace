@@ -3,9 +3,13 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \hypersetup{pdfauthor={},pdftitle={Supplementary Tables},pdfsubject={Anonymous supplementary tables}}
 \input{numbers/swap}
+\InputIfFileExists{numbers/explore}{}{}
+\usepackage{xcolor}
+\newcommand{\ex}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textcolor{red}{??}\fi}
 \renewcommand{\thetable}{S\arabic{table}}
 \pagestyle{plain}
 \begin{document}
@@ -61,4 +65,12 @@ the equal group mean uses the saved joint resamples, not averaged interval endpo
 \bottomrule
 \end{tabular}\endgroup
 \end{table}
+
+\section*{Exploratory Analyses}
+Values come from \texttt{numbers/explore.tex}, generated from saved aggregate outputs of the
+analyses specified in the dated addendum. Rates are percentages, differences are percentage
+points paired with the original head, and brackets give 95\% cluster-bootstrap intervals
+(2,000 draws, shared across heads). Red question marks mark results not yet available.
+
+\input{sections/appendix_explore_tables}
 \end{document}

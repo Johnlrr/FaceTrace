@@ -1,0 +1,24 @@
+# Addendum 08/12 (post hoc), final analysis on boinhbo: the 08/12 rerun plus the batch5a features (ViT-L/16
+# defenses, 224 px canonicalization, FFHQ development images). Inputs owned by dinhbaobao are shared with boinhbo.
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_analysis/kernel_final_univfd.yaml --source kaggle_jobs/explore_analysis
+kernel:
+  id: boinhbo/facetrace-final-univfd
+  title: FaceTrace Final univfd
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-batch1
+    - boinhbo/facetrace-explore-batch5a
+  parameters:
+    runs:
+      - {name: univfd, features: [facetrace-explore-batch1/univfd/feats.npy, facetrace-explore-batch5a/ffhqdev_univfd/feats.npy], detector: true, path_order: univfd}
+  timeout_seconds: 14400
+  poll_interval_seconds: 60
+  required_outputs: [result.json, univfd/quantities.csv, univfd/rates_mean.csv, univfd/thresholds_alt.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

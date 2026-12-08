@@ -58,3 +58,28 @@ Held-out fake source & Original & Linked & Balanced \\
 \end{tabular}
 \endgroup
 \end{table}
+
+\paragraph{The Link Controls the Direction of the Bias.}
+If the dependence is learned from the class--storage link, changing the link
+should move the bias and reversing the link should reverse it, as BIAS-ID found
+for JPEG in a synthetic setting~\cite{ricker2026biasid}. The weight sweep
+(Sect.~\ref{sec:systems}) tests this on four frozen backbones
+(Fig.~\ref{fig:weight-sweep}). Our predefined reading calls the sign reversed if the
+mean gap is below zero at $w=0.1$ and above zero at $w=0.9$, both 95\%
+intervals exclude zero, and at least three of four groups agree. On every
+backbone and both real sources, the mean gap decreases at each step of the
+sweep (Table~\ref{tab:sweep-full}). On IMDB-WIKI reals the sign reverses for all four backbones; on FFHQ it
+reverses for the three DINO backbones. CLIP's FFHQ gap is already negative at
+$w=0.9$ (\ExClipLWNinetySizeFfhqGap{}) and falls to \ExClipLWTenSizeFfhqGap{}:
+the link still controls the gap (contrast $D=\ExClipLDSizeFfhq{}$), but CLIP
+also separates FFHQ from IMDB-WIKI reals by cues unrelated to resolution.
+The training link therefore does not merely coincide with the bias; it sets
+its direction.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_weight_sweep.pdf}
+\caption{Resolution swap gaps with saved 95\% intervals. Full values and
+endpoint contrasts: Tables~\ref{tab:sweep-full} and~\ref{tab:sweep}.}\label{fig:weight-sweep}
+\end{figure}

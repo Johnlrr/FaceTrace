@@ -27,7 +27,6 @@ LOCKED_CODE = {
 APPROVED_CODE = {
     "src/swaptest/protocol.py": "f404a63be44ae7748a6869512bcfd3a76c1fbf99667aa32303d43810a7d88e0a",
     "scripts/stats_render.py": "9b7a4a19aeb3c23f4c8560afa909d16df5fde41a58f73aad0d58c47cb4c40f83",
-    "PREREGISTRATION.md": "dfc395a9a5d4803b706cbd4ffdfc34ac93445acf9c9d100ca174838bb8b46604",
     "scripts/model_score.py": "25cb4d95e5b56b54b9dfd93e8502e5f15b2d1c91d87fa81c7ed97de6f9fa76e9",
     "src/swaptest/heads.py": "38aaf08ab79d07ae6dddadec3b6cf834ef3f1047d1fc9ef26871f64461637fa0",
 }
@@ -41,10 +40,22 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+# PREREGISTRATION.md: only the locked part (sections 1-11) is pinned. Section 12, "Thay đổi sau khi khóa", is the
+# change log that the preregistration itself says to append to after the lock; the pinned prefix equals the one of
+# commit 7024fdc, whose whole-file hash (dfc395a9...) was pinned when the official statistics ran.
+LOCKED_PREFIX = {"PREREGISTRATION.md": ("\n## 12.", "aaacdc705506ca6dc53c500cc03424ad51aab1ba3ca9c74c957be72debb8864d")}
+
+
 def verify_frozen_code(repo: Path) -> None:
     for name, expected in {**LOCKED_CODE, **APPROVED_CODE}.items():
         digest = hashlib.sha256((repo / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if digest != expected:
+            raise ValueError(f"frozen analysis SHA-256 mismatch: {name}")
+    for name, (marker, expected) in LOCKED_PREFIX.items():
+        text = (repo / name).read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+        if marker not in text:
+            raise ValueError(f"frozen analysis section marker missing: {name}")
+        if hashlib.sha256(text[: text.index(marker)].encode("utf-8")).hexdigest() != expected:
             raise ValueError(f"frozen analysis SHA-256 mismatch: {name}")
 
 

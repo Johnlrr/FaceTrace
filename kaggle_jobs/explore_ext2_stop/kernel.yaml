@@ -1,0 +1,15 @@
+# Replaces the queued T4 version of facetrace-explore-ext2 with a CPU no-op (the job moved to RTX, facetrace-explore-ext2r).
+kernel:
+  id: boinhbo/facetrace-explore-ext2
+  title: FaceTrace Explore Ext2
+  code_file: stop.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources: []
+  timeout_seconds: 600
+  poll_interval_seconds: 30
+  required_outputs: [result.json]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

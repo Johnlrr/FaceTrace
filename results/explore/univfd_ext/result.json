@@ -1,0 +1,41 @@
+{
+ "name": "univfd_ext",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/facetrace-explore-batch1/univfd:feats.npy": "0bb01a007c687265",
+  "/kaggle/input/facetrace-explore-batch5a/ffhqdev_univfd:feats.npy": "5449f45b9ae5b745",
+  "/kaggle/input/facetrace-explore-batch5c/ext_univfd:feats.npy": "66eb0d335a446ed7"
+ },
+ "external_images": {
+  "sdxl_turbo": 1000,
+  "pixart_sigma_aligned": 826
+ },
+ "external": {
+  "sdxl_turbo": 1000,
+  "pixart_sigma_aligned": 826
+ },
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "jpegq80",
+  "webpq90",
+  "jpegq50",
+  "jpegq70",
+  "jpegq60",
+  "jpegq100",
+  "webpq75",
+  "webpq50",
+  "png160_jpegq85",
+  "png200",
+  "png160",
+  "png112_jpegq75",
+  "png112",
+  "png96",
+  "png64"
+ ],
+ "score_rows": 458898,
+ "near_threshold_2e-4": 11,
+ "scored_rows": 458898,
+ "seconds": 171.5
+}

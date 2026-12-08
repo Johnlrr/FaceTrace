@@ -2,7 +2,7 @@
 
 ## Tóm tắt nhanh
 
-- FaceTrace phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face. Bản v2 hỏi: khi detector DINOv3 đóng băng nhận ra ảnh từ generator chưa gặp, nó nhận ra khuôn mặt hay nhận ra kiểu lưu của file? Bài trả lời bằng phép thử hoán đổi kiểu lưu (JPEG, kích thước) giữa ảnh thật và ảnh giả trên cùng ảnh, và bằng can thiệp vào liên hệ kích thước–nhãn khi huấn luyện. Mục tiêu hiện tại là bài ngắn 8 trang nộp WISTP 2027, hạn 09/12/2026 23:59 AoE.
+- FaceTrace phát hiện ảnh khuôn mặt do AI tạo trên bộ AI-Face. Bản v2 hỏi: khi detector DINOv3 đóng băng nhận ra ảnh từ generator chưa gặp, nó nhận ra khuôn mặt hay nhận ra kiểu lưu của file? Bài trả lời bằng phép thử hoán đổi kiểu lưu (JPEG, kích thước) giữa ảnh thật và ảnh giả trên cùng ảnh, và bằng can thiệp vào liên hệ kích thước–nhãn khi huấn luyện. Mục tiêu hiện tại là bài đầy đủ (full paper) tối đa 16 trang LNCS, không tính tài liệu tham khảo và phụ lục, nộp WISTP 2027 ở hạng mục full paper, hạn 09/12/2026 23:59 AoE.
 - Tài liệu cần đọc:
   - `EXPERIMENTAL_DESIGN.md`: thiết kế thí nghiệm v2 đầy đủ và lý do của từng lựa chọn. Đọc mục 6 trước, rồi mục 7–8.
   - `PREREGISTRATION.md`: những gì được khóa (dữ liệu, cách đo, quy tắc kết luận). Khi khác với tài liệu thiết kế ở một điểm đã khóa, file này là chuẩn.

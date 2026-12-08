@@ -70,7 +70,7 @@ Xem `results/swap/README.md`. Tóm tắt:
 |---|---|
 | Ghép toàn bộ bản nháp | Linh và Nguyên (xem dưới) |
 | Gửi mentor tối thứ Hai 07/12 | Bản nháp ghép xong |
-| Cắt về 8 trang | Bản nháp ghép xong |
+| Cắt về 16 trang (bài đầy đủ) | Bản nháp ghép xong |
 | Tích hợp góp ý mentor (thứ Ba 08/12) | Mentor |
 | Rà ẩn danh lần cuối, nộp EDAS trước 12:00 thứ Tư 09/12 | Nguyên rà ẩn danh và các việc trên |
 

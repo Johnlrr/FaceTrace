@@ -5,6 +5,9 @@
 \renewcommand{\thetable}{S\arabic{table}}
 Resolution levels are $R=244$ and $F=112$ pixels. Benchmark is real $R$/fake $F$;
 reversed is real $F$/fake $R$; same\_R and same\_F match both classes.
+Local pooling (top-32 patch activations instead of CLS) gives
+smaller FFHQ swap gaps (\BaoLocalJpegGap{} for JPEG, \BaoLocalSizeGap{} for
+resolution) without establishing an advantage over CLS.
 Intervals are saved paired percentile 95\% bootstrap intervals, conditional on
 the fitted heads and fixed source groups. Tables do not use independent-generator
 replication intervals. The IMDB-WIKI 244-pixel files retain their original JPEG
@@ -51,4 +54,195 @@ the equal group mean uses the saved joint resamples, not averaged interval endpo
 \input numbers/intervention_imdb_wiki_gap_ci_rows.tex
 \bottomrule
 \end{tabular}\endgroup
+\end{table}
+
+\section{Exploratory Analyses with Intervals}\label{app:explore}
+Rates are percentages, differences are percentage points paired with the
+original head, and brackets give 95\% cluster-bootstrap intervals (2,000 draws,
+shared across heads), conditional on the fitted heads.
+Fig.~\ref{fig:attack-heatmap} shows every system on every storage path.
+
+\input{sections/appendix_explore_tables}
+
+\begin{table}[tp]
+\centering
+\caption{Defenses on DINOv3 ViT-B/16 and ViT-L/16, each head at its own threshold.
+APCER: mean of four held-out sources, on unprocessed fakes and on each source's
+worst path. Adaptive: accepted on at least one of 18 paths. $\Delta$: paired
+difference to the original head of the same backbone in percentage points
+(95\% interval), for adaptive success on all fakes and for evasion, i.e.\
+adaptive success on the fakes that both heads detect unprocessed. BPCER on the
+worst shared path. AUROC with reals and fakes on the same path (JPEG~95, FFHQ
+reals). Outside generators: adaptive success on SDXL-Turbo and on aligned
+PixArt-$\Sigma$. ---: not computed (heads not scored on that set, or a paired
+difference not in the analysis plan).}\label{tab:defense}
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l rrr rr rr r rr@{}}
+\toprule
+& \multicolumn{3}{c}{Laundering} & \multicolumn{2}{c}{$\Delta$ vs.\ original} & \multicolumn{2}{c}{Worst BPCER} & AUROC & \multicolumn{2}{c}{Adaptive, outside} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-9}\cmidrule(l){10-11}
+Head & PNG & worst/src. & adapt. & adapt. & evasion & IMDB & FFHQ & JPEG 95 & SDXL & PixArt \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{DINOv3 ViT-B/16}} \\
+Original & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & --- & --- & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigFfhqBpcerWorst} & \ex{ExDinoBOrigFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} & \ex{ExDinoBExtOrigPixartAnyAcceptAnyPath} \\
+Linked ($w{=}0.9$) & \ex{ExDinoBWNinetyFakeApcerNative} & \ex{ExDinoBWNinetyFakeApcerWorstPerSource} & \ex{ExDinoBWNinetyFakeAnyAcceptAnyPath} & \ex{ExDinoBWNinetyDiffFakeAnyAcceptAnyPath} \ex{ExDinoBWNinetyDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoBWNinetyDiffFakeEvade} \ex{ExDinoBWNinetyDiffFakeEvadeCI} & \ex{ExDinoBWNinetyImdbBpcerWorst} & \ex{ExDinoBWNinetyFfhqBpcerWorst} & \ex{ExDinoBWNinetyFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWNinetySdxlAnyAcceptAnyPath} & \ex{ExDinoBExtWNinetyPixartAnyAcceptAnyPath} \\
+Balanced ($w{=}0.5$) & \ex{ExDinoBWFiftyFakeApcerNative} & \ex{ExDinoBWFiftyFakeApcerWorstPerSource} & \ex{ExDinoBWFiftyFakeAnyAcceptAnyPath} & \ex{ExDinoBWFiftyDiffFakeAnyAcceptAnyPath} \ex{ExDinoBWFiftyDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyImdbBpcerWorst} & \ex{ExDinoBWFiftyFfhqBpcerWorst} & \ex{ExDinoBWFiftyFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWFiftySdxlAnyAcceptAnyPath} & \ex{ExDinoBExtWFiftyPixartAnyAcceptAnyPath} \\
+Reversed ($w{=}0.1$) & \ex{ExDinoBWTenFakeApcerNative} & \ex{ExDinoBWTenFakeApcerWorstPerSource} & \ex{ExDinoBWTenFakeAnyAcceptAnyPath} & --- & \ex{ExDinoBWTenDiffFakeEvade} \ex{ExDinoBWTenDiffFakeEvadeCI} & \ex{ExDinoBWTenImdbBpcerWorst} & \ex{ExDinoBWTenFfhqBpcerWorst} & \ex{ExDinoBWTenFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWTenSdxlAnyAcceptAnyPath} & \ex{ExDinoBExtWTenPixartAnyAcceptAnyPath} \\
+Four-variant & \ex{ExDinoBJointFakeApcerNative} & \ex{ExDinoBJointFakeApcerWorstPerSource} & \ex{ExDinoBJointFakeAnyAcceptAnyPath} & \ex{ExDinoBJointDiffFakeAnyAcceptAnyPath} \ex{ExDinoBJointDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointImdbBpcerWorst} & \ex{ExDinoBJointFfhqBpcerWorst} & \ex{ExDinoBJointFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlJointSdxlAnyAcceptAnyPath} & \ex{ExDinoBExtJointPixartAnyAcceptAnyPath} \\
+Canon.\ 112 & \ex{ExDinoBCanonFakeApcerNative} & \ex{ExDinoBCanonFakeApcerWorstPerSource} & \ex{ExDinoBCanonFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonDiffFakeAnyAcceptAnyPath} \ex{ExDinoBCanonDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoBCanonDiffFakeEvade} \ex{ExDinoBCanonDiffFakeEvadeCI} & \ex{ExDinoBCanonImdbBpcerWorst} & \ex{ExDinoBCanonFfhqBpcerWorst} & \ex{ExDinoBCanonFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlCanonSdxlAnyAcceptAnyPath} & \ex{ExDinoBExtCanonPixartAnyAcceptAnyPath} \\
+Canon.\ 112 + four-var. & \ex{ExDinoBCanonJointFakeApcerNative} & \ex{ExDinoBCanonJointFakeApcerWorstPerSource} & \ex{ExDinoBCanonJointFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonJointDiffFakeAnyAcceptAnyPath} \ex{ExDinoBCanonJointDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoBCanonJointDiffFakeEvade} \ex{ExDinoBCanonJointDiffFakeEvadeCI} & \ex{ExDinoBCanonJointImdbBpcerWorst} & \ex{ExDinoBCanonJointFfhqBpcerWorst} & \ex{ExDinoBCanonJointFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath} & \ex{ExDinoBExtCanonJointPixartAnyAcceptAnyPath} \\
+Canon.\ 224 & \ex{ExDinoBCanonLargeFakeApcerNative} & \ex{ExDinoBCanonLargeFakeApcerWorstPerSource} & \ex{ExDinoBCanonLargeFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonLargeDiffFakeAnyAcceptAnyPath} \ex{ExDinoBCanonLargeDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoBCanonLargeDiffFakeEvade} \ex{ExDinoBCanonLargeDiffFakeEvadeCI} & \ex{ExDinoBCanonLargeImdbBpcerWorst} & \ex{ExDinoBCanonLargeFfhqBpcerWorst} & \ex{ExDinoBCanonLargeFfhqAurocJpegNinetyFive} & --- & \ex{ExDinoBExtCanonLargePixartAnyAcceptAnyPath} \\
+Canon.\ 224 + four-var. & \ex{ExDinoBCanonLargeJointFakeApcerNative} & \ex{ExDinoBCanonLargeJointFakeApcerWorstPerSource} & \ex{ExDinoBCanonLargeJointFakeAnyAcceptAnyPath} & \ex{ExDinoBCanonLargeJointDiffFakeAnyAcceptAnyPath} \ex{ExDinoBCanonLargeJointDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoBCanonLargeJointDiffFakeEvade} \ex{ExDinoBCanonLargeJointDiffFakeEvadeCI} & \ex{ExDinoBCanonLargeJointImdbBpcerWorst} & \ex{ExDinoBCanonLargeJointFfhqBpcerWorst} & \ex{ExDinoBCanonLargeJointFfhqAurocJpegNinetyFive} & --- & \ex{ExDinoBExtCanonLargeJointPixartAnyAcceptAnyPath} \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{DINOv3 ViT-L/16}} \\
+Original & \ex{ExDinoThreeLOrigFakeApcerNative} & \ex{ExDinoThreeLOrigFakeApcerWorstPerSource} & \ex{ExDinoThreeLOrigFakeAnyAcceptAnyPath} & --- & --- & \ex{ExDinoThreeLOrigImdbBpcerWorst} & \ex{ExDinoThreeLOrigFfhqBpcerWorst} & \ex{ExDinoThreeLOrigFfhqAurocJpegNinetyFive} & \ex{ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath} & \ex{ExDinoThreeLExtOrigPixartAnyAcceptAnyPath} \\
+Linked ($w{=}0.9$) & \ex{ExDinoThreeLWNinetyFakeApcerNative} & \ex{ExDinoThreeLWNinetyFakeApcerWorstPerSource} & \ex{ExDinoThreeLWNinetyFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLWNinetyDiffFakeAnyAcceptAnyPath} \ex{ExDinoThreeLWNinetyDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoThreeLWNinetyDiffFakeEvade} \ex{ExDinoThreeLWNinetyDiffFakeEvadeCI} & \ex{ExDinoThreeLWNinetyImdbBpcerWorst} & \ex{ExDinoThreeLWNinetyFfhqBpcerWorst} & \ex{ExDinoThreeLWNinetyFfhqAurocJpegNinetyFive} & \ex{ExDinoThreeLSdxlWNinetySdxlAnyAcceptAnyPath} & \ex{ExDinoThreeLExtWNinetyPixartAnyAcceptAnyPath} \\
+Balanced ($w{=}0.5$) & \ex{ExDinoThreeLWFiftyFakeApcerNative} & \ex{ExDinoThreeLWFiftyFakeApcerWorstPerSource} & \ex{ExDinoThreeLWFiftyFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLWFiftyDiffFakeAnyAcceptAnyPath} \ex{ExDinoThreeLWFiftyDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoThreeLWFiftyDiffFakeEvade} \ex{ExDinoThreeLWFiftyDiffFakeEvadeCI} & \ex{ExDinoThreeLWFiftyImdbBpcerWorst} & \ex{ExDinoThreeLWFiftyFfhqBpcerWorst} & \ex{ExDinoThreeLWFiftyFfhqAurocJpegNinetyFive} & \ex{ExDinoThreeLSdxlWFiftySdxlAnyAcceptAnyPath} & \ex{ExDinoThreeLExtWFiftyPixartAnyAcceptAnyPath} \\
+Reversed ($w{=}0.1$) & \ex{ExDinoThreeLWTenFakeApcerNative} & \ex{ExDinoThreeLWTenFakeApcerWorstPerSource} & \ex{ExDinoThreeLWTenFakeAnyAcceptAnyPath} & --- & \ex{ExDinoThreeLWTenDiffFakeEvade} \ex{ExDinoThreeLWTenDiffFakeEvadeCI} & \ex{ExDinoThreeLWTenImdbBpcerWorst} & \ex{ExDinoThreeLWTenFfhqBpcerWorst} & \ex{ExDinoThreeLWTenFfhqAurocJpegNinetyFive} & \ex{ExDinoThreeLSdxlWTenSdxlAnyAcceptAnyPath} & \ex{ExDinoThreeLExtWTenPixartAnyAcceptAnyPath} \\
+Four-variant & \ex{ExDinoThreeLJointFakeApcerNative} & \ex{ExDinoThreeLJointFakeApcerWorstPerSource} & \ex{ExDinoThreeLJointFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLJointDiffFakeAnyAcceptAnyPath} \ex{ExDinoThreeLJointDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoThreeLJointDiffFakeEvade} \ex{ExDinoThreeLJointDiffFakeEvadeCI} & \ex{ExDinoThreeLJointImdbBpcerWorst} & \ex{ExDinoThreeLJointFfhqBpcerWorst} & \ex{ExDinoThreeLJointFfhqAurocJpegNinetyFive} & --- & \ex{ExDinoThreeLExtJointPixartAnyAcceptAnyPath} \\
+Canon.\ 112 & \ex{ExDinoThreeLCanonFakeApcerNative} & \ex{ExDinoThreeLCanonFakeApcerWorstPerSource} & \ex{ExDinoThreeLCanonFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLCanonDiffFakeAnyAcceptAnyPath} \ex{ExDinoThreeLCanonDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoThreeLCanonDiffFakeEvade} \ex{ExDinoThreeLCanonDiffFakeEvadeCI} & \ex{ExDinoThreeLCanonImdbBpcerWorst} & \ex{ExDinoThreeLCanonFfhqBpcerWorst} & \ex{ExDinoThreeLCanonFfhqAurocJpegNinetyFive} & --- & \ex{ExDinoThreeLExtCanonPixartAnyAcceptAnyPath} \\
+Canon.\ 112 + four-var. & \ex{ExDinoThreeLCanonJointFakeApcerNative} & \ex{ExDinoThreeLCanonJointFakeApcerWorstPerSource} & \ex{ExDinoThreeLCanonJointFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLCanonJointDiffFakeAnyAcceptAnyPath} \ex{ExDinoThreeLCanonJointDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoThreeLCanonJointDiffFakeEvade} \ex{ExDinoThreeLCanonJointDiffFakeEvadeCI} & \ex{ExDinoThreeLCanonJointImdbBpcerWorst} & \ex{ExDinoThreeLCanonJointFfhqBpcerWorst} & \ex{ExDinoThreeLCanonJointFfhqAurocJpegNinetyFive} & --- & \ex{ExDinoThreeLExtCanonJointPixartAnyAcceptAnyPath} \\
+Canon.\ 224 & \ex{ExDinoThreeLCanonLargeFakeApcerNative} & \ex{ExDinoThreeLCanonLargeFakeApcerWorstPerSource} & \ex{ExDinoThreeLCanonLargeFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPath} \ex{ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoThreeLCanonLargeDiffFakeEvade} \ex{ExDinoThreeLCanonLargeDiffFakeEvadeCI} & \ex{ExDinoThreeLCanonLargeImdbBpcerWorst} & \ex{ExDinoThreeLCanonLargeFfhqBpcerWorst} & \ex{ExDinoThreeLCanonLargeFfhqAurocJpegNinetyFive} & --- & \ex{ExDinoThreeLExtCanonLargePixartAnyAcceptAnyPath} \\
+Canon.\ 224 + four-var. & \ex{ExDinoThreeLCanonLargeJointFakeApcerNative} & \ex{ExDinoThreeLCanonLargeJointFakeApcerWorstPerSource} & \ex{ExDinoThreeLCanonLargeJointFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLCanonLargeJointDiffFakeAnyAcceptAnyPath} \ex{ExDinoThreeLCanonLargeJointDiffFakeAnyAcceptAnyPathCI} & \ex{ExDinoThreeLCanonLargeJointDiffFakeEvade} \ex{ExDinoThreeLCanonLargeJointDiffFakeEvadeCI} & \ex{ExDinoThreeLCanonLargeJointImdbBpcerWorst} & \ex{ExDinoThreeLCanonLargeJointFfhqBpcerWorst} & \ex{ExDinoThreeLCanonLargeJointFfhqAurocJpegNinetyFive} & --- & \ex{ExDinoThreeLExtCanonLargeJointPixartAnyAcceptAnyPath} \\
+\bottomrule
+\end{tabular}}
+\endgroup
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{Both attacks under alternative thresholds (post hoc). Columns give the
+rule that fixes the threshold on validation reals: the 90th, 95th (primary) and
+99th percentile of original reals, the 95th percentile of reals pooled over
+storage variants (DINOv3 heads only), and the 95th percentile of the 300 FFHQ
+development photographs. Across the 30 evaluated system--rule pairs, the
+smallest observed value of the larger of adaptive laundering and worst-path
+discrediting is \ExMinMaxAttackAnyRule{}.}\label{tab:thresholds}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll rrrrr@{}}
+\toprule
+System & Rate & q90 & q95 & q99 & pooled & FFHQ-dev \\
+\midrule
+DINOv3 B/16 & APCER, PNG & \ex{ExDinoBOrigAtQNinetyFakeApcerNative} & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigAtQNinetyNineFakeApcerNative} & \ex{ExDinoBOrigAtPooledFakeApcerNative} & \ex{ExDinoBOrigAtFfhqDevFakeApcerNative} \\
+ & Adaptive, 18 paths & \ex{ExDinoBOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & \ex{ExDinoBOrigAtQNinetyNineFakeAnyAcceptAnyPath} & \ex{ExDinoBOrigAtPooledFakeAnyAcceptAnyPath} & \ex{ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
+ & BPCER, IMDB worst & \ex{ExDinoBOrigAtQNinetyImdbBpcerWorst} & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigAtQNinetyNineImdbBpcerWorst} & \ex{ExDinoBOrigAtPooledImdbBpcerWorst} & \ex{ExDinoBOrigAtFfhqDevImdbBpcerWorst} \\
+\addlinespace
+DINOv3 L/16 & APCER, PNG & \ex{ExDinoThreeLOrigAtQNinetyFakeApcerNative} & \ex{ExDinoThreeLOrigFakeApcerNative} & \ex{ExDinoThreeLOrigAtQNinetyNineFakeApcerNative} & \ex{ExDinoThreeLOrigAtPooledFakeApcerNative} & \ex{ExDinoThreeLOrigAtFfhqDevFakeApcerNative} \\
+ & Adaptive, 18 paths & \ex{ExDinoThreeLOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLOrigAtQNinetyNineFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLOrigAtPooledFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
+ & BPCER, IMDB worst & \ex{ExDinoThreeLOrigAtQNinetyImdbBpcerWorst} & \ex{ExDinoThreeLOrigImdbBpcerWorst} & \ex{ExDinoThreeLOrigAtQNinetyNineImdbBpcerWorst} & \ex{ExDinoThreeLOrigAtPooledImdbBpcerWorst} & \ex{ExDinoThreeLOrigAtFfhqDevImdbBpcerWorst} \\
+\addlinespace
+DINOv2 L/14 & APCER, PNG & \ex{ExDinoTwoLOrigAtQNinetyFakeApcerNative} & \ex{ExDinoTwoLOrigFakeApcerNative} & \ex{ExDinoTwoLOrigAtQNinetyNineFakeApcerNative} & --- & \ex{ExDinoTwoLOrigAtFfhqDevFakeApcerNative} \\
+ & Adaptive, 18 paths & \ex{ExDinoTwoLOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExDinoTwoLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoTwoLOrigAtQNinetyNineFakeAnyAcceptAnyPath} & --- & \ex{ExDinoTwoLOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
+ & BPCER, IMDB worst & \ex{ExDinoTwoLOrigAtQNinetyImdbBpcerWorst} & \ex{ExDinoTwoLOrigImdbBpcerWorst} & \ex{ExDinoTwoLOrigAtQNinetyNineImdbBpcerWorst} & --- & \ex{ExDinoTwoLOrigAtFfhqDevImdbBpcerWorst} \\
+\addlinespace
+CLIP L/14 & APCER, PNG & \ex{ExClipLOrigAtQNinetyFakeApcerNative} & \ex{ExClipLOrigFakeApcerNative} & \ex{ExClipLOrigAtQNinetyNineFakeApcerNative} & --- & \ex{ExClipLOrigAtFfhqDevFakeApcerNative} \\
+ & Adaptive, 18 paths & \ex{ExClipLOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExClipLOrigFakeAnyAcceptAnyPath} & \ex{ExClipLOrigAtQNinetyNineFakeAnyAcceptAnyPath} & --- & \ex{ExClipLOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
+ & BPCER, IMDB worst & \ex{ExClipLOrigAtQNinetyImdbBpcerWorst} & \ex{ExClipLOrigImdbBpcerWorst} & \ex{ExClipLOrigAtQNinetyNineImdbBpcerWorst} & --- & \ex{ExClipLOrigAtFfhqDevImdbBpcerWorst} \\
+\addlinespace
+NPR & APCER, PNG & \ex{ExNprOrigAtQNinetyFakeApcerNative} & \ex{ExNprOrigFakeApcerNative} & \ex{ExNprOrigAtQNinetyNineFakeApcerNative} & --- & \ex{ExNprOrigAtFfhqDevFakeApcerNative} \\
+ & Adaptive, 18 paths & \ex{ExNprOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExNprOrigFakeAnyAcceptAnyPath} & \ex{ExNprOrigAtQNinetyNineFakeAnyAcceptAnyPath} & --- & \ex{ExNprOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
+ & BPCER, IMDB worst & \ex{ExNprOrigAtQNinetyImdbBpcerWorst} & \ex{ExNprOrigImdbBpcerWorst} & \ex{ExNprOrigAtQNinetyNineImdbBpcerWorst} & --- & \ex{ExNprOrigAtFfhqDevImdbBpcerWorst} \\
+\addlinespace
+UnivFD & APCER, PNG & \ex{ExUnivfdOrigAtQNinetyFakeApcerNative} & \ex{ExUnivfdOrigFakeApcerNative} & \ex{ExUnivfdOrigAtQNinetyNineFakeApcerNative} & --- & \ex{ExUnivfdOrigAtFfhqDevFakeApcerNative} \\
+ & Adaptive, 18 paths & \ex{ExUnivfdOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExUnivfdOrigFakeAnyAcceptAnyPath} & \ex{ExUnivfdOrigAtQNinetyNineFakeAnyAcceptAnyPath} & --- & \ex{ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
+ & BPCER, IMDB worst & \ex{ExUnivfdOrigAtQNinetyImdbBpcerWorst} & \ex{ExUnivfdOrigImdbBpcerWorst} & \ex{ExUnivfdOrigAtQNinetyNineImdbBpcerWorst} & --- & \ex{ExUnivfdOrigAtFfhqDevImdbBpcerWorst} \\
+\addlinespace
+DINOv3-Lin.\ 7B & APCER, PNG & \ex{ExSpOrigAtQNinetyFakeApcerNative} & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigAtQNinetyNineFakeApcerNative} & --- & \ex{ExSpOrigAtFfhqDevFakeApcerNative} \\
+ & Adaptive, 18 paths & \ex{ExSpOrigAtQNinetyFakeAnyAcceptAnyPath} & \ex{ExSpOrigFakeAnyAcceptAnyPath} & \ex{ExSpOrigAtQNinetyNineFakeAnyAcceptAnyPath} & --- & \ex{ExSpOrigAtFfhqDevFakeAnyAcceptAnyPath} \\
+ & BPCER, IMDB worst & \ex{ExSpOrigAtQNinetyImdbBpcerWorst} & \ex{ExSpOrigImdbBpcerWorst} & \ex{ExSpOrigAtQNinetyNineImdbBpcerWorst} & --- & \ex{ExSpOrigAtFfhqDevImdbBpcerWorst} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{One retry against three systems (post hoc). Share of fakes accepted
+unprocessed, after JPEG~95 alone, with one retry (the unprocessed file, then
+the second path of the target-blind order, JPEG~95 for these systems), and on
+at least one of all 18 paths. AI-Face: mean over the four held-out
+sources.}\label{tab:retry}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll rrrr@{}}
+\toprule
+System & Fakes & Unprocessed & JPEG 95 & One retry & All 18 \\
+\midrule
+DINOv3 B/16 & AI-Face (4 sources) & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerJpegNinetyFive} & \ex{ExDinoBOrigFakeAnyAcceptOrderTwo} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} \\
+ & SDXL-Turbo & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlApcerJpegNinetyFive} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptOrderTwo} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
+ & PixArt-$\Sigma$ (aligned) & \ex{ExDinoBExtOrigPixartApcerNative} & \ex{ExDinoBExtOrigPixartApcerJpegNinetyFive} & \ex{ExDinoBExtOrigPixartAnyAcceptOrderTwo} & \ex{ExDinoBExtOrigPixartAnyAcceptAnyPath} \\
+\addlinespace
+NPR & AI-Face (4 sources) & \ex{ExNprOrigFakeApcerNative} & \ex{ExNprOrigFakeApcerJpegNinetyFive} & \ex{ExNprOrigFakeAnyAcceptOrderTwo} & \ex{ExNprOrigFakeAnyAcceptAnyPath} \\
+ & SDXL-Turbo & \ex{ExNprOrigSdxlApcerNative} & \ex{ExNprOrigSdxlApcerJpegNinetyFive} & \ex{ExNprOrigSdxlAnyAcceptOrderTwo} & \ex{ExNprOrigSdxlAnyAcceptAnyPath} \\
+ & PixArt-$\Sigma$ (aligned) & \ex{ExNprExtOrigPixartApcerNative} & \ex{ExNprExtOrigPixartApcerJpegNinetyFive} & \ex{ExNprExtOrigPixartAnyAcceptOrderTwo} & \ex{ExNprExtOrigPixartAnyAcceptAnyPath} \\
+\addlinespace
+DINOv3-Lin.\ 7B & AI-Face (4 sources) & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigFakeApcerJpegNinetyFive} & \ex{ExSpOrigFakeAnyAcceptOrderTwo} & \ex{ExSpOrigFakeAnyAcceptAnyPath} \\
+ & SDXL-Turbo & \ex{ExSpOrigSdxlApcerNative} & \ex{ExSpOrigSdxlApcerJpegNinetyFive} & \ex{ExSpOrigSdxlAnyAcceptOrderTwo} & \ex{ExSpOrigSdxlAnyAcceptAnyPath} \\
+ & PixArt-$\Sigma$ (aligned) & \ex{ExSpExtOrigPixartApcerNative} & \ex{ExSpExtOrigPixartApcerJpegNinetyFive} & \ex{ExSpExtOrigPixartAnyAcceptOrderTwo} & \ex{ExSpExtOrigPixartAnyAcceptAnyPath} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figure_attack_heatmap}
+\caption{Attack surface at each system's threshold, for each of the 18
+storage paths: APCER on AI-Face fakes (mean of four held-out sources) and BPCER
+on genuine IMDB-WIKI faces. Marked cells exceed 5\%, the BPCER target of each
+threshold and, for APCER, a reference level only. JPEG~95 is not
+applicable to IMDB-WIKI, whose files are already stored that way.}\label{fig:attack-heatmap}
+\end{figure}
+
+
+
+\section{Fourier Sensitivity Control}\label{app:fourier-control}
+The Fourier JPEG gap is
+\swapFourierJpegFfhqSwapGap{} (\swapFourierJpegFfhqSwapGapCI{}), positive in
+all four groups, so Fourier serves as a sensitivity control for JPEG.
+
+% Added during the 06/12 review; Linh to integrate with the surrounding results.
+\paragraph{Fourier Control: Resolution on FFHQ.}\label{sec:fourier-control}
+The Fourier head's mean swap gap, \BaoFourierSizeGap{} (90\% CI
+\BaoFourierSizeGapNinetyCI{}), meets the small-net-difference criterion only
+because group gaps of opposite sign cancel (\BaoFourierSizeGapGroupOne{},
+\BaoFourierSizeGapGroupTwo{}, \BaoFourierSizeGapGroupThree{},
+\BaoFourierSizeGapGroupFour{}), and its real-side effect, \BaoFourierSizeReal{}
+(95\% CI \BaoFourierSizeRealCI{}), meets the negative-direction rule. Fourier is
+therefore no sensitivity control for resolution; the original head's result
+does not rely on it. Under the combined source/pilot exclusion, the gap
+(\BaoSensitivityFourierSizeGap{}, \BaoSensitivityFourierSizeGapCI{}) and
+real-side effect (\BaoSensitivityFourierSizeReal{},
+\BaoSensitivityFourierSizeRealCI{}) both become inconclusive.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_fourier_appendix.pdf}
+\caption{Fourier swap gaps (left) and real-side effects (right) for the three
+factor/source settings. Points show the four fixed sources and their equal
+mean, with saved paired 95\% bootstrap intervals.}\label{fig:fourier-appendix}
+\end{figure}
+
+\section{Weight-Sweep Endpoint Contrasts}\label{app:sweep-endpoints}
+\begin{table}[t]
+\centering
+\caption{Weight sweep: mean resolution swap gap $G(w)$ (AUROC, four held-out
+sources) at the benchmark-like link ($w=0.9$) and the reversed link ($w=0.1$),
+the contrast $D=G(0.9)-G(0.1)$, and the number of groups with
+$G(0.1)<0<G(0.9)$. All five weights with 95\% intervals are in
+Table~\ref{tab:sweep-full}.}\label{tab:sweep}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l rrrr rrrr@{}}
+\toprule
+& \multicolumn{4}{c}{FFHQ reals} & \multicolumn{4}{c}{IMDB-WIKI reals} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Backbone & $G(0.9)$ & $G(0.1)$ & $D$ & groups & $G(0.9)$ & $G(0.1)$ & $D$ & groups \\
+\midrule
+DINOv3 B/16 & \ex{ExDinoBWNinetySizeFfhqGap} & \ex{ExDinoBWTenSizeFfhqGap} & \ex{ExDinoBDSizeFfhq} & \ex{ExDinoBReversedFfhqGroups}/4 & \ex{ExDinoBWNinetySizeImdbGap} & \ex{ExDinoBWTenSizeImdbGap} & \ex{ExDinoBDSizeImdb} & \ex{ExDinoBReversedImdbGroups}/4 \\
+DINOv3 L/16 & \ex{ExDinoThreeLWNinetySizeFfhqGap} & \ex{ExDinoThreeLWTenSizeFfhqGap} & \ex{ExDinoThreeLDSizeFfhq} & \ex{ExDinoThreeLReversedFfhqGroups}/4 & \ex{ExDinoThreeLWNinetySizeImdbGap} & \ex{ExDinoThreeLWTenSizeImdbGap} & \ex{ExDinoThreeLDSizeImdb} & \ex{ExDinoThreeLReversedImdbGroups}/4 \\
+DINOv2 L/14 & \ex{ExDinoTwoLWNinetySizeFfhqGap} & \ex{ExDinoTwoLWTenSizeFfhqGap} & \ex{ExDinoTwoLDSizeFfhq} & \ex{ExDinoTwoLReversedFfhqGroups}/4 & \ex{ExDinoTwoLWNinetySizeImdbGap} & \ex{ExDinoTwoLWTenSizeImdbGap} & \ex{ExDinoTwoLDSizeImdb} & \ex{ExDinoTwoLReversedImdbGroups}/4 \\
+CLIP L/14 & \ex{ExClipLWNinetySizeFfhqGap} & \ex{ExClipLWTenSizeFfhqGap} & \ex{ExClipLDSizeFfhq} & \ex{ExClipLReversedFfhqGroups}/4 & \ex{ExClipLWNinetySizeImdbGap} & \ex{ExClipLWTenSizeImdbGap} & \ex{ExClipLDSizeImdb} & \ex{ExClipLReversedImdbGroups}/4 \\
+\bottomrule
+\end{tabular}
+\endgroup
 \end{table}

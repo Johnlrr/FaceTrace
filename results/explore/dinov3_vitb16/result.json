@@ -1,0 +1,38 @@
+{
+ "backbone": "dinov3_vitb16",
+ "spec": "docs/ADDENDUM_20261207.md sections 1-2",
+ "input_sha256": {
+  "cls.npy": "4b2486fc865183a39f4a450db21fe36b9384122bdc4db800a492a5b28febfdab",
+  "index.csv.gz": "cfb10275964bb780edf5dab36cc582f83adf58c29a65e251d51d90a649a7a033"
+ },
+ "all_converged": true,
+ "score_rows": 1318974,
+ "official_reproduction": {
+  "orig_head": {
+   "rows": 219829,
+   "max_abs_diff": 0.00029362553743439435
+  },
+  "w90": {
+   "rows": 219829,
+   "max_abs_diff": 0.0002449032134244078
+  },
+  "w50": {
+   "rows": 219829,
+   "max_abs_diff": 0.00012306036117237795
+  }
+ },
+ "bootstrap_seconds": 39.2,
+ "steps_decreasing_ffhq": {
+  "1": 4,
+  "2": 4,
+  "3": 4,
+  "4": 4
+ },
+ "steps_decreasing_imdb_wiki": {
+  "1": 4,
+  "2": 4,
+  "3": 4,
+  "4": 4
+ },
+ "seconds": 378.5
+}
