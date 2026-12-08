@@ -60,15 +60,13 @@ SDXL-Turbo fakes it accepts from \ExSpOrigSdxlApcerNative{} to
 Defenses help, but not where one would measure them by default.
 Canonicalizing images in training and at intake (downscale and re-encode before
 scoring) cuts the worst-path false-rejection rate by
-\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and, on SDXL-Turbo fakes, lowers an
-attacker's success with all 18 paths from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{}
-to \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}. On the benchmark's own held-out
-sources, however, it misses more unprocessed fakes
-(\ExDinoBCanonFakeApcerNative{} against \ExDinoBOrigFakeApcerNative{}), so that
-attacker succeeds no less often (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}). Balancing the resolution link in
-training \emph{increases} the attacker's success, also against a head trained
-with the same reweighting that keeps the link.
+\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers the adaptive attacker's
+success on SDXL-Turbo fakes from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
+\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, yet on the benchmark's own held-out
+sources that success does not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
+\ExDinoBOrigFakeAnyAcceptAnyPath{}). Balancing the resolution link in training
+helps the attacker there, even against a head trained with the same
+reweighting that keeps the link.
 
 \paragraph{Contributions.}
 \begin{itemize}
