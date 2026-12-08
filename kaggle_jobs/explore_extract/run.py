@@ -99,10 +99,15 @@ def build_jobs(job_sets: list[str]):
         elif job_set in ("ext", "ext_defense", "ext_defense224"):
             prefix = {"ext": "", "ext_defense": "canon__", "ext_defense224": "canon224__"}[job_set]
             for source, directory in PARAMETERS["ext_dirs"].items():
-                root = Path(directory) if Path(directory).is_absolute() else find(directory, "dir")
+                try:
+                    root = Path(directory) if Path(directory).is_absolute() else find(directory, "dir")
+                except AssertionError as exc:  # a source that failed upstream is reported, not fatal
+                    print(f"skip external source {source}: {exc}", flush=True)
+                    continue
                 files = sorted(root.glob("*.png"))
                 if not files:
-                    raise FileNotFoundError(f"no PNGs for {source} under {root}")
+                    print(f"skip external source {source}: no PNGs under {root}", flush=True)
+                    continue
                 ext = pd.DataFrame({"image_id": [f"{source}/{p.name}" for p in files], "package": "file",
                                     "path": [str(p) for p in files], "source": source})
                 variants = [prefix + v for v in ("orig", "jpeg244", "png112", *GRID)]

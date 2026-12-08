@@ -11,8 +11,17 @@ D, per-path error rates with paired bootstrap intervals, and (if present) SDXL-T
   canon_orig       canon__orig, weight 1; inputs canonicalized at test time  (if extracted)
   canon_joint      canon__ of the four joint variants, 0.25 each            (if extracted)
 
+  canon224_orig    as canon_orig at 224 px (docs/ADDENDUM_20261208.md)     (if extracted)
+  canon224_joint   as canon_joint at 224 px                                 (if extracted)
+
 Detectors (section 5, --detector): the extracted fake logit is the score, the threshold is the
 95th percentile on imdb_wiki group 6 (development) original files.
+
+Addendum 08/12 (docs/ADDENDUM_20261208.md, post hoc), written to rates_mean.csv and extras:
+external sources (sdxl_turbo, sdxl_turbo_aligned, pixart_sigma_aligned) as found; mild-path worst
+rates and adaptive success (MILD); success within the first k paths of a target-blind order
+(--path-order); alternative thresholds (90/99 percent, pooled val variants, ffhq_dev); paired
+differences between head pairs (PAIRS) with shared bootstrap draws; per-group same-path AUROC.
 
   .venv/bin/python scripts/explore_analysis.py --name dinov3_vitb16 \
       --features runs/experiments/exp_0007/artifacts:cls.npy --features .work/kaggle/out/explore-dinov3b:feats.npy
@@ -37,7 +46,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.swaptest import explore  # noqa: E402
-from src.swaptest.explore_variants import PATHS  # noqa: E402
+from src.swaptest.explore_variants import EXTERNAL_SOURCES, PATHS  # noqa: E402
 from src.swaptest.heads import C, MAX_ITER, TOL, standardization  # noqa: E402
 from src.swaptest.scores import fold_roles  # noqa: E402
 from src.swaptest.stats import LEVELS, SOURCE_BY_GROUP, cluster_weights  # noqa: E402
@@ -45,6 +54,12 @@ from src.swaptest.stats import LEVELS, SOURCE_BY_GROUP, cluster_weights  # noqa:
 GROUPS = explore.GROUPS
 SWEEP = {"w90": 0.9, "w70": 0.7, "w50": 0.5, "w30": 0.3, "w10": 0.1}
 JOINT = ("png244", "jpeg244", "png112", "jpeg112")
+MILD = ("png244", "jpeg244", "jpegq100", "jpegq90", "jpegq80", "webpq90", "webpq75", "png200")
+PAIRS = (("w50", "w90"), ("joint_balanced", "w90"), ("joint_balanced", "w50"), ("canon_orig", "orig_head"),
+         ("canon_joint", "orig_head"), ("canon224_orig", "orig_head"), ("canon224_joint", "orig_head"),
+         ("canon224_orig", "canon_orig"), ("canon224_joint", "canon_joint"), ("w90", "orig_head"),
+         ("w50", "orig_head"), ("joint_balanced", "orig_head"))
+ALT_THRESHOLDS = ("q90", "q99", "pooled", "ffhqdev")
 
 
 def head_specs(available: set[str]) -> dict[str, dict]:
@@ -58,6 +73,10 @@ def head_specs(available: set[str]) -> dict[str, dict]:
         specs["canon_orig"] = dict(train=[("canon__orig", 1.0, 1.0)], prefix="canon__", thr="canon__orig")
         specs["canon_joint"] = dict(train=[(f"canon__{v}", .25, .25) for v in JOINT], prefix="canon__",
                                     thr="canon__png244")
+    if "canon224__orig" in available:
+        specs["canon224_orig"] = dict(train=[("canon224__orig", 1.0, 1.0)], prefix="canon224__", thr="canon224__orig")
+        specs["canon224_joint"] = dict(train=[(f"canon224__{v}", .25, .25) for v in JOINT], prefix="canon224__",
+                                       thr="canon224__png244")
     return specs
 
 
@@ -139,6 +158,7 @@ def main() -> None:
     p.add_argument("--detector", action="store_true")
     p.add_argument("--out", type=Path)
     p.add_argument("--replicates", type=int, default=2000)
+    p.add_argument("--path-order", default="", help="comma list: target-blind path order (addendum 08/12 section 3)")
     args = p.parse_args()
     out = args.out or REPO_ROOT / "results/explore" / args.name
     out.mkdir(parents=True, exist_ok=True)
@@ -157,9 +177,21 @@ def main() -> None:
         result["inputs"][spec] = hashlib.sha256(open(Path(d) / name, "rb").read(1 << 24)).hexdigest()[:16]
     native = set(main_df.loc[(main_df.width == 244) & (main_df.height == 244), "image_id"])
     store = Store(parts, native)
-    sdxl_ids = sorted(i for i in store.row.index.get_level_values(0).unique() if str(i).startswith("sdxl_turbo/"))
-    store.native |= set(sdxl_ids)  # SDXL-Turbo orig is already the 244 px PNG
-    pools = explore.populations(main_df, ffhq, {"sdxl_turbo": sdxl_ids} if sdxl_ids else None)
+    all_ids = store.row.index.get_level_values(0).unique()
+    ext = {src: sorted(i for i in all_ids if str(i).startswith(src + "/")) for src in EXTERNAL_SOURCES}
+    ext = {src: ids for src, ids in ext.items() if ids}
+    for ids in ext.values():
+        store.native |= set(ids)  # external orig is already the 244 px PNG
+    sdxl_ids = [i for ids in ext.values() for i in ids]
+    pools = explore.populations(main_df, ffhq, ext or None)
+    ext_pops = [(src, 0) for src in ext]
+    kinds = ["ffhq", "imdb_wiki", *ext]
+    result["external"] = {src: len(ids) for src, ids in ext.items()}
+    ffhq_dev_ids = pd.read_csv(REPO_ROOT / "manifests/ffhq_dev.csv").image_id.to_numpy()
+    order = [q for q in args.path_order.split(",") if q]
+    if order and sorted(order) != sorted(PATHS):
+        raise ValueError(f"--path-order must permute the 18 paths, got {order}")
+    result["path_order"] = order
     roles = fold_roles(folds)
 
     # ---------------------------------------------------------------- scores
@@ -175,7 +207,7 @@ def main() -> None:
             val_g = [g for g, r in roles[fold].items() if r == "val"][0]
             val_reals = main_df[(main_df.fold_group == val_g) & (main_df.label == 0)].image_id.to_numpy()
             train = main_df[main_df.fold_group.isin([g for g, r in roles[fold].items() if r == "train"])]
-        test_pops = [("ffhq", 0)] + ([("sdxl_turbo", 0)] if sdxl_ids else []) + (
+        test_pops = [("ffhq", 0)] + ext_pops + (
             [(SOURCE_BY_GROUP[g], g) for g in GROUPS] + [("imdb_wiki", g) for g in GROUPS] if args.detector
             else [(SOURCE_BY_GROUP[fold], fold), ("imdb_wiki", fold)])
         for head, spec in heads.items():
@@ -185,7 +217,10 @@ def main() -> None:
                 model, info = fit_head(spec, train, store)
                 fits.append(dict(head=head, fold=fold, **info))
                 print(f"fit {head} fold {fold}: {info}", flush=True)
-            req = [(val_reals, [spec["thr"]])] + [(pools[k][0], list(PATHS)) for k in test_pops]
+            thr_variants = [spec["thr"]]
+            if spec["thr"] in ("orig", "png244") and not args.detector:  # addendum 08/12 section 4 (b)
+                thr_variants = list(dict.fromkeys([spec["thr"], "orig", "png244", "jpeg244", "png112"]))
+            req = [(val_reals, thr_variants), (ffhq_dev_ids, ["png244"])] + [(pools[k][0], list(PATHS)) for k in test_pops]
             for ids, paths in req:
                 for path in paths:
                     variant = spec["prefix"] + path if path != spec["thr"] else path
@@ -204,18 +239,34 @@ def main() -> None:
         result["all_converged"] = bool(fits.converged.all())
 
     # ---------------------------------------------------------------- thresholds
-    thr = {}
-    for (head, fold), _ in scores.groupby(["head", "fold"]):
-        spec = heads[head]
+    def val_ids(fold):
         if args.detector:
-            ids = main_df[(main_df.fold_group == 6) & (main_df.label == 0)].image_id.to_numpy()
-        else:
-            val_g = [g for g, r in roles[fold].items() if r == "val"][0]
-            ids = main_df[(main_df.fold_group == val_g) & (main_df.label == 0)].image_id.to_numpy()
-        v = logits.reindex(pd.MultiIndex.from_arrays([ids, [spec["thr"]] * len(ids), [head] * len(ids),
-                                                      [fold] * len(ids)])).dropna().to_numpy()
+            return main_df[(main_df.fold_group == 6) & (main_df.label == 0)].image_id.to_numpy()
+        val_g = [g for g, r in roles[fold].items() if r == "val"][0]
+        return main_df[(main_df.fold_group == val_g) & (main_df.label == 0)].image_id.to_numpy()
+
+    def head_logits(ids, variant, head, fold):
+        return logits.reindex(pd.MultiIndex.from_arrays([ids, [variant] * len(ids), [head] * len(ids),
+                                                         [fold] * len(ids)])).dropna().to_numpy()
+
+    thr, alt_thr = {}, {}
+    for (head, fold), _ in scores.groupby(["head", "fold"]):
+        spec, ids = heads[head], val_ids(fold)
+        v = head_logits(ids, spec["thr"], head, fold)
         thr[head, fold] = float(np.quantile(v, explore.THRESHOLD_QUANTILE))
+        if head not in ("orig_head", "detector"):
+            continue
+        alt_thr["q90", head, fold] = float(np.quantile(v, 0.90))  # addendum 08/12 section 4
+        alt_thr["q99", head, fold] = float(np.quantile(v, 0.99))
+        pooled = [head_logits(ids, q, head, fold) for q in ("orig", "png244", "jpeg244", "png112")]
+        if not args.detector and all(len(x) for x in pooled):
+            alt_thr["pooled", head, fold] = float(np.quantile(np.concatenate(pooled), explore.THRESHOLD_QUANTILE))
+        dev = head_logits(ffhq_dev_ids, "png244", head, fold)
+        if len(dev):
+            alt_thr["ffhqdev", head, fold] = float(np.quantile(dev, explore.THRESHOLD_QUANTILE))
     pd.Series(thr).rename_axis(["head", "fold"]).rename("threshold").to_csv(out / "thresholds.csv")
+    if alt_thr:
+        pd.Series(alt_thr).rename_axis(["rule", "head", "fold"]).rename("threshold").to_csv(out / "thresholds_alt.csv")
     if args.detector:  # addendum 8.1: scores within 2e-4 of the threshold (twice the adapter deviation)
         t_all = scores.apply(lambda r: thr[r["head"], r["fold"]], axis=1).to_numpy()
         result["near_threshold_2e-4"] = int((np.abs(scores.logit.to_numpy() - t_all) < 2e-4).sum())
@@ -228,11 +279,11 @@ def main() -> None:
         for rs in ("ffhq", "imdb_wiki"):
             specs.append(explore.swap_specs(head, "size", rs, LEVELS["size"], fold_of_group=fold_of, name=args.name))
         specs.append(explore.swap_specs(head, "jpeg", "ffhq", LEVELS["jpeg"], fold_of_group=fold_of, name=args.name))
-        if sdxl_ids:
+        for src in ext:
             for factor in ("size", "jpeg"):
                 specs.append(explore.swap_specs(head, factor, "ffhq", LEVELS[factor], groups=fold_list,
-                                                fold_of_group=lambda g: g, fake_pop_of_group=lambda g: ("sdxl_turbo", 0),
-                                                name=args.name, fake="sdxl_turbo"))
+                                                fold_of_group=lambda g: g, fake_pop_of_group=lambda g, s=src: (s, 0),
+                                                name=args.name, fake=src))
     specs = pd.concat(specs, ignore_index=True)
     specs["fake"] = specs.get("fake", pd.Series(index=specs.index, dtype=object)).fillna("aiface4")
     run = explore.auroc_cells(logits, specs, pools, replicates=args.replicates)
@@ -240,7 +291,7 @@ def main() -> None:
     for (head, factor, rs, fake), _ in specs.groupby(["head", "factor", "real_source", "fake"], sort=False):
         mask = ((run.cells["head"] == head) & (run.cells.factor == factor) & (run.cells.real_source == rs)
                 & (run.cells.fake == fake)).to_numpy()
-        grp = fold_list if fake == "sdxl_turbo" else list(GROUPS)
+        grp = fold_list if fake in ext else list(GROUPS)
         pt, dr = explore.four_cells(run, mask, len(grp))
         blocks[head, factor, rs, fake] = (pt, dr)
         qp, qd = explore.quantities(pt), explore.quantities(dr)
@@ -259,12 +310,20 @@ def main() -> None:
 
     # ---------------------------------------------------------------- per-path error rates
     flags, keys, meta, mats = [], [], [], {}
+    mild_cols = [PATHS.index(q) for q in MILD]
+    order_cols = [PATHS.index(q) for q in order]
+
+    def add(values, pop, **m):
+        flags.append(values); keys.append(pop); meta.append(m)
+
+    def threshold_rules(head, fold):
+        rules = [("", thr[head, fold])]
+        return rules + [(f"@{r}", alt_thr[r, head, fold]) for r in ALT_THRESHOLDS if (r, head, fold) in alt_thr]
+
     for head in heads:
         for fold in fold_list:
-            t = thr[head, fold]
-            fake_pops = [(SOURCE_BY_GROUP[g], g) for g in GROUPS] if args.detector else [(SOURCE_BY_GROUP[fold], fold)]
-            if sdxl_ids:
-                fake_pops.append(("sdxl_turbo", 0))
+            fake_pops = ([(SOURCE_BY_GROUP[g], g) for g in GROUPS] if args.detector else [(SOURCE_BY_GROUP[fold], fold)])
+            fake_pops = fake_pops + ext_pops
             real_pops = [("ffhq", 0)] + ([("imdb_wiki", g) for g in GROUPS] if args.detector else [("imdb_wiki", fold)])
             for pop in fake_pops + real_pops:
                 ids = pools[pop][0]
@@ -275,113 +334,147 @@ def main() -> None:
                 is_fake = pop[0] != "ffhq" and pop[0] != "imdb_wiki"
                 group = pop[1] if pop[1] else fold
                 mats[head, fold, pop] = mat
-                for factor, lv in LEVELS.items():  # addendum 8.1: paired logit shift F - R per class
-                    jr, jf = PATHS.index(lv["R"]), PATHS.index(lv["F"])
-                    both = ~np.isnan(mat[:, jr]) & ~np.isnan(mat[:, jf])
-                    if not both.all():
+                base_meta = dict(fold=fold, group=group, pop=pop[0])
+                for suffix, t in threshold_rules(head, fold):
+                    hname = head + suffix
+                    if not suffix:
+                        for factor, lv in LEVELS.items():  # addendum 8.1: paired logit shift F - R per class
+                            jr, jf = PATHS.index(lv["R"]), PATHS.index(lv["F"])
+                            both = ~np.isnan(mat[:, jr]) & ~np.isnan(mat[:, jf])
+                            if not both.all():
+                                continue
+                            r_, f_ = mat[:, jr], mat[:, jf]
+                            for metric, values in (("shift_mean", f_ - r_), ("to_fake", ((r_ <= t) & (f_ > t)).astype(float)),
+                                                   ("to_real", ((r_ > t) & (f_ <= t)).astype(float))):
+                                add(values, pop, head=hname, path=factor, metric=metric, **base_meta)
+                    for j, path in enumerate(PATHS):
+                        if np.isnan(mat[:, j]).all():
+                            continue
+                        err = (mat[:, j] <= t) if is_fake else (mat[:, j] > t)
+                        add(err.astype(float), pop, head=hname, path=path, metric="apcer" if is_fake else "bpcer", **base_meta)
+                    if not is_fake:
                         continue
-                    r_, f_ = mat[:, jr], mat[:, jf]
-                    for metric, values in (("shift_mean", f_ - r_), ("to_fake", ((r_ <= t) & (f_ > t)).astype(float)),
-                                           ("to_real", ((r_ > t) & (f_ <= t)).astype(float))):
-                        flags.append(values); keys.append(pop)
-                        meta.append(dict(head=head, fold=fold, group=group, pop=pop[0], path=factor, metric=metric))
-                for j, path in enumerate(PATHS):
-                    if np.isnan(mat[:, j]).all():
-                        continue
-                    err = (mat[:, j] <= t) if is_fake else (mat[:, j] > t)
-                    flags.append(err.astype(float)); keys.append(pop)
-                    meta.append(dict(head=head, fold=fold, group=group, pop=pop[0], path=path,
-                                     metric="apcer" if is_fake else "bpcer"))
-                if is_fake:
-                    base = mat[:, 0] > t  # detected at png244
-                    for j, path in enumerate(PATHS[1:], start=1):
-                        flip = base & (mat[:, j] <= t)
-                        flags.append((flip.astype(float), base.astype(float))); keys.append(pop)
-                        meta.append(dict(head=head, fold=fold, group=group, pop=pop[0], path=path, metric="flip_to_accept"))
                     acc = np.nan_to_num(mat, nan=np.inf) <= t
-                    for k in range(1, len(PATHS) + 1):
-                        flags.append(acc[:, :k].any(axis=1).astype(float)); keys.append(pop)
-                        meta.append(dict(head=head, fold=fold, group=group, pop=pop[0], path=f"any_first_{k}",
-                                         metric="any_accept"))
-    if "orig_head" in heads:  # addendum 8.1: per-image best of 18 paths, on fakes both heads catch at png244
-        for head in heads:
-            if head == "orig_head":
-                continue
+                    if not suffix:
+                        base = mat[:, 0] > t  # detected at png244
+                        for j, path in enumerate(PATHS[1:], start=1):
+                            flip = base & (mat[:, j] <= t)
+                            add((flip.astype(float), base.astype(float)), pop, head=hname, path=path,
+                                metric="flip_to_accept", **base_meta)
+                        for k in range(1, len(PATHS) + 1):
+                            add(acc[:, :k].any(axis=1).astype(float), pop, head=hname, path=f"any_first_{k}",
+                                metric="any_accept", **base_meta)
+                        if order and head in ("orig_head", "detector"):  # addendum 08/12 section 3
+                            for k in range(1, len(order_cols) + 1):
+                                add(acc[:, order_cols[:k]].any(axis=1).astype(float), pop, head=hname,
+                                    path=f"order_{k}", metric="any_accept", **base_meta)
+                    else:
+                        add(acc.any(axis=1).astype(float), pop, head=hname, path="any_first_18", metric="any_accept",
+                            **base_meta)
+                    add(acc[:, mild_cols].any(axis=1).astype(float), pop, head=hname, path="any_mild",
+                        metric="any_accept", **base_meta)  # addendum 08/12 section 2
+    pairs = [(a, b) for a, b in PAIRS if a in heads and b in heads]
+    if "orig_head" in heads:  # addendum 8.1 and 08/12 section 1: per-image best of 18 paths, on fakes both heads catch
+        refs = [("orig_head", h) for h in heads if h != "orig_head"] + [(b, a) for a, b in pairs if b != "orig_head"]
+        for ref_head, head in refs:
             for (h, fold, pop), mat in list(mats.items()):
                 if h != head or pop[0] in ("ffhq", "imdb_wiki"):
                     continue
-                ref, t, t0_ = mats["orig_head", fold, pop], thr[head, fold], thr["orig_head", fold]
+                ref, t, t0_ = mats[ref_head, fold, pop], thr[head, fold], thr[ref_head, fold]
                 both = (mat[:, 0] > t) & (ref[:, 0] > t0_)
                 ev_h = (np.nan_to_num(mat, nan=np.inf) <= t).any(axis=1) & both
                 ev_o = (np.nan_to_num(ref, nan=np.inf) <= t0_).any(axis=1) & both
-                for name, ev in ((head, ev_h), (f"orig_head|vs:{head}", ev_o)):
-                    flags.append((ev.astype(float), both.astype(float))); keys.append(pop)
-                    meta.append(dict(head=name, fold=fold, group=pop[1] if pop[1] else fold, pop=pop[0],
-                                     path=f"vs:{head}", metric="evade_given_both_detected"))
+                tag = "" if ref_head == "orig_head" else f"|ref:{ref_head}"
+                for name, ev in ((head, ev_h), (f"{ref_head}|vs:{head}", ev_o)):
+                    add((ev.astype(float), both.astype(float)), pop, head=name + tag, fold=fold,
+                        group=pop[1] if pop[1] else fold, pop=pop[0], path=f"vs:{head}{tag}",
+                        metric="evade_given_both_detected")
     point = np.array([_ratio(f, np.ones(len(f[0] if isinstance(f, tuple) else f))) for f in flags])
     draws = rate_draws(flags, pools, keys, args.replicates, 2026)
     rates = pd.DataFrame(meta).assign(estimate=point, ci95_low=np.nanquantile(draws, .025, axis=0),
                                       ci95_high=np.nanquantile(draws, .975, axis=0))
     rates.to_csv(out / "rates.csv", index=False)
-    # group means over the four AI-Face sources (or folds for SDXL / FFHQ / imdb), and worst path
-    agg = []
+
+    # ---------------------------------------------------------------- aggregates over sources / folds
     meta_df = pd.DataFrame(meta)
-    for (head, pop_kind, metric), sub in meta_df.assign(
-            pop_kind=np.where(meta_df["pop"].isin(["ffhq", "imdb_wiki", "sdxl_turbo"]), meta_df["pop"], "aiface4")
-    ).groupby(["head", "pop_kind", "metric"], sort=False):
-        paths = list(dict.fromkeys(sub.path))
-        mean_pt, mean_dr = [], []
-        for path in paths:
-            idx = sub.index[sub.path == path].to_numpy()
-            mean_pt.append(point[idx].mean())
-            mean_dr.append(draws[:, idx].mean(axis=1))
-            agg.append(dict(head=head, pop=pop_kind, metric=metric, path=path, estimate=mean_pt[-1],
-                            ci95_low=np.quantile(mean_dr[-1], .025), ci95_high=np.quantile(mean_dr[-1], .975)))
-        if metric in ("apcer", "bpcer"):
-            worst_pt, worst_dr = np.max(mean_pt), np.max(np.stack(mean_dr), axis=0)
-            agg.append(dict(head=head, pop=pop_kind, metric=metric, path="worst", estimate=worst_pt,
-                            ci95_low=np.quantile(worst_dr, .025), ci95_high=np.quantile(worst_dr, .975),
-                            worst_path=paths[int(np.argmax(mean_pt))]))
-            if head != "orig_head" and "orig_head" in heads:
-                ref = meta_df.index[(meta_df["head"] == "orig_head") & (meta_df.metric == metric) & (
-                    np.where(meta_df["pop"].isin(["ffhq", "imdb_wiki", "sdxl_turbo"]), meta_df["pop"], "aiface4") == pop_kind)]
-                ref_paths = list(dict.fromkeys(meta_df.loc[ref, "path"]))
-                ref_dr = np.max(np.stack([draws[:, ref[meta_df.loc[ref, "path"].to_numpy() == q]].mean(axis=1)
-                                          for q in ref_paths]), axis=0)
-                ref_pt = max(point[ref[meta_df.loc[ref, "path"].to_numpy() == q]].mean() for q in ref_paths)
-                diff = worst_dr - ref_dr
-                agg.append(dict(head=f"{head}-orig_head", pop=pop_kind, metric=metric, path="worst",
-                                estimate=worst_pt - ref_pt, ci95_low=np.quantile(diff, .025),
-                                ci95_high=np.quantile(diff, .975)))
-    kind = np.where(meta_df["pop"].isin(["ffhq", "imdb_wiki", "sdxl_turbo"]), meta_df["pop"], "aiface4")
-    meta_df = meta_df.assign(pop_kind=kind, unit=meta_df["fold"].astype(str) + "/" + meta_df["pop"])
+    meta_df = meta_df.assign(pop_kind=np.where(meta_df["pop"].isin(kinds), meta_df["pop"], "aiface4"),
+                             unit=meta_df["fold"].astype(str) + "/" + meta_df["pop"])
+    index = {k: g.index.to_numpy() for k, g in meta_df.groupby(["head", "pop_kind", "metric", "path"], sort=False)}
+    by_hpm = {k: g for k, g in meta_df.groupby(["head", "pop_kind", "metric"], sort=False)}
 
-    def per_source_worst(head, pop_kind, metric):
-        sub = meta_df[(meta_df["head"] == head) & (meta_df.pop_kind == pop_kind) & (meta_df.metric == metric)]
-        pts, drs = [], []
-        for _, u in sub.groupby("unit"):
-            idx = u.index.to_numpy()
-            pts.append(point[idx].max()); drs.append(draws[:, idx].max(axis=1))
-        return (np.mean(pts), np.mean(drs, axis=0)) if pts else (None, None)
+    def stat(head, pop_kind, metric, kind):
+        """(point, draws) of a mean rate over units; kind = path name, worst*, worst_per_source*."""
+        sub = by_hpm.get((head, pop_kind, metric))
+        if sub is None:
+            return None
+        mild = kind.endswith("_mild")
+        paths = [q for q in dict.fromkeys(sub.path) if not mild or q in MILD]
+        if kind.startswith("worst_per_source"):
+            pts, drs = [], []
+            for _, u in sub[sub.path.isin(paths)].groupby("unit"):
+                idx = u.index.to_numpy()
+                pts.append(point[idx].max()); drs.append(draws[:, idx].max(axis=1))
+            return (np.mean(pts), np.mean(drs, axis=0)) if pts else None
+        if kind.startswith("worst"):
+            ms = [stat(head, pop_kind, metric, q) for q in paths]
+            ms = [(m, q) for m, q in zip(ms, paths) if m is not None]
+            if not ms:
+                return None
+            k = int(np.argmax([m[0][0] for m in ms]))
+            return ms[k][0][0], np.max(np.stack([m[0][1] for m in ms]), axis=0), ms[k][1]
+        idx = index.get((head, pop_kind, metric, kind))
+        if idx is None:
+            return None
+        return np.nanmean(point[idx]), np.nanmean(draws[:, idx], axis=1)
 
-    for (head, pop_kind, metric), _ in meta_df[meta_df.metric.isin(["apcer", "bpcer"])].groupby(
-            ["head", "pop_kind", "metric"], sort=False):  # addendum 8.1 (ii)
-        pt, dr = per_source_worst(head, pop_kind, metric)
-        agg.append(dict(head=head, pop=pop_kind, metric=metric, path="worst_per_source", estimate=pt,
-                        ci95_low=np.quantile(dr, .025), ci95_high=np.quantile(dr, .975)))
-        if head != "orig_head" and "orig_head" in heads:
-            rpt, rdr = per_source_worst("orig_head", pop_kind, metric)
-            agg.append(dict(head=f"{head}-orig_head", pop=pop_kind, metric=metric, path="worst_per_source",
-                            estimate=pt - rpt, ci95_low=np.quantile(dr - rdr, .025), ci95_high=np.quantile(dr - rdr, .975)))
+    def row(head, pop_kind, metric, path, pt, dr, **extra):
+        return dict(head=head, pop=pop_kind, metric=metric, path=path, estimate=pt,
+                    ci95_low=np.nanquantile(dr, .025), ci95_high=np.nanquantile(dr, .975), **extra)
+
+    agg = []
+    for (head, pop_kind, metric), sub in by_hpm.items():
+        for path in dict.fromkeys(sub.path):
+            pt, dr = stat(head, pop_kind, metric, path)
+            agg.append(row(head, pop_kind, metric, path, pt, dr))
+        if metric not in ("apcer", "bpcer"):
+            continue
+        for kind in ("worst", "worst_mild"):
+            w = stat(head, pop_kind, metric, kind)
+            if w is not None:
+                agg.append(row(head, pop_kind, metric, kind, w[0], w[1], worst_path=w[2]))
+        for kind in ("worst_per_source", "worst_per_source_mild"):
+            w = stat(head, pop_kind, metric, kind)
+            if w is not None:
+                agg.append(row(head, pop_kind, metric, kind, w[0], w[1]))
+        base = head.split("@")[0]
+        if base != "orig_head" and "orig_head" in heads and "@" not in head:  # paired difference to the original head
+            for kind in ("worst", "worst_per_source"):
+                a, b = stat(head, pop_kind, metric, kind), stat("orig_head", pop_kind, metric, kind)
+                if a is not None and b is not None:
+                    agg.append(row(f"{head}-orig_head", pop_kind, metric, kind, a[0] - b[0], a[1] - b[1]))
     ev = meta_df[meta_df.metric == "evade_given_both_detected"]
     for (path, pop_kind), sub in ev.groupby(["path", "pop_kind"], sort=False):
-        head = path[3:]
-        a = sub.index[sub["head"] == head].to_numpy(); b = sub.index[sub["head"] == f"orig_head|vs:{head}"].to_numpy()
+        head, _, ref = path[3:].partition("|ref:")
+        ref = ref or "orig_head"
+        tag = "" if ref == "orig_head" else f"|ref:{ref}"
+        a = sub.index[sub["head"] == head + tag].to_numpy(); b = sub.index[sub["head"] == f"{ref}|vs:{head}{tag}"].to_numpy()
         da, db = np.nanmean(draws[:, a], axis=1), np.nanmean(draws[:, b], axis=1)
-        agg.append(dict(head=f"{head}-orig_head", pop=pop_kind, metric="evade_given_both_detected", path=path,
-                        estimate=np.nanmean(point[a]) - np.nanmean(point[b]), ci95_low=np.nanquantile(da - db, .025),
-                        ci95_high=np.nanquantile(da - db, .975)))
-    pd.DataFrame(agg).to_csv(out / "rates_mean.csv", index=False)
+        agg.append(row(f"{head}-{ref}", pop_kind, "evade_given_both_detected", path,
+                       np.nanmean(point[a]) - np.nanmean(point[b]), da - db))
+    # addendum 08/12 section 1: paired differences between head pairs
+    pair_stats = [("aiface4", "apcer", "png244"), ("aiface4", "apcer", "worst"), ("aiface4", "apcer", "worst_per_source"),
+                  ("aiface4", "apcer", "worst_mild"), ("aiface4", "any_accept", "any_first_18"),
+                  ("aiface4", "any_accept", "any_mild"), ("imdb_wiki", "bpcer", "worst"),
+                  ("imdb_wiki", "bpcer", "worst_mild"), ("ffhq", "bpcer", "worst"), ("imdb_wiki", "bpcer", "png244"),
+                  ("ffhq", "bpcer", "png244")]
+    pair_stats += [(src, m, k) for src in ext for m, k in (("apcer", "png244"), ("apcer", "worst"),
+                                                           ("any_accept", "any_first_18"), ("any_accept", "any_mild"))]
+    for a_head, b_head in pairs:
+        for pop_kind, metric, kind in pair_stats:
+            a, b = stat(a_head, pop_kind, metric, kind), stat(b_head, pop_kind, metric, kind)
+            if a is not None and b is not None:
+                agg.append(row(f"{a_head}-{b_head}", pop_kind, metric, kind, a[0] - b[0], a[1] - b[1]))
+    pd.DataFrame(agg).drop_duplicates(["head", "pop", "metric", "path"]).to_csv(out / "rates_mean.csv", index=False)
 
     # ---------------------------------------------------------------- AUROC on the same path (addendum 8.1)
     def present(pop, path, head, fold):
@@ -394,29 +487,32 @@ def main() -> None:
         for path in PATHS:
             for g in GROUPS:
                 fold = 0 if args.detector else g
-                fake = (SOURCE_BY_GROUP[g], g)
-                for rs, rg in (("imdb_wiki", g), ("ffhq", 0)):
-                    if present(fake, path, head, fold) and present((rs, rg), path, head, fold):
-                        prows.append(dict(head=head, path=path, real_source=rs, fold_group=g, fold=fold,
-                                          real_pop=rs, real_group=rg, real_variant=path, fake_pop=fake[0],
-                                          fake_group=g, fake_variant=path))
+                for fake_kind, fake in [("aiface4", (SOURCE_BY_GROUP[g], g))] + [(src, (src, 0)) for src in ext]:
+                    reals = (("imdb_wiki", g), ("ffhq", 0)) if fake_kind == "aiface4" else (("ffhq", 0),)
+                    for rs, rg in reals:
+                        if present(fake, path, head, fold) and present((rs, rg), path, head, fold):
+                            prows.append(dict(head=head, path=path, real_source=rs, fake_kind=fake_kind, fold_group=g,
+                                              fold=fold, real_pop=rs, real_group=rg, real_variant=path,
+                                              fake_pop=fake[0], fake_group=fake[1], fake_variant=path))
     pspecs = pd.DataFrame(prows)
     prun = explore.auroc_cells(logits, pspecs, pools, replicates=args.replicates)
+    prun.cells.assign(ci95_low=np.quantile(prun.draws, .025, axis=0), ci95_high=np.quantile(prun.draws, .975, axis=0)
+                      ).to_csv(out / "path_auroc_cells.csv", index=False)  # addendum 08/12 section 5: per group
     pagg = []
-    for (head, path, rs), sub in prun.cells.groupby(["head", "path", "real_source"], sort=False):
-        if len(sub) != len(GROUPS):
+    groups_of = {k: g.index.to_numpy() for k, g in prun.cells.groupby(["head", "path", "real_source", "fake_kind"], sort=False)}
+    for (head, path, rs, fk), idx in groups_of.items():
+        if len(idx) != len(GROUPS):
             continue
-        idx = sub.index.to_numpy()
         pt, dr = prun.point[idx].mean(), prun.draws[:, idx].mean(axis=1)
-        row = dict(head=head, path=path, real_source=rs, auroc=pt, ci95_low=np.quantile(dr, .025),
-                   ci95_high=np.quantile(dr, .975))
-        ref = prun.cells.index[(prun.cells["head"] == "orig_head") & (prun.cells.path == path)
-                               & (prun.cells.real_source == rs)].to_numpy()
-        if head != "orig_head" and len(ref) == len(GROUPS):
-            d = dr - prun.draws[:, ref].mean(axis=1)
-            row.update(diff_vs_orig=pt - prun.point[ref].mean(), diff_ci95_low=np.quantile(d, .025),
-                       diff_ci95_high=np.quantile(d, .975))
-        pagg.append(row)
+        r = dict(head=head, path=path, real_source=rs, fake=fk, auroc=pt, ci95_low=np.quantile(dr, .025),
+                 ci95_high=np.quantile(dr, .975))
+        for ref_head, col in (("orig_head", "orig"), ("w90", "w90")):
+            ref = groups_of.get((ref_head, path, rs, fk))
+            if head != ref_head and ref is not None and len(ref) == len(GROUPS):
+                d = dr - prun.draws[:, ref].mean(axis=1)
+                r.update({f"diff_vs_{col}": pt - prun.point[ref].mean(), f"diff_vs_{col}_ci95_low": np.quantile(d, .025),
+                          f"diff_vs_{col}_ci95_high": np.quantile(d, .975)})
+        pagg.append(r)
     pd.DataFrame(pagg).to_csv(out / "path_auroc.csv", index=False)
     result["seconds"] = round(time.time() - t0, 1)
     (out / "result.json").write_text(json.dumps(result, indent=1))
