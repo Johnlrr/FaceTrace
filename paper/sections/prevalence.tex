@@ -53,12 +53,15 @@ rejects almost every FFHQ photograph even without processing (BPCER
 benchmark reals are, could be real.
 
 \paragraph{Published Detectors.}
-NPR, trained on a different dataset with a different architecture, is the most
-storage-driven system we tested (swap gaps \ExNprOrigSizeFfhqGap{} and
+NPR, trained on a different dataset with a different architecture, is the
+system whose decisions move most with storage (swap gaps \ExNprOrigSizeFfhqGap{} and
 \ExNprOrigJpegFfhqGap{}). Laundering is trivial: JPEG~50 lets
 \ExNprOrigFakeApcerJpegFifty{} of fakes through, WebP~90 \ExNprOrigFakeApcerWebpNinety{},
 and every fake passes on some path. Discrediting is equally easy (downscaling
-flips \ExNprOrigImdbToFakeSize{} of genuine faces). UnivFD shows the opposite
+flips \ExNprOrigImdbToFakeSize{} of genuine faces). We measure these responses,
+not their cause: NPR scores residuals between neighboring pixels, which
+resampling and lossy coding alter directly, so its sensitivity need not come
+from a storage--label link in its training data. UnivFD shows the opposite
 profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
 \ExUnivfdOrigJpegFfhqGap{}) and its worst-path BPCER is
 \ExUnivfdOrigImdbBpcerWorst{}, but it misses \ExUnivfdOrigFakeApcerNative{} of

@@ -4,7 +4,28 @@
  "inputs": {
   "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch2/dinov2_vitl14:feats.npy": "af77e4924317bfbe"
  },
- "score_rows": 2949594,
+ "external": {},
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "webpq90",
+  "jpegq50",
+  "jpegq80",
+  "jpegq70",
+  "jpegq60",
+  "webpq75",
+  "webpq50",
+  "jpegq100",
+  "png160_jpegq85",
+  "png112_jpegq75",
+  "png200",
+  "png64",
+  "png160",
+  "png96",
+  "png112"
+ ],
+ "score_rows": 3147222,
  "all_converged": true,
- "seconds": 1142.9
+ "seconds": 790.5
 }

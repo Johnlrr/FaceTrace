@@ -6,6 +6,17 @@ Sect.~\ref{sec:threat}, who knows the defense and picks the best of 18 paths for
 each image, with canonicalization applied after the attacker's path
 (Table~\ref{tab:defense}).
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figure_attack_defense}
+\caption{Attack and defense at fixed thresholds (post hoc). (a)~Share of AI-Face
+fakes accepted within the first $q$ submissions, with paths tried in a
+target-blind order fixed from the other six systems
+(Sect.~\ref{sec:prevalence}). (b)~Defense heads: worst shared-path BPCER on
+genuine IMDB-WIKI faces (discrediting) against adaptive success with all 18
+paths (laundering), with 95\% intervals; lower left is better.}\label{fig:attack-defense}
+\end{figure}
+
 \begin{table}[t]
 \centering
 \caption{Defenses on DINOv3 ViT-B/16, each at its own threshold. APCER: mean of
@@ -24,6 +35,7 @@ reals). SDXL-Turbo: APCER unprocessed and adaptive success.}\label{tab:defense}
 Head & PNG & worst/src. & adapt. & vs.\ original & IMDB & FFHQ & JPEG 95 & PNG & adapt. \\
 \midrule
 Original & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & --- & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigFfhqBpcerWorst} & \ex{ExDinoBOrigFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
+Linked ($w{=}0.9$) & \ex{ExDinoBWNinetyFakeApcerNative} & \ex{ExDinoBWNinetyFakeApcerWorstPerSource} & \ex{ExDinoBWNinetyFakeAnyAcceptAnyPath} & \ex{ExDinoBWNinetyDiffFakeEvade} \ex{ExDinoBWNinetyDiffFakeEvadeCI} & \ex{ExDinoBWNinetyImdbBpcerWorst} & \ex{ExDinoBWNinetyFfhqBpcerWorst} & \ex{ExDinoBWNinetyFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWNinetySdxlApcerNative} & \ex{ExDinoBSdxlWNinetySdxlAnyAcceptAnyPath} \\
 Balanced ($w{=}0.5$) & \ex{ExDinoBWFiftyFakeApcerNative} & \ex{ExDinoBWFiftyFakeApcerWorstPerSource} & \ex{ExDinoBWFiftyFakeAnyAcceptAnyPath} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyImdbBpcerWorst} & \ex{ExDinoBWFiftyFfhqBpcerWorst} & \ex{ExDinoBWFiftyFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWFiftySdxlApcerNative} & \ex{ExDinoBSdxlWFiftySdxlAnyAcceptAnyPath} \\
 Reversed ($w{=}0.1$) & \ex{ExDinoBWTenFakeApcerNative} & \ex{ExDinoBWTenFakeApcerWorstPerSource} & \ex{ExDinoBWTenFakeAnyAcceptAnyPath} & \ex{ExDinoBWTenDiffFakeEvade} \ex{ExDinoBWTenDiffFakeEvadeCI} & \ex{ExDinoBWTenImdbBpcerWorst} & \ex{ExDinoBWTenFfhqBpcerWorst} & \ex{ExDinoBWTenFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlWTenSdxlApcerNative} & \ex{ExDinoBSdxlWTenSdxlAnyAcceptAnyPath} \\
 Four-variant & \ex{ExDinoBJointFakeApcerNative} & \ex{ExDinoBJointFakeApcerWorstPerSource} & \ex{ExDinoBJointFakeAnyAcceptAnyPath} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointImdbBpcerWorst} & \ex{ExDinoBJointFfhqBpcerWorst} & \ex{ExDinoBJointFfhqAurocJpegNinetyFive} & \ex{ExDinoBSdxlJointSdxlApcerNative} & \ex{ExDinoBSdxlJointSdxlAnyAcceptAnyPath} \\
@@ -35,29 +47,41 @@ Canon.\ + four-variant & \ex{ExDinoBCanonJointFakeApcerNative} & \ex{ExDinoBCano
 \end{table}
 
 \paragraph{Changing What the Detector Learns.}
-The balanced head has a much smaller resolution swap gap than the original
-head (\ExDinoBWFiftySizeFfhqGap{} against \ExDinoBOrigSizeFfhqGap{};
-Sect.~\ref{sec:intervention}), but it does not close the channel. The worst path still rejects
-\ExDinoBWFiftyImdbBpcerWorst{} of genuine IMDB-WIKI faces, and the adaptive
-attacker does \emph{better}: on fakes that both heads detect, evasion rises from
-\ExDinoBWFiftyOrigOnFakeEvadeRate{} to \ExDinoBWFiftyFakeEvadeRate{}
-(\ExDinoBWFiftyDiffFakeEvade{} points, \ExDinoBWFiftyDiffFakeEvadeCI{}), and by
-\ExDinoBWTenDiffFakeEvadeAbs{} points when the link is reversed. Reweighting
+Reweighting has a cost of its own before any link is removed. The linked head is
+trained with the same weighted sampling as the balanced one but keeps the
+size--label link of the training data, and it already raises the per-source
+worst APCER over the original head by \ExDinoBWNinetyDiffFakeApcerWorstPerSource{}
+points (\ExDinoBWNinetyDiffFakeApcerWorstPerSourceCI{}). Removing the link is
+therefore judged against the linked head, with shared bootstrap draws. The
+balanced head has a much smaller resolution swap gap
+(\ExDinoBWFiftySizeFfhqGap{} against \ExDinoBWNinetySizeFfhqGap{};
+Sect.~\ref{sec:intervention}) and lowers the worst-path BPCER on IMDB-WIKI by
+\ExDinoBWFiftyMinusWNinetyImdbBpcerWorstAbs{} points
+(\ExDinoBWFiftyMinusWNinetyImdbBpcerWorstCI{}), yet that path still rejects
+\ExDinoBWFiftyImdbBpcerWorst{} of genuine faces. Against an adaptive attacker
+it is worse: evasion on fakes that both heads detect rises by
+\ExDinoBWFiftyMinusWNinetyFakeEvade{} points
+(\ExDinoBWFiftyMinusWNinetyFakeEvadeCI{}), and the per-source worst APCER by
+\ExDinoBWFiftyMinusWNinetyFakeApcerWorstPerSource{} points
+(\ExDinoBWFiftyMinusWNinetyFakeApcerWorstPerSourceCI{}). Reweighting
 changes \emph{which} storage the head associates with real faces; it does not
 make the head ignore storage, and the attacker simply chooses another path.
 Four-variant training, which balances JPEG and resolution together, lowers the
-worst-path BPCER on IMDB-WIKI to \ExDinoBJointImdbBpcerWorst{}, but raises the per-source worst
-APCER by \ExDinoBJointDiffFakeApcerWorstPerSource{} points
-(\ExDinoBJointDiffFakeApcerWorstPerSourceCI{}) without a clear change in
-evasion (\ExDinoBJointDiffFakeEvade{} points, \ExDinoBJointDiffFakeEvadeCI{}).
+worst-path BPCER on IMDB-WIKI to \ExDinoBJointImdbBpcerWorst{}
+(\ExDinoBJointMinusWNinetyImdbBpcerWorst{} points against the linked head,
+\ExDinoBJointMinusWNinetyImdbBpcerWorstCI{}), and its per-source worst APCER
+is \ExDinoBJointMinusWNinetyFakeApcerWorstPerSourceAbs{} points below the linked
+head's (\ExDinoBJointMinusWNinetyFakeApcerWorstPerSourceCI{}) but
+\ExDinoBJointDiffFakeApcerWorstPerSource{} points above the original's
+(\ExDinoBJointDiffFakeApcerWorstPerSourceCI{}).
 With one worst path shared by all sources its worst APCER would look
 \emph{lower} than the original's, which is why we report per-source and
 per-image versions.
 
 \paragraph{Changing What the Detector Sees.}
 Canonicalization maps every input to the same storage before scoring, and the
-head is retrained on canonicalized images. It closes the resolution channel by
-construction (swap gap \ExDinoBCanonSizeFfhqGap{}) and removes most of the
+head is retrained on canonicalized images. Its swap gap of \ExDinoBCanonSizeFfhqGap{} only confirms that every input is
+resized before scoring; the result that matters is that it removes most of the
 discrediting risk on IMDB-WIKI: the worst-path BPCER falls from
 \ExDinoBOrigImdbBpcerWorst{} to \ExDinoBCanonImdbBpcerWorst{}
 (\ExDinoBCanonDiffImdbBpcerWorst{} points, \ExDinoBCanonDiffImdbBpcerWorstCI{}).

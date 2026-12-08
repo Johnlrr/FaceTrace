@@ -66,21 +66,23 @@ to \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}. On the benchmark's own held-out
 sources, however, it misses more unprocessed fakes
 (\ExDinoBCanonFakeApcerNative{} against \ExDinoBOrigFakeApcerNative{}), so that
 attacker succeeds no less often (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}); reweighting the training data to remove
-the resolution link \emph{increases} the attacker's success.
+\ExDinoBOrigFakeAnyAcceptAnyPath{}). Balancing the resolution link in
+training \emph{increases} the attacker's success, also against a head trained
+with the same reweighting that keeps the link.
 
 \paragraph{Contributions.}
 \begin{itemize}
 \item A threat model in which the submitter controls storage, with two attacks
 (laundering and discrediting), three attacker strengths and an evaluation
 protocol for them (Sects.~\ref{sec:threat} and~\ref{sec:swap}).
-\item Controlled evidence that the resolution weakness follows the class--storage
-link in training: changing only that link moves and reverses the bias on four
-frozen backbones (Sect.~\ref{sec:intervention}).
-\item A prevalence study across four frozen backbones, three published detectors
+\item Preregistered, controlled evidence that the resolution weakness follows
+the class--storage link in training: balancing only that link cuts the DINOv3
+resolution gap by \BaoReduction{} (\BaoReductionCI{}), and exploratory sweeps
+move and reverse the bias on four frozen backbones (Sect.~\ref{sec:intervention}).
+\item An exploratory prevalence study across four frozen backbones, three published detectors
 and an out-of-benchmark generator: every system we tested is open to at least
 one of the two attacks at its operating threshold (Sect.~\ref{sec:prevalence}).
-\item An evaluation of three defenses under the adaptive attacker, with their
+\item An exploratory evaluation of three defenses under the adaptive attacker, with their
 costs, and concrete recommendations for detector evaluation
 (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
 \end{itemize}

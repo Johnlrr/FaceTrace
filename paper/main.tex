@@ -42,29 +42,28 @@
 Detectors of AI-generated faces receive files, and whoever submits a file decides
 how it is saved. We show that this choice is an attack surface. On AI-Face, we
 cross JPEG compression and resolution between real and fake images from held-out
-generators and measure detectors at fixed operating thresholds. For a linear
-detector on frozen DINOv3 features, swapping which class is compressed or
-downscaled changes AUROC by \ExDinoBOrigJpegFfhqGap{} and
-\ExDinoBOrigSizeFfhqGap{}; at its threshold, downscaling alone turns
-\ExDinoBOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and
-one of 18 everyday processing paths raises their false-rejection rate from
-\ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
-The weakness follows the training data: reweighting only the resolution--label link in training
-moves the bias monotonically on four frozen backbones and, with IMDB-WIKI reals,
-reverses its sign on all four. It is not confined to our detectors: re-saving
-fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the published
-NPR detector, and downscaling flips \ExNprOrigImdbToFakeSize{} of genuine
-faces. Even a 7B-parameter DINOv3 detector that passes the swap test accepts
+generators. In a preregistered test, swapping which class is compressed or
+downscaled changes the AUROC of a linear detector on frozen DINOv3 features by
+\ExDinoBOrigJpegFfhqGap{} and \ExDinoBOrigSizeFfhqGap{}, and the resolution
+bias follows the training data: balancing only the resolution--label link in
+training cuts it from \BaoLinkSizeGap{} to \BaoBalancedSizeGap{} (reduction
+\BaoReduction{}, 95\% interval \BaoReductionCI{}). Exploratory analyses at fixed
+operating thresholds show what an attacker gains. One of 18 everyday processing
+paths raises the false-rejection rate of genuine IMDB-WIKI faces from
+\ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}; re-saving fakes
+as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the published NPR
+detector; and a 7B-parameter DINOv3 detector that passes the swap test accepts
 \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo faces after downscaling and JPEG
-compression, up from \ExSpOrigSdxlApcerNative{}.
-For our DINOv3 head, canonicalizing images in training and at intake cuts the worst false-rejection
-rate by \ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers an adaptive
-attacker's success on SDXL-Turbo faces from
+compression, up from \ExSpOrigSdxlApcerNative{}. Defenses trade one attack for
+another. Canonicalizing images in training and at intake cuts the worst
+false-rejection rate by \ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers
+an adaptive attacker's success on SDXL-Turbo faces from
 \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, yet on the benchmark's own held-out
-sources it misses more unprocessed fakes and does not lower that attacker's
-success, and reweighting the training data helps the attacker there. Detectors and their defenses should be tested against
-attacker-chosen storage and on generators from outside the training benchmark.
+\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, but on the benchmark's own held-out
+sources it misses more unprocessed fakes, and balancing the training data
+raises that attacker's success. Detectors and their defenses should be tested
+against attacker-chosen storage and on generators from outside the training
+benchmark.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 
