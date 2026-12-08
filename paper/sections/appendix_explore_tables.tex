@@ -42,12 +42,12 @@ APCER, evasion on jointly detected fakes (AI-Face and SDXL-Turbo) and worst-path
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrrrr@{}}
 \toprule Head & APCER worst/source & Evasion & BPCER worst & Evasion, SDXL-Turbo \\\midrule
-Reweighted ($w{=}0.9$) & \ex{ExDinoBWNinetyDiffFakeApcerWorstPerSource} \ex{ExDinoBWNinetyDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBWNinetyDiffFakeEvade} \ex{ExDinoBWNinetyDiffFakeEvadeCI} & \ex{ExDinoBWNinetyDiffImdbBpcerWorst} \ex{ExDinoBWNinetyDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlWNinetyDiffSdxlEvade} \ex{ExDinoBSdxlWNinetyDiffSdxlEvadeCI} \\
-Reweighted ($w{=}0.5$) & \ex{ExDinoBWFiftyDiffFakeApcerWorstPerSource} \ex{ExDinoBWFiftyDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyDiffImdbBpcerWorst} \ex{ExDinoBWFiftyDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlWFiftyDiffSdxlEvade} \ex{ExDinoBSdxlWFiftyDiffSdxlEvadeCI} \\
+Linked ($w{=}0.9$) & \ex{ExDinoBWNinetyDiffFakeApcerWorstPerSource} \ex{ExDinoBWNinetyDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBWNinetyDiffFakeEvade} \ex{ExDinoBWNinetyDiffFakeEvadeCI} & \ex{ExDinoBWNinetyDiffImdbBpcerWorst} \ex{ExDinoBWNinetyDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlWNinetyDiffSdxlEvade} \ex{ExDinoBSdxlWNinetyDiffSdxlEvadeCI} \\
+Balanced ($w{=}0.5$) & \ex{ExDinoBWFiftyDiffFakeApcerWorstPerSource} \ex{ExDinoBWFiftyDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBWFiftyDiffFakeEvade} \ex{ExDinoBWFiftyDiffFakeEvadeCI} & \ex{ExDinoBWFiftyDiffImdbBpcerWorst} \ex{ExDinoBWFiftyDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlWFiftyDiffSdxlEvade} \ex{ExDinoBSdxlWFiftyDiffSdxlEvadeCI} \\
 Reversed ($w{=}0.1$) & \ex{ExDinoBWTenDiffFakeApcerWorstPerSource} \ex{ExDinoBWTenDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBWTenDiffFakeEvade} \ex{ExDinoBWTenDiffFakeEvadeCI} & \ex{ExDinoBWTenDiffImdbBpcerWorst} \ex{ExDinoBWTenDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlWTenDiffSdxlEvade} \ex{ExDinoBSdxlWTenDiffSdxlEvadeCI} \\
-Storage-balanced & \ex{ExDinoBJointDiffFakeApcerWorstPerSource} \ex{ExDinoBJointDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointDiffImdbBpcerWorst} \ex{ExDinoBJointDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlJointDiffSdxlEvade} \ex{ExDinoBSdxlJointDiffSdxlEvadeCI} \\
+Four-variant & \ex{ExDinoBJointDiffFakeApcerWorstPerSource} \ex{ExDinoBJointDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBJointDiffFakeEvade} \ex{ExDinoBJointDiffFakeEvadeCI} & \ex{ExDinoBJointDiffImdbBpcerWorst} \ex{ExDinoBJointDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlJointDiffSdxlEvade} \ex{ExDinoBSdxlJointDiffSdxlEvadeCI} \\
 Canonicalized & \ex{ExDinoBCanonDiffFakeApcerWorstPerSource} \ex{ExDinoBCanonDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBCanonDiffFakeEvade} \ex{ExDinoBCanonDiffFakeEvadeCI} & \ex{ExDinoBCanonDiffImdbBpcerWorst} \ex{ExDinoBCanonDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlCanonDiffSdxlEvade} \ex{ExDinoBSdxlCanonDiffSdxlEvadeCI} \\
-Canon.\ + balanced & \ex{ExDinoBCanonJointDiffFakeApcerWorstPerSource} \ex{ExDinoBCanonJointDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBCanonJointDiffFakeEvade} \ex{ExDinoBCanonJointDiffFakeEvadeCI} & \ex{ExDinoBCanonJointDiffImdbBpcerWorst} \ex{ExDinoBCanonJointDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlCanonJointDiffSdxlEvade} \ex{ExDinoBSdxlCanonJointDiffSdxlEvadeCI} \\
+Canon.\ + four-variant & \ex{ExDinoBCanonJointDiffFakeApcerWorstPerSource} \ex{ExDinoBCanonJointDiffFakeApcerWorstPerSourceCI} & \ex{ExDinoBCanonJointDiffFakeEvade} \ex{ExDinoBCanonJointDiffFakeEvadeCI} & \ex{ExDinoBCanonJointDiffImdbBpcerWorst} \ex{ExDinoBCanonJointDiffImdbBpcerWorstCI} & \ex{ExDinoBSdxlCanonJointDiffSdxlEvade} \ex{ExDinoBSdxlCanonJointDiffSdxlEvadeCI} \\
 \bottomrule
 \end{tabular}}\endgroup
 \end{table}
@@ -63,4 +63,25 @@ DINOv2 L/14 & \ex{ExDinoTwoLDSizeFfhq} \ex{ExDinoTwoLDSizeFfhqCI} & \ex{ExDinoTw
 CLIP L/14 & \ex{ExClipLDSizeFfhq} \ex{ExClipLDSizeFfhqCI} & \ex{ExClipLDSizeImdb} \ex{ExClipLDSizeImdbCI} \\
 \bottomrule
 \end{tabular}\endgroup
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Weight sweep: mean resolution swap gap $G(w)$ (AUROC, four held-out
+sources) at every weight, with 95\% intervals. Real images get weight $w$ on the
+244-pixel variant and fakes on the 112-pixel variant.}\label{tab:sweep-full}
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}ll rrrrr@{}}
+\toprule Reals & Backbone & $w=0.9$ & $w=0.7$ & $w=0.5$ & $w=0.3$ & $w=0.1$ \\\midrule
+FFHQ & DINOv3 B/16 & \ex{ExDinoBWNinetySizeFfhqGap} \ex{ExDinoBWNinetySizeFfhqGapCI} & \ex{ExDinoBWSeventySizeFfhqGap} \ex{ExDinoBWSeventySizeFfhqGapCI} & \ex{ExDinoBWFiftySizeFfhqGap} \ex{ExDinoBWFiftySizeFfhqGapCI} & \ex{ExDinoBWThirtySizeFfhqGap} \ex{ExDinoBWThirtySizeFfhqGapCI} & \ex{ExDinoBWTenSizeFfhqGap} \ex{ExDinoBWTenSizeFfhqGapCI} \\
+ & DINOv3 L/16 & \ex{ExDinoThreeLWNinetySizeFfhqGap} \ex{ExDinoThreeLWNinetySizeFfhqGapCI} & \ex{ExDinoThreeLWSeventySizeFfhqGap} \ex{ExDinoThreeLWSeventySizeFfhqGapCI} & \ex{ExDinoThreeLWFiftySizeFfhqGap} \ex{ExDinoThreeLWFiftySizeFfhqGapCI} & \ex{ExDinoThreeLWThirtySizeFfhqGap} \ex{ExDinoThreeLWThirtySizeFfhqGapCI} & \ex{ExDinoThreeLWTenSizeFfhqGap} \ex{ExDinoThreeLWTenSizeFfhqGapCI} \\
+ & DINOv2 L/14 & \ex{ExDinoTwoLWNinetySizeFfhqGap} \ex{ExDinoTwoLWNinetySizeFfhqGapCI} & \ex{ExDinoTwoLWSeventySizeFfhqGap} \ex{ExDinoTwoLWSeventySizeFfhqGapCI} & \ex{ExDinoTwoLWFiftySizeFfhqGap} \ex{ExDinoTwoLWFiftySizeFfhqGapCI} & \ex{ExDinoTwoLWThirtySizeFfhqGap} \ex{ExDinoTwoLWThirtySizeFfhqGapCI} & \ex{ExDinoTwoLWTenSizeFfhqGap} \ex{ExDinoTwoLWTenSizeFfhqGapCI} \\
+ & CLIP L/14 & \ex{ExClipLWNinetySizeFfhqGap} \ex{ExClipLWNinetySizeFfhqGapCI} & \ex{ExClipLWSeventySizeFfhqGap} \ex{ExClipLWSeventySizeFfhqGapCI} & \ex{ExClipLWFiftySizeFfhqGap} \ex{ExClipLWFiftySizeFfhqGapCI} & \ex{ExClipLWThirtySizeFfhqGap} \ex{ExClipLWThirtySizeFfhqGapCI} & \ex{ExClipLWTenSizeFfhqGap} \ex{ExClipLWTenSizeFfhqGapCI} \\
+\midrule
+IMDB-WIKI & DINOv3 B/16 & \ex{ExDinoBWNinetySizeImdbGap} \ex{ExDinoBWNinetySizeImdbGapCI} & \ex{ExDinoBWSeventySizeImdbGap} \ex{ExDinoBWSeventySizeImdbGapCI} & \ex{ExDinoBWFiftySizeImdbGap} \ex{ExDinoBWFiftySizeImdbGapCI} & \ex{ExDinoBWThirtySizeImdbGap} \ex{ExDinoBWThirtySizeImdbGapCI} & \ex{ExDinoBWTenSizeImdbGap} \ex{ExDinoBWTenSizeImdbGapCI} \\
+ & DINOv3 L/16 & \ex{ExDinoThreeLWNinetySizeImdbGap} \ex{ExDinoThreeLWNinetySizeImdbGapCI} & \ex{ExDinoThreeLWSeventySizeImdbGap} \ex{ExDinoThreeLWSeventySizeImdbGapCI} & \ex{ExDinoThreeLWFiftySizeImdbGap} \ex{ExDinoThreeLWFiftySizeImdbGapCI} & \ex{ExDinoThreeLWThirtySizeImdbGap} \ex{ExDinoThreeLWThirtySizeImdbGapCI} & \ex{ExDinoThreeLWTenSizeImdbGap} \ex{ExDinoThreeLWTenSizeImdbGapCI} \\
+ & DINOv2 L/14 & \ex{ExDinoTwoLWNinetySizeImdbGap} \ex{ExDinoTwoLWNinetySizeImdbGapCI} & \ex{ExDinoTwoLWSeventySizeImdbGap} \ex{ExDinoTwoLWSeventySizeImdbGapCI} & \ex{ExDinoTwoLWFiftySizeImdbGap} \ex{ExDinoTwoLWFiftySizeImdbGapCI} & \ex{ExDinoTwoLWThirtySizeImdbGap} \ex{ExDinoTwoLWThirtySizeImdbGapCI} & \ex{ExDinoTwoLWTenSizeImdbGap} \ex{ExDinoTwoLWTenSizeImdbGapCI} \\
+ & CLIP L/14 & \ex{ExClipLWNinetySizeImdbGap} \ex{ExClipLWNinetySizeImdbGapCI} & \ex{ExClipLWSeventySizeImdbGap} \ex{ExClipLWSeventySizeImdbGapCI} & \ex{ExClipLWFiftySizeImdbGap} \ex{ExClipLWFiftySizeImdbGapCI} & \ex{ExClipLWThirtySizeImdbGap} \ex{ExClipLWThirtySizeImdbGapCI} & \ex{ExClipLWTenSizeImdbGap} \ex{ExClipLWTenSizeImdbGapCI} \\
+\bottomrule
+\end{tabular}}\endgroup
 \end{table}

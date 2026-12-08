@@ -5,7 +5,9 @@
 \subsection{Design}\label{sec:swap-design}
 For each held-out generator, we cross processing on fixed real and fake images
 (Fig.~\ref{fig:swap-design}). Benchmark-like levels $R/F$ are JPEG/PNG for
-compression and 244/112 pixels for resolution. Cells $(R,F)$ and $(F,R)$ follow
+compression and 244/112 pixels for resolution: every training real is a
+244-pixel JPEG, whereas the training fakes of every fold include PNG files and
+files stored at 112 to 200 pixels, 112 being the smallest source size. Cells $(R,F)$ and $(F,R)$ follow
 and reverse the benchmark; $(R,R)$ and $(F,F)$ match processing. JPEG uses FFHQ;
 resolution also uses test IMDB-WIKI, retaining its original 244-pixel JPEG files.
 

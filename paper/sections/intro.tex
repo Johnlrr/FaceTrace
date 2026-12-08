@@ -4,15 +4,18 @@ Detectors of AI-generated faces are deployed as gates: in remote identity
 proofing, in account and profile screening, and in content moderation. Such a
 gate never sees a face. It sees a file, and the person who submits the file
 chooses how it is saved: as JPEG or PNG, at which quality, at which resolution.
-These choices are free, legitimate and invisible to a human reviewer. If a
-detector's decision depends on them, the submitter can steer it without touching
-a single facial pixel and without any knowledge of the model.
+These choices are free, legitimate and routine. If a detector's decision
+depends on them, the submitter can steer it without editing the depicted face
+and without any knowledge of the model.
 
 Benchmarks give detectors every reason to depend on storage. In the AI-Face
 files~\cite{lin2025aiface} we study, every IMDB-WIKI real image is a
-$244\times244$ JPEG, whereas the fake sources are PNG files of other sizes.
-Holding out a generator, the standard test of generalization, keeps this
-relation intact: the unseen fakes are still PNG and still a different size.
+$244\times244$ JPEG, whereas each fake source has one format and size of its
+own, and many training fakes are stored at 112 to 200 pixels. Holding out a
+generator, the standard test of generalization, leaves these links in the
+training data: the four held-out sources we test are 244-pixel PNG files, which
+differ from the reals in format, while the training data pair small images with
+the fake class.
 Recent results show that a linear head on frozen DINOv3 features generalizes
 across generators~\cite{huang2025rethinking,zhou2026simplicity}, and that
 frozen-probe accuracy can reflect what a benchmark makes easy rather than
@@ -32,30 +35,29 @@ Our measurements rest on three designs. A \emph{swap test} crosses JPEG
 compression and resolution between real and fake images from held-out
 generators on the same images, so that any change in AUROC is caused by storage
 alone. A \emph{training intervention} reweights fixed resolution variants of the
-same images to change only the resolution--label link, to establish that the
-weakness is learned from the benchmark. An \emph{attack evaluation} applies 18
+same images to change only the resolution--label link, to test whether the
+weakness follows that link. An \emph{attack evaluation} applies 18
 everyday processing paths at a fixed operating threshold and lets the attacker
-pick a path per image, for our heads, for frozen CLIP, DINOv2 and DINOv3
-backbones, for published detectors, and for faces from a generator outside
-AI-Face. The swap test and the main analyses were preregistered; the remaining
-analyses were registered in a dated addendum before scoring.
+pick a path per image, for seven systems and for faces from a generator
+outside AI-Face. The swap test and the training intervention were preregistered; the
+backbone sweep, the attack evaluation and the defenses are exploratory
+(Sect.~\ref{sec:prereg}).
 
-The answer is that the detectors largely recognize files. For a linear head on
-frozen DINOv3 ViT-B/16 features, swapping which class is compressed changes AUROC
-by \ExDinoBOrigJpegFfhqGap{} on FFHQ reals, and swapping which class is
-downscaled changes it by \ExDinoBOrigSizeFfhqGap{}. At its operating threshold,
-downscaling alone flips \ExDinoBOrigFfhqToFakeSize{} of genuine FFHQ faces to
-``fake'', and the most damaging of the 18 paths raises the false-rejection rate
-on IMDB-WIKI from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
+The detectors respond strongly to storage. For a linear head on frozen DINOv3
+ViT-B/16 features, swapping which class is compressed changes AUROC by
+\ExDinoBOrigJpegFfhqGap{} on FFHQ reals, and swapping which class is downscaled
+changes it by \ExDinoBOrigSizeFfhqGap{}. At its operating threshold, downscaling
+alone flips \ExDinoBOrigImdbToFakeSize{} of genuine IMDB-WIKI faces to
+``fake'', and the most damaging of the 18 paths raises their false-rejection
+rate from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
 Reweighting only the resolution--label link moves the swap gap monotonically for
-all four frozen backbones and reverses its sign on IMDB-WIKI for all four. The
-channel is not specific to our heads: re-saving fakes as WebP lets
-\ExNprOrigFakeApcerWebpNinety{} of them past the published NPR
-detector~\cite{tan2024npr}, and downscaling flips \ExNprOrigImdbToFakeSize{} of
-genuine faces to ``fake''. UnivFD~\cite{ojha2023univfd} shows the other
-side of the coin: it is almost insensitive to storage (swap gaps of
-\ExUnivfdOrigSizeFfhqGap{} and \ExUnivfdOrigJpegFfhqGap{}) but misses
-\ExUnivfdOrigFakeApcerNative{} of unprocessed fakes. The 7B-parameter
+all four frozen backbones and reverses its sign on IMDB-WIKI for all four.
+Re-saving fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the
+published NPR detector~\cite{tan2024npr}, and downscaling flips
+\ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
+UnivFD~\cite{ojha2023univfd} has near-zero swap gaps, yet misses
+\ExUnivfdOrigFakeApcerNative{} of unprocessed fakes and
+\ExUnivfdOrigFakeApcerWorstPerSource{} on each source's worst path. The 7B-parameter
 DINOv3-Linear detector of Simplicity Prevails~\cite{zhou2026simplicity} passes
 the swap test (gaps of \ExSpOrigSizeFfhqGap{} and \ExSpOrigJpegFfhqGap{}) and
 resists discrediting, yet downscaling and JPEG compression raise the share of
@@ -63,20 +65,16 @@ SDXL-Turbo fakes it accepts from \ExSpOrigSdxlApcerNative{} to
 \ExSpOrigSdxlApcerWorst{}.
 
 Defenses help, but not where one would measure them by default.
-Canonicalizing every input at intake (downscale and re-encode before scoring)
-cuts the worst-path false-rejection rate by
-\ExDinoBCanonJointDiffImdbBpcerWorstAbs{} points and, on SDXL-Turbo fakes,
-lowers an attacker's success with all 18 paths from
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath{}. On the benchmark's own held-out
+Canonicalizing images in training and at intake (downscale and re-encode before
+scoring) cuts the worst-path false-rejection rate by
+\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and, on SDXL-Turbo fakes, lowers an
+attacker's success with all 18 paths from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{}
+to \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}. On the benchmark's own held-out
 sources, however, it misses more unprocessed fakes
-(\ExDinoBCanonJointFakeApcerNative{} against \ExDinoBOrigFakeApcerNative{}) and
-leaves that attacker about as successful as before
-(\ExDinoBCanonJointFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}), and reweighting the training data to remove
-the resolution link \emph{increases} the attacker's success there. A defense
-judged on held-out sources from the training benchmark is judged partly on
-storage.
+(\ExDinoBCanonFakeApcerNative{} against \ExDinoBOrigFakeApcerNative{}), so that
+attacker succeeds no less often (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
+\ExDinoBOrigFakeAnyAcceptAnyPath{}); reweighting the training data to remove
+the resolution link \emph{increases} the attacker's success.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -84,17 +82,19 @@ storage.
 (laundering and discrediting) and an evaluation protocol for them: a paired swap
 test on fixed images, fixed-threshold error rates on 18 processing paths, and a
 per-image adaptive attacker (Sects.~\ref{sec:threat} and~\ref{sec:swap}).
-\item Causal evidence that the weakness is learned from the benchmark's
-class--storage link: changing only that link in training moves and reverses the
-bias on four frozen backbones (Sect.~\ref{sec:intervention}).
-\item A prevalence study across four frozen backbones, two published detectors
+\item Controlled evidence that the resolution weakness follows the class--storage
+link in training: changing only that link moves and reverses the bias on four
+frozen backbones (Sect.~\ref{sec:intervention}).
+\item A prevalence study across four frozen backbones, three published detectors
 and an out-of-benchmark generator: every system we tested is open to at least
 one of the two attacks at its operating threshold (Sect.~\ref{sec:prevalence}).
 \item An evaluation of three defenses under the adaptive attacker, with their
 costs, and concrete recommendations for detector evaluation
 (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
 \end{itemize}
-JPEG and size biases in fake-image detection are known~\cite{grommelt2024fake,ricker2026biasid};
-we claim neither their discovery nor a new detector. Our contribution is to
-treat them as an adversary's channel, to show that they are causally learned
-and widespread, and to measure what defenses buy under attack.
+JPEG and size biases in fake-image detection are known~\cite{grommelt2024fake,ricker2026biasid},
+and BIAS-ID already reversed which training class is compressed~\cite{ricker2026biasid};
+we claim neither these findings nor a new detector. Our contribution is to
+treat storage as an adversary's channel against face detectors, to show that the
+resolution bias follows the training link across backbones, and to measure what
+defenses buy under attack.

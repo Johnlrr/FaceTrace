@@ -70,17 +70,18 @@ portraits (one step, seeds 0--999, 36 prompt templates crossing age, gender and
 ethnicity), resize them to $244\times244$ PNG, and score them with all four
 fold heads, none of which saw this generator.
 
-\emph{Defenses.} On DINOv3 ViT-B/16 we cross storage-balanced training (four
-variants per training image, PNG and JPEG~95 at 244 and 112 pixels, weight 0.25
-each) with intake canonicalization $C$ (downscale to 112 pixels, JPEG~90,
-applied to training images and, at test time, after the attacker's path).
+\emph{Defenses.} On DINOv3 ViT-B/16 we cross four-variant training (PNG and
+JPEG~95 at 244 and 112 pixels, weight 0.25 each) with canonicalization $C$
+(downscale to 112 pixels, JPEG~90, applied to training images and, at test
+time, after the attacker's path).
 Thresholds follow each head's own preprocessing of validation reals.
 
 \subsection{Attack Metrics}\label{sec:attack-metrics}
 At each head's fixed threshold we compute, per path, APCER on the four held-out
 PNG sources (equally averaged) and BPCER on test IMDB-WIKI and FFHQ. The
 \emph{worst path} is the single path with the highest mean rate; the
-\emph{per-source worst} lets each source take its own path. \emph{Adaptive
+\emph{per-source worst} lets each source take its own path; both are reselected
+in every bootstrap draw. \emph{Adaptive
 success} is the fraction of fakes accepted on at least one of the 18 paths.
 Defenses are compared on the fakes that both the defended and the original head
 detect without processing, with paired differences. \emph{Same-path AUROC}

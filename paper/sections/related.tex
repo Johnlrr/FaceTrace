@@ -7,16 +7,18 @@ Grommelt et al.~\cite{grommelt2024fake} showed JPEG and size biases on
 GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy, and Sect.~4.2
 filtered real images to 450--550\,px ($\sim$320k to $\sim$75k) with JPEG~96
 and crop/resize on end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
-separates transformation bias from low robustness, tracks per-image score
-shifts, and builds a two-class JPEG grid using a synthetic RAISE-1k/FLUX
-shortcut on the same generator, without faces or a size grid.
+separates transformation bias from low robustness and tracks per-image score
+shifts. In a synthetic RAISE-1k/FLUX example it trains detectors with either
+class compressed and reports accuracy at a 0.5 threshold over a grid of real
+and fake JPEG qualities, the closest precedent for our swap test and for
+reversing the training link; it also studies resizing, but not on faces.
 Stay-Positive~\cite{rajan2025staypositive} shows that detectors exploit
 spurious real-image cues such as compression and proposes objectives that
 ignore real-image features. These works establish that storage biases exist and
 measure them as accuracy or score shifts. They do not model an adversary who
-chooses storage, report error rates at a fixed operating threshold, or evaluate
-defenses against an attacker who adapts to them. We build on their
-observations and claim neither the biases nor the idea of processing the classes
+chooses storage, report class-wise error rates at a threshold calibrated to a
+false-rejection target, or evaluate defenses against an attacker who adapts to
+them. We claim neither the biases nor the idea of processing the classes
 separately as new.
 
 \paragraph{Frozen Foundation-Model Detectors.}

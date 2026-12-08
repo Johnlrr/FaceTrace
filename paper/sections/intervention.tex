@@ -61,26 +61,28 @@ Held-out fake source & Original & Linked & Balanced \\
 
 \paragraph{The Link Controls the Direction of the Bias.}
 If the dependence is learned from the class--storage link, changing the link
-should move the bias and reversing the link should reverse it. The weight sweep
+should move the bias and reversing the link should reverse it, as BIAS-ID found
+for JPEG in a synthetic setting~\cite{ricker2026biasid}. The weight sweep
 (Sect.~\ref{sec:systems}) tests this on four frozen backbones
 (Table~\ref{tab:sweep}). Our predefined reading calls the sign reversed if the
 mean gap is below zero at $w=0.1$ and above zero at $w=0.9$, both 95\%
 intervals exclude zero, and at least three of four groups agree. On every
 backbone and both real sources, the mean gap decreases at each step of the
-sweep. On IMDB-WIKI reals the sign reverses for all four backbones; on FFHQ it
+sweep (Table~\ref{tab:sweep-full}). On IMDB-WIKI reals the sign reverses for all four backbones; on FFHQ it
 reverses for the three DINO backbones. CLIP's FFHQ gap is already negative at
 $w=0.9$ (\ExClipLWNinetySizeFfhqGap{}) and falls to \ExClipLWTenSizeFfhqGap{}:
 the link still controls the gap (contrast $D=\ExClipLDSizeFfhq{}$), but CLIP
 also separates FFHQ from IMDB-WIKI reals by cues unrelated to resolution.
-The benchmark's link therefore does not merely coincide with the bias; it sets
+The training link therefore does not merely coincide with the bias; it sets
 its direction.
 
 \begin{table}[t]
 \centering
 \caption{Weight sweep: mean resolution swap gap $G(w)$ (AUROC, four held-out
 sources) at the benchmark-like link ($w=0.9$) and the reversed link ($w=0.1$),
-the contrast $D=G(0.9)-G(0.1)$ with 95\% interval, and the number of groups
-with $G(0.1)<0<G(0.9)$.}\label{tab:sweep}
+the contrast $D=G(0.9)-G(0.1)$, and the number of groups with
+$G(0.1)<0<G(0.9)$. All five weights with 95\% intervals are in
+Table~\ref{tab:sweep-full}; intervals for $D$ in Appendix~\ref{app:explore}.}\label{tab:sweep}
 \begingroup\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}l rrrr rrrr@{}}
 \toprule

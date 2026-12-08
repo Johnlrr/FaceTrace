@@ -1,18 +1,16 @@
 % Phụ trách: Bảo. Phân tích khám phá (phụ lục đăng ký 07/12/2026, mục 2, 3, 5, 6). Ngân sách: ~1,5 trang.
 \section{How Widespread Is the Channel?}\label{sec:prevalence}
-The swap test and the intervention concern one backbone trained on one
-benchmark. We now ask whether storage is an attack channel for other frozen
-backbones, for published detectors that never saw AI-Face, and for fakes from a
-generator outside the benchmark. Table~\ref{tab:prevalence} reports, for each
-system at its own fixed threshold, the swap gaps, the laundering rates and the
-discrediting rates.
+We now ask whether storage is an attack channel for other frozen backbones,
+for published detectors that never saw AI-Face, and for fakes from a generator
+outside the benchmark (Table~\ref{tab:prevalence}, each system at its own fixed
+threshold).
 
 \begin{table}[t]
 \centering
 \caption{Storage as an attack channel across systems. Swap gaps $G$ (AUROC)
-use FFHQ reals. Laundering: APCER on unprocessed fakes (PNG 244), on the worst
-shared path, and adaptive success (accepted on at least one of 18 paths), mean
-of four held-out sources. Discrediting: BPCER on unprocessed and worst-path
+use FFHQ reals. Laundering: APCER on unprocessed fakes (PNG 244), on each
+source's own worst path, and adaptive success (accepted on at least one of 18
+paths, the unchanged file included), mean of four held-out sources. Discrediting: BPCER on unprocessed and worst-path
 IMDB-WIKI reals, and the share of IMDB-WIKI reals that downscaling to 112 pixels
 alone moves from ``real'' to ``fake''. SDXL-Turbo: APCER unprocessed and
 adaptive. Frozen backbones use their original (unweighted) head; 95\% intervals are in
@@ -23,16 +21,16 @@ Appendix~\ref{app:explore}.}\label{tab:prevalence}
 \toprule
 & \multicolumn{2}{c}{Swap gap} & \multicolumn{3}{c}{Laundering (APCER)} & \multicolumn{3}{c}{Discrediting (IMDB-WIKI)} & \multicolumn{2}{c}{SDXL-Turbo} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-11}
-System & size & JPEG & PNG & worst & adapt. & BPCER & worst & to fake & PNG & adapt. \\
+System & size & JPEG & PNG & worst/src. & adapt. & BPCER & worst & to fake & PNG & adapt. \\
 \midrule
-DINOv3 B/16 & \ex{ExDinoBOrigSizeFfhqGap} & \ex{ExDinoBOrigJpegFfhqGap} & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorst} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & \ex{ExDinoBOrigImdbBpcerNative} & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigImdbToFakeSize} & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
-DINOv3 L/16 & \ex{ExDinoThreeLOrigSizeFfhqGap} & \ex{ExDinoThreeLOrigJpegFfhqGap} & \ex{ExDinoThreeLOrigFakeApcerNative} & \ex{ExDinoThreeLOrigFakeApcerWorst} & \ex{ExDinoThreeLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLOrigImdbBpcerNative} & \ex{ExDinoThreeLOrigImdbBpcerWorst} & \ex{ExDinoThreeLOrigImdbToFakeSize} & \ex{ExDinoThreeLSdxlOrigSdxlApcerNative} & \ex{ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath} \\
-DINOv2 L/14 & \ex{ExDinoTwoLOrigSizeFfhqGap} & \ex{ExDinoTwoLOrigJpegFfhqGap} & \ex{ExDinoTwoLOrigFakeApcerNative} & \ex{ExDinoTwoLOrigFakeApcerWorst} & \ex{ExDinoTwoLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoTwoLOrigImdbBpcerNative} & \ex{ExDinoTwoLOrigImdbBpcerWorst} & \ex{ExDinoTwoLOrigImdbToFakeSize} & \ex{ExDinoTwoLSdxlOrigSdxlApcerNative} & \ex{ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath} \\
-CLIP L/14 & \ex{ExClipLOrigSizeFfhqGap} & \ex{ExClipLOrigJpegFfhqGap} & \ex{ExClipLOrigFakeApcerNative} & \ex{ExClipLOrigFakeApcerWorst} & \ex{ExClipLOrigFakeAnyAcceptAnyPath} & \ex{ExClipLOrigImdbBpcerNative} & \ex{ExClipLOrigImdbBpcerWorst} & \ex{ExClipLOrigImdbToFakeSize} & \ex{ExClipLSdxlOrigSdxlApcerNative} & \ex{ExClipLSdxlOrigSdxlAnyAcceptAnyPath} \\
+DINOv3 B/16 & \ex{ExDinoBOrigSizeFfhqGap} & \ex{ExDinoBOrigJpegFfhqGap} & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & \ex{ExDinoBOrigImdbBpcerNative} & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigImdbToFakeSize} & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
+DINOv3 L/16 & \ex{ExDinoThreeLOrigSizeFfhqGap} & \ex{ExDinoThreeLOrigJpegFfhqGap} & \ex{ExDinoThreeLOrigFakeApcerNative} & \ex{ExDinoThreeLOrigFakeApcerWorstPerSource} & \ex{ExDinoThreeLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLOrigImdbBpcerNative} & \ex{ExDinoThreeLOrigImdbBpcerWorst} & \ex{ExDinoThreeLOrigImdbToFakeSize} & \ex{ExDinoThreeLSdxlOrigSdxlApcerNative} & \ex{ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath} \\
+DINOv2 L/14 & \ex{ExDinoTwoLOrigSizeFfhqGap} & \ex{ExDinoTwoLOrigJpegFfhqGap} & \ex{ExDinoTwoLOrigFakeApcerNative} & \ex{ExDinoTwoLOrigFakeApcerWorstPerSource} & \ex{ExDinoTwoLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoTwoLOrigImdbBpcerNative} & \ex{ExDinoTwoLOrigImdbBpcerWorst} & \ex{ExDinoTwoLOrigImdbToFakeSize} & \ex{ExDinoTwoLSdxlOrigSdxlApcerNative} & \ex{ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath} \\
+CLIP L/14 & \ex{ExClipLOrigSizeFfhqGap} & \ex{ExClipLOrigJpegFfhqGap} & \ex{ExClipLOrigFakeApcerNative} & \ex{ExClipLOrigFakeApcerWorstPerSource} & \ex{ExClipLOrigFakeAnyAcceptAnyPath} & \ex{ExClipLOrigImdbBpcerNative} & \ex{ExClipLOrigImdbBpcerWorst} & \ex{ExClipLOrigImdbToFakeSize} & \ex{ExClipLSdxlOrigSdxlApcerNative} & \ex{ExClipLSdxlOrigSdxlAnyAcceptAnyPath} \\
 \midrule
-NPR~\cite{tan2024npr} & \ex{ExNprOrigSizeFfhqGap} & \ex{ExNprOrigJpegFfhqGap} & \ex{ExNprOrigFakeApcerNative} & \ex{ExNprOrigFakeApcerWorst} & \ex{ExNprOrigFakeAnyAcceptAnyPath} & \ex{ExNprOrigImdbBpcerNative} & \ex{ExNprOrigImdbBpcerWorst} & \ex{ExNprOrigImdbToFakeSize} & \ex{ExNprOrigSdxlApcerNative} & \ex{ExNprOrigSdxlAnyAcceptAnyPath} \\
-UnivFD~\cite{ojha2023univfd} & \ex{ExUnivfdOrigSizeFfhqGap} & \ex{ExUnivfdOrigJpegFfhqGap} & \ex{ExUnivfdOrigFakeApcerNative} & \ex{ExUnivfdOrigFakeApcerWorst} & \ex{ExUnivfdOrigFakeAnyAcceptAnyPath} & \ex{ExUnivfdOrigImdbBpcerNative} & \ex{ExUnivfdOrigImdbBpcerWorst} & \ex{ExUnivfdOrigImdbToFakeSize} & \ex{ExUnivfdOrigSdxlApcerNative} & \ex{ExUnivfdOrigSdxlAnyAcceptAnyPath} \\
-DINOv3-Lin.\ 7B~\cite{zhou2026simplicity} & \ex{ExSpOrigSizeFfhqGap} & \ex{ExSpOrigJpegFfhqGap} & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigFakeApcerWorst} & \ex{ExSpOrigFakeAnyAcceptAnyPath} & \ex{ExSpOrigImdbBpcerNative} & \ex{ExSpOrigImdbBpcerWorst} & \ex{ExSpOrigImdbToFakeSize} & \ex{ExSpOrigSdxlApcerNative} & \ex{ExSpOrigSdxlAnyAcceptAnyPath} \\
+NPR~\cite{tan2024npr} & \ex{ExNprOrigSizeFfhqGap} & \ex{ExNprOrigJpegFfhqGap} & \ex{ExNprOrigFakeApcerNative} & \ex{ExNprOrigFakeApcerWorstPerSource} & \ex{ExNprOrigFakeAnyAcceptAnyPath} & \ex{ExNprOrigImdbBpcerNative} & \ex{ExNprOrigImdbBpcerWorst} & \ex{ExNprOrigImdbToFakeSize} & \ex{ExNprOrigSdxlApcerNative} & \ex{ExNprOrigSdxlAnyAcceptAnyPath} \\
+UnivFD~\cite{ojha2023univfd} & \ex{ExUnivfdOrigSizeFfhqGap} & \ex{ExUnivfdOrigJpegFfhqGap} & \ex{ExUnivfdOrigFakeApcerNative} & \ex{ExUnivfdOrigFakeApcerWorstPerSource} & \ex{ExUnivfdOrigFakeAnyAcceptAnyPath} & \ex{ExUnivfdOrigImdbBpcerNative} & \ex{ExUnivfdOrigImdbBpcerWorst} & \ex{ExUnivfdOrigImdbToFakeSize} & \ex{ExUnivfdOrigSdxlApcerNative} & \ex{ExUnivfdOrigSdxlAnyAcceptAnyPath} \\
+DINOv3-Lin.\ 7B~\cite{zhou2026simplicity} & \ex{ExSpOrigSizeFfhqGap} & \ex{ExSpOrigJpegFfhqGap} & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigFakeApcerWorstPerSource} & \ex{ExSpOrigFakeAnyAcceptAnyPath} & \ex{ExSpOrigImdbBpcerNative} & \ex{ExSpOrigImdbBpcerWorst} & \ex{ExSpOrigImdbToFakeSize} & \ex{ExSpOrigSdxlApcerNative} & \ex{ExSpOrigSdxlAnyAcceptAnyPath} \\
 \bottomrule
 \end{tabular}}
 \endgroup
@@ -66,8 +64,8 @@ profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
 \ExUnivfdOrigJpegFfhqGap{}) and its worst-path BPCER is
 \ExUnivfdOrigImdbBpcerWorst{}, but it misses \ExUnivfdOrigFakeApcerNative{} of
 unprocessed AI-Face fakes and \ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo
-faces. Its insensitivity to storage comes with insensitivity to these
-generators.
+faces. Small swap gaps do not make it robust: on each source's worst path its
+APCER reaches \ExUnivfdOrigFakeApcerWorstPerSource{}.
 
 The DINOv3-Linear detector of Simplicity Prevails, a frozen ViT-7B/16 with a
 linear head trained on GenImage, behaves differently again. It passes the swap
@@ -82,8 +80,8 @@ compression: downscaling to 112 pixels followed by JPEG~75 raises APCER from
 from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo,
 and an adaptive attacker succeeds on \ExSpOrigFakeAnyAcceptAnyPath{} and
 \ExSpOrigSdxlAnyAcceptAnyPath{}. Compression lowers the scores of real images
-too, so this is not a learned class--storage link but a one-sided drift
-towards ``real'' under degradation, consistent with the weakness to
+too, so the pattern is a drift towards ``real'' under degradation rather
+than a swap between classes, consistent with the weakness to
 transmission that its authors report~\cite{zhou2026simplicity}. The swap test
 does not reveal it because its levels, JPEG~95 and 112 pixels, barely move this
 detector's scores; the drift appears at JPEG~80 and below.
@@ -109,11 +107,9 @@ of them through on some path.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its
-operating threshold. Systems that learned a class--storage link (the frozen
-backbone heads and NPR) can be discredited with a single fixed path, chosen
-without any query, that pushes false rejections far above the 5\% target.
-The two systems that resist discrediting can be laundered: UnivFD because it
-misses many fakes to begin with, and the 7B detector because strong compression
-moves every score towards ``real''. A swap test at benchmark-like levels
-detects the first weakness; the second shows only in fixed-threshold rates on
-more strongly processed fakes.
+operating threshold. Systems whose decisions follow a class--storage link (the
+frozen-backbone heads and NPR) can be discredited with one fixed path, and the
+swap test reveals them. UnivFD and the 7B detector resist discrediting but can
+be laundered: UnivFD misses many fakes even unprocessed, and strong compression
+moves the 7B detector's scores towards ``real''. The swap test shows neither
+weakness; only fixed-threshold rates on processed fakes do.

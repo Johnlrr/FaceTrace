@@ -5,9 +5,7 @@ Swap gaps measured in AUROC rank the frozen backbones from CLIP and DINOv3
 ViT-B/16 (large gaps) to DINOv2 ViT-L/14 (\ExDinoTwoLOrigSizeFfhqGap{}). At a
 fixed threshold the ranking matters less than the level: even the least
 sensitive backbone rejects \ExDinoTwoLOrigImdbBpcerWorst{} of genuine faces on
-one storage path. Small shifts of the score distribution become large shifts in
-decisions when the threshold sits in a dense region of real scores, which is
-where a 5\% BPCER target puts it. Conversely, a swap test at mild levels can miss a weakness entirely:
+one storage path. Conversely, a swap test at mild levels can miss a weakness entirely:
 the 7B detector passes it, yet downscaling and JPEG~75 launder
 \ExSpOrigSdxlFlipAcceptHalfJpegSeventyFive{} of the SDXL-Turbo fakes it catches
 unprocessed (Sect.~\ref{sec:prevalence}). Bias studies that
@@ -21,8 +19,7 @@ downscaling alone moves between \ExDinoThreeLOrigImdbToFakeSize{} and
 \ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces to ``fake'', and
 platforms downscale photos routinely. A detector that brands
 authentic images as generated harms the people in them, and lets anyone
-dismiss inconvenient evidence. Evaluations should report BPCER under processing
-as a first-class security metric.
+dismiss inconvenient evidence.
 
 \paragraph{Recommendations.}
 (i)~Report swap tests, in which storage is crossed between classes on fixed
@@ -30,21 +27,13 @@ images, next to cross-generator results. (ii)~Report APCER and BPCER on
 processed inputs at the deployment threshold, with the per-source and per-image
 worst paths, not only a shared worst path, which can reverse conclusions
 (Sect.~\ref{sec:defense}). (iii)~Evaluate defenses against an attacker who
-knows them, and on generators from outside the training benchmark. (iv)~Canonicalize inputs at intake, and accept that this lowers the
-ceiling on detection rather than closing the channel. (v)~Balance benchmark
+knows them, and on generators from outside the training benchmark. (iv)~Where false rejection of genuine photos is the main risk, canonicalize
+inputs, and measure the fakes this lets through. (v)~Balance benchmark
 storage across classes, or at least document it, so that held-out generators
 do not inherit the training link.
 
-\paragraph{A Useful but Incomplete Intervention.}
-In the preregistered analysis, reweighting meets the reduction and retention
-rules, yet one group's retention (\BaoRetentionMinGroup{}) lies below the
-margin and the balanced gap stays outside the small-gap range
-(Sect.~\ref{sec:intervention}). Exploratory local pooling (top-32 patch
-activations) gives smaller point estimates than CLS (FFHQ gaps
-\BaoLocalJpegGap{} and \BaoLocalSizeGap{}) without establishing an advantage.
-
 \paragraph{Scope and Uncertainty.}
-All heads are trained on one benchmark, and the four held-out sources share its
+All heads we fit are trained on one benchmark, and the four held-out sources share its
 storage conventions. The published detectors and the out-of-benchmark
 generator extend the scope but are themselves limited: the detectors were not
 trained on AI-Face, and the SDXL-Turbo portraits are not aligned like FFHQ. FFHQ and IMDB-WIKI differ in
@@ -54,8 +43,11 @@ Folds share training data and FFHQ images; intervals capture image sampling
 with fixed heads, not independent generator replications. Our 18 paths are a
 small, fixed set of benign operations, so the attack rates are lower bounds for
 an attacker with more options, and the per-image attacker assumes either score
-feedback or a surrogate. The analyses beyond the preregistered ones were
-specified in a dated addendum before scoring and are exploratory.
+feedback or a surrogate. The analyses beyond the swap test and the
+intervention are exploratory; three of their metrics were added after two
+systems had been scored (Sect.~\ref{sec:prereg}). Exploratory local pooling
+(top-32 patch activations) gives smaller point estimates than CLS (FFHQ gaps
+\BaoLocalJpegGap{} and \BaoLocalSizeGap{}) without establishing an advantage.
 
 \paragraph{Ethics.}
 The attacks we describe need no tools beyond an image editor and are already
@@ -68,14 +60,10 @@ detectors of our results before submission.
 
 \section{Conclusion}\label{sec:conclusion}
 Detectors of AI-generated faces that generalize across generators can do so by
-recognizing how files are stored. On AI-Face this dependence is causal and
-learned: swapping storage between classes changes AUROC on held-out generators,
-and changing only the class--storage link in training moves and reverses the
-bias. It is also widespread, from frozen-backbone probes to published
-detectors. Whoever submits a file controls its storage, so this dependence is an
-attack surface: fakes can be laundered and genuine faces discredited with a
-single save. Canonicalization narrows the surface, at a price in detection on
-the benchmark's own sources, and debiasing the training data can widen it
-there. Detectors should be tested against
-attacker-chosen storage, at their operating threshold, before they are trusted
-as gates.
+recognizing how files are stored. On AI-Face, swapping storage between classes
+changes AUROC on held-out generators, changing only the class--storage link in
+training moves and reverses the bias, and published detectors are exposed too.
+Whoever submits a file controls its storage, so fakes can be laundered and
+genuine faces discredited with a single save. Detectors and their defenses
+should be tested against attacker-chosen storage, at their operating threshold,
+before they are trusted as gates.

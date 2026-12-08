@@ -46,24 +46,24 @@ generators and measure detectors at fixed operating thresholds. For a linear
 detector on frozen DINOv3 features, swapping which class is compressed or
 downscaled changes AUROC by \ExDinoBOrigJpegFfhqGap{} and
 \ExDinoBOrigSizeFfhqGap{}; at its threshold, downscaling alone turns
-\opShiftOrigSizeFfhqRealFlipRtoFPct{} of genuine FFHQ faces into ``fake'', and
-one of 18 everyday processing paths raises false rejections of genuine IMDB-WIKI
-faces from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
-The weakness is learned: reweighting only the resolution--label link in training
+\ExDinoBOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and
+one of 18 everyday processing paths raises their false-rejection rate from
+\ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
+The weakness follows the training data: reweighting only the resolution--label link in training
 moves the bias monotonically on four frozen backbones and, with IMDB-WIKI reals,
 reverses its sign on all four. It is not confined to our detectors: re-saving
 fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the published
-NPR detector, and downscaling makes it flag \ExNprOrigImdbToFakeSize{} of genuine
+NPR detector, and downscaling flips \ExNprOrigImdbToFakeSize{} of genuine
 faces. Even a 7B-parameter DINOv3 detector that passes the swap test accepts
 \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo faces after downscaling and JPEG
 compression, up from \ExSpOrigSdxlApcerNative{}.
-Canonicalizing inputs at intake cuts the worst false-rejection rate by
-\ExDinoBCanonJointDiffImdbBpcerWorstAbs{} points and lowers an adaptive
+For our DINOv3 head, canonicalizing images in training and at intake cuts the worst false-rejection
+rate by \ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers an adaptive
 attacker's success on SDXL-Turbo faces from
 \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath{}, yet on the benchmark's own
-held-out sources it barely slows that attacker, and debiasing the training data
-helps the attacker there. Detectors and their defenses should be tested against
+\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, yet on the benchmark's own held-out
+sources it misses more unprocessed fakes and does not lower that attacker's
+success, and reweighting the training data helps the attacker there. Detectors and their defenses should be tested against
 attacker-chosen storage and on generators from outside the training benchmark.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
