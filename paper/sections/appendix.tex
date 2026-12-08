@@ -59,3 +59,55 @@ original head, and brackets give 95\% cluster-bootstrap intervals (2,000 draws,
 shared across heads), conditional on the fitted heads.
 
 \input{sections/appendix_explore_tables}
+
+
+\section{Fourier Sensitivity Control}\label{app:fourier-control}
+The Fourier JPEG gap is
+\swapFourierJpegFfhqSwapGap{} (\swapFourierJpegFfhqSwapGapCI{}), positive in
+all four groups, so Fourier serves as a sensitivity control for JPEG.
+
+% Added during the 06/12 review; Linh to integrate with the surrounding results.
+\paragraph{Fourier Control: Resolution on FFHQ.}\label{sec:fourier-control}
+The Fourier head's mean swap gap, \BaoFourierSizeGap{} (90\% CI
+\BaoFourierSizeGapNinetyCI{}), meets the small-net-difference criterion only
+because group gaps of opposite sign cancel (\BaoFourierSizeGapGroupOne{},
+\BaoFourierSizeGapGroupTwo{}, \BaoFourierSizeGapGroupThree{},
+\BaoFourierSizeGapGroupFour{}), and its real-side effect, \BaoFourierSizeReal{}
+(95\% CI \BaoFourierSizeRealCI{}), meets the negative-direction rule. Fourier is
+therefore no sensitivity control for resolution; the original head's result
+does not rely on it. Under the combined source/pilot exclusion, the gap
+(\BaoSensitivityFourierSizeGap{}, \BaoSensitivityFourierSizeGapCI{}) and
+real-side effect (\BaoSensitivityFourierSizeReal{},
+\BaoSensitivityFourierSizeRealCI{}) both become inconclusive.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_fourier_appendix.pdf}
+\caption{Fourier swap gaps (left) and real-side effects (right) for the three
+factor/source settings. Points show the four fixed sources and their equal
+mean, with saved paired 95\% bootstrap intervals.}\label{fig:fourier-appendix}
+\end{figure}
+
+\section{Weight-Sweep Endpoint Contrasts}\label{app:sweep-endpoints}
+\begin{table}[t]
+\centering
+\caption{Weight sweep: mean resolution swap gap $G(w)$ (AUROC, four held-out
+sources) at the benchmark-like link ($w=0.9$) and the reversed link ($w=0.1$),
+the contrast $D=G(0.9)-G(0.1)$, and the number of groups with
+$G(0.1)<0<G(0.9)$. All five weights with 95\% intervals are in
+Table~\ref{tab:sweep-full}.}\label{tab:sweep}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l rrrr rrrr@{}}
+\toprule
+& \multicolumn{4}{c}{FFHQ reals} & \multicolumn{4}{c}{IMDB-WIKI reals} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Backbone & $G(0.9)$ & $G(0.1)$ & $D$ & groups & $G(0.9)$ & $G(0.1)$ & $D$ & groups \\
+\midrule
+DINOv3 B/16 & \ex{ExDinoBWNinetySizeFfhqGap} & \ex{ExDinoBWTenSizeFfhqGap} & \ex{ExDinoBDSizeFfhq} & \ex{ExDinoBReversedFfhqGroups}/4 & \ex{ExDinoBWNinetySizeImdbGap} & \ex{ExDinoBWTenSizeImdbGap} & \ex{ExDinoBDSizeImdb} & \ex{ExDinoBReversedImdbGroups}/4 \\
+DINOv3 L/16 & \ex{ExDinoThreeLWNinetySizeFfhqGap} & \ex{ExDinoThreeLWTenSizeFfhqGap} & \ex{ExDinoThreeLDSizeFfhq} & \ex{ExDinoThreeLReversedFfhqGroups}/4 & \ex{ExDinoThreeLWNinetySizeImdbGap} & \ex{ExDinoThreeLWTenSizeImdbGap} & \ex{ExDinoThreeLDSizeImdb} & \ex{ExDinoThreeLReversedImdbGroups}/4 \\
+DINOv2 L/14 & \ex{ExDinoTwoLWNinetySizeFfhqGap} & \ex{ExDinoTwoLWTenSizeFfhqGap} & \ex{ExDinoTwoLDSizeFfhq} & \ex{ExDinoTwoLReversedFfhqGroups}/4 & \ex{ExDinoTwoLWNinetySizeImdbGap} & \ex{ExDinoTwoLWTenSizeImdbGap} & \ex{ExDinoTwoLDSizeImdb} & \ex{ExDinoTwoLReversedImdbGroups}/4 \\
+CLIP L/14 & \ex{ExClipLWNinetySizeFfhqGap} & \ex{ExClipLWTenSizeFfhqGap} & \ex{ExClipLDSizeFfhq} & \ex{ExClipLReversedFfhqGroups}/4 & \ex{ExClipLWNinetySizeImdbGap} & \ex{ExClipLWTenSizeImdbGap} & \ex{ExClipLDSizeImdb} & \ex{ExClipLReversedImdbGroups}/4 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

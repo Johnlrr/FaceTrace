@@ -24,7 +24,7 @@ INPUTS = ("PREREGISTRATION.md", "src/swaptest/operating.py", "src/swaptest/varia
 
 def digest(path: Path) -> str:
     data = path.read_bytes()
-    if path.suffix in (".md", ".py"):
+    if path.suffix in (".md", ".py", ".svg"):
         data = data.replace(b"\r\n", b"\n")
     return hashlib.sha256(data).hexdigest()
 
@@ -53,7 +53,7 @@ def figure_spec() -> dict:
                        "source_note": "FFHQ; 244 px; JPEG 95, 4:2:0" if factor == "jpeg" else
                            "IMDB-WIKI 244 px: original JPEG",
                        "cells": cells})
-    return {"width_mm": 122, "height_mm": 48, "row_axis": "Real images", "column_axis": "Fake images",
+    return {"width_mm": 122, "height_mm": 24, "layout": "single_row", "row_axis": "Real images", "column_axis": "Fake images",
             "schematic_only": True, "panels": panels}
 
 
@@ -66,45 +66,33 @@ def manifest_header() -> dict:
 
 def draw(spec: dict):
     fig = plt.figure(figsize=(spec["width_mm"] / 25.4, spec["height_mm"] / 25.4))
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 122), ylim=(0, 48))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, spec["width_mm"]), ylim=(0, spec["height_mm"]))
     ax.set_axis_off()
-    # A single vector icon illustrates an image; it is not a real/fake image pair.
     ink = "#25343b"
-    ax.add_patch(Ellipse((3.6, 44.2), 3.6, 4.7, fill=False, edgecolor=ink, linewidth=.65))
-    for x in (3.0, 4.2):
-        ax.add_patch(Circle((x, 44.6), .14, facecolor=ink, linewidth=0))
-    ax.add_patch(Arc((3.6, 43.8), 1.5, .8, theta1=195, theta2=345, color=ink, linewidth=.55))
-    ax.text(7, 44.2, "Same images; vary only processing", fontsize=7.3, va="center", color=ink)
+    ax.add_patch(Ellipse((3.4, 20.5), 2.5, 3.4, fill=False, edgecolor=ink, linewidth=.55))
+    for x in (3.0, 3.8):
+        ax.add_patch(Circle((x, 20.8), .10, facecolor=ink, linewidth=0))
+    ax.add_patch(Arc((3.4, 20.2), 1.1, .7, theta1=195, theta2=345, color=ink, linewidth=.45))
+    ax.text(6, 20.5, "Fixed images", fontsize=7, va="center", color=ink)
+    ax.text(25.5, 14.2, "Real images", fontsize=6.8, ha="right", va="center", color=ink)
+    ax.text(25.5, 10.6, "Fake images", fontsize=6.8, ha="right", va="center", color=ink)
     labels = {"same_R": "Matched R", "same_F": "Matched F", "benchmark": "Benchmark", "reversed": "Reversed"}
-    for index, panel in enumerate(spec["panels"]):
-        offset = index * 64
-        grid_x, grid_top, cw, ch = offset + 20, 29.0, 18, 9.5
-        center = grid_x + cw
-        ax.text(center, 39.0, panel["title"], fontsize=8, weight="bold", ha="center", color=ink)
-        ax.text(center, 35.2, spec["column_axis"], fontsize=7, ha="center", color=ink)
-        ax.text(offset + 2.2, 19.5, spec["row_axis"], fontsize=7, rotation=90,
-                ha="center", va="center", color=ink)
-        for n, label in enumerate(panel["level_labels"]):
-            token = ("R", "F")[n]
-            ax.text(grid_x + (n + .5) * cw, 31.6, f"{label} ({token})", fontsize=6.6, ha="center", color=ink)
-            ax.text(grid_x - 1.4, grid_top - (n + .5) * ch, f"{label} ({token})", fontsize=6.6,
-                    ha="right", va="center", color=ink)
-        for cell in panel["cells"]:
-            row, col = cell["row"], cell["col"]
-            name = cell["cell"]
-            x, y = grid_x + col * cw, grid_top - (row + 1) * ch
-            fill = "#edf5f7" if name == "benchmark" else "#fbf2e8" if name == "reversed" else "#ffffff"
-            ax.add_patch(Rectangle((x, y), cw, ch, facecolor=fill, edgecolor="#73828a", linewidth=.55))
-            a, b = ("R", "F")[row], ("R", "F")[col]
-            ax.text(x + cw / 2, y + 5.9, f"$A({a},{b})$", fontsize=7.6, ha="center", color=ink)
-            ax.text(x + cw / 2, y + 2.2, labels[name], fontsize=7, ha="center", color=ink)
-        if panel["factor"] == "size":
-            ax.text(center, 6.1, "FFHQ + IMDB-WIKI; 244 to 112 px", fontsize=6.3, ha="center", color=ink)
-            ax.text(center, 2.5, panel["source_note"], fontsize=6.1, ha="center", color=ink)
-        else:
-            ax.text(center, 6.1, panel["source_note"], fontsize=6.3, ha="center", color=ink)
+    for index, cell in enumerate(spec["panels"][0]["cells"]):
+        x, width = 28 + index * 23.5, 21.5
+        name = cell["cell"]
+        fill = "#edf5f7" if name == "benchmark" else "#fbf2e8" if name == "reversed" else "#ffffff"
+        ax.add_patch(Rectangle((x, 8.5), width, 14, facecolor=fill, edgecolor="#73828a", linewidth=.55))
+        a, b = ("R", "F")[cell["row"]], ("R", "F")[cell["col"]]
+        center = x + width / 2
+        ax.text(center, 20.3, labels[name], fontsize=7, ha="center", va="center", color=ink)
+        ax.text(center, 17.2, f"$A({a},{b})$", fontsize=7.2, ha="center", va="center", color=ink)
+        ax.text(center, 14.2, a, fontsize=7.2, ha="center", va="center", color=ink)
+        ax.text(center, 10.6, b, fontsize=7.2, ha="center", va="center", color=ink)
+    ax.text(61, 5.1, "JPEG R/F: JPEG 95 (4:2:0) / PNG, 244 px; size R/F: 244 / 112 px.",
+            fontsize=6.3, ha="center", va="center", color=ink)
+    ax.text(61, 1.9, "IMDB-WIKI at 244 px retains its original JPEG.",
+            fontsize=6.1, ha="center", va="center", color=ink)
     return fig
-
 
 def run(*, out_dir: Path) -> dict:
     start = time.perf_counter()
@@ -149,7 +137,7 @@ def check(out_dir: Path) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", type=Path, default=ROOT / "results/swap/figures")
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "paper/figures")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     try:

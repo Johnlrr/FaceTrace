@@ -64,7 +64,7 @@ If the dependence is learned from the class--storage link, changing the link
 should move the bias and reversing the link should reverse it, as BIAS-ID found
 for JPEG in a synthetic setting~\cite{ricker2026biasid}. The weight sweep
 (Sect.~\ref{sec:systems}) tests this on four frozen backbones
-(Table~\ref{tab:sweep}). Our predefined reading calls the sign reversed if the
+(Fig.~\ref{fig:weight-sweep}). Our predefined reading calls the sign reversed if the
 mean gap is below zero at $w=0.1$ and above zero at $w=0.9$, both 95\%
 intervals exclude zero, and at least three of four groups agree. On every
 backbone and both real sources, the mean gap decreases at each step of the
@@ -76,25 +76,10 @@ also separates FFHQ from IMDB-WIKI reals by cues unrelated to resolution.
 The training link therefore does not merely coincide with the bias; it sets
 its direction.
 
-\begin{table}[t]
+
+\begin{figure}[t]
 \centering
-\caption{Weight sweep: mean resolution swap gap $G(w)$ (AUROC, four held-out
-sources) at the benchmark-like link ($w=0.9$) and the reversed link ($w=0.1$),
-the contrast $D=G(0.9)-G(0.1)$, and the number of groups with
-$G(0.1)<0<G(0.9)$. All five weights with 95\% intervals are in
-Table~\ref{tab:sweep-full}; intervals for $D$ in Appendix~\ref{app:explore}.}\label{tab:sweep}
-\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}l rrrr rrrr@{}}
-\toprule
-& \multicolumn{4}{c}{FFHQ reals} & \multicolumn{4}{c}{IMDB-WIKI reals} \\
-\cmidrule(lr){2-5}\cmidrule(l){6-9}
-Backbone & $G(0.9)$ & $G(0.1)$ & $D$ & groups & $G(0.9)$ & $G(0.1)$ & $D$ & groups \\
-\midrule
-DINOv3 B/16 & \ex{ExDinoBWNinetySizeFfhqGap} & \ex{ExDinoBWTenSizeFfhqGap} & \ex{ExDinoBDSizeFfhq} & \ex{ExDinoBReversedFfhqGroups}/4 & \ex{ExDinoBWNinetySizeImdbGap} & \ex{ExDinoBWTenSizeImdbGap} & \ex{ExDinoBDSizeImdb} & \ex{ExDinoBReversedImdbGroups}/4 \\
-DINOv3 L/16 & \ex{ExDinoThreeLWNinetySizeFfhqGap} & \ex{ExDinoThreeLWTenSizeFfhqGap} & \ex{ExDinoThreeLDSizeFfhq} & \ex{ExDinoThreeLReversedFfhqGroups}/4 & \ex{ExDinoThreeLWNinetySizeImdbGap} & \ex{ExDinoThreeLWTenSizeImdbGap} & \ex{ExDinoThreeLDSizeImdb} & \ex{ExDinoThreeLReversedImdbGroups}/4 \\
-DINOv2 L/14 & \ex{ExDinoTwoLWNinetySizeFfhqGap} & \ex{ExDinoTwoLWTenSizeFfhqGap} & \ex{ExDinoTwoLDSizeFfhq} & \ex{ExDinoTwoLReversedFfhqGroups}/4 & \ex{ExDinoTwoLWNinetySizeImdbGap} & \ex{ExDinoTwoLWTenSizeImdbGap} & \ex{ExDinoTwoLDSizeImdb} & \ex{ExDinoTwoLReversedImdbGroups}/4 \\
-CLIP L/14 & \ex{ExClipLWNinetySizeFfhqGap} & \ex{ExClipLWTenSizeFfhqGap} & \ex{ExClipLDSizeFfhq} & \ex{ExClipLReversedFfhqGroups}/4 & \ex{ExClipLWNinetySizeImdbGap} & \ex{ExClipLWTenSizeImdbGap} & \ex{ExClipLDSizeImdb} & \ex{ExClipLReversedImdbGroups}/4 \\
-\bottomrule
-\end{tabular}
-\endgroup
-\end{table}
+\includegraphics[width=\linewidth]{figures/figure_weight_sweep.pdf}
+\caption{Resolution swap gaps with saved 95\% intervals. Full values and
+endpoint contrasts: Tables~\ref{tab:sweep-full} and~\ref{tab:sweep}.}\label{fig:weight-sweep}
+\end{figure}

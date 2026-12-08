@@ -1,0 +1,133 @@
+{
+  "inputs_sha256": {
+    "PREREGISTRATION.md": "a683d25d4f88aa21a2333a81799ddecbe5f8d07bde219a8edbd66052b5ba034d",
+    "scripts/swap_diagram.py": "ed988cee77c20069c15cfbc23f5e6b837afb1cfc040c3b65f3cb175c21aff3eb",
+    "src/swaptest/operating.py": "1d207a6710fda9b362a52d24a372a9d9aa3a80e7c8046c8537a25f5541ccb0e6",
+    "src/swaptest/variants.py": "b5ba45087ec99f2ff279ab0f946c2736e0fb7fa69ac6eff8c0ad7d680ecf778e"
+  },
+  "matplotlib_version": "3.9.2",
+  "note": "Processing assignments from PREREGISTRATION.md section 6.1; the icon is schematic.",
+  "outputs_sha256": {
+    "figure1_swap_diagram.pdf": "430d64f84a44483e94a83153681e8fdd0fdc5716d8c03080507da0af332ca37a",
+    "figure1_swap_diagram.png": "6b9ff8d18d0c9bb3a0abbb2d8cc82422daede54a3af54e2ac9f75fd63e165c75",
+    "figure1_swap_diagram.svg": "8cdaafad4efaf326f5cd724b9dbc9d7efd9f774b2819217f60fb5310d8e6a8e7"
+  },
+  "schema_version": 1,
+  "spec": {
+    "column_axis": "Fake images",
+    "height_mm": 24,
+    "layout": "single_row",
+    "panels": [
+      {
+        "cells": [
+          {
+            "cell": "same_R",
+            "col": 0,
+            "row": 0,
+            "variants": [
+              "jpeg244",
+              "jpeg244"
+            ]
+          },
+          {
+            "cell": "benchmark",
+            "col": 1,
+            "row": 0,
+            "variants": [
+              "jpeg244",
+              "png244"
+            ]
+          },
+          {
+            "cell": "reversed",
+            "col": 0,
+            "row": 1,
+            "variants": [
+              "png244",
+              "jpeg244"
+            ]
+          },
+          {
+            "cell": "same_F",
+            "col": 1,
+            "row": 1,
+            "variants": [
+              "png244",
+              "png244"
+            ]
+          }
+        ],
+        "factor": "jpeg",
+        "fixed_size": 244,
+        "level_labels": [
+          "JPEG 95",
+          "PNG"
+        ],
+        "real_sources": [
+          "ffhq"
+        ],
+        "source_note": "FFHQ; 244 px; JPEG 95, 4:2:0",
+        "subsampling": "4:2:0",
+        "title": "JPEG"
+      },
+      {
+        "cells": [
+          {
+            "cell": "same_R",
+            "col": 0,
+            "row": 0,
+            "variants": [
+              "png244",
+              "png244"
+            ]
+          },
+          {
+            "cell": "benchmark",
+            "col": 1,
+            "row": 0,
+            "variants": [
+              "png244",
+              "png112"
+            ]
+          },
+          {
+            "cell": "reversed",
+            "col": 0,
+            "row": 1,
+            "variants": [
+              "png112",
+              "png244"
+            ]
+          },
+          {
+            "cell": "same_F",
+            "col": 1,
+            "row": 1,
+            "variants": [
+              "png112",
+              "png112"
+            ]
+          }
+        ],
+        "factor": "size",
+        "fixed_size": null,
+        "level_labels": [
+          "244 px",
+          "112 px"
+        ],
+        "real_sources": [
+          "ffhq",
+          "imdb_wiki"
+        ],
+        "source_note": "IMDB-WIKI 244 px: original JPEG",
+        "subsampling": null,
+        "title": "Resolution"
+      }
+    ],
+    "row_axis": "Real images",
+    "schematic_only": true,
+    "width_mm": 122
+  },
+  "uses_face_data": false,
+  "uses_scores": false
+}
