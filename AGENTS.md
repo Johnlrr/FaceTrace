@@ -24,7 +24,6 @@
 - Không dùng nguồn test để chọn ngưỡng, checkpoint hay cấu hình.
 - Trước khi khóa bước hai trong `PREREGISTRATION.md`, không tính điểm, AUROC, APCER hay BPCER của bất kỳ detector nào trên ảnh test hay trên tập FFHQ đăng ký trước. Trích đặc trưng thì được. Việc chỉnh bằng tay chỉ được nhìn val của lượt phát triển (lượt 5) và tập FFHQ phát triển.
 - Sau khi khóa, không sửa phần đã khóa của `PREREGISTRATION.md`; mọi thay đổi ghi vào bảng "Thay đổi sau khi khóa" ở cuối file.
-- Chính sách của WISTP chỉ cho dùng GenAI để sửa ngôn ngữ và hỗ trợ code thông thường. Agent không tự viết nội dung nghiên cứu, kết quả hay trích dẫn cho bài. Chỉ chạy thí nghiệm và báo lại số liệu kèm đường dẫn bằng chứng.
 - Giấy phép dữ liệu: AI-Face là CC BY-NC-ND 4.0, IMDB-WIKI chỉ dùng cho nghiên cứu học thuật. Mọi dataset và kernel trên Kaggle phải để **private**. Không bao giờ thêm `-u` hoặc `--public` khi tạo dataset.
 
 ## Khi nào chạy ở đâu
