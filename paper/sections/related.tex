@@ -14,12 +14,13 @@ and fake JPEG qualities, the closest precedent for our swap test and for
 reversing the training link; it also studies resizing, but not on faces.
 Stay-Positive~\cite{rajan2025staypositive} shows that detectors exploit
 spurious real-image cues such as compression and proposes objectives that
-ignore real-image features. These works establish that storage biases exist and
-measure them as accuracy or score shifts. They do not model an adversary who
-chooses storage, report class-wise error rates at a threshold calibrated to a
-false-rejection target, or evaluate defenses against an attacker who adapts to
-them. We claim neither the biases nor the idea of processing the classes
-separately as new.
+ignore real-image features. Unlike Grommelt et al.\ and BIAS-ID, we show that a
+low AUROC swap gap gives a false sense of security versus class-wise errors
+(APCER/BPCER, Sect.~\ref{sec:threat}) at a fixed threshold calibrated to a
+target false-rejection rate, that discrediting genuine photos via storage
+changes is a distinct threat separate from laundering, and that defenses must
+be evaluated against an adaptive attacker choosing storage paths rather than
+static test processing.
 
 \paragraph{Frozen Foundation-Model Detectors.}
 Linear probes on frozen foundation models are strong cross-generator
@@ -30,10 +31,9 @@ improves in-the-wild accuracy, yet remains vulnerable to recapture,
 transmission, VAE reconstruction and localized editing. Pagon et
 al.~\cite{pagon2026benchmarks} use frozen self-supervised probes to audit
 deepfake benchmarks and argue that their scores partly reflect what generic
-representations already separate. Our study asks a complementary question
-about the same family of detectors: not how well they generalize across
-generators, but what they generalize \emph{on}, and whether an attacker can
-use it.
+representations already separate. We ask a complementary question of these
+detectors: not how well they generalize across generators, but what they
+generalize \emph{on}, and whether an attacker can exploit it.
 
 \paragraph{Attacks and Robustness.}
 Adversarial perturbations evade deepfake detectors in white- and black-box
