@@ -11,6 +11,10 @@ Names (all built from the original file bytes, like variants.make_variant):
   png112_jpegq75, png160_jpegq85  resize, then JPEG at that quality
   canon__{v}                      input canonicalization C applied to variant v:
                                   resize to 112 px, JPEG 90 (4:2:0, baseline), decode
+  canon224__{v}                   the same at 224 px (docs/ADDENDUM_20261208.md section 5)
+
+External fake sources (SDXL-Turbo, and the aligned sources of docs/ADDENDUM_20261208.md
+section 6) are PNG files resized to 244 px that play the role of a native file.
 
 The base image of the grid is the png244 pixels (fakes, FFHQ, SDXL-Turbo) or the original
 244 px JPEG file (imdb_wiki), i.e. the real-like or fake-like 244 px image of the swap test.
@@ -27,6 +31,7 @@ from .variants import (CLEAN_FAKE_SOURCES, DEV_TRIAL_SOURCE, FFHQ_SOURCE, MODEL_
                        VariantFile, decode, encode_png, make_variant, resize)
 
 SDXL_SOURCE = "sdxl_turbo"
+EXTERNAL_SOURCES = (SDXL_SOURCE, "sdxl_turbo_aligned", "pixart_sigma_aligned")
 GRID = ("jpegq100", "jpegq90", "jpegq80", "jpegq70", "jpegq60", "jpegq50",
         "webpq90", "webpq75", "webpq50",
         "png64", "png96", "png160", "png200",
@@ -34,6 +39,7 @@ GRID = ("jpegq100", "jpegq90", "jpegq80", "jpegq70", "jpegq60", "jpegq50",
 # Fixed order of the 18 paths of section 3 (existing three first).
 PATHS = ("png244", "jpeg244", "png112", *GRID)
 CANON_SIZE, CANON_QUALITY = 112, 90
+CANON_PREFIXES = {"canon__": CANON_SIZE, "canon224__": 224}
 _OFFICIAL = {"orig", "png244", "jpeg244", "png112"}
 
 
@@ -68,11 +74,12 @@ def _sdxl_bytes(original_bytes: bytes) -> bytes:
 
 
 def make(original_bytes: bytes, variant: str, source: str) -> VariantFile:
-    if variant.startswith("canon__"):
-        inner = make(original_bytes, variant[len("canon__"):], source)
-        data = encode_jpeg(resize(inner.image, CANON_SIZE), CANON_QUALITY)
-        return VariantFile(data, decode(data))
-    if source == SDXL_SOURCE:
+    for prefix, size in CANON_PREFIXES.items():
+        if variant.startswith(prefix):
+            inner = make(original_bytes, variant[len(prefix):], source)
+            data = encode_jpeg(resize(inner.image, size), CANON_QUALITY)
+            return VariantFile(data, decode(data))
+    if source in EXTERNAL_SOURCES:
         original_bytes, source = _sdxl_bytes(original_bytes), "sdxl_as_png244"
         if variant == "orig":
             return VariantFile(original_bytes, decode(original_bytes))
@@ -135,4 +142,4 @@ def detector_input(image: Image.Image, detector: str) -> Image.Image:
     return image.crop((left, top, left + MODEL_SIZE, top + MODEL_SIZE))
 
 
-__all__ = ["GRID", "PATHS", "SDXL_SOURCE", "PNG_SETTINGS", "make", "model_input", "detector_input"]
+__all__ = ["CANON_PREFIXES", "EXTERNAL_SOURCES", "GRID", "PATHS", "SDXL_SOURCE", "PNG_SETTINGS", "make", "model_input", "detector_input"]

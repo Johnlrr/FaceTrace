@@ -5,7 +5,12 @@ Parameters (RESEARCH_HARNESS_PARAMETERS):
              univfd | npr | sp_dinov3lin                                 -> feats.npy (1 column: fake logit)
   job_sets   comma list of: main (official pairs), grid (15 new paths of the test images),
              sdxl / sdxl_defense (SDXL-Turbo test paths, plain / input-canonicalized),
-             defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo)
+             defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo),
+             defense224 (the canonicalized variants of defense at 224 px, addendum 08/12 section 5),
+             ffhqdev (png244 of the 300 FFHQ development images, addendum 08/12 section 4),
+             ext / ext_defense / ext_defense224 (external sources of ext_dirs on the test paths,
+             plain / canonicalized at 112 / at 224 px, addendum 08/12 section 6)
+  ext_dirs   {"source name": "directory of 244 px PNGs"} for the ext job sets
   eval_only  keep only the (image, variant) pairs the detector analysis scores: test images and FFHQ
              on the 18 paths (plus orig), group-6 real originals (threshold), SDXL-Turbo
   fraction   seeded subsample for smoke runs (default 1.0)
@@ -74,12 +79,34 @@ def build_jobs(job_sets: list[str]):
     ffhq_p = plan[(plan.ffhq_list == "prereg") & (plan.variant == "png244")]
     images = pd.concat([test, ffhq_p])[["image_id", "package", "path", "source"]]
     native = set(main.loc[(main.width == 244) & (main.height == 244), "image_id"])
+    ffhq_dev = plan[(plan.ffhq_list == "dev") & (plan.variant == "png244")][cols]
     parts = []
     for job_set in job_sets:
         if job_set == "main":
             parts.append(extraction_jobs(plan)[cols])
         elif job_set == "grid":
             parts.append(images.merge(pd.DataFrame({"variant": GRID}), how="cross"))
+        elif job_set == "ffhqdev":
+            parts.append(ffhq_dev)
+        elif job_set == "defense224":
+            allimg = plan[plan.variant == "orig"][["image_id", "package", "path", "source"]]
+            canon = [allimg.assign(variant=f"canon224__{v}") for v in ("orig", "jpeg244", "png112", "jpeg112")]
+            canon.append(allimg[~allimg.image_id.isin(native)].assign(variant="canon224__png244"))
+            canon.append(ffhq_p[["image_id", "package", "path", "source"]].merge(
+                pd.DataFrame({"variant": [f"canon224__{v}" for v in ("png244", "jpeg244", "png112")]}), how="cross"))
+            canon.append(images.merge(pd.DataFrame({"variant": [f"canon224__{v}" for v in GRID]}), how="cross"))
+            parts += canon
+        elif job_set in ("ext", "ext_defense", "ext_defense224"):
+            prefix = {"ext": "", "ext_defense": "canon__", "ext_defense224": "canon224__"}[job_set]
+            for source, directory in PARAMETERS["ext_dirs"].items():
+                root = Path(directory) if Path(directory).is_absolute() else find(directory, "dir")
+                files = sorted(root.glob("*.png"))
+                if not files:
+                    raise FileNotFoundError(f"no PNGs for {source} under {root}")
+                ext = pd.DataFrame({"image_id": [f"{source}/{p.name}" for p in files], "package": "file",
+                                    "path": [str(p) for p in files], "source": source})
+                variants = [prefix + v for v in ("orig", "jpeg244", "png112", *GRID)]
+                parts.append(ext.merge(pd.DataFrame({"variant": variants}), how="cross"))
         elif job_set == "defense":
             allimg = plan[plan.variant == "orig"][["image_id", "package", "path", "source"]]
             has_jpeg = set(plan.loc[plan.variant == "jpeg244", "image_id"])
@@ -103,11 +130,12 @@ def build_jobs(job_sets: list[str]):
             raise ValueError(f"unknown job set {job_set!r}")
     jobs = pd.concat(parts, ignore_index=True)[cols]
     if PARAMETERS.get("eval_only"):
-        from src.swaptest.explore_variants import PATHS
+        from src.swaptest.explore_variants import EXTERNAL_SOURCES, PATHS
         test_ids = set(images.image_id)
         val_reals = set(main.loc[(main.fold_group == 6) & (main.label == 0), "image_id"])
         keep = ((jobs.image_id.isin(test_ids) & jobs.variant.isin([*PATHS, "orig"]))
-                | (jobs.image_id.isin(val_reals) & (jobs.variant == "orig")) | (jobs.source == "sdxl_turbo"))
+                | (jobs.image_id.isin(val_reals) & (jobs.variant == "orig")) | jobs.source.isin(EXTERNAL_SOURCES)
+                | jobs.image_id.isin(set(ffhq_dev.image_id)))
         jobs = jobs[keep].reset_index(drop=True)
     if jobs.duplicated(["image_id", "variant"]).any():
         raise ValueError("duplicate (image, variant) pairs")
