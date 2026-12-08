@@ -49,13 +49,14 @@ Re-saving fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the
 published NPR detector~\cite{tan2024npr}, and downscaling flips
 \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
 UnivFD~\cite{ojha2023univfd} and the 7B-parameter DINOv3-Linear detector of
-Simplicity Prevails~\cite{zhou2026simplicity} pass the swap test, yet
+Simplicity Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, yet
 processing raises the share of SDXL-Turbo fakes the latter accepts from
 \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{}.
 
 Defenses help, but not where one would measure them by default.
-Canonicalizing images in training and at intake (downscale and re-encode before
-scoring) cuts the worst-path false-rejection rate by
+Canonicalizing images in training and at intake (downscale to 112 pixels and
+re-encode before scoring) cuts the DINOv3 ViT-B/16 head's worst-path
+false-rejection rate by
 \ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers the adaptive attacker's
 success on SDXL-Turbo fakes from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
 \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, yet on the benchmark's own held-out
@@ -72,9 +73,10 @@ protocol for them (Sects.~\ref{sec:threat} and~\ref{sec:swap}).
 \item Preregistered, controlled evidence that the resolution weakness follows
 the class--storage link in training: balancing only that link cuts the DINOv3
 resolution gap by \BaoReduction{} (\BaoReductionCI{}), and exploratory sweeps
-move and reverse the bias on four frozen backbones (Sect.~\ref{sec:intervention}).
+move the bias on four frozen backbones and reverse it on all four with
+IMDB-WIKI reals (Sect.~\ref{sec:intervention}).
 \item An exploratory prevalence study across four frozen backbones, three published detectors
-and an out-of-benchmark generator: every system we tested is open to at least
+and two outside generators: every system we tested is open to at least
 one of the two attacks at its operating threshold (Sect.~\ref{sec:prevalence}).
 \item An exploratory evaluation of three defenses under the adaptive attacker, with their
 costs, and concrete recommendations for detector evaluation

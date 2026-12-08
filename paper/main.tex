@@ -47,17 +47,18 @@ downscaled changes the AUROC of a linear detector on frozen DINOv3 features by
 \ExDinoBOrigJpegFfhqGap{} and \ExDinoBOrigSizeFfhqGap{}, and the resolution
 bias follows the training data: balancing only the resolution--label link in
 training cuts it from \BaoLinkSizeGap{} to \BaoBalancedSizeGap{} (reduction
-\BaoReduction{}, 95\% interval \BaoReductionCI{}). Exploratory analyses at fixed
+\BaoReduction{}, 95\% interval \BaoReductionCI{}), though it does not remove it. Exploratory analyses at fixed
 operating thresholds show what an attacker gains. One of 18 everyday processing
 paths raises the false-rejection rate of genuine IMDB-WIKI faces from
 \ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}; re-saving fakes
 as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the published NPR
-detector; and a 7B-parameter DINOv3 detector that passes the swap test accepts
+detector; and a 7B-parameter DINOv3 detector with near-zero swap gaps accepts
 \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo faces after downscaling and JPEG
 compression, up from \ExSpOrigSdxlApcerNative{}. Defenses trade one attack for
-another. Canonicalizing images in training and at intake cuts the worst
-false-rejection rate by \ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers
-an adaptive attacker's success on SDXL-Turbo faces from
+another. Canonicalizing images to 112 pixels in training and at intake cuts
+the ViT-B/16 head's worst false-rejection rate by
+\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and an adaptive attacker's success
+on SDXL-Turbo faces from
 \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
 \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, but on the benchmark's own held-out
 sources it misses more unprocessed fakes, and balancing the training data

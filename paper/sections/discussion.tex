@@ -1,29 +1,26 @@
 % Phụ trách: Bảo. Viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~1,2 trang.
 \section{Discussion and Limitations}\label{sec:discussion}
 \paragraph{AUROC Understates the Risk.}
-Even the backbone with the smallest swap gap, DINOv2 ViT-L/14
-(\ExDinoTwoLOrigSizeFfhqGap{}), rejects \ExDinoTwoLOrigImdbBpcerWorst{} of
-genuine faces on one storage path. Conversely, the 7B detector passes the swap
-test, yet downscaling and JPEG~75 launder
+Small swap gaps do not mean small error rates (Sect.~\ref{sec:prevalence}):
+the 7B detector has near-zero gaps, yet downscaling and JPEG~75 launder
 \ExSpOrigSdxlFlipAcceptHalfJpegSeventyFive{} of the SDXL-Turbo fakes it catches
 unprocessed. Bias studies should add fixed-threshold error rates on processed
 inputs of \emph{both} classes.
 
 \paragraph{Discrediting Is the Neglected Attack.}
 Robustness work asks whether fakes survive processing, yet genuine photos are
-at least as exposed: on four of the seven systems, downscaling alone moves
+also exposed: on four of the seven systems, downscaling alone moves
 \ExDinoThreeLOrigImdbToFakeSize{} to \ExClipLOrigImdbToFakeSize{} of genuine
-IMDB-WIKI faces to ``fake'', which harms the people in them and lets anyone
-dismiss inconvenient evidence.
+IMDB-WIKI faces to ``fake'', a label that can harm the people in them and
+help dismiss inconvenient evidence.
 
 \paragraph{Recommendations.}
-(i)~Report swap tests, in which storage is crossed between classes on fixed
-images, next to cross-generator results. (ii)~Report APCER and BPCER on
-processed inputs at the deployment threshold, with the per-source and per-image
-worst paths, not only a shared worst path, which can reverse conclusions
-(Sect.~\ref{sec:defense}). (iii)~Evaluate defenses against an attacker who
-knows them, and on generators from outside the training benchmark. (iv)~Where false rejection of genuine photos is the main risk, canonicalize
-inputs, and measure the fakes this lets through. (v)~Balance benchmark
+(i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
+BPCER on processed inputs at the deployment threshold, per source and per
+image, not only on a shared worst path. (iii)~Evaluate defenses against an attacker who
+knows them, on outside generators and on more than one backbone. (iv)~Where false rejection of genuine photos is the main risk, canonicalize
+inputs in training and at intake, recalibrate the threshold, and measure both
+the fakes this lets through and the genuine photos still rejected. (v)~Balance benchmark
 storage across classes, or at least document it, so that held-out generators
 do not inherit the training link.
 
@@ -35,29 +32,26 @@ trained on AI-Face, the SDXL-Turbo portraits are not aligned like FFHQ, and the
 aligned PixArt-$\Sigma$ set keeps only crops inside the frame. FFHQ and IMDB-WIKI differ in
 more than storage, so unprocessed FFHQ error rates mix storage with other
 shifts; the swap test and real-side effects isolate storage, the rates do not.
-Folds share training data and FFHQ images; intervals capture image sampling
-with fixed heads, not independent generator replications. Our 18 paths are a
+Intervals are pointwise and capture image sampling with fixed heads and
+thresholds, not independent replications; folds share training data, FFHQ
+images and the outside faces. Our 18 paths are a
 small, fixed set of benign operations, so the attack rates are lower bounds for
 an attacker with more options and the same feedback. The analyses beyond the
 swap test and the intervention are exploratory, several of them post hoc
 (Sect.~\ref{sec:prereg}). Local pooling
-(top-32 patches) gives smaller gaps than CLS (\BaoLocalJpegGap{},
-\BaoLocalSizeGap{}) without establishing an advantage.
+is reported in Appendix~\ref{app:tables}.
 
 \paragraph{Ethics.}
-The attacks we describe need no tools beyond an image editor and are already
-available to anyone; we release aggregate results only, keep image-level outputs
-private, and follow the research-use terms of the datasets. We have not tested
-commercial detection services. We informed the authors of the three published
-detectors of our results before submission.
+The attacks need only an image editor. We release aggregate results only,
+follow the datasets' research-use terms, have not tested commercial services,
+and informed the authors of the three published detectors before submission.
 % Bảo gửi email cho tác giả NPR, UnivFD và Simplicity Prevails ngày 08/12/2026 (quy định đạo đức của WISTP).
 
 
 \section{Conclusion}\label{sec:conclusion}
-Detectors of AI-generated faces that generalize across generators can do so by
+Detectors of AI-generated faces can generalize across generators by
 recognizing how files are stored; on AI-Face, changing only the class--storage
-link in training moves and reverses this bias. Whoever submits a file controls
-its storage, and every system we tested could be laundered or discredited by
-re-saving files. Detectors and their defenses should be tested against
-attacker-chosen storage at their operating threshold before they are trusted as
-gates.
+link in training moves this bias. Whoever submits a file controls its storage,
+and every system we tested could be laundered or discredited by re-saving
+files: detectors and their defenses should be tested against attacker-chosen
+storage at their threshold before they are trusted as gates.

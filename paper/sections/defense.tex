@@ -1,8 +1,8 @@
 % Phụ trách: Bảo. Phân tích khám phá (phụ lục đăng ký 07/12/2026, mục 1, 4, 8.1). Ngân sách: ~1,3 trang.
 \section{Defenses Under Attack}\label{sec:defense}
 A defender can change what the detector learns or what it sees. We evaluate
-both on DINOv3 ViT-B/16 against the adaptive attacker of
-Sect.~\ref{sec:threat}, who knows the defense and picks the best of 18 paths for
+both on DINOv3 ViT-B/16, and the main defenses also on ViT-L/16, against the
+adaptive attacker of Sect.~\ref{sec:threat}, who knows the defense and picks the best of 18 paths for
 each image, with canonicalization applied after the attacker's path
 (Fig.~\ref{fig:attack-defense}b; Table~\ref{tab:defense} in Appendix~\ref{app:explore}).
 
@@ -18,12 +18,11 @@ paths (laundering), with 95\% intervals; lower left is better.}\label{fig:attack
 \end{figure}
 
 \paragraph{Changing What the Detector Learns.}
-Reweighting has a cost of its own before any link is removed. The linked head is
-trained with the same weighted sampling as the balanced one but keeps the
-size--label link of the training data, and it already raises the per-source
-worst APCER over the original head by \ExDinoBWNinetyDiffFakeApcerWorstPerSource{}
-points (\ExDinoBWNinetyDiffFakeApcerWorstPerSourceCI{}). Removing the link is
-therefore judged against the linked head, with shared bootstrap draws. The
+The linked head, trained with the same weighted sampling as the balanced one
+but keeping the size--label link, already has a higher per-source worst
+APCER than the original head (\ExDinoBWNinetyDiffFakeApcerWorstPerSource{}
+points, \ExDinoBWNinetyDiffFakeApcerWorstPerSourceCI{}), so we judge removing
+the link against it, with shared bootstrap draws. The
 balanced head has a much smaller resolution swap gap
 (\ExDinoBWFiftySizeFfhqGap{} against \ExDinoBWNinetySizeFfhqGap{};
 Sect.~\ref{sec:intervention}) and lowers the worst-path BPCER on IMDB-WIKI by
@@ -40,19 +39,15 @@ make the head ignore storage, and the attacker simply chooses another path.
 Four-variant training, which balances JPEG and resolution together, lowers the
 worst-path BPCER on IMDB-WIKI to \ExDinoBJointImdbBpcerWorst{}
 (\ExDinoBJointMinusWNinetyImdbBpcerWorst{} points against the linked head,
-\ExDinoBJointMinusWNinetyImdbBpcerWorstCI{}), and its per-source worst APCER
-is \ExDinoBJointMinusWNinetyFakeApcerWorstPerSourceAbs{} points below the linked
-head's (\ExDinoBJointMinusWNinetyFakeApcerWorstPerSourceCI{}) but
-\ExDinoBJointDiffFakeApcerWorstPerSource{} points above the original's
+\ExDinoBJointMinusWNinetyImdbBpcerWorstCI{}); its per-source worst APCER is
+\ExDinoBJointMinusWNinetyFakeApcerWorstPerSourceAbs{} points below the linked
+head's but \ExDinoBJointDiffFakeApcerWorstPerSource{} above the original's
 (\ExDinoBJointDiffFakeApcerWorstPerSourceCI{}).
-With one worst path shared by all sources its worst APCER would look
-\emph{lower} than the original's, which is why we report per-source and
-per-image versions.
 
 \paragraph{Changing What the Detector Sees.}
-Canonicalization maps every input to the same storage before scoring, and the
-head is retrained on canonicalized images. Its swap gap of \ExDinoBCanonSizeFfhqGap{} only confirms that every input is
-resized before scoring; the result that matters is that it removes most of the
+Canonicalization maps every input to one storage before scoring, with the
+head retrained on canonicalized images, so its swap gap
+(\ExDinoBCanonSizeFfhqGap{}) is uninformative. It removes most of the
 discrediting risk on IMDB-WIKI: the worst-path BPCER falls from
 \ExDinoBOrigImdbBpcerWorst{} to \ExDinoBCanonImdbBpcerWorst{}
 (\ExDinoBCanonDiffImdbBpcerWorst{} points, \ExDinoBCanonDiffImdbBpcerWorstCI{}).
@@ -61,44 +56,44 @@ points, \ExDinoBCanonDiffFakeEvadeCI{}). The price is detection. Unprocessed
 fakes are missed more often (\ExDinoBCanonFakeApcerNative{} against
 \ExDinoBOrigFakeApcerNative{}), and the adaptive attacker's overall success does
 not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}). The loss is not only storage cues: same-path
-AUROC between FFHQ photographs and fakes on JPEG~95 falls from
-\ExDinoBOrigFfhqAurocJpegNinetyFive{} to \ExDinoBCanonFfhqAurocJpegNinetyFive{},
-although both classes share that storage. Canonicalizing to the backbone's
+\ExDinoBOrigFakeAnyAcceptAnyPath{}). Detection suffers even when both classes
+share the final storage: same-path AUROC between FFHQ photographs and fakes on
+JPEG~95 falls from \ExDinoBOrigFfhqAurocJpegNinetyFive{} to
+\ExDinoBCanonFfhqAurocJpegNinetyFive{}. Canonicalizing to the backbone's
 input size of 224 pixels instead keeps more of the signal (AUROC
 \ExDinoBCanonLargeFfhqAurocJpegNinetyFive{}) and gives the lowest adaptive
 success (\ExDinoBCanonLargeFakeAnyAcceptAnyPath{}), but it rejects more genuine
 faces on the worst path (\ExDinoBCanonLargeImdbBpcerWorst{},
 \ExDinoBCanonLargeJointImdbBpcerWorst{} with four-variant training). The
-canonical size thus trades detection against discrediting. DINOv3 ViT-L/16
-shows the same trade (Fig.~\ref{fig:attack-defense}b): at 112 pixels its
-worst-path BPCER falls from \ExDinoThreeLOrigImdbBpcerWorst{} to
-\ExDinoThreeLCanonImdbBpcerWorst{} while AUROC on JPEG~95 falls from
-\ExDinoThreeLOrigFfhqAurocJpegNinetyFive{} to
-\ExDinoThreeLCanonFfhqAurocJpegNinetyFive{} and adaptive success rises from
-\ExDinoThreeLOrigFakeAnyAcceptAnyPath{} to
-\ExDinoThreeLCanonFakeAnyAcceptAnyPath{}; at 224 pixels AUROC stays at
-\ExDinoThreeLCanonLargeFfhqAurocJpegNinetyFive{} and BPCER at
-\ExDinoThreeLCanonLargeImdbBpcerWorst{}.
+canonical size thus trades detection against discrediting, and DINOv3
+ViT-L/16 shows the same trade between the two sizes (Table~\ref{tab:defense}; worst-path BPCER
+\ExDinoThreeLCanonImdbBpcerWorst{} at 112 and \ExDinoThreeLCanonLargeImdbBpcerWorst{}
+at 224 pixels, from \ExDinoThreeLOrigImdbBpcerWorst{}). There, however, even 224
+pixels raises adaptive success above the original's
+(\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPath{} points,
+\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPathCI{}).
 
 \paragraph{Generators Outside the Benchmark.}
-On SDXL-Turbo fakes, which no head saw, every defense lowers evasion on jointly
-detected fakes, the balanced head by \ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{}
+On SDXL-Turbo fakes, which no head saw, every ViT-B/16 defense we scored
+lowers evasion on jointly detected fakes, the balanced head by \ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{}
 points (\ExDinoBSdxlWFiftyDiffSdxlEvadeCI{}) and canonicalization by
 \ExDinoBSdxlCanonDiffSdxlEvadeAbs{} (\ExDinoBSdxlCanonDiffSdxlEvadeCI{}). For
-reweighting the gain comes from weighted training, not from removing the link
+reweighting the gain comes with the weighted training, not with removing the link
 (balanced minus linked: \ExDinoBSdxlWFiftyMinusWNinetySdxlEvade{},
 \ExDinoBSdxlWFiftyMinusWNinetySdxlEvadeCI{}). Canonicalization also lowers the
 adaptive attacker's success from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
 \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}. On aligned PixArt-$\Sigma$ faces it
-instead raises evasion at 112 pixels (\ExDinoBExtCanonDiffPixartEvade{}
-points), while at 224 pixels adaptive success falls from
-\ExDinoBExtOrigPixartAnyAcceptAnyPath{} to
-\ExDinoBExtCanonLargePixartAnyAcceptAnyPath{}. Whether a defense helps
-depends on the generator it meets.
+does not at 112 pixels (\ExDinoBExtCanonPixartAnyAcceptAnyPath{} against
+\ExDinoBExtOrigPixartAnyAcceptAnyPath{}; on ViT-L/16
+\ExDinoThreeLExtCanonPixartAnyAcceptAnyPath{} against
+\ExDinoThreeLExtOrigPixartAnyAcceptAnyPath{}), while at 224 pixels the
+ViT-B/16 rate falls to \ExDinoBExtCanonLargePixartAnyAcceptAnyPath{}. Whether a
+defense helps depends on the generator and on the backbone.
 
 \paragraph{What the Defenses Buy.}
-Canonicalization is the only defense that sharply reduces discrediting, but its
-size trades that gain against detection. Training-side debiasing, the remedy of
+Canonicalization at 112 pixels reduces discrediting most, but the canonical
+size trades that gain against detection, and its effect on laundering changes
+with backbone and generator. Removing the link by reweighting, the remedy of
 prior bias studies~\cite{grommelt2024fake}, raises what an attacker achieves on
-the benchmark's sources.
+the benchmark's sources; four-variant training lowers it relative to the linked
+head, but not below the original.

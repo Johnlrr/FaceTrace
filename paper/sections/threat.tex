@@ -3,20 +3,21 @@
 \paragraph{System.}
 A detector decodes an uploaded file to RGB pixels (ignoring filenames, metadata
 and containers) and scores it with $s(\cdot)$ (higher means ``generated''),
-rejecting if $s>t$, with $t$ fixed once on original validation reals at 5\%
-false rejection and never adapted. We borrow APCER (attack presentation
+rejecting if $s>t$, with $t$ fixed once at 5\% false rejection of validation
+reals, preprocessed as the head preprocesses its inputs, and never adapted to
+the input (Sect.~\ref{sec:prevalence} varies this rule). We borrow APCER (attack presentation
 classification error rate) and BPCER (bona fide presentation classification
 error rate) from ISO/IEC 30107-3~\cite{iso30107part3} for uploaded fake and
 genuine files rather than physical capture-device presentations. We study two
-contexts. \emph{High-assurance gates} (remote identity proofing/eKYC) enforce
-quality checks and 0--1 retries, limiting inputs to the eight \emph{mild paths}
-($\ge 200$\,px, JPEG $\ge 80$, WebP $\ge 75$); a photo- or frame-level detector
+contexts. For \emph{high-assurance gates} (remote identity proofing/eKYC) we
+assume, without measuring a service, quality checks and 0--1 retries that admit
+at most the eight \emph{mild paths} ($\ge 200$\,px, JPEG $\ge 80$, WebP $\ge 75$); a photo- or frame-level detector
 there faces a similar setting once an attacker injects synthetic media in place
 of live camera capture~\cite{enisa2022remote,cen18099}. \emph{Open platforms}
 (profile photos, content moderation, fact-checking) allow strong paths
 (downscaling below 200\,px or heavier compression), downscaled reposts and repeated
-submissions. We assume no deduplication hash and no account lockout after
-repeated rejections.
+submissions; our 18-path results assume decision feedback, no deduplication
+hash and no lockout after repeated rejections.
 
 \paragraph{Attacker.}
 The attacker controls file storage by applying a path $\pi\in\Pi$ of routine

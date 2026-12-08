@@ -408426,6 +408426,132 @@
    "rule": "largest drop of a worst shared path under the 112-pixel gate",
    "system": "Univfd"
   },
+  "ExMinMaxAttackAnyRule": {
+   "argmin": "DinoTwoL:q95",
+   "pairs": {
+    "ClipL:ffhqdev": [
+     0.9995,
+     0.291343
+    ],
+    "ClipL:q90": [
+     0.137357,
+     0.999851
+    ],
+    "ClipL:q95": [
+     0.220352,
+     0.999764
+    ],
+    "ClipL:q99": [
+     0.452759,
+     0.998871
+    ],
+    "DinoB:ffhqdev": [
+     0.951562,
+     0.173858
+    ],
+    "DinoB:pooled": [
+     0.679355,
+     0.458434
+    ],
+    "DinoB:q90": [
+     0.258778,
+     0.755259
+    ],
+    "DinoB:q95": [
+     0.370597,
+     0.678534
+    ],
+    "DinoB:q99": [
+     0.628448,
+     0.49418
+    ],
+    "DinoThreeL:ffhqdev": [
+     0.556113,
+     0.235433
+    ],
+    "DinoThreeL:pooled": [
+     0.304408,
+     0.414086
+    ],
+    "DinoThreeL:q90": [
+     0.093862,
+     0.654816
+    ],
+    "DinoThreeL:q95": [
+     0.154512,
+     0.569967
+    ],
+    "DinoThreeL:q99": [
+     0.34446,
+     0.375835
+    ],
+    "DinoTwoL:ffhqdev": [
+     0.614526,
+     0.172593
+    ],
+    "DinoTwoL:q90": [
+     0.199076,
+     0.419437
+    ],
+    "DinoTwoL:q95": [
+     0.313981,
+     0.327986
+    ],
+    "DinoTwoL:q99": [
+     0.586781,
+     0.147687
+    ],
+    "Npr:ffhqdev": [
+     1.0,
+     0.89324
+    ],
+    "Npr:q90": [
+     0.999866,
+     0.999893
+    ],
+    "Npr:q95": [
+     1.0,
+     0.999893
+    ],
+    "Npr:q99": [
+     1.0,
+     0.999148
+    ],
+    "Sp:ffhqdev": [
+     0.751732,
+     0.034375
+    ],
+    "Sp:q90": [
+     0.52963,
+     0.220742
+    ],
+    "Sp:q95": [
+     0.629234,
+     0.121092
+    ],
+    "Sp:q99": [
+     0.768678,
+     0.025255
+    ],
+    "Univfd:ffhqdev": [
+     0.698014,
+     0.267272
+    ],
+    "Univfd:q90": [
+     0.78829,
+     0.17014
+    ],
+    "Univfd:q95": [
+     0.872404,
+     0.092572
+    ],
+    "Univfd:q99": [
+     0.951745,
+     0.02641
+    ]
+   },
+   "rule": "min over systems and threshold rules of max(adaptive APCER, worst IMDB-WIKI BPCER)"
+  },
   "ExMinQNinetyImdbBpcerWorst": {
    "rule": "minimum over the seven systems at q90",
    "system": "Univfd",

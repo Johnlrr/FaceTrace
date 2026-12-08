@@ -1,7 +1,7 @@
 % Phụ trách: Bảo. Phân tích khám phá (phụ lục đăng ký 07/12/2026, mục 2, 3, 5, 6). Ngân sách: ~1,5 trang.
 \section{How Widespread Is the Channel?}\label{sec:prevalence}
 We now ask whether storage is an attack channel for other frozen backbones,
-for published detectors that never saw AI-Face, and for fakes from a generator
+for published detectors that never saw AI-Face, and for fakes from generators
 outside the benchmark (Table~\ref{tab:prevalence}, each system at its own fixed
 threshold).
 
@@ -49,8 +49,8 @@ case. Its head catches almost every unprocessed fake
 (\ExClipLOrigFakeApcerNative{} APCER), but downscaling turns
 \ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and it
 rejects almost every FFHQ photograph even without processing (BPCER
-\ExClipLOrigFfhqBpcerNative{}). It behaves as if only JPEG 244 files, which all
-benchmark reals are, could be real.
+\ExClipLOrigFfhqBpcerNative{}), consistent with treating the storage of the
+benchmark reals (JPEG, 244 pixels) as a sign of a real face.
 
 \paragraph{Published Detectors.}
 NPR, trained on a different dataset with a different architecture, is the
@@ -70,8 +70,8 @@ faces. Small swap gaps do not make it robust: on each source's worst path its
 APCER reaches \ExUnivfdOrigFakeApcerWorstPerSource{}.
 
 The DINOv3-Linear detector of Simplicity Prevails, a frozen ViT-7B/16 with a
-linear head trained on GenImage, behaves differently again. It passes the swap
-test: its gaps are close to zero or slightly negative
+linear head trained on GenImage, behaves differently again. Its swap gaps are
+close to zero or slightly negative
 (\ExSpOrigSizeFfhqGap{} for resolution, \ExSpOrigJpegFfhqGap{} for JPEG), and
 genuine faces are hard to discredit (worst-path BPCER
 \ExSpOrigImdbBpcerWorst{}, \ExSpOrigImdbBpcerWorstPath{}; downscaling flips
@@ -86,7 +86,8 @@ too, so the pattern is a drift towards ``real'' under degradation rather
 than a swap between classes, consistent with the weakness to
 transmission that its authors report~\cite{zhou2026simplicity}. The swap test
 does not reveal it because its levels, JPEG~95 and 112 pixels, barely move this
-detector's scores; the drift appears at JPEG~80 and below.
+detector's scores, while APCER rises from \ExSpOrigFakeApcerJpegNinety{} at
+JPEG~90 to \ExSpOrigFakeApcerJpegFifty{} at JPEG~50.
 
 \paragraph{Generators Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
@@ -97,9 +98,10 @@ them (DINOv3 ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
 and every one past NPR, which misses only \ExNprOrigSdxlApcerNative{}
 unprocessed; CLIP detects almost all of them on every path. We also aligned
 PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces with the FFHQ recipe, keeping
-the \ExPixartImages{} whose crop lies inside the image (post hoc). The link
-survives alignment (resolution gap \ExDinoBExtOrigSizeFfhqPixartGap{} on
-ViT-B/16), JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
+the \ExPixartImages{} of 1,000 whose crop lies inside the image; aligning the
+SDXL-Turbo portraits failed, as nearly every crop needed padding (both post
+hoc). On these aligned faces the resolution gap stays positive
+(\ExDinoBExtOrigSizeFfhqPixartGap{} on ViT-B/16), JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
 \ExNprExtOrigPixartApcerJpegNinetyFive{}, and downscaling with JPEG~75 moves
 the 7B detector's from \ExSpExtOrigPixartApcerNative{} to
 \ExSpExtOrigPixartApcerWorst{}, its worst path on SDXL-Turbo too.
@@ -110,11 +112,7 @@ The worst-path rates above choose the path on test data. Post hoc checks
 choice, with fewer submissions, with milder storage and at other thresholds. A blind attacker who applies the path most damaging on average over the
 other six systems matches the target's own worst shared path for laundering on
 all four frozen-backbone heads, and for discrediting on three of them (CLIP:
-\ExClipLBlindImdbBpcer{} against \ExClipLOrigImdbBpcerWorst{}). On the DINOv3
-ViT-B/16 head, \ExDinoBBlindFakeApcerPath{} launders \ExDinoBBlindFakeApcer{}
-(\ExDinoBBlindFakeApcerCI{}) of fakes and \ExDinoBBlindImdbBpcerPath{} rejects
-\ExDinoBBlindImdbBpcer{} (\ExDinoBBlindImdbBpcerCI{}) of genuine IMDB-WIKI
-faces; intervals condition on the chosen path. Against NPR the blind paths reach
+\ExClipLBlindImdbBpcer{} against \ExClipLOrigImdbBpcerWorst{}). Against NPR the blind paths reach
 \ExNprBlindFakeApcer{} for laundering and \ExNprBlindImdbBpcer{} for
 discrediting. Against the 7B detector the transferred path does not raise APCER
 above its unprocessed level (\ExSpBlindFakeApcer{} against
@@ -126,11 +124,17 @@ DINOv3 ViT-B/16 head accepts from \ExDinoBOrigFakeApcerNative{} to
 \ExDinoBOrigFakeAnyAcceptTwoTries{}, and six submissions reach
 \ExDinoBOrigFakeAnyAcceptOrderSix{} of the \ExDinoBOrigFakeAnyAcceptAnyPath{}
 reached with all 18 paths; NPR accepts \ExNprOrigFakeAnyAcceptTwoTries{} after
-one retry. Only UnivFD and the 7B detector need more submissions
-(\ExUnivfdOrigFakeAnyAcceptOrderSix{} and \ExSpOrigFakeAnyAcceptOrderSix{}
-after six). Restricted to the eight mild paths of a high-assurance gate
-(Sect.~\ref{sec:threat}), laundering is unchanged on the frozen-backbone heads,
-almost unchanged on NPR, and drops on UnivFD (per-source worst APCER
+one retry, an attack that fits a high-assurance gate. On outside generators
+the same retry raises the ViT-B/16 head's acceptance from
+\ExDinoBSdxlOrigSdxlAnyAcceptOrderOne{} to \ExDinoBSdxlOrigSdxlAnyAcceptOrderTwo{}
+on SDXL-Turbo but only from \ExDinoBExtOrigPixartAnyAcceptOrderOne{} to
+\ExDinoBExtOrigPixartAnyAcceptOrderTwo{} on PixArt-$\Sigma$, while NPR reaches
+\ExNprOrigSdxlAnyAcceptOrderTwo{} and \ExNprExtOrigPixartAnyAcceptOrderTwo{}. UnivFD and the 7B detector gain most
+beyond six submissions (\ExUnivfdOrigFakeAnyAcceptOrderSix{} and
+\ExSpOrigFakeAnyAcceptOrderSix{} after six, \ExUnivfdOrigFakeAnyAcceptAnyPath{}
+and \ExSpOrigFakeAnyAcceptAnyPath{} after 18). The eight mild paths bound what
+such a gate admits (Sect.~\ref{sec:threat}); restricted to them, the per-source
+worst APCER is unchanged on the frozen-backbone heads, almost unchanged on NPR, and drops on UnivFD (per-source worst APCER
 \ExUnivfdOrigFakeApcerWorstPerSourceMild{} against
 \ExUnivfdOrigFakeApcerWorstPerSource{}) and the 7B detector
 (\ExSpOrigFakeApcerWorstPerSourceMild{} against
@@ -138,17 +142,19 @@ almost unchanged on NPR, and drops on UnivFD (per-source worst APCER
 the 5\% target: the worst mild path rejects \ExDinoBOrigImdbBpcerWorstMild{}
 of genuine IMDB-WIKI faces on DINOv3 ViT-B/16, \ExClipLOrigImdbBpcerWorstMild{}
 on CLIP and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades
-one attack for the other without closing both: at the 90th percentile of
-validation reals every system still rejects at least
-\ExMinQNinetyImdbBpcerWorst{} of genuine faces on its worst path, and
-at the 99th percentile the adaptive attacker still launders at least
-\ExMinQNinetyNineFakeAnyAcceptAnyPath{} of fakes. If the screener refuses files below 112
+one attack for the other (Table~\ref{tab:thresholds}): on DINOv3 ViT-B/16 the
+worst-path BPCER falls from \ExDinoBOrigAtQNinetyImdbBpcerWorst{} at the 90th
+percentile to \ExDinoBOrigAtFfhqDevImdbBpcerWorst{} when calibrated on FFHQ
+development photographs, while adaptive laundering rises from
+\ExDinoBOrigAtQNinetyFakeAnyAcceptAnyPath{} to
+\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}; for every system and rule, one of
+the two stays at or above \ExMinMaxAttackAnyRule{}. If the screener refuses files below 112
 pixels, the most damaging admissible path is at most \ExGateMaxDrop{} points
 less damaging than the worst shared path, for every system and both attacks.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its
-operating threshold. Systems whose decisions follow a class--storage link (the
-frozen-backbone heads and NPR) fail the swap test and can be discredited with
-one fixed path. UnivFD and the 7B detector pass it but can be laundered, which
+operating threshold. The systems with large swap gaps (the frozen-backbone
+heads and NPR) can be discredited with one fixed path. UnivFD and the 7B
+detector have near-zero gaps but can be laundered, which
 only fixed-threshold rates on processed fakes reveal.

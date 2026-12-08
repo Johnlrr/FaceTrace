@@ -296,6 +296,30 @@ def generate() -> tuple[str, dict]:
                 low = min(vals, key=vals.get)
                 add(f"ExMin{RULES[rule]}{mword}", pct(vals[low]), dict(rule=f"minimum over the seven systems at {rule}",
                                                                       system=low, values=vals))
+        # post hoc (addendum 08/12 section 4): no threshold rule keeps both attacks low. For every system and
+        # every rule available (primary 95th percentile, q90, q99, pooled variants, FFHQ-dev with all 300 images),
+        # take the larger of adaptive laundering (18 paths) and worst shared-path IMDB-WIKI BPCER; report the
+        # smallest such value over all systems and rules.
+        pairs = {}
+        for word, (rpath, _) in tables.items():
+            r = pd.read_csv(rpath)
+            for rule in ("", "q90", "q99", "pooled", "ffhqdev"):
+                head = main_heads[word] + (f"@{rule}" if rule else "")
+                if rule == "ffhqdev":
+                    tp = rpath.parent / "thresholds_alt.csv"
+                    t = pd.read_csv(tp) if tp.exists() else None
+                    dev = t[t.rule == "ffhqdev"] if t is not None else None
+                    if dev is None or "n_images" not in t or not len(dev) or not (dev.n_images == 300).all():
+                        continue  # the FFHQ-dev rule counts only if every development image was scored
+                a18 = r[(r["head"] == head) & (r["pop"] == "aiface4") & (r.metric == "any_accept") & (r.path == "any_first_18")]
+                bw = r[(r["head"] == head) & (r["pop"] == "imdb_wiki") & (r.metric == "bpcer") & (r.path == "worst")]
+                if len(a18) == 1 and len(bw) == 1:
+                    pairs[f"{word}:{rule or 'q95'}"] = (float(a18.estimate.iloc[0]), float(bw.estimate.iloc[0]))
+        if pairs:
+            key = min(pairs, key=lambda k: max(pairs[k]))
+            add("ExMinMaxAttackAnyRule", pct(max(pairs[key])),
+                dict(rule="min over systems and threshold rules of max(adaptive APCER, worst IMDB-WIKI BPCER)",
+                     argmin=key, pairs={k: [round(x, 6) for x in v] for k, v in pairs.items()}))
         # addendum 08/12 section 6: aligned PixArt-Sigma faces kept (crop inside the frame) out of those generated
         rj = RESULTS / "dinov3_vitb16_full_ext" / "result.json"
         if rj.exists():
