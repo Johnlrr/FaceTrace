@@ -250,7 +250,7 @@ def main() -> None:
         return logits.reindex(pd.MultiIndex.from_arrays([ids, [variant] * len(ids), [head] * len(ids),
                                                          [fold] * len(ids)])).dropna().to_numpy()
 
-    thr, alt_thr = {}, {}
+    thr, alt_thr, alt_n = {}, {}, {}
     for (head, fold), _ in scores.groupby(["head", "fold"]):
         spec, ids = heads[head], val_ids(fold)
         v = head_logits(ids, spec["thr"], head, fold)
@@ -259,15 +259,21 @@ def main() -> None:
             continue
         alt_thr["q90", head, fold] = float(np.quantile(v, 0.90))  # addendum 08/12 section 4
         alt_thr["q99", head, fold] = float(np.quantile(v, 0.99))
+        alt_n["q90", head, fold] = alt_n["q99", head, fold] = len(v)
         pooled = [head_logits(ids, q, head, fold) for q in ("orig", "png244", "jpeg244", "png112")]
         if not args.detector and all(len(x) for x in pooled):
             alt_thr["pooled", head, fold] = float(np.quantile(np.concatenate(pooled), explore.THRESHOLD_QUANTILE))
+            alt_n["pooled", head, fold] = sum(len(x) for x in pooled)
         dev = head_logits(ffhq_dev_ids, "png244", head, fold)
-        if len(dev):
+        if len(dev) == len(ffhq_dev_ids):  # every development image, or no FFHQ-dev threshold at all
             alt_thr["ffhqdev", head, fold] = float(np.quantile(dev, explore.THRESHOLD_QUANTILE))
+            alt_n["ffhqdev", head, fold] = len(dev)
+        elif len(dev):
+            print(f"ffhqdev threshold skipped for {head}/{fold}: {len(dev)} of {len(ffhq_dev_ids)} images", flush=True)
     pd.Series(thr).rename_axis(["head", "fold"]).rename("threshold").to_csv(out / "thresholds.csv")
     if alt_thr:
-        pd.Series(alt_thr).rename_axis(["rule", "head", "fold"]).rename("threshold").to_csv(out / "thresholds_alt.csv")
+        pd.DataFrame({"threshold": pd.Series(alt_thr), "n_images": pd.Series(alt_n)}).rename_axis(
+            ["rule", "head", "fold"]).to_csv(out / "thresholds_alt.csv")
     if args.detector:  # addendum 8.1: scores within 2e-4 of the threshold (twice the adapter deviation)
         t_all = scores.apply(lambda r: thr[r["head"], r["fold"]], axis=1).to_numpy()
         result["near_threshold_2e-4"] = int((np.abs(scores.logit.to_numpy() - t_all) < 2e-4).sum())

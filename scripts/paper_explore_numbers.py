@@ -137,8 +137,16 @@ def generate() -> tuple[str, dict]:
         if not rpath.exists():
             continue
         r = read(rpath)
+        tpath = RESULTS / run / "thresholds_alt.csv"
+        full_dev = False  # the FFHQ-dev rule counts only if every development image was scored
+        if tpath.exists():
+            t = read(tpath)
+            dev = t[t.rule == "ffhqdev"]
+            full_dev = "n_images" in t and len(dev) > 0 and bool((dev.n_images == 300).all())
         for row in r.itertuples(index=False):
             head_raw, rule = (row.head.split("@") + [""])[:2]
+            if rule == "ffhqdev" and not full_dev:
+                continue
             base, _, ref = head_raw.partition("-")
             diff = bool(ref)
             if not ref:
