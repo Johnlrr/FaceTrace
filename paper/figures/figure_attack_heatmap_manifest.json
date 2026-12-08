@@ -25,11 +25,11 @@
     "results/explore/sp_dinov3lin/rates_mean.csv": "bb8739e501e67c0d769db547f0dbb76eef8bb8e2742de725a613a65abe3061cf",
     "results/explore/univfd/rates_mean.csv": "2256af168e3687a5ade51fcb66efafd11f4d73e8a45a980cdd1c1de33b77bcdb",
     "scripts/figure_attack_heatmap.py": "cff464393f98926e5efd017a57440b1954835ce49e0eb0e3f9ed9be04749041f",
-    "scripts/paper_explore_numbers.py": "cc8339f5be55b53fb2ee7d3334c691849d30bca0623ef29085493b45fa6a5e48",
+    "scripts/paper_explore_numbers.py": "def72c9e2d9ebad04b436988454430246860ba9cb0d8eb7755da0f1556e9a0af",
     "src/swaptest/explore_variants.py": "39ae3e9e233b298ab0240b4067a6ce04228a60c7a1c7243d05a68d81f26c6659"
   },
   "marker_rule": "estimate > 0.05 (not significance)",
-  "matplotlib_version": "3.11.2",
+  "matplotlib_version": "3.9.2",
   "min_font_pt": 6,
   "missing_cells": 7,
   "missing_note": "Blank JPEG 95 cells on IMDB-WIKI: its original files are already JPEG 95; the redundant path is omitted from the figure.",
@@ -52,8 +52,8 @@
     }
   ],
   "outputs_sha256": {
-    "figure_attack_heatmap.pdf": "618a8a247caf8fae736b577f522e22478b65f5b04b3888bb748cf0a0f48374d2",
-    "figure_attack_heatmap.png": "275409e1438012031ed72dfc9a38050ed6409b4bb95746ffc715914500398190"
+    "figure_attack_heatmap.pdf": "57a0f5fc46d02d7e42ec0d3998611b7726724d327f7b0c69fa91542b632cc119",
+    "figure_attack_heatmap.png": "4863119ce7df0c92d1ed2d9e0ffa9fb4ec954b5321023855c4c9393438da42aa"
   },
   "panels": [
     {
