@@ -51,7 +51,7 @@ PATHS = {"png244": "Native", "jpeg244": "JpegNinetyFive", "png112": "Half", "jpe
          "png64": "SixtyFour", "png96": "NinetySix", "png160": "OneSixty", "png200": "TwoHundred",
          "png112_jpegq75": "HalfJpegSeventyFive", "png160_jpegq85": "OneSixtyJpegEightyFive",
          "worst": "Worst", "worst_per_source": "WorstPerSource", "any_first_18": "AnyPath",
-         "size": "Size", "jpeg": "Jpeg"}
+         "any_first_2": "TwoTries", "size": "Size", "jpeg": "Jpeg"}
 PATH_LABELS = {"png244": "PNG 244", "jpeg244": "JPEG 95", "png112": "112\\,px", "jpegq100": "JPEG 100",
                "jpegq90": "JPEG 90", "jpegq80": "JPEG 80", "jpegq70": "JPEG 70", "jpegq60": "JPEG 60",
                "jpegq50": "JPEG 50", "webpq90": "WebP 90", "webpq75": "WebP 75", "webpq50": "WebP 50",
@@ -137,8 +137,8 @@ def generate() -> tuple[str, dict]:
             base = head_raw[: -len("-orig_head")] if diff else head_raw
             if base not in HEADS or row.metric not in METRICS or row.path not in PATHS or row.pop not in POPS:
                 continue
-            if row.metric == "any_accept" and row.path != "any_first_18":
-                continue
+            if row.metric == "any_accept" and row.path not in ("any_first_18", "any_first_2"):
+                continue  # any_first_2: the unchanged file, then JPEG 95 (the first two paths in run order)
             name = f"Ex{word}{HEADS[base]}{'Diff' if diff else ''}{POPS[row.pop]}{METRICS[row.metric]}{PATHS[row.path]}"
             src = dict(file=str(rpath.relative_to(ROOT)), head=head_raw, pop=row.pop, metric=row.metric,
                        path=row.path, estimate=row.estimate)
@@ -185,6 +185,53 @@ def generate() -> tuple[str, dict]:
                 if pd.notna(getattr(row, "diff_vs_orig", float("nan"))):
                     add(name + "Diff", signed(row.diff_vs_orig), src | dict(diff=row.diff_vs_orig))
                     add(name + "DiffCI", interval(row.diff_ci95_low, row.diff_ci95_high, signed), src)
+    # Post hoc (added 08/12/2026 after every system had been scored; the paper labels these as post hoc).
+    # Blind attacker: on each target system, the path with the highest mean rate over the other six systems,
+    # so the target's own scores play no part in the choice; its interval is the saved one for that path.
+    # Size gate: the worst shared path once the screener rejects files below 112 pixels (64 and 96 px).
+    main_heads = {"DinoB": "orig_head", "DinoThreeL": "orig_head", "DinoTwoL": "orig_head", "ClipL": "orig_head",
+                  "Npr": "detector", "Univfd": "detector", "Sp": "detector"}
+    attacks = {("aiface4", "apcer"): "FakeApcer", ("imdb_wiki", "bpcer"): "ImdbBpcer"}
+    below_gate = {"png64", "png96"}
+    tables = {}
+    for word, head in main_heads.items():
+        rpath = RESULTS / SYSTEMS[word] / "rates_mean.csv"
+        if rpath.exists():
+            r = read(rpath)
+            tables[word] = (rpath, r[(r["head"] == head) & r.path.isin(PATH_LABELS)])
+    if len(tables) == len(main_heads):
+        drops = []
+        for (pop, metric), aword in attacks.items():
+            subs = {w: t[(t["pop"] == pop) & (t.metric == metric)].set_index("path") for w, (_, t) in tables.items()}
+            if any(s.index.duplicated().any() for s in subs.values()):
+                raise ValueError(f"duplicate path rows for {pop}/{metric}")
+            # IMDB-WIKI reals are stored as JPEG 95, so most runs skip re-encoding them as JPEG 95
+            common = [q for q in PATH_LABELS if all(q in s.index for s in subs.values())]
+            subs = {w: s.loc[common] for w, s in subs.items()}
+            rate = pd.DataFrame({w: s.estimate for w, s in subs.items()})
+            for word, sub in subs.items():
+                rpath = tables[word][0]
+                others = rate.drop(columns=word).mean(axis=1)
+                blind = str(others.idxmax())
+                row = sub.loc[blind]
+                src = dict(file=str(rpath.relative_to(ROOT)), head=main_heads[word], pop=pop, metric=metric,
+                           rule="path with the highest mean rate over the other six systems", path=blind,
+                           paths_compared=common,
+                           other_means={k: round(float(v), 6) for k, v in others.items()}, estimate=row.estimate)
+                add(f"Ex{word}Blind{aword}", pct(row.estimate), src)
+                add(f"Ex{word}Blind{aword}CI", interval(row.ci95_low, row.ci95_high, pct), src)
+                add(f"Ex{word}Blind{aword}Path", PATH_LABELS[blind], src)
+                gate = sub[~sub.index.isin(below_gate)]
+                gpath = str(gate.estimate.idxmax())
+                gsrc = dict(file=str(rpath.relative_to(ROOT)), head=main_heads[word], pop=pop, metric=metric,
+                            rule="worst shared path among paths of at least 112 pixels", path=gpath,
+                            estimate=gate.estimate.max(), worst_all_paths=sub.estimate.max())
+                add(f"Ex{word}Gate{aword}", pct(gate.estimate.max()), gsrc)
+                add(f"Ex{word}Gate{aword}Path", PATH_LABELS[gpath], gsrc)
+                drops.append((sub.estimate.max() - gate.estimate.max(), word, aword))
+        drop, word, aword = max(drops)
+        add("ExGateMaxDrop", f"{100 * drop:.1f}", dict(rule="largest drop of a worst shared path under the 112-pixel gate",
+                                                       system=word, attack=aword, drop=drop))
     rates = sorted(n for n in macros)
     lines = ["% Generated by scripts/paper_explore_numbers.py from results/explore; do not edit by hand.",
              "% Exploratory analyses of docs/ADDENDUM_20261207.md. Intervals: 95% cluster bootstrap, 2,000 draws."]

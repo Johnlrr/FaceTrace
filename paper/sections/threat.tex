@@ -1,13 +1,16 @@
 % Phụ trách: Nguyên (bản đầu), Bảo viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~0,8 trang.
 \section{Threat Model}\label{sec:threat}
 \paragraph{System.}
-A screener receives an image file, decodes it to RGB pixels and scores it with a
-detector $s(\cdot)$; larger scores mean ``generated''. The file is rejected if
-$s>t$. The threshold $t$ is fixed once, on validation real images in their
-original storage, at 5\% false rejection (BPCER), and is not adapted to the
-input. The detector reads pixels only: no filenames, metadata or container
-fields. This is the setting in which detectors are evaluated, and the setting in
-which they are sold as storage-agnostic.
+We model an upload screener, such as a check on profile or listing photos. It
+receives an image file, decodes it to RGB pixels and scores it with a detector
+$s(\cdot)$; larger scores mean ``generated''. The file is rejected if $s>t$, and
+the submitter sees the decision and may upload again. The threshold $t$ is fixed
+once, on validation real images in their original storage, at 5\% false
+rejection, and is not adapted to the input; APCER and BPCER are named as in
+ISO/IEC 30107-3~\cite{iso30107part3}. The detector reads pixels only: no
+filenames, metadata or container fields. Remote identity proofing meets the same
+situation when a file is injected in place of a camera
+capture~\cite{enisa2022remote,cen18099}.
 
 \paragraph{Attacker.}
 The attacker submits files and controls how each one is saved. Formally, the
@@ -17,12 +20,14 @@ WebP (quality 50--90), downscaling (to 64--200 pixels), and their combinations
 (Table~\ref{tab:paths}). These operations do not alter facial content, need no
 skill, and are indistinguishable from what upload pipelines, messengers and
 thumbnailers do to honest photos. The attacker knows neither the model nor its
-gradients and does not optimize pixels. We consider two strengths:
-a \emph{fixed-path} attacker who applies one path chosen in advance (zero
-queries), and an \emph{adaptive} attacker who may try all $|\Pi|=18$ paths on
-an image and keep any that succeeds (at most 18 queries, or a surrogate
-detector). We find the worst fixed path on test data, so its rate overstates
-what a blind choice achieves.
+gradients and does not optimize pixels. We consider three strengths. A
+\emph{blind} attacker applies one path chosen without querying the target, for
+example the path most damaging on other detectors. A \emph{retrying} attacker
+submits the unchanged file and, if it is rejected, one JPEG~95 re-save. An
+\emph{adaptive} attacker may try all $|\Pi|=18$ paths on an image and keep any
+that succeeds (at most 18 submissions, or a surrogate detector). Our tables
+report the worst fixed path found on test data, which can overstate a blind
+choice; Sect.~\ref{sec:prevalence} tests the blind choice directly.
 
 \paragraph{Goals.}
 \emph{Laundering}: for a generated face $x_f$, find $\pi$ with
@@ -32,7 +37,9 @@ fraction of fakes accepted on at least one path, including those accepted
 unprocessed. To compare two detectors
 fairly, we also report adaptive success on the fakes that both detect without
 processing. \emph{Discrediting}: for a genuine face $x_r$, find $\pi$ with
-$s(\pi(x_r))>t$, so that an authentic photo is branded as generated. We report
+$s(\pi(x_r))>t$, so that an authentic photo is branded as generated. This needs
+control only over the copy that is checked, such as a downscaled re-post sent to
+a labeling or fact-checking tool. We report
 BPCER per path and the fraction of genuine faces that a single storage change
 moves from ``real'' to ``fake''. Discrediting also has a benign twin: the same
 paths applied by platforms raise false rejections without any adversary.

@@ -35,11 +35,16 @@ about the same family of detectors: not how well they generalize across
 generators, but what they generalize \emph{on}, and whether an attacker can
 use it.
 
-\paragraph{Robustness Versus Shortcut.}
-Robustness evaluations degrade fakes by compression or resizing and report the
-loss of detection. Such one-sided edits confound two effects: removing the
-generator's traces and moving the fake's storage towards that of the training
-reals. Processing real images alone isolates the second effect, and the swap
-test crosses both. This distinction matters for security: a robustness failure
-is fixed by better features, whereas a learned storage shortcut is a channel
-the attacker can steer in either direction, including against genuine photos.
+\paragraph{Attacks and Robustness.}
+Adversarial perturbations evade deepfake detectors in white- and black-box
+settings~\cite{carlini2020evading,hussain2021adversarial}, and anti-forensic
+processing can hide compression traces from forensic
+analysis~\cite{stamm2011antiforensics}; our attacker needs neither and only
+chooses among routine storage operations. Robustness evaluations degrade fakes
+by compression or resizing~\cite{wang2020cnn,corvi2023detection} and report the
+loss of detection. Such one-sided edits confound removing the generator's traces
+with moving the fake's storage towards that of the training reals; processing
+real images alone leaves the generator's traces untouched, and the swap test
+crosses both. A robustness failure calls for better features, whereas a learned
+storage shortcut is a channel the attacker can steer in either direction,
+including against genuine photos.

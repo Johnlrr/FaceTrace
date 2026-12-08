@@ -50,10 +50,9 @@ worst-path BPCER on IMDB-WIKI to \ExDinoBJointImdbBpcerWorst{}, but raises the p
 APCER by \ExDinoBJointDiffFakeApcerWorstPerSource{} points
 (\ExDinoBJointDiffFakeApcerWorstPerSourceCI{}) without a clear change in
 evasion (\ExDinoBJointDiffFakeEvade{} points, \ExDinoBJointDiffFakeEvadeCI{}).
-Which conclusion one draws about this head depends on how the worst path is
-defined: with one path shared by all sources, its worst APCER is
-\emph{lower} than the original's. We therefore report the per-source and
-per-image versions, which are what an attacker can achieve.
+With one worst path shared by all sources its worst APCER would look
+\emph{lower} than the original's, which is why we report per-source and
+per-image versions.
 
 \paragraph{Changing What the Detector Sees.}
 Canonicalization maps every input to the same storage before scoring, and the

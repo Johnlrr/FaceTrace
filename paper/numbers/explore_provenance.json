@@ -35,6 +35,294 @@
   "results/explore/univfd/rates_mean.csv": "2c8a1c22982b7ddbe1f38688356d40efc3804b826ae6bb7613f6532bb3ca20d0"
  },
  "macros": {
+  "ExClipLBlindFakeApcer": {
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.384924,
+    "jpegq100": 0.321173,
+    "jpegq50": 0.360552,
+    "jpegq60": 0.354749,
+    "jpegq70": 0.354747,
+    "jpegq80": 0.364856,
+    "jpegq90": 0.38156,
+    "png112": 0.169601,
+    "png112_jpegq75": 0.208992,
+    "png160": 0.196761,
+    "png160_jpegq85": 0.27886,
+    "png200": 0.223509,
+    "png244": 0.232159,
+    "png64": 0.19618,
+    "png96": 0.180469,
+    "webpq50": 0.340163,
+    "webpq75": 0.343471,
+    "webpq90": 0.380609
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExClipLBlindFakeApcerCI": {
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.384924,
+    "jpegq100": 0.321173,
+    "jpegq50": 0.360552,
+    "jpegq60": 0.354749,
+    "jpegq70": 0.354747,
+    "jpegq80": 0.364856,
+    "jpegq90": 0.38156,
+    "png112": 0.169601,
+    "png112_jpegq75": 0.208992,
+    "png160": 0.196761,
+    "png160_jpegq85": 0.27886,
+    "png200": 0.223509,
+    "png244": 0.232159,
+    "png64": 0.19618,
+    "png96": 0.180469,
+    "webpq50": 0.340163,
+    "webpq75": 0.343471,
+    "webpq90": 0.380609
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExClipLBlindFakeApcerPath": {
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.384924,
+    "jpegq100": 0.321173,
+    "jpegq50": 0.360552,
+    "jpegq60": 0.354749,
+    "jpegq70": 0.354747,
+    "jpegq80": 0.364856,
+    "jpegq90": 0.38156,
+    "png112": 0.169601,
+    "png112_jpegq75": 0.208992,
+    "png160": 0.196761,
+    "png160_jpegq85": 0.27886,
+    "png200": 0.223509,
+    "png244": 0.232159,
+    "png64": 0.19618,
+    "png96": 0.180469,
+    "webpq50": 0.340163,
+    "webpq75": 0.343471,
+    "webpq90": 0.380609
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExClipLBlindImdbBpcer": {
+   "estimate": 0.9803328523793712,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.0496,
+    "jpegq50": 0.177568,
+    "jpegq60": 0.154265,
+    "jpegq70": 0.116222,
+    "jpegq80": 0.073258,
+    "jpegq90": 0.047581,
+    "png112": 0.312251,
+    "png112_jpegq75": 0.431604,
+    "png160": 0.199657,
+    "png160_jpegq85": 0.214097,
+    "png200": 0.083304,
+    "png244": 0.049952,
+    "png64": 0.404099,
+    "png96": 0.336678,
+    "webpq50": 0.189559,
+    "webpq75": 0.150783,
+    "webpq90": 0.060915
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExClipLBlindImdbBpcerCI": {
+   "estimate": 0.9803328523793712,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.0496,
+    "jpegq50": 0.177568,
+    "jpegq60": 0.154265,
+    "jpegq70": 0.116222,
+    "jpegq80": 0.073258,
+    "jpegq90": 0.047581,
+    "png112": 0.312251,
+    "png112_jpegq75": 0.431604,
+    "png160": 0.199657,
+    "png160_jpegq85": 0.214097,
+    "png200": 0.083304,
+    "png244": 0.049952,
+    "png64": 0.404099,
+    "png96": 0.336678,
+    "webpq50": 0.189559,
+    "webpq75": 0.150783,
+    "webpq90": 0.060915
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExClipLBlindImdbBpcerPath": {
+   "estimate": 0.9803328523793712,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.0496,
+    "jpegq50": 0.177568,
+    "jpegq60": 0.154265,
+    "jpegq70": 0.116222,
+    "jpegq80": 0.073258,
+    "jpegq90": 0.047581,
+    "png112": 0.312251,
+    "png112_jpegq75": 0.431604,
+    "png160": 0.199657,
+    "png160_jpegq85": 0.214097,
+    "png200": 0.083304,
+    "png244": 0.049952,
+    "png64": 0.404099,
+    "png96": 0.336678,
+    "webpq50": 0.189559,
+    "webpq75": 0.150783,
+    "webpq90": 0.060915
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
   "ExClipLDSizeFfhq": {
    "estimate": 0.2564095122872797,
    "factor": "size",
@@ -79,6 +367,46 @@
    "quantity": "D",
    "real_source": "imdb_wiki"
   },
+  "ExClipLGateFakeApcer": {
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.1902817771710842
+  },
+  "ExClipLGateFakeApcerPath": {
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.1902817771710842
+  },
+  "ExClipLGateImdbBpcer": {
+   "estimate": 0.9870685517704898,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.9997638942662476
+  },
+  "ExClipLGateImdbBpcerPath": {
+   "estimate": 0.9870685517704898,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.9997638942662476
+  },
   "ExClipLOrigFakeAnyAcceptAnyPath": {
    "estimate": 0.2203522899152855,
    "file": "results/explore/clip_vitl14/rates_mean.csv",
@@ -97,6 +425,26 @@
    "head": "orig_head",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1813595057151909,
+    0.1992727690329555
+   ],
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLOrigFakeApcerHalf": {
@@ -2685,6 +3033,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExClipLSdxlOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1815535224937494,
+    0.1986146428259665
+   ],
+   "estimate": 0.1902817771710842,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExClipLSdxlOrigFakeApcerHalf": {
    "estimate": 0.0,
    "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
@@ -5148,6 +5516,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExClipLSdxlOrigSdxlAnyAcceptTwoTries": {
+   "estimate": 0.001,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExClipLSdxlOrigSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0,
+    0.00275
+   ],
+   "estimate": 0.001,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExClipLSdxlOrigSdxlApcerHalf": {
    "estimate": 0.0,
    "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
@@ -6486,6 +6874,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1025673872915786,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0957713966278449,
+    0.1095418148623306
+   ],
+   "estimate": 0.1025673872915786,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLSdxlWFiftyFakeApcerHalf": {
@@ -9518,6 +9926,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExClipLSdxlWFiftySdxlAnyAcceptTwoTries": {
+   "estimate": 0.001,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExClipLSdxlWFiftySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0,
+    0.00225
+   ],
+   "estimate": 0.001,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExClipLSdxlWFiftySdxlApcerHalf": {
    "estimate": 0.00025,
    "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
@@ -10844,6 +11272,26 @@
    "head": "w90",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.0977797206520279,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0911587314237086,
+    0.1042868531888247
+   ],
+   "estimate": 0.0977797206520279,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLSdxlWNinetyFakeApcerHalf": {
@@ -13876,6 +14324,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExClipLSdxlWNinetySdxlAnyAcceptTwoTries": {
+   "estimate": 0.00025,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExClipLSdxlWNinetySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0,
+    0.00075
+   ],
+   "estimate": 0.00025,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExClipLSdxlWNinetySdxlApcerHalf": {
    "estimate": 0.0,
    "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
@@ -15202,6 +15670,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.0992897926020868,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0924067076382933,
+    0.1060802110383113
+   ],
+   "estimate": 0.0992897926020868,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLSdxlWSeventyFakeApcerHalf": {
@@ -18234,6 +18722,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExClipLSdxlWSeventySdxlAnyAcceptTwoTries": {
+   "estimate": 0.001,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExClipLSdxlWSeventySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0,
+    0.00225
+   ],
+   "estimate": 0.001,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExClipLSdxlWSeventySdxlApcerHalf": {
    "estimate": 0.00025,
    "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
@@ -19560,6 +20068,26 @@
    "head": "w10",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.1032784729841715,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0963185608780147,
+    0.1104603293646503
+   ],
+   "estimate": 0.1032784729841715,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLSdxlWTenFakeApcerHalf": {
@@ -22592,6 +23120,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExClipLSdxlWTenSdxlAnyAcceptTwoTries": {
+   "estimate": 0.00175,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExClipLSdxlWTenSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.00025,
+    0.0035
+   ],
+   "estimate": 0.00175,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExClipLSdxlWTenSdxlApcerHalf": {
    "estimate": 0.00125,
    "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
@@ -23918,6 +24466,26 @@
    "head": "w30",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1017573335621661,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLSdxlWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0949390736994158,
+    0.1087791534611382
+   ],
+   "estimate": 0.1017573335621661,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLSdxlWThirtyFakeApcerHalf": {
@@ -26950,6 +27518,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExClipLSdxlWThirtySdxlAnyAcceptTwoTries": {
+   "estimate": 0.00075,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExClipLSdxlWThirtySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0,
+    0.00175
+   ],
+   "estimate": 0.00075,
+   "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExClipLSdxlWThirtySdxlApcerHalf": {
    "estimate": 0.00025,
    "file": "results/explore/clip_vitl14_sdxl/rates_mean.csv",
@@ -28199,6 +28787,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1025673872915786,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0959369779544998,
+    0.1095284163036444
+   ],
+   "estimate": 0.1025673872915786,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLWFiftyFakeApcerHalf": {
@@ -31459,6 +32067,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExClipLWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.0977797206520279,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.091109665273299,
+    0.1042789694269067
+   ],
+   "estimate": 0.0977797206520279,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExClipLWNinetyFakeApcerHalf": {
    "estimate": 0.004125,
    "file": "results/explore/clip_vitl14/rates_mean.csv",
@@ -34715,6 +35343,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExClipLWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.0992897926020868,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0925946889820554,
+    0.1059642841682082
+   ],
+   "estimate": 0.0992897926020868,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExClipLWSeventyFakeApcerHalf": {
@@ -37975,6 +38623,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExClipLWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.1032784729841715,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0964168882638803,
+    0.1101466385035845
+   ],
+   "estimate": 0.1032784729841715,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExClipLWTenFakeApcerHalf": {
    "estimate": 0.0438084910031011,
    "file": "results/explore/clip_vitl14/rates_mean.csv",
@@ -41233,6 +41901,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExClipLWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1017573335621661,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExClipLWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0947496604740825,
+    0.1085851076650499
+   ],
+   "estimate": 0.1017573335621661,
+   "file": "results/explore/clip_vitl14/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExClipLWThirtyFakeApcerHalf": {
    "estimate": 0.0248791144435163,
    "file": "results/explore/clip_vitl14/rates_mean.csv",
@@ -44282,6 +44970,294 @@
    "quantity": "real_side",
    "real_source": "imdb_wiki"
   },
+  "ExDinoBBlindFakeApcer": {
+   "estimate": 0.3121924764107112,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.364605,
+    "jpegq100": 0.28852,
+    "jpegq50": 0.356093,
+    "jpegq60": 0.346368,
+    "jpegq70": 0.344937,
+    "jpegq80": 0.351583,
+    "jpegq90": 0.363276,
+    "png112": 0.162864,
+    "png112_jpegq75": 0.208253,
+    "png160": 0.176562,
+    "png160_jpegq85": 0.269794,
+    "png200": 0.196778,
+    "png244": 0.196878,
+    "png64": 0.19273,
+    "png96": 0.175838,
+    "webpq50": 0.338397,
+    "webpq75": 0.337245,
+    "webpq90": 0.356997
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoBBlindFakeApcerCI": {
+   "estimate": 0.3121924764107112,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.364605,
+    "jpegq100": 0.28852,
+    "jpegq50": 0.356093,
+    "jpegq60": 0.346368,
+    "jpegq70": 0.344937,
+    "jpegq80": 0.351583,
+    "jpegq90": 0.363276,
+    "png112": 0.162864,
+    "png112_jpegq75": 0.208253,
+    "png160": 0.176562,
+    "png160_jpegq85": 0.269794,
+    "png200": 0.196778,
+    "png244": 0.196878,
+    "png64": 0.19273,
+    "png96": 0.175838,
+    "webpq50": 0.338397,
+    "webpq75": 0.337245,
+    "webpq90": 0.356997
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoBBlindFakeApcerPath": {
+   "estimate": 0.3121924764107112,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.364605,
+    "jpegq100": 0.28852,
+    "jpegq50": 0.356093,
+    "jpegq60": 0.346368,
+    "jpegq70": 0.344937,
+    "jpegq80": 0.351583,
+    "jpegq90": 0.363276,
+    "png112": 0.162864,
+    "png112_jpegq75": 0.208253,
+    "png160": 0.176562,
+    "png160_jpegq85": 0.269794,
+    "png200": 0.196778,
+    "png244": 0.196878,
+    "png64": 0.19273,
+    "png96": 0.175838,
+    "webpq50": 0.338397,
+    "webpq75": 0.337245,
+    "webpq90": 0.356997
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoBBlindImdbBpcer": {
+   "estimate": 0.6785336093485423,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050307,
+    "jpegq50": 0.245348,
+    "jpegq60": 0.254809,
+    "jpegq70": 0.146136,
+    "jpegq80": 0.10498,
+    "jpegq90": 0.046163,
+    "png112": 0.413037,
+    "png112_jpegq75": 0.481904,
+    "png160": 0.311807,
+    "png160_jpegq85": 0.321385,
+    "png200": 0.140755,
+    "png244": 0.050021,
+    "png64": 0.469288,
+    "png96": 0.42854,
+    "webpq50": 0.232626,
+    "webpq75": 0.214896,
+    "webpq90": 0.103827
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoBBlindImdbBpcerCI": {
+   "estimate": 0.6785336093485423,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050307,
+    "jpegq50": 0.245348,
+    "jpegq60": 0.254809,
+    "jpegq70": 0.146136,
+    "jpegq80": 0.10498,
+    "jpegq90": 0.046163,
+    "png112": 0.413037,
+    "png112_jpegq75": 0.481904,
+    "png160": 0.311807,
+    "png160_jpegq85": 0.321385,
+    "png200": 0.140755,
+    "png244": 0.050021,
+    "png64": 0.469288,
+    "png96": 0.42854,
+    "webpq50": 0.232626,
+    "webpq75": 0.214896,
+    "webpq90": 0.103827
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoBBlindImdbBpcerPath": {
+   "estimate": 0.6785336093485423,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050307,
+    "jpegq50": 0.245348,
+    "jpegq60": 0.254809,
+    "jpegq70": 0.146136,
+    "jpegq80": 0.10498,
+    "jpegq90": 0.046163,
+    "png112": 0.413037,
+    "png112_jpegq75": 0.481904,
+    "png160": 0.311807,
+    "png160_jpegq85": 0.321385,
+    "png200": 0.140755,
+    "png244": 0.050021,
+    "png64": 0.469288,
+    "png96": 0.42854,
+    "webpq50": 0.232626,
+    "webpq75": 0.214896,
+    "webpq90": 0.103827
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
   "ExDinoBCanonDiffFakeApcerWorst": {
    "estimate": 0.0008991919589741,
    "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
@@ -44489,6 +45465,26 @@
    "head": "canon_orig",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBCanonFakeAnyAcceptTwoTries": {
+   "estimate": 0.3255476093751343,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "canon_orig",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBCanonFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3134879291715259,
+    0.3378452851371774
+   ],
+   "estimate": 0.3255476093751343,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "canon_orig",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBCanonFakeApcerHalf": {
@@ -47683,6 +48679,26 @@
    "head": "canon_joint",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBCanonJointFakeAnyAcceptTwoTries": {
+   "estimate": 0.3047341281966322,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "canon_joint",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBCanonJointFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.293006202461021,
+    0.3167425797406346
+   ],
+   "estimate": 0.3047341281966322,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "canon_joint",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBCanonJointFakeApcerHalf": {
@@ -51060,6 +52076,46 @@
    "quantity": "D",
    "real_source": "imdb_wiki"
   },
+  "ExDinoBGateFakeApcer": {
+   "estimate": 0.3121924764107112,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.3121924764107112
+  },
+  "ExDinoBGateFakeApcerPath": {
+   "estimate": 0.3121924764107112,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.3121924764107112
+  },
+  "ExDinoBGateImdbBpcer": {
+   "estimate": 0.6785336093485423,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.6785336093485423
+  },
+  "ExDinoBGateImdbBpcerPath": {
+   "estimate": 0.6785336093485423,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.6785336093485423
+  },
   "ExDinoBJointDiffFakeApcerWorst": {
    "estimate": -0.0193069509285915,
    "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
@@ -51267,6 +52323,26 @@
    "head": "joint_balanced",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBJointFakeAnyAcceptTwoTries": {
+   "estimate": 0.342796279615164,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "joint_balanced",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBJointFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.332889278873936,
+    0.3525314225197512
+   ],
+   "estimate": 0.342796279615164,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "joint_balanced",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBJointFakeApcerHalf": {
@@ -54447,6 +55523,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoBOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.3393501871005759,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3283789391110348,
+    0.3504593062730359
+   ],
+   "estimate": 0.3393501871005759,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoBOrigFakeApcerHalf": {
    "estimate": 0.0404206146938435,
    "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
@@ -57347,6 +58443,26 @@
    "head": "canon_orig",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlCanonFakeAnyAcceptTwoTries": {
+   "estimate": 0.3255476093751343,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_orig",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlCanonFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3132925138317833,
+    0.3380909483571033
+   ],
+   "estimate": 0.3255476093751343,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_orig",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlCanonFakeApcerHalf": {
@@ -60620,6 +61736,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoBSdxlCanonJointFakeAnyAcceptTwoTries": {
+   "estimate": 0.3047341281966322,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_joint",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlCanonJointFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2925940912549675,
+    0.3167262977884983
+   ],
+   "estimate": 0.3047341281966322,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_joint",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoBSdxlCanonJointFakeApcerHalf": {
    "estimate": 0.2869926786731137,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -63759,6 +64895,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlCanonJointSdxlAnyAcceptTwoTries": {
+   "estimate": 0.1087499999999999,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_joint",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlCanonJointSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0975,
+    0.1205062499999999
+   ],
+   "estimate": 0.1087499999999999,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_joint",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlCanonJointSdxlApcerHalf": {
    "estimate": 0.105,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -64953,6 +66109,26 @@
    "head": "canon_orig",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlCanonSdxlAnyAcceptTwoTries": {
+   "estimate": 0.1245,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_orig",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlCanonSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1125,
+    0.13675
+   ],
+   "estimate": 0.1245,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "canon_orig",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "sdxl_turbo"
   },
   "ExDinoBSdxlCanonSdxlApcerHalf": {
@@ -66325,6 +67501,26 @@
    "head": "joint_balanced",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlJointFakeAnyAcceptTwoTries": {
+   "estimate": 0.342796279615164,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "joint_balanced",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlJointFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3323363199735323,
+    0.3530568790548163
+   ],
+   "estimate": 0.342796279615164,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "joint_balanced",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlJointFakeApcerHalf": {
@@ -69466,6 +70662,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlJointSdxlAnyAcceptTwoTries": {
+   "estimate": 0.2415,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "joint_balanced",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlJointSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.23425,
+    0.249
+   ],
+   "estimate": 0.2415,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "joint_balanced",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlJointSdxlApcerHalf": {
    "estimate": 0.15175,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -70526,6 +71742,26 @@
    "head": "orig_head",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.3393501871005759,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3279873854375815,
+    0.3510614797223556
+   ],
+   "estimate": 0.3393501871005759,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlOrigFakeApcerHalf": {
@@ -73085,6 +74321,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlOrigSdxlAnyAcceptTwoTries": {
+   "estimate": 0.315,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlOrigSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.30175,
+    0.32850625
+   ],
+   "estimate": 0.315,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlOrigSdxlApcerHalf": {
    "estimate": 0.017,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -74423,6 +75679,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.3916747070642537,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3814888906053875,
+    0.4018162620982045
+   ],
+   "estimate": 0.3916747070642537,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlWFiftyFakeApcerHalf": {
@@ -77564,6 +78840,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlWFiftySdxlAnyAcceptTwoTries": {
+   "estimate": 0.2877499999999999,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlWFiftySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2777437499999999,
+    0.2982499999999999
+   ],
+   "estimate": 0.2877499999999999,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlWFiftySdxlApcerHalf": {
    "estimate": 0.149,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -78890,6 +80186,26 @@
    "head": "w90",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.3802763531392752,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3691498261769012,
+    0.3911078208196101
+   ],
+   "estimate": 0.3802763531392752,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlWNinetyFakeApcerHalf": {
@@ -82031,6 +83347,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlWNinetySdxlAnyAcceptTwoTries": {
+   "estimate": 0.292,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlWNinetySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.28199375,
+    0.30225
+   ],
+   "estimate": 0.292,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlWNinetySdxlApcerHalf": {
    "estimate": 0.0595,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -83357,6 +84693,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.3830091736490433,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3724216654915477,
+    0.3936413137334526
+   ],
+   "estimate": 0.3830091736490433,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlWSeventyFakeApcerHalf": {
@@ -86498,6 +87854,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlWSeventySdxlAnyAcceptTwoTries": {
+   "estimate": 0.28575,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlWSeventySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2757499999999999,
+    0.2962499999999999
+   ],
+   "estimate": 0.28575,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlWSeventySdxlApcerHalf": {
    "estimate": 0.11375,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -87824,6 +89200,26 @@
    "head": "w10",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.4163108309176923,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.4063686972867776,
+    0.4264572560160315
+   ],
+   "estimate": 0.4163108309176923,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlWTenFakeApcerHalf": {
@@ -90965,6 +92361,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlWTenSdxlAnyAcceptTwoTries": {
+   "estimate": 0.2969999999999999,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlWTenSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2865,
+    0.30775
+   ],
+   "estimate": 0.2969999999999999,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlWTenSdxlApcerHalf": {
    "estimate": 0.24075,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -92291,6 +93707,26 @@
    "head": "w30",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.401406932178852,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBSdxlWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3912105907053784,
+    0.4119893578924692
+   ],
+   "estimate": 0.401406932178852,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBSdxlWThirtyFakeApcerHalf": {
@@ -95432,6 +96868,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoBSdxlWThirtySdxlAnyAcceptTwoTries": {
+   "estimate": 0.291,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoBSdxlWThirtySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2807499999999999,
+    0.3015
+   ],
+   "estimate": 0.291,
+   "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoBSdxlWThirtySdxlApcerHalf": {
    "estimate": 0.18575,
    "file": "results/explore/dinov3_vitb16_sdxl/rates_mean.csv",
@@ -96681,6 +98137,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.3916747070642537,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3815716943664547,
+    0.4008917489958098
+   ],
+   "estimate": 0.3916747070642537,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBWFiftyFakeApcerHalf": {
@@ -100050,6 +101526,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoBWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.3802763531392752,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.369764644287245,
+    0.3904801735517254
+   ],
+   "estimate": 0.3802763531392752,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoBWNinetyFakeApcerHalf": {
    "estimate": 0.1094160930965906,
    "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
@@ -103415,6 +104911,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoBWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.3830091736490433,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.3731585514400502,
+    0.3929172153274698
+   ],
+   "estimate": 0.3830091736490433,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoBWSeventyFakeApcerHalf": {
@@ -106784,6 +108300,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoBWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.4163108309176923,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.4066925700456363,
+    0.4255056083138594
+   ],
+   "estimate": 0.4163108309176923,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoBWTenFakeApcerHalf": {
    "estimate": 0.4054238117393872,
    "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
@@ -110151,6 +111687,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoBWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.401406932178852,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoBWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.391731703411626,
+    0.4107253453736114
+   ],
+   "estimate": 0.401406932178852,
+   "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoBWThirtyFakeApcerHalf": {
    "estimate": 0.3000656172268772,
    "file": "results/explore/dinov3_vitb16_full/rates_mean.csv",
@@ -113309,6 +114865,294 @@
    "quantity": "real_side",
    "real_source": "imdb_wiki"
   },
+  "ExDinoThreeLBlindFakeApcer": {
+   "estimate": 0.1047624651873221,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.399177,
+    "jpegq100": 0.309628,
+    "jpegq50": 0.358417,
+    "jpegq60": 0.351274,
+    "jpegq70": 0.352032,
+    "jpegq80": 0.362237,
+    "jpegq90": 0.388606,
+    "png112": 0.167641,
+    "png112_jpegq75": 0.207976,
+    "png160": 0.191752,
+    "png160_jpegq85": 0.272501,
+    "png200": 0.216498,
+    "png244": 0.219634,
+    "png64": 0.195231,
+    "png96": 0.178881,
+    "webpq50": 0.337855,
+    "webpq75": 0.340544,
+    "webpq90": 0.375228
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoThreeLBlindFakeApcerCI": {
+   "estimate": 0.1047624651873221,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.399177,
+    "jpegq100": 0.309628,
+    "jpegq50": 0.358417,
+    "jpegq60": 0.351274,
+    "jpegq70": 0.352032,
+    "jpegq80": 0.362237,
+    "jpegq90": 0.388606,
+    "png112": 0.167641,
+    "png112_jpegq75": 0.207976,
+    "png160": 0.191752,
+    "png160_jpegq85": 0.272501,
+    "png200": 0.216498,
+    "png244": 0.219634,
+    "png64": 0.195231,
+    "png96": 0.178881,
+    "webpq50": 0.337855,
+    "webpq75": 0.340544,
+    "webpq90": 0.375228
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoThreeLBlindFakeApcerPath": {
+   "estimate": 0.1047624651873221,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.399177,
+    "jpegq100": 0.309628,
+    "jpegq50": 0.358417,
+    "jpegq60": 0.351274,
+    "jpegq70": 0.352032,
+    "jpegq80": 0.362237,
+    "jpegq90": 0.388606,
+    "png112": 0.167641,
+    "png112_jpegq75": 0.207976,
+    "png160": 0.191752,
+    "png160_jpegq85": 0.272501,
+    "png200": 0.216498,
+    "png244": 0.219634,
+    "png64": 0.195231,
+    "png96": 0.178881,
+    "webpq50": 0.337855,
+    "webpq75": 0.340544,
+    "webpq90": 0.375228
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoThreeLBlindImdbBpcer": {
+   "estimate": 0.5699670330367532,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050515,
+    "jpegq50": 0.251125,
+    "jpegq60": 0.255939,
+    "jpegq70": 0.143902,
+    "jpegq80": 0.104683,
+    "jpegq90": 0.044868,
+    "png112": 0.426888,
+    "png112_jpegq75": 0.499998,
+    "png160": 0.318404,
+    "png160_jpegq85": 0.33348,
+    "png200": 0.14107,
+    "png244": 0.049975,
+    "png64": 0.49217,
+    "png96": 0.443084,
+    "webpq50": 0.249473,
+    "webpq75": 0.226257,
+    "webpq90": 0.103292
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoThreeLBlindImdbBpcerCI": {
+   "estimate": 0.5699670330367532,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050515,
+    "jpegq50": 0.251125,
+    "jpegq60": 0.255939,
+    "jpegq70": 0.143902,
+    "jpegq80": 0.104683,
+    "jpegq90": 0.044868,
+    "png112": 0.426888,
+    "png112_jpegq75": 0.499998,
+    "png160": 0.318404,
+    "png160_jpegq85": 0.33348,
+    "png200": 0.14107,
+    "png244": 0.049975,
+    "png64": 0.49217,
+    "png96": 0.443084,
+    "webpq50": 0.249473,
+    "webpq75": 0.226257,
+    "webpq90": 0.103292
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoThreeLBlindImdbBpcerPath": {
+   "estimate": 0.5699670330367532,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050515,
+    "jpegq50": 0.251125,
+    "jpegq60": 0.255939,
+    "jpegq70": 0.143902,
+    "jpegq80": 0.104683,
+    "jpegq90": 0.044868,
+    "png112": 0.426888,
+    "png112_jpegq75": 0.499998,
+    "png160": 0.318404,
+    "png160_jpegq85": 0.33348,
+    "png200": 0.14107,
+    "png244": 0.049975,
+    "png64": 0.49217,
+    "png96": 0.443084,
+    "webpq50": 0.249473,
+    "webpq75": 0.226257,
+    "webpq90": 0.103292
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
   "ExDinoThreeLDSizeFfhq": {
    "estimate": 0.2031398803550017,
    "factor": "size",
@@ -113353,6 +115197,46 @@
    "quantity": "D",
    "real_source": "imdb_wiki"
   },
+  "ExDinoThreeLGateFakeApcer": {
+   "estimate": 0.1047624651873221,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.1047624651873221
+  },
+  "ExDinoThreeLGateFakeApcerPath": {
+   "estimate": 0.1047624651873221,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.1047624651873221
+  },
+  "ExDinoThreeLGateImdbBpcer": {
+   "estimate": 0.5699670330367532,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.5699670330367532
+  },
+  "ExDinoThreeLGateImdbBpcerPath": {
+   "estimate": 0.5699670330367532,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.5699670330367532
+  },
   "ExDinoThreeLOrigFakeAnyAcceptAnyPath": {
    "estimate": 0.1545120801893624,
    "file": "results/explore/dinov3_vitl16/rates_mean.csv",
@@ -113371,6 +115255,26 @@
    "head": "orig_head",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.130885628159265,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1220669609319093,
+    0.1399825961363178
+   ],
+   "estimate": 0.130885628159265,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLOrigFakeApcerHalf": {
@@ -115959,6 +117863,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoThreeLSdxlOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.130885628159265,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1218940928524297,
+    0.1399082944699832
+   ],
+   "estimate": 0.130885628159265,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoThreeLSdxlOrigFakeApcerHalf": {
    "estimate": 0.0117607806042376,
    "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
@@ -118422,6 +120346,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoThreeLSdxlOrigSdxlAnyAcceptTwoTries": {
+   "estimate": 0.10875,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoThreeLSdxlOrigSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.09675,
+    0.12025
+   ],
+   "estimate": 0.10875,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoThreeLSdxlOrigSdxlApcerHalf": {
    "estimate": 0.009,
    "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
@@ -119760,6 +121704,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.143812081065673,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1342587475051753,
+    0.152947227966787
+   ],
+   "estimate": 0.143812081065673,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLSdxlWFiftyFakeApcerHalf": {
@@ -122792,6 +124756,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoThreeLSdxlWFiftySdxlAnyAcceptTwoTries": {
+   "estimate": 0.0765,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoThreeLSdxlWFiftySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.06675,
+    0.08675
+   ],
+   "estimate": 0.0765,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoThreeLSdxlWFiftySdxlApcerHalf": {
    "estimate": 0.061,
    "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
@@ -124118,6 +126102,26 @@
    "head": "w90",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1450061765015168,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1354744195625595,
+    0.154570400401217
+   ],
+   "estimate": 0.1450061765015168,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLSdxlWNinetyFakeApcerHalf": {
@@ -127150,6 +129154,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoThreeLSdxlWNinetySdxlAnyAcceptTwoTries": {
+   "estimate": 0.093,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoThreeLSdxlWNinetySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.08275,
+    0.1035
+   ],
+   "estimate": 0.093,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoThreeLSdxlWNinetySdxlApcerHalf": {
    "estimate": 0.02125,
    "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
@@ -128476,6 +130500,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.142959250731306,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.133170714347463,
+    0.1524900721130956
+   ],
+   "estimate": 0.142959250731306,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLSdxlWSeventyFakeApcerHalf": {
@@ -131508,6 +133552,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoThreeLSdxlWSeventySdxlAnyAcceptTwoTries": {
+   "estimate": 0.08175,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoThreeLSdxlWSeventySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.07175,
+    0.0920062499999999
+   ],
+   "estimate": 0.08175,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoThreeLSdxlWSeventySdxlApcerHalf": {
    "estimate": 0.0419999999999999,
    "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
@@ -132834,6 +134898,26 @@
    "head": "w10",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.139728764514514,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1304280270732845,
+    0.1491771571098917
+   ],
+   "estimate": 0.139728764514514,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLSdxlWTenFakeApcerHalf": {
@@ -135866,6 +137950,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoThreeLSdxlWTenSdxlAnyAcceptTwoTries": {
+   "estimate": 0.06775,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoThreeLSdxlWTenSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.058,
+    0.0775
+   ],
+   "estimate": 0.06775,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoThreeLSdxlWTenSdxlApcerHalf": {
    "estimate": 0.137,
    "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
@@ -137192,6 +139296,26 @@
    "head": "w30",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1434966023124017,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLSdxlWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1339269693764243,
+    0.1526944382218212
+   ],
+   "estimate": 0.1434966023124017,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLSdxlWThirtyFakeApcerHalf": {
@@ -140224,6 +142348,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoThreeLSdxlWThirtySdxlAnyAcceptTwoTries": {
+   "estimate": 0.07275,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoThreeLSdxlWThirtySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.063,
+    0.083
+   ],
+   "estimate": 0.07275,
+   "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoThreeLSdxlWThirtySdxlApcerHalf": {
    "estimate": 0.08575,
    "file": "results/explore/dinov3_vitl16_sdxl/rates_mean.csv",
@@ -141473,6 +143617,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.143812081065673,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1342216011841674,
+    0.1530673393727664
+   ],
+   "estimate": 0.143812081065673,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLWFiftyFakeApcerHalf": {
@@ -144733,6 +146897,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoThreeLWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1450061765015168,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1355398966182667,
+    0.1539374724916132
+   ],
+   "estimate": 0.1450061765015168,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoThreeLWNinetyFakeApcerHalf": {
    "estimate": 0.035953656562971,
    "file": "results/explore/dinov3_vitl16/rates_mean.csv",
@@ -147989,6 +150173,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.142959250731306,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1337384676305412,
+    0.1523643080269898
+   ],
+   "estimate": 0.142959250731306,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoThreeLWSeventyFakeApcerHalf": {
@@ -151249,6 +153453,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoThreeLWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.139728764514514,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1300219298673427,
+    0.1488913866227746
+   ],
+   "estimate": 0.139728764514514,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoThreeLWTenFakeApcerHalf": {
    "estimate": 0.1872055293874886,
    "file": "results/explore/dinov3_vitl16/rates_mean.csv",
@@ -154507,6 +156731,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoThreeLWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.1434966023124017,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoThreeLWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.1338371772552247,
+    0.1529318324371532
+   ],
+   "estimate": 0.1434966023124017,
+   "file": "results/explore/dinov3_vitl16/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoThreeLWThirtyFakeApcerHalf": {
    "estimate": 0.1222119066137309,
    "file": "results/explore/dinov3_vitl16/rates_mean.csv",
@@ -157556,6 +159800,294 @@
    "quantity": "real_side",
    "real_source": "imdb_wiki"
   },
+  "ExDinoTwoLBlindFakeApcer": {
+   "estimate": 0.2555613588534815,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.374044,
+    "jpegq100": 0.282944,
+    "jpegq50": 0.349903,
+    "jpegq60": 0.342375,
+    "jpegq70": 0.342646,
+    "jpegq80": 0.346794,
+    "jpegq90": 0.367074,
+    "png112": 0.147593,
+    "png112_jpegq75": 0.202014,
+    "png160": 0.168039,
+    "png160_jpegq85": 0.257262,
+    "png200": 0.193923,
+    "png244": 0.197076,
+    "png64": 0.187825,
+    "png96": 0.162728,
+    "webpq50": 0.334305,
+    "webpq75": 0.334868,
+    "webpq90": 0.363137
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoTwoLBlindFakeApcerCI": {
+   "estimate": 0.2555613588534815,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.374044,
+    "jpegq100": 0.282944,
+    "jpegq50": 0.349903,
+    "jpegq60": 0.342375,
+    "jpegq70": 0.342646,
+    "jpegq80": 0.346794,
+    "jpegq90": 0.367074,
+    "png112": 0.147593,
+    "png112_jpegq75": 0.202014,
+    "png160": 0.168039,
+    "png160_jpegq85": 0.257262,
+    "png200": 0.193923,
+    "png244": 0.197076,
+    "png64": 0.187825,
+    "png96": 0.162728,
+    "webpq50": 0.334305,
+    "webpq75": 0.334868,
+    "webpq90": 0.363137
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoTwoLBlindFakeApcerPath": {
+   "estimate": 0.2555613588534815,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.374044,
+    "jpegq100": 0.282944,
+    "jpegq50": 0.349903,
+    "jpegq60": 0.342375,
+    "jpegq70": 0.342646,
+    "jpegq80": 0.346794,
+    "jpegq90": 0.367074,
+    "png112": 0.147593,
+    "png112_jpegq75": 0.202014,
+    "png160": 0.168039,
+    "png160_jpegq85": 0.257262,
+    "png200": 0.193923,
+    "png244": 0.197076,
+    "png64": 0.187825,
+    "png96": 0.162728,
+    "webpq50": 0.334305,
+    "webpq75": 0.334868,
+    "webpq90": 0.363137
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoTwoLBlindImdbBpcer": {
+   "estimate": 0.3279855917301952,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050297,
+    "jpegq50": 0.27493,
+    "jpegq60": 0.274632,
+    "jpegq70": 0.155842,
+    "jpegq80": 0.108387,
+    "jpegq90": 0.042308,
+    "png112": 0.456064,
+    "png112_jpegq75": 0.540329,
+    "png160": 0.323897,
+    "png160_jpegq85": 0.355663,
+    "png200": 0.142868,
+    "png244": 0.050599,
+    "png64": 0.52353,
+    "png96": 0.476121,
+    "webpq50": 0.257961,
+    "webpq75": 0.232296,
+    "webpq90": 0.10309
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoTwoLBlindImdbBpcerCI": {
+   "estimate": 0.3279855917301952,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050297,
+    "jpegq50": 0.27493,
+    "jpegq60": 0.274632,
+    "jpegq70": 0.155842,
+    "jpegq80": 0.108387,
+    "jpegq90": 0.042308,
+    "png112": 0.456064,
+    "png112_jpegq75": 0.540329,
+    "png160": 0.323897,
+    "png160_jpegq85": 0.355663,
+    "png200": 0.142868,
+    "png244": 0.050599,
+    "png64": 0.52353,
+    "png96": 0.476121,
+    "webpq50": 0.257961,
+    "webpq75": 0.232296,
+    "webpq90": 0.10309
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExDinoTwoLBlindImdbBpcerPath": {
+   "estimate": 0.3279855917301952,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.050297,
+    "jpegq50": 0.27493,
+    "jpegq60": 0.274632,
+    "jpegq70": 0.155842,
+    "jpegq80": 0.108387,
+    "jpegq90": 0.042308,
+    "png112": 0.456064,
+    "png112_jpegq75": 0.540329,
+    "png160": 0.323897,
+    "png160_jpegq85": 0.355663,
+    "png200": 0.142868,
+    "png244": 0.050599,
+    "png64": 0.52353,
+    "png96": 0.476121,
+    "webpq50": 0.257961,
+    "webpq75": 0.232296,
+    "webpq90": 0.10309
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
   "ExDinoTwoLDSizeFfhq": {
    "estimate": 0.2389433744251072,
    "factor": "size",
@@ -157600,6 +160132,46 @@
    "quantity": "D",
    "real_source": "imdb_wiki"
   },
+  "ExDinoTwoLGateFakeApcer": {
+   "estimate": 0.2555613588534815,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.2555613588534815
+  },
+  "ExDinoTwoLGateFakeApcerPath": {
+   "estimate": 0.2555613588534815,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.2555613588534815
+  },
+  "ExDinoTwoLGateImdbBpcer": {
+   "estimate": 0.3279855917301952,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.3279855917301952
+  },
+  "ExDinoTwoLGateImdbBpcerPath": {
+   "estimate": 0.3279855917301952,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.3279855917301952
+  },
   "ExDinoTwoLOrigFakeAnyAcceptAnyPath": {
    "estimate": 0.3139806785917656,
    "file": "results/explore/dinov2_vitl14/rates_mean.csv",
@@ -157618,6 +160190,26 @@
    "head": "orig_head",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.2697650566691865,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2578814742203752,
+    0.2809519167918949
+   ],
+   "estimate": 0.2697650566691865,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLOrigFakeApcerHalf": {
@@ -160206,6 +162798,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoTwoLSdxlOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.2697650566691865,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2578947688602947,
+    0.2815276834475256
+   ],
+   "estimate": 0.2697650566691865,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoTwoLSdxlOrigFakeApcerHalf": {
    "estimate": 0.1320510986619895,
    "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
@@ -162669,6 +165281,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoTwoLSdxlOrigSdxlAnyAcceptTwoTries": {
+   "estimate": 0.06875,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoTwoLSdxlOrigSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0579999999999999,
+    0.0792499999999999
+   ],
+   "estimate": 0.06875,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "orig_head",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoTwoLSdxlOrigSdxlApcerHalf": {
    "estimate": 0.01875,
    "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
@@ -164007,6 +166639,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2349809724864932,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.223809649266406,
+    0.2460533486779876
+   ],
+   "estimate": 0.2349809724864932,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLSdxlWFiftyFakeApcerHalf": {
@@ -167039,6 +169691,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoTwoLSdxlWFiftySdxlAnyAcceptTwoTries": {
+   "estimate": 0.0577499999999999,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoTwoLSdxlWFiftySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0484937499999999,
+    0.06725
+   ],
+   "estimate": 0.0577499999999999,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoTwoLSdxlWFiftySdxlApcerHalf": {
    "estimate": 0.03425,
    "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
@@ -168365,6 +171037,26 @@
    "head": "w90",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2973846029585567,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2856010298077773,
+    0.308300574163306
+   ],
+   "estimate": 0.2973846029585567,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLSdxlWNinetyFakeApcerHalf": {
@@ -171397,6 +174089,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoTwoLSdxlWNinetySdxlAnyAcceptTwoTries": {
+   "estimate": 0.081,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoTwoLSdxlWNinetySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.07175,
+    0.0905
+   ],
+   "estimate": 0.081,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoTwoLSdxlWNinetySdxlApcerHalf": {
    "estimate": 0.0245,
    "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
@@ -172723,6 +175435,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2461337277226969,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2340505266822799,
+    0.2574798966207446
+   ],
+   "estimate": 0.2461337277226969,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLSdxlWSeventyFakeApcerHalf": {
@@ -175755,6 +178487,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoTwoLSdxlWSeventySdxlAnyAcceptTwoTries": {
+   "estimate": 0.062,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoTwoLSdxlWSeventySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.0525,
+    0.07125
+   ],
+   "estimate": 0.062,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoTwoLSdxlWSeventySdxlApcerHalf": {
    "estimate": 0.0287499999999999,
    "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
@@ -177081,6 +179833,26 @@
    "head": "w10",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.2588549860583947,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2472986145788359,
+    0.2699453739461884
+   ],
+   "estimate": 0.2588549860583947,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLSdxlWTenFakeApcerHalf": {
@@ -180113,6 +182885,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoTwoLSdxlWTenSdxlAnyAcceptTwoTries": {
+   "estimate": 0.06375,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoTwoLSdxlWTenSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.05275,
+    0.07475
+   ],
+   "estimate": 0.06375,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoTwoLSdxlWTenSdxlApcerHalf": {
    "estimate": 0.0567499999999999,
    "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
@@ -181439,6 +184231,26 @@
    "head": "w30",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2334481354756316,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLSdxlWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2224807197790572,
+    0.2439502496730789
+   ],
+   "estimate": 0.2334481354756316,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLSdxlWThirtyFakeApcerHalf": {
@@ -184471,6 +187283,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExDinoTwoLSdxlWThirtySdxlAnyAcceptTwoTries": {
+   "estimate": 0.0554999999999999,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExDinoTwoLSdxlWThirtySdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.046,
+    0.065
+   ],
+   "estimate": 0.0554999999999999,
+   "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExDinoTwoLSdxlWThirtySdxlApcerHalf": {
    "estimate": 0.0385,
    "file": "results/explore/dinov2_vitl14_sdxl/rates_mean.csv",
@@ -185720,6 +188552,26 @@
    "head": "w50",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLWFiftyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2349809724864932,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLWFiftyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2234653740510536,
+    0.2463911330277196
+   ],
+   "estimate": 0.2349809724864932,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w50",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLWFiftyFakeApcerHalf": {
@@ -188980,6 +191832,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoTwoLWNinetyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2973846029585567,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLWNinetyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2855298079832733,
+    0.3092585032484989
+   ],
+   "estimate": 0.2973846029585567,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w90",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoTwoLWNinetyFakeApcerHalf": {
    "estimate": 0.1395615329582062,
    "file": "results/explore/dinov2_vitl14/rates_mean.csv",
@@ -192236,6 +195108,26 @@
    "head": "w70",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLWSeventyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2461337277226969,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLWSeventyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2346524706291986,
+    0.2577412975766635
+   ],
+   "estimate": 0.2461337277226969,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w70",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExDinoTwoLWSeventyFakeApcerHalf": {
@@ -195496,6 +198388,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoTwoLWTenFakeAnyAcceptTwoTries": {
+   "estimate": 0.2588549860583947,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLWTenFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2478076911665748,
+    0.2702561931914246
+   ],
+   "estimate": 0.2588549860583947,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w10",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoTwoLWTenFakeApcerHalf": {
    "estimate": 0.3229088608888368,
    "file": "results/explore/dinov2_vitl14/rates_mean.csv",
@@ -198754,6 +201666,26 @@
    "path": "any_first_18",
    "pop": "aiface4"
   },
+  "ExDinoTwoLWThirtyFakeAnyAcceptTwoTries": {
+   "estimate": 0.2334481354756316,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExDinoTwoLWThirtyFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2224200027016314,
+    0.2446023065756727
+   ],
+   "estimate": 0.2334481354756316,
+   "file": "results/explore/dinov2_vitl14/rates_mean.csv",
+   "head": "w30",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
   "ExDinoTwoLWThirtyFakeApcerHalf": {
    "estimate": 0.2300391987776625,
    "file": "results/explore/dinov2_vitl14/rates_mean.csv",
@@ -201803,6 +204735,340 @@
    "quantity": "real_side",
    "real_source": "imdb_wiki"
   },
+  "ExGateMaxDrop": {
+   "attack": "FakeApcer",
+   "drop": 0.024041248600383036,
+   "rule": "largest drop of a worst shared path under the 112-pixel gate",
+   "system": "Univfd"
+  },
+  "ExNprBlindFakeApcer": {
+   "estimate": 0.9063051933471824,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.265587,
+    "jpegq100": 0.214728,
+    "jpegq50": 0.19465,
+    "jpegq60": 0.188476,
+    "jpegq70": 0.191569,
+    "jpegq80": 0.20813,
+    "jpegq90": 0.247426,
+    "png112": 0.168124,
+    "png112_jpegq75": 0.200812,
+    "png160": 0.181128,
+    "png160_jpegq85": 0.230538,
+    "png200": 0.187029,
+    "png244": 0.196172,
+    "png64": 0.19599,
+    "png96": 0.179653,
+    "webpq50": 0.189341,
+    "webpq75": 0.188791,
+    "webpq90": 0.220631
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExNprBlindFakeApcerCI": {
+   "estimate": 0.9063051933471824,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.265587,
+    "jpegq100": 0.214728,
+    "jpegq50": 0.19465,
+    "jpegq60": 0.188476,
+    "jpegq70": 0.191569,
+    "jpegq80": 0.20813,
+    "jpegq90": 0.247426,
+    "png112": 0.168124,
+    "png112_jpegq75": 0.200812,
+    "png160": 0.181128,
+    "png160_jpegq85": 0.230538,
+    "png200": 0.187029,
+    "png244": 0.196172,
+    "png64": 0.19599,
+    "png96": 0.179653,
+    "webpq50": 0.189341,
+    "webpq75": 0.188791,
+    "webpq90": 0.220631
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExNprBlindFakeApcerPath": {
+   "estimate": 0.9063051933471824,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.265587,
+    "jpegq100": 0.214728,
+    "jpegq50": 0.19465,
+    "jpegq60": 0.188476,
+    "jpegq70": 0.191569,
+    "jpegq80": 0.20813,
+    "jpegq90": 0.247426,
+    "png112": 0.168124,
+    "png112_jpegq75": 0.200812,
+    "png160": 0.181128,
+    "png160_jpegq85": 0.230538,
+    "png200": 0.187029,
+    "png244": 0.196172,
+    "png64": 0.19599,
+    "png96": 0.179653,
+    "webpq50": 0.189341,
+    "webpq75": 0.188791,
+    "webpq90": 0.220631
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExNprBlindImdbBpcer": {
+   "estimate": 0.9190831502470422,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.046832,
+    "jpegq50": 0.310411,
+    "jpegq60": 0.307368,
+    "jpegq70": 0.181534,
+    "jpegq80": 0.12227,
+    "jpegq90": 0.04204,
+    "png112": 0.313029,
+    "png112_jpegq75": 0.441812,
+    "png160": 0.207053,
+    "png160_jpegq85": 0.284453,
+    "png200": 0.116972,
+    "png244": 0.050181,
+    "png64": 0.404077,
+    "png96": 0.337469,
+    "webpq50": 0.297348,
+    "webpq75": 0.264271,
+    "webpq90": 0.119234
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExNprBlindImdbBpcerCI": {
+   "estimate": 0.9190831502470422,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.046832,
+    "jpegq50": 0.310411,
+    "jpegq60": 0.307368,
+    "jpegq70": 0.181534,
+    "jpegq80": 0.12227,
+    "jpegq90": 0.04204,
+    "png112": 0.313029,
+    "png112_jpegq75": 0.441812,
+    "png160": 0.207053,
+    "png160_jpegq85": 0.284453,
+    "png200": 0.116972,
+    "png244": 0.050181,
+    "png64": 0.404077,
+    "png96": 0.337469,
+    "webpq50": 0.297348,
+    "webpq75": 0.264271,
+    "webpq90": 0.119234
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExNprBlindImdbBpcerPath": {
+   "estimate": 0.9190831502470422,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.046832,
+    "jpegq50": 0.310411,
+    "jpegq60": 0.307368,
+    "jpegq70": 0.181534,
+    "jpegq80": 0.12227,
+    "jpegq90": 0.04204,
+    "png112": 0.313029,
+    "png112_jpegq75": 0.441812,
+    "png160": 0.207053,
+    "png160_jpegq85": 0.284453,
+    "png200": 0.116972,
+    "png244": 0.050181,
+    "png64": 0.404077,
+    "png96": 0.337469,
+    "webpq50": 0.297348,
+    "webpq75": 0.264271,
+    "webpq90": 0.119234
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExNprGateFakeApcer": {
+   "estimate": 0.999875,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.999875
+  },
+  "ExNprGateFakeApcerPath": {
+   "estimate": 0.999875,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.999875
+  },
+  "ExNprGateImdbBpcer": {
+   "estimate": 0.982398390092009,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.999892699308655
+  },
+  "ExNprGateImdbBpcerPath": {
+   "estimate": 0.982398390092009,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.999892699308655
+  },
   "ExNprOrigFakeAnyAcceptAnyPath": {
    "estimate": 1.0,
    "file": "results/explore/npr/rates_mean.csv",
@@ -201821,6 +205087,26 @@
    "head": "detector",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExNprOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.9189232055970122,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExNprOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.9128404149851208,
+    0.9250036903079756
+   ],
+   "estimate": 0.9189232055970122,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExNprOrigFakeApcerHalf": {
@@ -204286,6 +207572,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExNprOrigSdxlAnyAcceptTwoTries": {
+   "estimate": 0.995,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.99,
+    0.999
+   ],
+   "estimate": 0.995,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExNprOrigSdxlApcerHalf": {
    "estimate": 0.0,
    "file": "results/explore/npr/rates_mean.csv",
@@ -205314,6 +208620,334 @@
    "quantity": "real_side",
    "real_source": "imdb_wiki"
   },
+  "ExSpBlindFakeApcer": {
+   "estimate": 0.2603622059481978,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.373244,
+    "jpegq100": 0.27848,
+    "jpegq50": 0.268334,
+    "jpegq60": 0.268491,
+    "jpegq70": 0.280579,
+    "jpegq80": 0.308032,
+    "jpegq90": 0.354904,
+    "png112": 0.121294,
+    "png112_jpegq75": 0.112543,
+    "png160": 0.14628,
+    "png160_jpegq85": 0.207089,
+    "png200": 0.176583,
+    "png244": 0.187749,
+    "png64": 0.138485,
+    "png96": 0.131226,
+    "webpq50": 0.283923,
+    "webpq75": 0.292389,
+    "webpq90": 0.341018
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExSpBlindFakeApcerCI": {
+   "estimate": 0.2603622059481978,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.373244,
+    "jpegq100": 0.27848,
+    "jpegq50": 0.268334,
+    "jpegq60": 0.268491,
+    "jpegq70": 0.280579,
+    "jpegq80": 0.308032,
+    "jpegq90": 0.354904,
+    "png112": 0.121294,
+    "png112_jpegq75": 0.112543,
+    "png160": 0.14628,
+    "png160_jpegq85": 0.207089,
+    "png200": 0.176583,
+    "png244": 0.187749,
+    "png64": 0.138485,
+    "png96": 0.131226,
+    "webpq50": 0.283923,
+    "webpq75": 0.292389,
+    "webpq90": 0.341018
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExSpBlindFakeApcerPath": {
+   "estimate": 0.2603622059481978,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.373244,
+    "jpegq100": 0.27848,
+    "jpegq50": 0.268334,
+    "jpegq60": 0.268491,
+    "jpegq70": 0.280579,
+    "jpegq80": 0.308032,
+    "jpegq90": 0.354904,
+    "png112": 0.121294,
+    "png112_jpegq75": 0.112543,
+    "png160": 0.14628,
+    "png160_jpegq85": 0.207089,
+    "png200": 0.176583,
+    "png244": 0.187749,
+    "png64": 0.138485,
+    "png96": 0.131226,
+    "webpq50": 0.283923,
+    "webpq75": 0.292389,
+    "webpq90": 0.341018
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExSpBlindImdbBpcer": {
+   "estimate": 0.0126234321154763,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.051152,
+    "jpegq50": 0.308348,
+    "jpegq60": 0.304021,
+    "jpegq70": 0.177079,
+    "jpegq80": 0.118132,
+    "jpegq90": 0.0442,
+    "png112": 0.469868,
+    "png112_jpegq75": 0.592889,
+    "png160": 0.329995,
+    "png160_jpegq85": 0.371603,
+    "png200": 0.145453,
+    "png244": 0.051415,
+    "png64": 0.562987,
+    "png96": 0.495577,
+    "webpq50": 0.280592,
+    "webpq75": 0.246149,
+    "webpq90": 0.110171
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExSpBlindImdbBpcerCI": {
+   "estimate": 0.0126234321154763,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.051152,
+    "jpegq50": 0.308348,
+    "jpegq60": 0.304021,
+    "jpegq70": 0.177079,
+    "jpegq80": 0.118132,
+    "jpegq90": 0.0442,
+    "png112": 0.469868,
+    "png112_jpegq75": 0.592889,
+    "png160": 0.329995,
+    "png160_jpegq85": 0.371603,
+    "png200": 0.145453,
+    "png244": 0.051415,
+    "png64": 0.562987,
+    "png96": 0.495577,
+    "webpq50": 0.280592,
+    "webpq75": 0.246149,
+    "webpq90": 0.110171
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExSpBlindImdbBpcerPath": {
+   "estimate": 0.0126234321154763,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.051152,
+    "jpegq50": 0.308348,
+    "jpegq60": 0.304021,
+    "jpegq70": 0.177079,
+    "jpegq80": 0.118132,
+    "jpegq90": 0.0442,
+    "png112": 0.469868,
+    "png112_jpegq75": 0.592889,
+    "png160": 0.329995,
+    "png160_jpegq85": 0.371603,
+    "png200": 0.145453,
+    "png244": 0.051415,
+    "png64": 0.562987,
+    "png96": 0.495577,
+    "webpq50": 0.280592,
+    "webpq75": 0.246149,
+    "webpq90": 0.110171
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExSpGateFakeApcer": {
+   "estimate": 0.5788301858902754,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.5788301858902754
+  },
+  "ExSpGateFakeApcerPath": {
+   "estimate": 0.5788301858902754,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.5788301858902754
+  },
+  "ExSpGateImdbBpcer": {
+   "estimate": 0.1210921192352668,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.1210921192352668
+  },
+  "ExSpGateImdbBpcerPath": {
+   "estimate": 0.1210921192352668,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.1210921192352668
+  },
   "ExSpOrigFakeAnyAcceptAnyPath": {
    "estimate": 0.6292339457421556,
    "file": "results/explore/sp_dinov3lin/rates_mean.csv",
@@ -205332,6 +208966,26 @@
    "head": "detector",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExSpOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.2988161997254006,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExSpOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.2876761891906639,
+    0.309240510782344
+   ],
+   "estimate": 0.2988161997254006,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExSpOrigFakeApcerHalf": {
@@ -207797,6 +211451,26 @@
    "path": "any_first_18",
    "pop": "sdxl_turbo"
   },
+  "ExSpOrigSdxlAnyAcceptTwoTries": {
+   "estimate": 0.05,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExSpOrigSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.037,
+    0.064
+   ],
+   "estimate": 0.05,
+   "file": "results/explore/sp_dinov3lin/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
   "ExSpOrigSdxlApcerHalf": {
    "estimate": 0.074,
    "file": "results/explore/sp_dinov3lin/rates_mean.csv",
@@ -208825,6 +212499,334 @@
    "quantity": "real_side",
    "real_source": "imdb_wiki"
   },
+  "ExUnivfdBlindFakeApcer": {
+   "estimate": 0.4703595737096244,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.338244,
+    "jpegq100": 0.246589,
+    "jpegq50": 0.279824,
+    "jpegq60": 0.278087,
+    "jpegq70": 0.279155,
+    "jpegq80": 0.285558,
+    "jpegq90": 0.316055,
+    "png112": 0.080489,
+    "png112_jpegq75": 0.113498,
+    "png160": 0.120417,
+    "png160_jpegq85": 0.157366,
+    "png200": 0.147483,
+    "png244": 0.165412,
+    "png64": 0.070637,
+    "png96": 0.074019,
+    "webpq50": 0.233465,
+    "webpq75": 0.236229,
+    "webpq90": 0.28005
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExUnivfdBlindFakeApcerCI": {
+   "estimate": 0.4703595737096244,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.338244,
+    "jpegq100": 0.246589,
+    "jpegq50": 0.279824,
+    "jpegq60": 0.278087,
+    "jpegq70": 0.279155,
+    "jpegq80": 0.285558,
+    "jpegq90": 0.316055,
+    "png112": 0.080489,
+    "png112_jpegq75": 0.113498,
+    "png160": 0.120417,
+    "png160_jpegq85": 0.157366,
+    "png200": 0.147483,
+    "png244": 0.165412,
+    "png64": 0.070637,
+    "png96": 0.074019,
+    "webpq50": 0.233465,
+    "webpq75": 0.236229,
+    "webpq90": 0.28005
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExUnivfdBlindFakeApcerPath": {
+   "estimate": 0.4703595737096244,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "other_means": {
+    "jpeg244": 0.338244,
+    "jpegq100": 0.246589,
+    "jpegq50": 0.279824,
+    "jpegq60": 0.278087,
+    "jpegq70": 0.279155,
+    "jpegq80": 0.285558,
+    "jpegq90": 0.316055,
+    "png112": 0.080489,
+    "png112_jpegq75": 0.113498,
+    "png160": 0.120417,
+    "png160_jpegq85": 0.157366,
+    "png200": 0.147483,
+    "png244": 0.165412,
+    "png64": 0.070637,
+    "png96": 0.074019,
+    "webpq50": 0.233465,
+    "webpq75": 0.236229,
+    "webpq90": 0.28005
+   },
+   "path": "jpeg244",
+   "paths_compared": [
+    "png244",
+    "jpeg244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "aiface4",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExUnivfdBlindImdbBpcer": {
+   "estimate": 0.0814322342840788,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.049706,
+    "jpegq50": 0.295031,
+    "jpegq60": 0.293753,
+    "jpegq70": 0.170483,
+    "jpegq80": 0.11604,
+    "jpegq90": 0.042265,
+    "png112": 0.469436,
+    "png112_jpegq75": 0.581421,
+    "png160": 0.326469,
+    "png160_jpegq85": 0.373682,
+    "png200": 0.1439,
+    "png244": 0.051917,
+    "png64": 0.568206,
+    "png96": 0.499214,
+    "webpq50": 0.296324,
+    "webpq75": 0.263335,
+    "webpq90": 0.116522
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExUnivfdBlindImdbBpcerCI": {
+   "estimate": 0.0814322342840788,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.049706,
+    "jpegq50": 0.295031,
+    "jpegq60": 0.293753,
+    "jpegq70": 0.170483,
+    "jpegq80": 0.11604,
+    "jpegq90": 0.042265,
+    "png112": 0.469436,
+    "png112_jpegq75": 0.581421,
+    "png160": 0.326469,
+    "png160_jpegq85": 0.373682,
+    "png200": 0.1439,
+    "png244": 0.051917,
+    "png64": 0.568206,
+    "png96": 0.499214,
+    "webpq50": 0.296324,
+    "webpq75": 0.263335,
+    "webpq90": 0.116522
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExUnivfdBlindImdbBpcerPath": {
+   "estimate": 0.0814322342840788,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "other_means": {
+    "jpegq100": 0.049706,
+    "jpegq50": 0.295031,
+    "jpegq60": 0.293753,
+    "jpegq70": 0.170483,
+    "jpegq80": 0.11604,
+    "jpegq90": 0.042265,
+    "png112": 0.469436,
+    "png112_jpegq75": 0.581421,
+    "png160": 0.326469,
+    "png160_jpegq85": 0.373682,
+    "png200": 0.1439,
+    "png244": 0.051917,
+    "png64": 0.568206,
+    "png96": 0.499214,
+    "webpq50": 0.296324,
+    "webpq75": 0.263335,
+    "webpq90": 0.116522
+   },
+   "path": "png112_jpegq75",
+   "paths_compared": [
+    "png244",
+    "png112",
+    "jpegq100",
+    "jpegq90",
+    "jpegq80",
+    "jpegq70",
+    "jpegq60",
+    "jpegq50",
+    "webpq90",
+    "webpq75",
+    "webpq50",
+    "png64",
+    "png96",
+    "png160",
+    "png200",
+    "png112_jpegq75",
+    "png160_jpegq85"
+   ],
+   "pop": "imdb_wiki",
+   "rule": "path with the highest mean rate over the other six systems"
+  },
+  "ExUnivfdGateFakeApcer": {
+   "estimate": 0.7292173137806949,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.7532585623810779
+  },
+  "ExUnivfdGateFakeApcerPath": {
+   "estimate": 0.7292173137806949,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "aiface4",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.7532585623810779
+  },
+  "ExUnivfdGateImdbBpcer": {
+   "estimate": 0.0925720637627343,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.0925720637627343
+  },
+  "ExUnivfdGateImdbBpcerPath": {
+   "estimate": 0.0925720637627343,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "imdb_wiki",
+   "rule": "worst shared path among paths of at least 112 pixels",
+   "worst_all_paths": 0.0925720637627343
+  },
   "ExUnivfdOrigFakeAnyAcceptAnyPath": {
    "estimate": 0.872403871953498,
    "file": "results/explore/univfd/rates_mean.csv",
@@ -208843,6 +212845,26 @@
    "head": "detector",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigFakeAnyAcceptTwoTries": {
+   "estimate": 0.4998407967713412,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigFakeAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.4881171538814667,
+    0.5119063349786122
+   ],
+   "estimate": 0.4998407967713412,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "aiface4"
   },
   "ExUnivfdOrigFakeApcerHalf": {
@@ -211306,6 +215328,26 @@
    "head": "detector",
    "metric": "any_accept",
    "path": "any_first_18",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigSdxlAnyAcceptTwoTries": {
+   "estimate": 0.967,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigSdxlAnyAcceptTwoTriesCI": {
+   "ci95": [
+    0.956,
+    0.978
+   ],
+   "estimate": 0.967,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_2",
    "pop": "sdxl_turbo"
   },
   "ExUnivfdOrigSdxlApcerHalf": {

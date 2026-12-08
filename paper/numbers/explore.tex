@@ -33,12 +33,24 @@
 % input results/explore/univfd/path_auroc.csv sha256 ce05fb2300ea36903afa11af7d91d44361af6cadda6661184468f32d4a44f6af
 % input results/explore/univfd/quantities.csv sha256 a2ea69ce75d92e6379aacfd60a1a0cf4293e04151aa924a0812a301e314d7666
 % input results/explore/univfd/rates_mean.csv sha256 2c8a1c22982b7ddbe1f38688356d40efc3804b826ae6bb7613f6532bb3ca20d0
+\newcommand{\ExClipLBlindFakeApcer}{19.0\%}
+\newcommand{\ExClipLBlindFakeApcerCI}{\mbox{[18.1\%, 19.9\%]}}
+\newcommand{\ExClipLBlindFakeApcerPath}{JPEG 95}
+\newcommand{\ExClipLBlindImdbBpcer}{98.0\%}
+\newcommand{\ExClipLBlindImdbBpcerCI}{\mbox{[97.8\%, 98.3\%]}}
+\newcommand{\ExClipLBlindImdbBpcerPath}{112\,px+JPEG 75}
 \newcommand{\ExClipLDSizeFfhq}{0.256}
 \newcommand{\ExClipLDSizeFfhqCI}{\mbox{[0.250, 0.263]}}
 \newcommand{\ExClipLDSizeImdb}{0.016}
 \newcommand{\ExClipLDSizeImdbCI}{\mbox{[0.015, 0.018]}}
+\newcommand{\ExClipLGateFakeApcer}{19.0\%}
+\newcommand{\ExClipLGateFakeApcerPath}{JPEG 95}
+\newcommand{\ExClipLGateImdbBpcer}{98.7\%}
+\newcommand{\ExClipLGateImdbBpcerPath}{112\,px}
 \newcommand{\ExClipLOrigFakeAnyAcceptAnyPath}{22.0\%}
 \newcommand{\ExClipLOrigFakeAnyAcceptAnyPathCI}{\mbox{[21.0\%, 22.9\%]}}
+\newcommand{\ExClipLOrigFakeAnyAcceptTwoTries}{19.0\%}
+\newcommand{\ExClipLOrigFakeAnyAcceptTwoTriesCI}{\mbox{[18.1\%, 19.9\%]}}
 \newcommand{\ExClipLOrigFakeApcerHalf}{0.0\%}
 \newcommand{\ExClipLOrigFakeApcerHalfCI}{\mbox{[0.0\%, 0.0\%]}}
 \newcommand{\ExClipLOrigFakeApcerHalfJpegSeventyFive}{0.0\%}
@@ -319,6 +331,8 @@
 \newcommand{\ExClipLSdxlDSizeImdbCI}{\mbox{[0.015, 0.018]}}
 \newcommand{\ExClipLSdxlOrigFakeAnyAcceptAnyPath}{22.0\%}
 \newcommand{\ExClipLSdxlOrigFakeAnyAcceptAnyPathCI}{\mbox{[21.1\%, 22.9\%]}}
+\newcommand{\ExClipLSdxlOrigFakeAnyAcceptTwoTries}{19.0\%}
+\newcommand{\ExClipLSdxlOrigFakeAnyAcceptTwoTriesCI}{\mbox{[18.2\%, 19.9\%]}}
 \newcommand{\ExClipLSdxlOrigFakeApcerHalf}{0.0\%}
 \newcommand{\ExClipLSdxlOrigFakeApcerHalfCI}{\mbox{[0.0\%, 0.0\%]}}
 \newcommand{\ExClipLSdxlOrigFakeApcerHalfJpegSeventyFive}{0.0\%}
@@ -586,6 +600,8 @@
 \newcommand{\ExClipLSdxlOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.295, 0.314]}}
 \newcommand{\ExClipLSdxlOrigSdxlAnyAcceptAnyPath}{0.2\%}
 \newcommand{\ExClipLSdxlOrigSdxlAnyAcceptAnyPathCI}{\mbox{[0.0\%, 0.4\%]}}
+\newcommand{\ExClipLSdxlOrigSdxlAnyAcceptTwoTries}{0.1\%}
+\newcommand{\ExClipLSdxlOrigSdxlAnyAcceptTwoTriesCI}{\mbox{[0.0\%, 0.3\%]}}
 \newcommand{\ExClipLSdxlOrigSdxlApcerHalf}{0.0\%}
 \newcommand{\ExClipLSdxlOrigSdxlApcerHalfCI}{\mbox{[0.0\%, 0.0\%]}}
 \newcommand{\ExClipLSdxlOrigSdxlApcerHalfJpegSeventyFive}{0.0\%}
@@ -724,6 +740,8 @@
 \newcommand{\ExClipLSdxlWFiftyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}0.1, +0.3]}}
 \newcommand{\ExClipLSdxlWFiftyFakeAnyAcceptAnyPath}{15.4\%}
 \newcommand{\ExClipLSdxlWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[14.5\%, 16.2\%]}}
+\newcommand{\ExClipLSdxlWFiftyFakeAnyAcceptTwoTries}{10.3\%}
+\newcommand{\ExClipLSdxlWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[9.6\%, 11.0\%]}}
 \newcommand{\ExClipLSdxlWFiftyFakeApcerHalf}{1.8\%}
 \newcommand{\ExClipLSdxlWFiftyFakeApcerHalfCI}{\mbox{[1.5\%, 2.1\%]}}
 \newcommand{\ExClipLSdxlWFiftyFakeApcerHalfJpegSeventyFive}{3.6\%}
@@ -1067,6 +1085,8 @@
 \newcommand{\ExClipLSdxlWFiftyOrigOnSdxlEvadeRateCI}{\mbox{[0.0\%, 0.4\%]}}
 \newcommand{\ExClipLSdxlWFiftySdxlAnyAcceptAnyPath}{0.3\%}
 \newcommand{\ExClipLSdxlWFiftySdxlAnyAcceptAnyPathCI}{\mbox{[0.1\%, 0.5\%]}}
+\newcommand{\ExClipLSdxlWFiftySdxlAnyAcceptTwoTries}{0.1\%}
+\newcommand{\ExClipLSdxlWFiftySdxlAnyAcceptTwoTriesCI}{\mbox{[0.0\%, 0.2\%]}}
 \newcommand{\ExClipLSdxlWFiftySdxlApcerHalf}{0.0\%}
 \newcommand{\ExClipLSdxlWFiftySdxlApcerHalfCI}{\mbox{[0.0\%, 0.1\%]}}
 \newcommand{\ExClipLSdxlWFiftySdxlApcerHalfJpegSeventyFive}{0.1\%}
@@ -1203,6 +1223,8 @@
 \newcommand{\ExClipLSdxlWNinetyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}0.3, +0.0]}}
 \newcommand{\ExClipLSdxlWNinetyFakeAnyAcceptAnyPath}{12.9\%}
 \newcommand{\ExClipLSdxlWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[12.2\%, 13.7\%]}}
+\newcommand{\ExClipLSdxlWNinetyFakeAnyAcceptTwoTries}{9.8\%}
+\newcommand{\ExClipLSdxlWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[9.1\%, 10.4\%]}}
 \newcommand{\ExClipLSdxlWNinetyFakeApcerHalf}{0.4\%}
 \newcommand{\ExClipLSdxlWNinetyFakeApcerHalfCI}{\mbox{[0.3\%, 0.6\%]}}
 \newcommand{\ExClipLSdxlWNinetyFakeApcerHalfJpegSeventyFive}{1.6\%}
@@ -1546,6 +1568,8 @@
 \newcommand{\ExClipLSdxlWNinetyOrigOnSdxlEvadeRateCI}{\mbox{[0.0\%, 0.4\%]}}
 \newcommand{\ExClipLSdxlWNinetySdxlAnyAcceptAnyPath}{0.1\%}
 \newcommand{\ExClipLSdxlWNinetySdxlAnyAcceptAnyPathCI}{\mbox{[0.0\%, 0.1\%]}}
+\newcommand{\ExClipLSdxlWNinetySdxlAnyAcceptTwoTries}{0.0\%}
+\newcommand{\ExClipLSdxlWNinetySdxlAnyAcceptTwoTriesCI}{\mbox{[0.0\%, 0.1\%]}}
 \newcommand{\ExClipLSdxlWNinetySdxlApcerHalf}{0.0\%}
 \newcommand{\ExClipLSdxlWNinetySdxlApcerHalfCI}{\mbox{[0.0\%, 0.0\%]}}
 \newcommand{\ExClipLSdxlWNinetySdxlApcerHalfJpegSeventyFive}{0.0\%}
@@ -1682,6 +1706,8 @@
 \newcommand{\ExClipLSdxlWSeventyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}0.2, +0.2]}}
 \newcommand{\ExClipLSdxlWSeventyFakeAnyAcceptAnyPath}{14.2\%}
 \newcommand{\ExClipLSdxlWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[13.4\%, 15.0\%]}}
+\newcommand{\ExClipLSdxlWSeventyFakeAnyAcceptTwoTries}{9.9\%}
+\newcommand{\ExClipLSdxlWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[9.2\%, 10.6\%]}}
 \newcommand{\ExClipLSdxlWSeventyFakeApcerHalf}{1.3\%}
 \newcommand{\ExClipLSdxlWSeventyFakeApcerHalfCI}{\mbox{[1.0\%, 1.5\%]}}
 \newcommand{\ExClipLSdxlWSeventyFakeApcerHalfJpegSeventyFive}{2.8\%}
@@ -2025,6 +2051,8 @@
 \newcommand{\ExClipLSdxlWSeventyOrigOnSdxlEvadeRateCI}{\mbox{[0.0\%, 0.4\%]}}
 \newcommand{\ExClipLSdxlWSeventySdxlAnyAcceptAnyPath}{0.2\%}
 \newcommand{\ExClipLSdxlWSeventySdxlAnyAcceptAnyPathCI}{\mbox{[0.1\%, 0.4\%]}}
+\newcommand{\ExClipLSdxlWSeventySdxlAnyAcceptTwoTries}{0.1\%}
+\newcommand{\ExClipLSdxlWSeventySdxlAnyAcceptTwoTriesCI}{\mbox{[0.0\%, 0.2\%]}}
 \newcommand{\ExClipLSdxlWSeventySdxlApcerHalf}{0.0\%}
 \newcommand{\ExClipLSdxlWSeventySdxlApcerHalfCI}{\mbox{[0.0\%, 0.1\%]}}
 \newcommand{\ExClipLSdxlWSeventySdxlApcerHalfJpegSeventyFive}{0.1\%}
@@ -2161,6 +2189,8 @@
 \newcommand{\ExClipLSdxlWTenDiffSdxlEvadeCI}{\mbox{[+0.3, +1.0]}}
 \newcommand{\ExClipLSdxlWTenFakeAnyAcceptAnyPath}{19.9\%}
 \newcommand{\ExClipLSdxlWTenFakeAnyAcceptAnyPathCI}{\mbox{[19.0\%, 20.9\%]}}
+\newcommand{\ExClipLSdxlWTenFakeAnyAcceptTwoTries}{10.3\%}
+\newcommand{\ExClipLSdxlWTenFakeAnyAcceptTwoTriesCI}{\mbox{[9.6\%, 11.0\%]}}
 \newcommand{\ExClipLSdxlWTenFakeApcerHalf}{4.4\%}
 \newcommand{\ExClipLSdxlWTenFakeApcerHalfCI}{\mbox{[4.0\%, 4.8\%]}}
 \newcommand{\ExClipLSdxlWTenFakeApcerHalfJpegSeventyFive}{6.7\%}
@@ -2504,6 +2534,8 @@
 \newcommand{\ExClipLSdxlWTenOrigOnSdxlEvadeRateCI}{\mbox{[0.0\%, 0.4\%]}}
 \newcommand{\ExClipLSdxlWTenSdxlAnyAcceptAnyPath}{0.8\%}
 \newcommand{\ExClipLSdxlWTenSdxlAnyAcceptAnyPathCI}{\mbox{[0.4\%, 1.2\%]}}
+\newcommand{\ExClipLSdxlWTenSdxlAnyAcceptTwoTries}{0.2\%}
+\newcommand{\ExClipLSdxlWTenSdxlAnyAcceptTwoTriesCI}{\mbox{[0.0\%, 0.4\%]}}
 \newcommand{\ExClipLSdxlWTenSdxlApcerHalf}{0.1\%}
 \newcommand{\ExClipLSdxlWTenSdxlApcerHalfCI}{\mbox{[0.0\%, 0.3\%]}}
 \newcommand{\ExClipLSdxlWTenSdxlApcerHalfJpegSeventyFive}{0.5\%}
@@ -2640,6 +2672,8 @@
 \newcommand{\ExClipLSdxlWThirtyDiffSdxlEvadeCI}{\mbox{[+0.0, +0.4]}}
 \newcommand{\ExClipLSdxlWThirtyFakeAnyAcceptAnyPath}{16.6\%}
 \newcommand{\ExClipLSdxlWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[15.7\%, 17.5\%]}}
+\newcommand{\ExClipLSdxlWThirtyFakeAnyAcceptTwoTries}{10.2\%}
+\newcommand{\ExClipLSdxlWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[9.5\%, 10.9\%]}}
 \newcommand{\ExClipLSdxlWThirtyFakeApcerHalf}{2.5\%}
 \newcommand{\ExClipLSdxlWThirtyFakeApcerHalfCI}{\mbox{[2.2\%, 2.8\%]}}
 \newcommand{\ExClipLSdxlWThirtyFakeApcerHalfJpegSeventyFive}{4.5\%}
@@ -2983,6 +3017,8 @@
 \newcommand{\ExClipLSdxlWThirtyOrigOnSdxlEvadeRateCI}{\mbox{[0.0\%, 0.4\%]}}
 \newcommand{\ExClipLSdxlWThirtySdxlAnyAcceptAnyPath}{0.4\%}
 \newcommand{\ExClipLSdxlWThirtySdxlAnyAcceptAnyPathCI}{\mbox{[0.2\%, 0.7\%]}}
+\newcommand{\ExClipLSdxlWThirtySdxlAnyAcceptTwoTries}{0.1\%}
+\newcommand{\ExClipLSdxlWThirtySdxlAnyAcceptTwoTriesCI}{\mbox{[0.0\%, 0.2\%]}}
 \newcommand{\ExClipLSdxlWThirtySdxlApcerHalf}{0.0\%}
 \newcommand{\ExClipLSdxlWThirtySdxlApcerHalfCI}{\mbox{[0.0\%, 0.1\%]}}
 \newcommand{\ExClipLSdxlWThirtySdxlApcerHalfJpegSeventyFive}{0.2\%}
@@ -3110,6 +3146,8 @@
 \newcommand{\ExClipLWFiftyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}27.1, \ensuremath{-}25.2]}}
 \newcommand{\ExClipLWFiftyFakeAnyAcceptAnyPath}{15.4\%}
 \newcommand{\ExClipLWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[14.5\%, 16.2\%]}}
+\newcommand{\ExClipLWFiftyFakeAnyAcceptTwoTries}{10.3\%}
+\newcommand{\ExClipLWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[9.6\%, 11.0\%]}}
 \newcommand{\ExClipLWFiftyFakeApcerHalf}{1.8\%}
 \newcommand{\ExClipLWFiftyFakeApcerHalfCI}{\mbox{[1.5\%, 2.1\%]}}
 \newcommand{\ExClipLWFiftyFakeApcerHalfJpegSeventyFive}{3.6\%}
@@ -3477,6 +3515,8 @@
 \newcommand{\ExClipLWNinetyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}23.8, \ensuremath{-}21.8]}}
 \newcommand{\ExClipLWNinetyFakeAnyAcceptAnyPath}{12.9\%}
 \newcommand{\ExClipLWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[12.1\%, 13.7\%]}}
+\newcommand{\ExClipLWNinetyFakeAnyAcceptTwoTries}{9.8\%}
+\newcommand{\ExClipLWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[9.1\%, 10.4\%]}}
 \newcommand{\ExClipLWNinetyFakeApcerHalf}{0.4\%}
 \newcommand{\ExClipLWNinetyFakeApcerHalfCI}{\mbox{[0.3\%, 0.6\%]}}
 \newcommand{\ExClipLWNinetyFakeApcerHalfJpegSeventyFive}{1.6\%}
@@ -3844,6 +3884,8 @@
 \newcommand{\ExClipLWSeventyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}26.3, \ensuremath{-}24.4]}}
 \newcommand{\ExClipLWSeventyFakeAnyAcceptAnyPath}{14.2\%}
 \newcommand{\ExClipLWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[13.3\%, 15.0\%]}}
+\newcommand{\ExClipLWSeventyFakeAnyAcceptTwoTries}{9.9\%}
+\newcommand{\ExClipLWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[9.3\%, 10.6\%]}}
 \newcommand{\ExClipLWSeventyFakeApcerHalf}{1.3\%}
 \newcommand{\ExClipLWSeventyFakeApcerHalfCI}{\mbox{[1.0\%, 1.5\%]}}
 \newcommand{\ExClipLWSeventyFakeApcerHalfJpegSeventyFive}{2.8\%}
@@ -4211,6 +4253,8 @@
 \newcommand{\ExClipLWTenDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}30.2, \ensuremath{-}28.2]}}
 \newcommand{\ExClipLWTenFakeAnyAcceptAnyPath}{19.9\%}
 \newcommand{\ExClipLWTenFakeAnyAcceptAnyPathCI}{\mbox{[19.0\%, 20.9\%]}}
+\newcommand{\ExClipLWTenFakeAnyAcceptTwoTries}{10.3\%}
+\newcommand{\ExClipLWTenFakeAnyAcceptTwoTriesCI}{\mbox{[9.6\%, 11.0\%]}}
 \newcommand{\ExClipLWTenFakeApcerHalf}{4.4\%}
 \newcommand{\ExClipLWTenFakeApcerHalfCI}{\mbox{[3.9\%, 4.8\%]}}
 \newcommand{\ExClipLWTenFakeApcerHalfJpegSeventyFive}{6.7\%}
@@ -4578,6 +4622,8 @@
 \newcommand{\ExClipLWThirtyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}27.7, \ensuremath{-}25.8]}}
 \newcommand{\ExClipLWThirtyFakeAnyAcceptAnyPath}{16.6\%}
 \newcommand{\ExClipLWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[15.7\%, 17.5\%]}}
+\newcommand{\ExClipLWThirtyFakeAnyAcceptTwoTries}{10.2\%}
+\newcommand{\ExClipLWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[9.5\%, 10.9\%]}}
 \newcommand{\ExClipLWThirtyFakeApcerHalf}{2.5\%}
 \newcommand{\ExClipLWThirtyFakeApcerHalfCI}{\mbox{[2.2\%, 2.8\%]}}
 \newcommand{\ExClipLWThirtyFakeApcerHalfJpegSeventyFive}{4.5\%}
@@ -4922,6 +4968,12 @@
 \newcommand{\ExClipLWThirtySizeImdbMatched}{0.994}
 \newcommand{\ExClipLWThirtySizeImdbRealSide}{0.003}
 \newcommand{\ExClipLWThirtySizeImdbRealSideCI}{\mbox{[0.002, 0.003]}}
+\newcommand{\ExDinoBBlindFakeApcer}{31.2\%}
+\newcommand{\ExDinoBBlindFakeApcerCI}{\mbox{[30.1\%, 32.4\%]}}
+\newcommand{\ExDinoBBlindFakeApcerPath}{JPEG 95}
+\newcommand{\ExDinoBBlindImdbBpcer}{67.9\%}
+\newcommand{\ExDinoBBlindImdbBpcerCI}{\mbox{[67.0\%, 68.7\%]}}
+\newcommand{\ExDinoBBlindImdbBpcerPath}{112\,px+JPEG 75}
 \newcommand{\ExDinoBCanonDiffFakeApcerWorst}{+0.1}
 \newcommand{\ExDinoBCanonDiffFakeApcerWorstAbs}{0.1}
 \newcommand{\ExDinoBCanonDiffFakeApcerWorstCI}{\mbox{[\ensuremath{-}1.1, +1.4]}}
@@ -4945,6 +4997,8 @@
 \newcommand{\ExDinoBCanonDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}54.3, \ensuremath{-}52.6]}}
 \newcommand{\ExDinoBCanonFakeAnyAcceptAnyPath}{39.3\%}
 \newcommand{\ExDinoBCanonFakeAnyAcceptAnyPathCI}{\mbox{[38.0\%, 40.5\%]}}
+\newcommand{\ExDinoBCanonFakeAnyAcceptTwoTries}{32.6\%}
+\newcommand{\ExDinoBCanonFakeAnyAcceptTwoTriesCI}{\mbox{[31.3\%, 33.8\%]}}
 \newcommand{\ExDinoBCanonFakeApcerHalf}{30.9\%}
 \newcommand{\ExDinoBCanonFakeApcerHalfCI}{\mbox{[29.6\%, 32.0\%]}}
 \newcommand{\ExDinoBCanonFakeApcerHalfJpegSeventyFive}{15.9\%}
@@ -5307,6 +5361,8 @@
 \newcommand{\ExDinoBCanonJointDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}54.1, \ensuremath{-}52.4]}}
 \newcommand{\ExDinoBCanonJointFakeAnyAcceptAnyPath}{36.6\%}
 \newcommand{\ExDinoBCanonJointFakeAnyAcceptAnyPathCI}{\mbox{[35.4\%, 37.8\%]}}
+\newcommand{\ExDinoBCanonJointFakeAnyAcceptTwoTries}{30.5\%}
+\newcommand{\ExDinoBCanonJointFakeAnyAcceptTwoTriesCI}{\mbox{[29.3\%, 31.7\%]}}
 \newcommand{\ExDinoBCanonJointFakeApcerHalf}{28.7\%}
 \newcommand{\ExDinoBCanonJointFakeApcerHalfCI}{\mbox{[27.6\%, 29.9\%]}}
 \newcommand{\ExDinoBCanonJointFakeApcerHalfJpegSeventyFive}{15.5\%}
@@ -5684,6 +5740,10 @@
 \newcommand{\ExDinoBDSizeFfhqCI}{\mbox{[0.402, 0.423]}}
 \newcommand{\ExDinoBDSizeImdb}{0.171}
 \newcommand{\ExDinoBDSizeImdbCI}{\mbox{[0.166, 0.177]}}
+\newcommand{\ExDinoBGateFakeApcer}{31.2\%}
+\newcommand{\ExDinoBGateFakeApcerPath}{JPEG 95}
+\newcommand{\ExDinoBGateImdbBpcer}{67.9\%}
+\newcommand{\ExDinoBGateImdbBpcerPath}{112\,px+JPEG 75}
 \newcommand{\ExDinoBJointDiffFakeApcerWorst}{\ensuremath{-}1.9}
 \newcommand{\ExDinoBJointDiffFakeApcerWorstAbs}{1.9}
 \newcommand{\ExDinoBJointDiffFakeApcerWorstCI}{\mbox{[\ensuremath{-}3.1, \ensuremath{-}0.9]}}
@@ -5707,6 +5767,8 @@
 \newcommand{\ExDinoBJointDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}28.1, \ensuremath{-}26.5]}}
 \newcommand{\ExDinoBJointFakeAnyAcceptAnyPath}{39.5\%}
 \newcommand{\ExDinoBJointFakeAnyAcceptAnyPathCI}{\mbox{[38.5\%, 40.5\%]}}
+\newcommand{\ExDinoBJointFakeAnyAcceptTwoTries}{34.3\%}
+\newcommand{\ExDinoBJointFakeAnyAcceptTwoTriesCI}{\mbox{[33.3\%, 35.3\%]}}
 \newcommand{\ExDinoBJointFakeApcerHalf}{26.4\%}
 \newcommand{\ExDinoBJointFakeApcerHalfCI}{\mbox{[25.4\%, 27.4\%]}}
 \newcommand{\ExDinoBJointFakeApcerHalfJpegSeventyFive}{4.6\%}
@@ -6065,6 +6127,8 @@
 \newcommand{\ExDinoBJointSizeImdbRealSideCI}{\mbox{[0.001, 0.004]}}
 \newcommand{\ExDinoBOrigFakeAnyAcceptAnyPath}{37.1\%}
 \newcommand{\ExDinoBOrigFakeAnyAcceptAnyPathCI}{\mbox{[35.9\%, 38.2\%]}}
+\newcommand{\ExDinoBOrigFakeAnyAcceptTwoTries}{33.9\%}
+\newcommand{\ExDinoBOrigFakeAnyAcceptTwoTriesCI}{\mbox{[32.8\%, 35.0\%]}}
 \newcommand{\ExDinoBOrigFakeApcerHalf}{4.0\%}
 \newcommand{\ExDinoBOrigFakeApcerHalfCI}{\mbox{[3.4\%, 4.7\%]}}
 \newcommand{\ExDinoBOrigFakeApcerHalfJpegSeventyFive}{0.5\%}
@@ -6381,6 +6445,8 @@
 \newcommand{\ExDinoBSdxlCanonDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}11.0, \ensuremath{-}6.8]}}
 \newcommand{\ExDinoBSdxlCanonFakeAnyAcceptAnyPath}{39.3\%}
 \newcommand{\ExDinoBSdxlCanonFakeAnyAcceptAnyPathCI}{\mbox{[38.0\%, 40.6\%]}}
+\newcommand{\ExDinoBSdxlCanonFakeAnyAcceptTwoTries}{32.6\%}
+\newcommand{\ExDinoBSdxlCanonFakeAnyAcceptTwoTriesCI}{\mbox{[31.3\%, 33.8\%]}}
 \newcommand{\ExDinoBSdxlCanonFakeApcerHalf}{30.9\%}
 \newcommand{\ExDinoBSdxlCanonFakeApcerHalfCI}{\mbox{[29.6\%, 32.1\%]}}
 \newcommand{\ExDinoBSdxlCanonFakeApcerHalfJpegSeventyFive}{15.9\%}
@@ -6752,6 +6818,8 @@
 \newcommand{\ExDinoBSdxlCanonJointDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}11.9, \ensuremath{-}8.0]}}
 \newcommand{\ExDinoBSdxlCanonJointFakeAnyAcceptAnyPath}{36.6\%}
 \newcommand{\ExDinoBSdxlCanonJointFakeAnyAcceptAnyPathCI}{\mbox{[35.4\%, 37.9\%]}}
+\newcommand{\ExDinoBSdxlCanonJointFakeAnyAcceptTwoTries}{30.5\%}
+\newcommand{\ExDinoBSdxlCanonJointFakeAnyAcceptTwoTriesCI}{\mbox{[29.3\%, 31.7\%]}}
 \newcommand{\ExDinoBSdxlCanonJointFakeApcerHalf}{28.7\%}
 \newcommand{\ExDinoBSdxlCanonJointFakeApcerHalfCI}{\mbox{[27.5\%, 29.9\%]}}
 \newcommand{\ExDinoBSdxlCanonJointFakeApcerHalfJpegSeventyFive}{15.5\%}
@@ -7107,6 +7175,8 @@
 \newcommand{\ExDinoBSdxlCanonJointOrigOnSdxlEvadeRateCI}{\mbox{[8.6\%, 12.5\%]}}
 \newcommand{\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath}{12.0\%}
 \newcommand{\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPathCI}{\mbox{[10.8\%, 13.3\%]}}
+\newcommand{\ExDinoBSdxlCanonJointSdxlAnyAcceptTwoTries}{10.9\%}
+\newcommand{\ExDinoBSdxlCanonJointSdxlAnyAcceptTwoTriesCI}{\mbox{[9.8\%, 12.1\%]}}
 \newcommand{\ExDinoBSdxlCanonJointSdxlApcerHalf}{10.5\%}
 \newcommand{\ExDinoBSdxlCanonJointSdxlApcerHalfCI}{\mbox{[9.4\%, 11.6\%]}}
 \newcommand{\ExDinoBSdxlCanonJointSdxlApcerHalfJpegSeventyFive}{3.4\%}
@@ -7227,6 +7297,8 @@
 \newcommand{\ExDinoBSdxlCanonOrigOnSdxlEvadeRateCI}{\mbox{[8.2\%, 12.0\%]}}
 \newcommand{\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath}{14.2\%}
 \newcommand{\ExDinoBSdxlCanonSdxlAnyAcceptAnyPathCI}{\mbox{[13.0\%, 15.5\%]}}
+\newcommand{\ExDinoBSdxlCanonSdxlAnyAcceptTwoTries}{12.4\%}
+\newcommand{\ExDinoBSdxlCanonSdxlAnyAcceptTwoTriesCI}{\mbox{[11.2\%, 13.7\%]}}
 \newcommand{\ExDinoBSdxlCanonSdxlApcerHalf}{12.2\%}
 \newcommand{\ExDinoBSdxlCanonSdxlApcerHalfCI}{\mbox{[11.0\%, 13.4\%]}}
 \newcommand{\ExDinoBSdxlCanonSdxlApcerHalfJpegSeventyFive}{3.8\%}
@@ -7367,6 +7439,8 @@
 \newcommand{\ExDinoBSdxlJointDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}8.3, \ensuremath{-}4.9]}}
 \newcommand{\ExDinoBSdxlJointFakeAnyAcceptAnyPath}{39.5\%}
 \newcommand{\ExDinoBSdxlJointFakeAnyAcceptAnyPathCI}{\mbox{[38.4\%, 40.6\%]}}
+\newcommand{\ExDinoBSdxlJointFakeAnyAcceptTwoTries}{34.3\%}
+\newcommand{\ExDinoBSdxlJointFakeAnyAcceptTwoTriesCI}{\mbox{[33.2\%, 35.3\%]}}
 \newcommand{\ExDinoBSdxlJointFakeApcerHalf}{26.4\%}
 \newcommand{\ExDinoBSdxlJointFakeApcerHalfCI}{\mbox{[25.4\%, 27.4\%]}}
 \newcommand{\ExDinoBSdxlJointFakeApcerHalfJpegSeventyFive}{4.6\%}
@@ -7722,6 +7796,8 @@
 \newcommand{\ExDinoBSdxlJointOrigOnSdxlEvadeRateCI}{\mbox{[7.4\%, 10.2\%]}}
 \newcommand{\ExDinoBSdxlJointSdxlAnyAcceptAnyPath}{25.1\%}
 \newcommand{\ExDinoBSdxlJointSdxlAnyAcceptAnyPathCI}{\mbox{[24.2\%, 26.0\%]}}
+\newcommand{\ExDinoBSdxlJointSdxlAnyAcceptTwoTries}{24.1\%}
+\newcommand{\ExDinoBSdxlJointSdxlAnyAcceptTwoTriesCI}{\mbox{[23.4\%, 24.9\%]}}
 \newcommand{\ExDinoBSdxlJointSdxlApcerHalf}{15.2\%}
 \newcommand{\ExDinoBSdxlJointSdxlApcerHalfCI}{\mbox{[14.3\%, 16.1\%]}}
 \newcommand{\ExDinoBSdxlJointSdxlApcerHalfJpegSeventyFive}{2.1\%}
@@ -7828,6 +7904,8 @@
 \newcommand{\ExDinoBSdxlJointSizeImdbRealSideCI}{\mbox{[0.001, 0.003]}}
 \newcommand{\ExDinoBSdxlOrigFakeAnyAcceptAnyPath}{37.1\%}
 \newcommand{\ExDinoBSdxlOrigFakeAnyAcceptAnyPathCI}{\mbox{[35.9\%, 38.3\%]}}
+\newcommand{\ExDinoBSdxlOrigFakeAnyAcceptTwoTries}{33.9\%}
+\newcommand{\ExDinoBSdxlOrigFakeAnyAcceptTwoTriesCI}{\mbox{[32.8\%, 35.1\%]}}
 \newcommand{\ExDinoBSdxlOrigFakeApcerHalf}{4.0\%}
 \newcommand{\ExDinoBSdxlOrigFakeApcerHalfCI}{\mbox{[3.4\%, 4.7\%]}}
 \newcommand{\ExDinoBSdxlOrigFakeApcerHalfJpegSeventyFive}{0.5\%}
@@ -8105,6 +8183,8 @@
 \newcommand{\ExDinoBSdxlOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.201, 0.226]}}
 \newcommand{\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath}{32.6\%}
 \newcommand{\ExDinoBSdxlOrigSdxlAnyAcceptAnyPathCI}{\mbox{[31.1\%, 34.0\%]}}
+\newcommand{\ExDinoBSdxlOrigSdxlAnyAcceptTwoTries}{31.5\%}
+\newcommand{\ExDinoBSdxlOrigSdxlAnyAcceptTwoTriesCI}{\mbox{[30.2\%, 32.9\%]}}
 \newcommand{\ExDinoBSdxlOrigSdxlApcerHalf}{1.7\%}
 \newcommand{\ExDinoBSdxlOrigSdxlApcerHalfCI}{\mbox{[1.3\%, 2.1\%]}}
 \newcommand{\ExDinoBSdxlOrigSdxlApcerHalfJpegSeventyFive}{0.4\%}
@@ -8243,6 +8323,8 @@
 \newcommand{\ExDinoBSdxlWFiftyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}5.3, \ensuremath{-}3.6]}}
 \newcommand{\ExDinoBSdxlWFiftyFakeAnyAcceptAnyPath}{42.7\%}
 \newcommand{\ExDinoBSdxlWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[41.6\%, 43.7\%]}}
+\newcommand{\ExDinoBSdxlWFiftyFakeAnyAcceptTwoTries}{39.2\%}
+\newcommand{\ExDinoBSdxlWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[38.1\%, 40.2\%]}}
 \newcommand{\ExDinoBSdxlWFiftyFakeApcerHalf}{24.3\%}
 \newcommand{\ExDinoBSdxlWFiftyFakeApcerHalfCI}{\mbox{[23.3\%, 25.3\%]}}
 \newcommand{\ExDinoBSdxlWFiftyFakeApcerHalfJpegSeventyFive}{1.6\%}
@@ -8598,6 +8680,8 @@
 \newcommand{\ExDinoBSdxlWFiftyOrigOnSdxlEvadeRateCI}{\mbox{[7.5\%, 10.8\%]}}
 \newcommand{\ExDinoBSdxlWFiftySdxlAnyAcceptAnyPath}{28.9\%}
 \newcommand{\ExDinoBSdxlWFiftySdxlAnyAcceptAnyPathCI}{\mbox{[27.9\%, 30.0\%]}}
+\newcommand{\ExDinoBSdxlWFiftySdxlAnyAcceptTwoTries}{28.8\%}
+\newcommand{\ExDinoBSdxlWFiftySdxlAnyAcceptTwoTriesCI}{\mbox{[27.8\%, 29.8\%]}}
 \newcommand{\ExDinoBSdxlWFiftySdxlApcerHalf}{14.9\%}
 \newcommand{\ExDinoBSdxlWFiftySdxlApcerHalfCI}{\mbox{[14.1\%, 15.7\%]}}
 \newcommand{\ExDinoBSdxlWFiftySdxlApcerHalfJpegSeventyFive}{1.2\%}
@@ -8734,6 +8818,8 @@
 \newcommand{\ExDinoBSdxlWNinetyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}5.1, \ensuremath{-}3.4]}}
 \newcommand{\ExDinoBSdxlWNinetyFakeAnyAcceptAnyPath}{40.6\%}
 \newcommand{\ExDinoBSdxlWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[39.5\%, 41.7\%]}}
+\newcommand{\ExDinoBSdxlWNinetyFakeAnyAcceptTwoTries}{38.0\%}
+\newcommand{\ExDinoBSdxlWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[36.9\%, 39.1\%]}}
 \newcommand{\ExDinoBSdxlWNinetyFakeApcerHalf}{10.9\%}
 \newcommand{\ExDinoBSdxlWNinetyFakeApcerHalfCI}{\mbox{[10.1\%, 11.8\%]}}
 \newcommand{\ExDinoBSdxlWNinetyFakeApcerHalfJpegSeventyFive}{0.6\%}
@@ -9089,6 +9175,8 @@
 \newcommand{\ExDinoBSdxlWNinetyOrigOnSdxlEvadeRateCI}{\mbox{[7.6\%, 11.0\%]}}
 \newcommand{\ExDinoBSdxlWNinetySdxlAnyAcceptAnyPath}{29.3\%}
 \newcommand{\ExDinoBSdxlWNinetySdxlAnyAcceptAnyPathCI}{\mbox{[28.3\%, 30.4\%]}}
+\newcommand{\ExDinoBSdxlWNinetySdxlAnyAcceptTwoTries}{29.2\%}
+\newcommand{\ExDinoBSdxlWNinetySdxlAnyAcceptTwoTriesCI}{\mbox{[28.2\%, 30.2\%]}}
 \newcommand{\ExDinoBSdxlWNinetySdxlApcerHalf}{5.9\%}
 \newcommand{\ExDinoBSdxlWNinetySdxlApcerHalfCI}{\mbox{[5.2\%, 6.6\%]}}
 \newcommand{\ExDinoBSdxlWNinetySdxlApcerHalfJpegSeventyFive}{0.3\%}
@@ -9225,6 +9313,8 @@
 \newcommand{\ExDinoBSdxlWSeventyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}5.5, \ensuremath{-}3.8]}}
 \newcommand{\ExDinoBSdxlWSeventyFakeAnyAcceptAnyPath}{41.3\%}
 \newcommand{\ExDinoBSdxlWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[40.2\%, 42.4\%]}}
+\newcommand{\ExDinoBSdxlWSeventyFakeAnyAcceptTwoTries}{38.3\%}
+\newcommand{\ExDinoBSdxlWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[37.2\%, 39.4\%]}}
 \newcommand{\ExDinoBSdxlWSeventyFakeApcerHalf}{18.3\%}
 \newcommand{\ExDinoBSdxlWSeventyFakeApcerHalfCI}{\mbox{[17.3\%, 19.3\%]}}
 \newcommand{\ExDinoBSdxlWSeventyFakeApcerHalfJpegSeventyFive}{1.0\%}
@@ -9580,6 +9670,8 @@
 \newcommand{\ExDinoBSdxlWSeventyOrigOnSdxlEvadeRateCI}{\mbox{[7.6\%, 10.7\%]}}
 \newcommand{\ExDinoBSdxlWSeventySdxlAnyAcceptAnyPath}{28.7\%}
 \newcommand{\ExDinoBSdxlWSeventySdxlAnyAcceptAnyPathCI}{\mbox{[27.7\%, 29.7\%]}}
+\newcommand{\ExDinoBSdxlWSeventySdxlAnyAcceptTwoTries}{28.6\%}
+\newcommand{\ExDinoBSdxlWSeventySdxlAnyAcceptTwoTriesCI}{\mbox{[27.6\%, 29.6\%]}}
 \newcommand{\ExDinoBSdxlWSeventySdxlApcerHalf}{11.4\%}
 \newcommand{\ExDinoBSdxlWSeventySdxlApcerHalfCI}{\mbox{[10.6\%, 12.2\%]}}
 \newcommand{\ExDinoBSdxlWSeventySdxlApcerHalfJpegSeventyFive}{0.6\%}
@@ -9716,6 +9808,8 @@
 \newcommand{\ExDinoBSdxlWTenDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}4.8, \ensuremath{-}1.5]}}
 \newcommand{\ExDinoBSdxlWTenFakeAnyAcceptAnyPath}{54.0\%}
 \newcommand{\ExDinoBSdxlWTenFakeAnyAcceptAnyPathCI}{\mbox{[53.0\%, 55.0\%]}}
+\newcommand{\ExDinoBSdxlWTenFakeAnyAcceptTwoTries}{41.6\%}
+\newcommand{\ExDinoBSdxlWTenFakeAnyAcceptTwoTriesCI}{\mbox{[40.6\%, 42.6\%]}}
 \newcommand{\ExDinoBSdxlWTenFakeApcerHalf}{40.5\%}
 \newcommand{\ExDinoBSdxlWTenFakeApcerHalfCI}{\mbox{[39.6\%, 41.5\%]}}
 \newcommand{\ExDinoBSdxlWTenFakeApcerHalfJpegSeventyFive}{5.3\%}
@@ -10071,6 +10165,8 @@
 \newcommand{\ExDinoBSdxlWTenOrigOnSdxlEvadeRateCI}{\mbox{[7.2\%, 10.8\%]}}
 \newcommand{\ExDinoBSdxlWTenSdxlAnyAcceptAnyPath}{31.5\%}
 \newcommand{\ExDinoBSdxlWTenSdxlAnyAcceptAnyPathCI}{\mbox{[30.3\%, 32.7\%]}}
+\newcommand{\ExDinoBSdxlWTenSdxlAnyAcceptTwoTries}{29.7\%}
+\newcommand{\ExDinoBSdxlWTenSdxlAnyAcceptTwoTriesCI}{\mbox{[28.6\%, 30.8\%]}}
 \newcommand{\ExDinoBSdxlWTenSdxlApcerHalf}{24.1\%}
 \newcommand{\ExDinoBSdxlWTenSdxlApcerHalfCI}{\mbox{[23.1\%, 25.1\%]}}
 \newcommand{\ExDinoBSdxlWTenSdxlApcerHalfJpegSeventyFive}{3.3\%}
@@ -10207,6 +10303,8 @@
 \newcommand{\ExDinoBSdxlWThirtyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}4.7, \ensuremath{-}1.9]}}
 \newcommand{\ExDinoBSdxlWThirtyFakeAnyAcceptAnyPath}{45.8\%}
 \newcommand{\ExDinoBSdxlWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[44.8\%, 46.9\%]}}
+\newcommand{\ExDinoBSdxlWThirtyFakeAnyAcceptTwoTries}{40.1\%}
+\newcommand{\ExDinoBSdxlWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[39.1\%, 41.2\%]}}
 \newcommand{\ExDinoBSdxlWThirtyFakeApcerHalf}{30.0\%}
 \newcommand{\ExDinoBSdxlWThirtyFakeApcerHalfCI}{\mbox{[29.1\%, 31.0\%]}}
 \newcommand{\ExDinoBSdxlWThirtyFakeApcerHalfJpegSeventyFive}{2.4\%}
@@ -10562,6 +10660,8 @@
 \newcommand{\ExDinoBSdxlWThirtyOrigOnSdxlEvadeRateCI}{\mbox{[7.4\%, 10.7\%]}}
 \newcommand{\ExDinoBSdxlWThirtySdxlAnyAcceptAnyPath}{29.3\%}
 \newcommand{\ExDinoBSdxlWThirtySdxlAnyAcceptAnyPathCI}{\mbox{[28.3\%, 30.4\%]}}
+\newcommand{\ExDinoBSdxlWThirtySdxlAnyAcceptTwoTries}{29.1\%}
+\newcommand{\ExDinoBSdxlWThirtySdxlAnyAcceptTwoTriesCI}{\mbox{[28.1\%, 30.1\%]}}
 \newcommand{\ExDinoBSdxlWThirtySdxlApcerHalf}{18.6\%}
 \newcommand{\ExDinoBSdxlWThirtySdxlApcerHalfCI}{\mbox{[17.7\%, 19.4\%]}}
 \newcommand{\ExDinoBSdxlWThirtySdxlApcerHalfJpegSeventyFive}{1.9\%}
@@ -10689,6 +10789,8 @@
 \newcommand{\ExDinoBWFiftyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}12.3, \ensuremath{-}11.0]}}
 \newcommand{\ExDinoBWFiftyFakeAnyAcceptAnyPath}{42.7\%}
 \newcommand{\ExDinoBWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[41.6\%, 43.6\%]}}
+\newcommand{\ExDinoBWFiftyFakeAnyAcceptTwoTries}{39.2\%}
+\newcommand{\ExDinoBWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[38.2\%, 40.1\%]}}
 \newcommand{\ExDinoBWFiftyFakeApcerHalf}{24.3\%}
 \newcommand{\ExDinoBWFiftyFakeApcerHalfCI}{\mbox{[23.3\%, 25.3\%]}}
 \newcommand{\ExDinoBWFiftyFakeApcerHalfJpegSeventyFive}{1.6\%}
@@ -11068,6 +11170,8 @@
 \newcommand{\ExDinoBWNinetyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}3.4, \ensuremath{-}2.4]}}
 \newcommand{\ExDinoBWNinetyFakeAnyAcceptAnyPath}{40.6\%}
 \newcommand{\ExDinoBWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[39.5\%, 41.7\%]}}
+\newcommand{\ExDinoBWNinetyFakeAnyAcceptTwoTries}{38.0\%}
+\newcommand{\ExDinoBWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[37.0\%, 39.0\%]}}
 \newcommand{\ExDinoBWNinetyFakeApcerHalf}{10.9\%}
 \newcommand{\ExDinoBWNinetyFakeApcerHalfCI}{\mbox{[10.1\%, 11.8\%]}}
 \newcommand{\ExDinoBWNinetyFakeApcerHalfJpegSeventyFive}{0.6\%}
@@ -11447,6 +11551,8 @@
 \newcommand{\ExDinoBWSeventyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}9.7, \ensuremath{-}8.5]}}
 \newcommand{\ExDinoBWSeventyFakeAnyAcceptAnyPath}{41.3\%}
 \newcommand{\ExDinoBWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[40.2\%, 42.3\%]}}
+\newcommand{\ExDinoBWSeventyFakeAnyAcceptTwoTries}{38.3\%}
+\newcommand{\ExDinoBWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[37.3\%, 39.3\%]}}
 \newcommand{\ExDinoBWSeventyFakeApcerHalf}{18.3\%}
 \newcommand{\ExDinoBWSeventyFakeApcerHalfCI}{\mbox{[17.3\%, 19.3\%]}}
 \newcommand{\ExDinoBWSeventyFakeApcerHalfJpegSeventyFive}{1.0\%}
@@ -11826,6 +11932,8 @@
 \newcommand{\ExDinoBWTenDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}12.3, \ensuremath{-}10.8]}}
 \newcommand{\ExDinoBWTenFakeAnyAcceptAnyPath}{54.0\%}
 \newcommand{\ExDinoBWTenFakeAnyAcceptAnyPathCI}{\mbox{[53.0\%, 55.0\%]}}
+\newcommand{\ExDinoBWTenFakeAnyAcceptTwoTries}{41.6\%}
+\newcommand{\ExDinoBWTenFakeAnyAcceptTwoTriesCI}{\mbox{[40.7\%, 42.6\%]}}
 \newcommand{\ExDinoBWTenFakeApcerHalf}{40.5\%}
 \newcommand{\ExDinoBWTenFakeApcerHalfCI}{\mbox{[39.6\%, 41.5\%]}}
 \newcommand{\ExDinoBWTenFakeApcerHalfJpegSeventyFive}{5.3\%}
@@ -12205,6 +12313,8 @@
 \newcommand{\ExDinoBWThirtyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}12.6, \ensuremath{-}11.2]}}
 \newcommand{\ExDinoBWThirtyFakeAnyAcceptAnyPath}{45.8\%}
 \newcommand{\ExDinoBWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[44.8\%, 46.8\%]}}
+\newcommand{\ExDinoBWThirtyFakeAnyAcceptTwoTries}{40.1\%}
+\newcommand{\ExDinoBWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[39.2\%, 41.1\%]}}
 \newcommand{\ExDinoBWThirtyFakeApcerHalf}{30.0\%}
 \newcommand{\ExDinoBWThirtyFakeApcerHalfCI}{\mbox{[29.0\%, 30.9\%]}}
 \newcommand{\ExDinoBWThirtyFakeApcerHalfJpegSeventyFive}{2.4\%}
@@ -12561,12 +12671,24 @@
 \newcommand{\ExDinoBWThirtySizeImdbMatched}{0.909}
 \newcommand{\ExDinoBWThirtySizeImdbRealSide}{\ensuremath{-}0.006}
 \newcommand{\ExDinoBWThirtySizeImdbRealSideCI}{\mbox{[\ensuremath{-}0.007, \ensuremath{-}0.005]}}
+\newcommand{\ExDinoThreeLBlindFakeApcer}{10.5\%}
+\newcommand{\ExDinoThreeLBlindFakeApcerCI}{\mbox{[9.7\%, 11.3\%]}}
+\newcommand{\ExDinoThreeLBlindFakeApcerPath}{JPEG 95}
+\newcommand{\ExDinoThreeLBlindImdbBpcer}{57.0\%}
+\newcommand{\ExDinoThreeLBlindImdbBpcerCI}{\mbox{[56.0\%, 57.9\%]}}
+\newcommand{\ExDinoThreeLBlindImdbBpcerPath}{112\,px+JPEG 75}
 \newcommand{\ExDinoThreeLDSizeFfhq}{0.203}
 \newcommand{\ExDinoThreeLDSizeFfhqCI}{\mbox{[0.194, 0.212]}}
 \newcommand{\ExDinoThreeLDSizeImdb}{0.071}
 \newcommand{\ExDinoThreeLDSizeImdbCI}{\mbox{[0.066, 0.075]}}
+\newcommand{\ExDinoThreeLGateFakeApcer}{10.5\%}
+\newcommand{\ExDinoThreeLGateFakeApcerPath}{JPEG 95}
+\newcommand{\ExDinoThreeLGateImdbBpcer}{57.0\%}
+\newcommand{\ExDinoThreeLGateImdbBpcerPath}{112\,px+JPEG 75}
 \newcommand{\ExDinoThreeLOrigFakeAnyAcceptAnyPath}{15.5\%}
 \newcommand{\ExDinoThreeLOrigFakeAnyAcceptAnyPathCI}{\mbox{[14.5\%, 16.4\%]}}
+\newcommand{\ExDinoThreeLOrigFakeAnyAcceptTwoTries}{13.1\%}
+\newcommand{\ExDinoThreeLOrigFakeAnyAcceptTwoTriesCI}{\mbox{[12.2\%, 14.0\%]}}
 \newcommand{\ExDinoThreeLOrigFakeApcerHalf}{1.2\%}
 \newcommand{\ExDinoThreeLOrigFakeApcerHalfCI}{\mbox{[0.9\%, 1.5\%]}}
 \newcommand{\ExDinoThreeLOrigFakeApcerHalfJpegSeventyFive}{0.6\%}
@@ -12847,6 +12969,8 @@
 \newcommand{\ExDinoThreeLSdxlDSizeImdbCI}{\mbox{[0.066, 0.075]}}
 \newcommand{\ExDinoThreeLSdxlOrigFakeAnyAcceptAnyPath}{15.5\%}
 \newcommand{\ExDinoThreeLSdxlOrigFakeAnyAcceptAnyPathCI}{\mbox{[14.5\%, 16.4\%]}}
+\newcommand{\ExDinoThreeLSdxlOrigFakeAnyAcceptTwoTries}{13.1\%}
+\newcommand{\ExDinoThreeLSdxlOrigFakeAnyAcceptTwoTriesCI}{\mbox{[12.2\%, 14.0\%]}}
 \newcommand{\ExDinoThreeLSdxlOrigFakeApcerHalf}{1.2\%}
 \newcommand{\ExDinoThreeLSdxlOrigFakeApcerHalfCI}{\mbox{[0.9\%, 1.5\%]}}
 \newcommand{\ExDinoThreeLSdxlOrigFakeApcerHalfJpegSeventyFive}{0.6\%}
@@ -13114,6 +13238,8 @@
 \newcommand{\ExDinoThreeLSdxlOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.043, 0.054]}}
 \newcommand{\ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath}{14.2\%}
 \newcommand{\ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPathCI}{\mbox{[12.8\%, 15.7\%]}}
+\newcommand{\ExDinoThreeLSdxlOrigSdxlAnyAcceptTwoTries}{10.9\%}
+\newcommand{\ExDinoThreeLSdxlOrigSdxlAnyAcceptTwoTriesCI}{\mbox{[9.7\%, 12.0\%]}}
 \newcommand{\ExDinoThreeLSdxlOrigSdxlApcerHalf}{0.9\%}
 \newcommand{\ExDinoThreeLSdxlOrigSdxlApcerHalfCI}{\mbox{[0.6\%, 1.2\%]}}
 \newcommand{\ExDinoThreeLSdxlOrigSdxlApcerHalfJpegSeventyFive}{0.8\%}
@@ -13252,6 +13378,8 @@
 \newcommand{\ExDinoThreeLSdxlWFiftyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}0.3, +1.5]}}
 \newcommand{\ExDinoThreeLSdxlWFiftyFakeAnyAcceptAnyPath}{20.1\%}
 \newcommand{\ExDinoThreeLSdxlWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[19.0\%, 21.1\%]}}
+\newcommand{\ExDinoThreeLSdxlWFiftyFakeAnyAcceptTwoTries}{14.4\%}
+\newcommand{\ExDinoThreeLSdxlWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[13.4\%, 15.3\%]}}
 \newcommand{\ExDinoThreeLSdxlWFiftyFakeApcerHalf}{9.6\%}
 \newcommand{\ExDinoThreeLSdxlWFiftyFakeApcerHalfCI}{\mbox{[8.7\%, 10.4\%]}}
 \newcommand{\ExDinoThreeLSdxlWFiftyFakeApcerHalfJpegSeventyFive}{1.5\%}
@@ -13595,6 +13723,8 @@
 \newcommand{\ExDinoThreeLSdxlWFiftyOrigOnSdxlEvadeRateCI}{\mbox{[4.3\%, 6.3\%]}}
 \newcommand{\ExDinoThreeLSdxlWFiftySdxlAnyAcceptAnyPath}{13.0\%}
 \newcommand{\ExDinoThreeLSdxlWFiftySdxlAnyAcceptAnyPathCI}{\mbox{[11.8\%, 14.2\%]}}
+\newcommand{\ExDinoThreeLSdxlWFiftySdxlAnyAcceptTwoTries}{7.6\%}
+\newcommand{\ExDinoThreeLSdxlWFiftySdxlAnyAcceptTwoTriesCI}{\mbox{[6.7\%, 8.7\%]}}
 \newcommand{\ExDinoThreeLSdxlWFiftySdxlApcerHalf}{6.1\%}
 \newcommand{\ExDinoThreeLSdxlWFiftySdxlApcerHalfCI}{\mbox{[5.3\%, 6.9\%]}}
 \newcommand{\ExDinoThreeLSdxlWFiftySdxlApcerHalfJpegSeventyFive}{1.6\%}
@@ -13731,6 +13861,8 @@
 \newcommand{\ExDinoThreeLSdxlWNinetyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}3.3, \ensuremath{-}1.9]}}
 \newcommand{\ExDinoThreeLSdxlWNinetyFakeAnyAcceptAnyPath}{16.8\%}
 \newcommand{\ExDinoThreeLSdxlWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[15.8\%, 17.8\%]}}
+\newcommand{\ExDinoThreeLSdxlWNinetyFakeAnyAcceptTwoTries}{14.5\%}
+\newcommand{\ExDinoThreeLSdxlWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[13.5\%, 15.5\%]}}
 \newcommand{\ExDinoThreeLSdxlWNinetyFakeApcerHalf}{3.6\%}
 \newcommand{\ExDinoThreeLSdxlWNinetyFakeApcerHalfCI}{\mbox{[3.1\%, 4.1\%]}}
 \newcommand{\ExDinoThreeLSdxlWNinetyFakeApcerHalfJpegSeventyFive}{0.6\%}
@@ -14074,6 +14206,8 @@
 \newcommand{\ExDinoThreeLSdxlWNinetyOrigOnSdxlEvadeRateCI}{\mbox{[4.3\%, 6.2\%]}}
 \newcommand{\ExDinoThreeLSdxlWNinetySdxlAnyAcceptAnyPath}{10.9\%}
 \newcommand{\ExDinoThreeLSdxlWNinetySdxlAnyAcceptAnyPathCI}{\mbox{[9.8\%, 12.1\%]}}
+\newcommand{\ExDinoThreeLSdxlWNinetySdxlAnyAcceptTwoTries}{9.3\%}
+\newcommand{\ExDinoThreeLSdxlWNinetySdxlAnyAcceptTwoTriesCI}{\mbox{[8.3\%, 10.3\%]}}
 \newcommand{\ExDinoThreeLSdxlWNinetySdxlApcerHalf}{2.1\%}
 \newcommand{\ExDinoThreeLSdxlWNinetySdxlApcerHalfCI}{\mbox{[1.7\%, 2.6\%]}}
 \newcommand{\ExDinoThreeLSdxlWNinetySdxlApcerHalfJpegSeventyFive}{1.0\%}
@@ -14210,6 +14344,8 @@
 \newcommand{\ExDinoThreeLSdxlWSeventyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}2.1, \ensuremath{-}0.4]}}
 \newcommand{\ExDinoThreeLSdxlWSeventyFakeAnyAcceptAnyPath}{18.0\%}
 \newcommand{\ExDinoThreeLSdxlWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[17.0\%, 18.9\%]}}
+\newcommand{\ExDinoThreeLSdxlWSeventyFakeAnyAcceptTwoTries}{14.3\%}
+\newcommand{\ExDinoThreeLSdxlWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[13.3\%, 15.2\%]}}
 \newcommand{\ExDinoThreeLSdxlWSeventyFakeApcerHalf}{6.5\%}
 \newcommand{\ExDinoThreeLSdxlWSeventyFakeApcerHalfCI}{\mbox{[5.8\%, 7.2\%]}}
 \newcommand{\ExDinoThreeLSdxlWSeventyFakeApcerHalfJpegSeventyFive}{1.0\%}
@@ -14553,6 +14689,8 @@
 \newcommand{\ExDinoThreeLSdxlWSeventyOrigOnSdxlEvadeRateCI}{\mbox{[4.3\%, 6.2\%]}}
 \newcommand{\ExDinoThreeLSdxlWSeventySdxlAnyAcceptAnyPath}{11.6\%}
 \newcommand{\ExDinoThreeLSdxlWSeventySdxlAnyAcceptAnyPathCI}{\mbox{[10.4\%, 12.8\%]}}
+\newcommand{\ExDinoThreeLSdxlWSeventySdxlAnyAcceptTwoTries}{8.2\%}
+\newcommand{\ExDinoThreeLSdxlWSeventySdxlAnyAcceptTwoTriesCI}{\mbox{[7.2\%, 9.2\%]}}
 \newcommand{\ExDinoThreeLSdxlWSeventySdxlApcerHalf}{4.2\%}
 \newcommand{\ExDinoThreeLSdxlWSeventySdxlApcerHalfCI}{\mbox{[3.5\%, 4.9\%]}}
 \newcommand{\ExDinoThreeLSdxlWSeventySdxlApcerHalfJpegSeventyFive}{1.3\%}
@@ -14689,6 +14827,8 @@
 \newcommand{\ExDinoThreeLSdxlWTenDiffSdxlEvadeCI}{\mbox{[+10.9, +13.7]}}
 \newcommand{\ExDinoThreeLSdxlWTenFakeAnyAcceptAnyPath}{34.1\%}
 \newcommand{\ExDinoThreeLSdxlWTenFakeAnyAcceptAnyPathCI}{\mbox{[32.9\%, 35.3\%]}}
+\newcommand{\ExDinoThreeLSdxlWTenFakeAnyAcceptTwoTries}{14.0\%}
+\newcommand{\ExDinoThreeLSdxlWTenFakeAnyAcceptTwoTriesCI}{\mbox{[13.0\%, 14.9\%]}}
 \newcommand{\ExDinoThreeLSdxlWTenFakeApcerHalf}{18.7\%}
 \newcommand{\ExDinoThreeLSdxlWTenFakeApcerHalfCI}{\mbox{[17.7\%, 19.7\%]}}
 \newcommand{\ExDinoThreeLSdxlWTenFakeApcerHalfJpegSeventyFive}{3.1\%}
@@ -15032,6 +15172,8 @@
 \newcommand{\ExDinoThreeLSdxlWTenOrigOnSdxlEvadeRateCI}{\mbox{[4.3\%, 6.2\%]}}
 \newcommand{\ExDinoThreeLSdxlWTenSdxlAnyAcceptAnyPath}{23.0\%}
 \newcommand{\ExDinoThreeLSdxlWTenSdxlAnyAcceptAnyPathCI}{\mbox{[21.4\%, 24.6\%]}}
+\newcommand{\ExDinoThreeLSdxlWTenSdxlAnyAcceptTwoTries}{6.8\%}
+\newcommand{\ExDinoThreeLSdxlWTenSdxlAnyAcceptTwoTriesCI}{\mbox{[5.8\%, 7.8\%]}}
 \newcommand{\ExDinoThreeLSdxlWTenSdxlApcerHalf}{13.7\%}
 \newcommand{\ExDinoThreeLSdxlWTenSdxlApcerHalfCI}{\mbox{[12.6\%, 14.9\%]}}
 \newcommand{\ExDinoThreeLSdxlWTenSdxlApcerHalfJpegSeventyFive}{2.5\%}
@@ -15168,6 +15310,8 @@
 \newcommand{\ExDinoThreeLSdxlWThirtyDiffSdxlEvadeCI}{\mbox{[+3.1, +5.3]}}
 \newcommand{\ExDinoThreeLSdxlWThirtyFakeAnyAcceptAnyPath}{23.9\%}
 \newcommand{\ExDinoThreeLSdxlWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[22.8\%, 25.0\%]}}
+\newcommand{\ExDinoThreeLSdxlWThirtyFakeAnyAcceptTwoTries}{14.3\%}
+\newcommand{\ExDinoThreeLSdxlWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[13.4\%, 15.3\%]}}
 \newcommand{\ExDinoThreeLSdxlWThirtyFakeApcerHalf}{12.2\%}
 \newcommand{\ExDinoThreeLSdxlWThirtyFakeApcerHalfCI}{\mbox{[11.3\%, 13.1\%]}}
 \newcommand{\ExDinoThreeLSdxlWThirtyFakeApcerHalfJpegSeventyFive}{2.0\%}
@@ -15511,6 +15655,8 @@
 \newcommand{\ExDinoThreeLSdxlWThirtyOrigOnSdxlEvadeRateCI}{\mbox{[4.3\%, 6.3\%]}}
 \newcommand{\ExDinoThreeLSdxlWThirtySdxlAnyAcceptAnyPath}{15.8\%}
 \newcommand{\ExDinoThreeLSdxlWThirtySdxlAnyAcceptAnyPathCI}{\mbox{[14.5\%, 17.2\%]}}
+\newcommand{\ExDinoThreeLSdxlWThirtySdxlAnyAcceptTwoTries}{7.3\%}
+\newcommand{\ExDinoThreeLSdxlWThirtySdxlAnyAcceptTwoTriesCI}{\mbox{[6.3\%, 8.3\%]}}
 \newcommand{\ExDinoThreeLSdxlWThirtySdxlApcerHalf}{8.6\%}
 \newcommand{\ExDinoThreeLSdxlWThirtySdxlApcerHalfCI}{\mbox{[7.6\%, 9.5\%]}}
 \newcommand{\ExDinoThreeLSdxlWThirtySdxlApcerHalfJpegSeventyFive}{1.8\%}
@@ -15638,6 +15784,8 @@
 \newcommand{\ExDinoThreeLWFiftyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}16.2, \ensuremath{-}15.0]}}
 \newcommand{\ExDinoThreeLWFiftyFakeAnyAcceptAnyPath}{20.1\%}
 \newcommand{\ExDinoThreeLWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[19.1\%, 21.3\%]}}
+\newcommand{\ExDinoThreeLWFiftyFakeAnyAcceptTwoTries}{14.4\%}
+\newcommand{\ExDinoThreeLWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[13.4\%, 15.3\%]}}
 \newcommand{\ExDinoThreeLWFiftyFakeApcerHalf}{9.6\%}
 \newcommand{\ExDinoThreeLWFiftyFakeApcerHalfCI}{\mbox{[8.8\%, 10.4\%]}}
 \newcommand{\ExDinoThreeLWFiftyFakeApcerHalfJpegSeventyFive}{1.5\%}
@@ -16005,6 +16153,8 @@
 \newcommand{\ExDinoThreeLWNinetyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}4.4, \ensuremath{-}3.4]}}
 \newcommand{\ExDinoThreeLWNinetyFakeAnyAcceptAnyPath}{16.8\%}
 \newcommand{\ExDinoThreeLWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[15.9\%, 17.9\%]}}
+\newcommand{\ExDinoThreeLWNinetyFakeAnyAcceptTwoTries}{14.5\%}
+\newcommand{\ExDinoThreeLWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[13.6\%, 15.4\%]}}
 \newcommand{\ExDinoThreeLWNinetyFakeApcerHalf}{3.6\%}
 \newcommand{\ExDinoThreeLWNinetyFakeApcerHalfCI}{\mbox{[3.1\%, 4.1\%]}}
 \newcommand{\ExDinoThreeLWNinetyFakeApcerHalfJpegSeventyFive}{0.6\%}
@@ -16372,6 +16522,8 @@
 \newcommand{\ExDinoThreeLWSeventyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}12.1, \ensuremath{-}11.1]}}
 \newcommand{\ExDinoThreeLWSeventyFakeAnyAcceptAnyPath}{18.0\%}
 \newcommand{\ExDinoThreeLWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[16.9\%, 19.0\%]}}
+\newcommand{\ExDinoThreeLWSeventyFakeAnyAcceptTwoTries}{14.3\%}
+\newcommand{\ExDinoThreeLWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[13.4\%, 15.2\%]}}
 \newcommand{\ExDinoThreeLWSeventyFakeApcerHalf}{6.5\%}
 \newcommand{\ExDinoThreeLWSeventyFakeApcerHalfCI}{\mbox{[5.9\%, 7.3\%]}}
 \newcommand{\ExDinoThreeLWSeventyFakeApcerHalfJpegSeventyFive}{1.0\%}
@@ -16739,6 +16891,8 @@
 \newcommand{\ExDinoThreeLWTenDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}23.3, \ensuremath{-}21.9]}}
 \newcommand{\ExDinoThreeLWTenFakeAnyAcceptAnyPath}{34.1\%}
 \newcommand{\ExDinoThreeLWTenFakeAnyAcceptAnyPathCI}{\mbox{[33.0\%, 35.3\%]}}
+\newcommand{\ExDinoThreeLWTenFakeAnyAcceptTwoTries}{14.0\%}
+\newcommand{\ExDinoThreeLWTenFakeAnyAcceptTwoTriesCI}{\mbox{[13.0\%, 14.9\%]}}
 \newcommand{\ExDinoThreeLWTenFakeApcerHalf}{18.7\%}
 \newcommand{\ExDinoThreeLWTenFakeApcerHalfCI}{\mbox{[17.7\%, 19.8\%]}}
 \newcommand{\ExDinoThreeLWTenFakeApcerHalfJpegSeventyFive}{3.1\%}
@@ -17106,6 +17260,8 @@
 \newcommand{\ExDinoThreeLWThirtyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}20.1, \ensuremath{-}18.8]}}
 \newcommand{\ExDinoThreeLWThirtyFakeAnyAcceptAnyPath}{23.9\%}
 \newcommand{\ExDinoThreeLWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[22.8\%, 25.0\%]}}
+\newcommand{\ExDinoThreeLWThirtyFakeAnyAcceptTwoTries}{14.3\%}
+\newcommand{\ExDinoThreeLWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[13.4\%, 15.3\%]}}
 \newcommand{\ExDinoThreeLWThirtyFakeApcerHalf}{12.2\%}
 \newcommand{\ExDinoThreeLWThirtyFakeApcerHalfCI}{\mbox{[11.3\%, 13.1\%]}}
 \newcommand{\ExDinoThreeLWThirtyFakeApcerHalfJpegSeventyFive}{2.0\%}
@@ -17450,12 +17606,24 @@
 \newcommand{\ExDinoThreeLWThirtySizeImdbMatched}{0.976}
 \newcommand{\ExDinoThreeLWThirtySizeImdbRealSide}{\ensuremath{-}0.001}
 \newcommand{\ExDinoThreeLWThirtySizeImdbRealSideCI}{\mbox{[\ensuremath{-}0.002, \ensuremath{-}0.001]}}
+\newcommand{\ExDinoTwoLBlindFakeApcer}{25.6\%}
+\newcommand{\ExDinoTwoLBlindFakeApcerCI}{\mbox{[24.4\%, 26.7\%]}}
+\newcommand{\ExDinoTwoLBlindFakeApcerPath}{JPEG 95}
+\newcommand{\ExDinoTwoLBlindImdbBpcer}{32.8\%}
+\newcommand{\ExDinoTwoLBlindImdbBpcerCI}{\mbox{[31.9\%, 33.7\%]}}
+\newcommand{\ExDinoTwoLBlindImdbBpcerPath}{112\,px+JPEG 75}
 \newcommand{\ExDinoTwoLDSizeFfhq}{0.239}
 \newcommand{\ExDinoTwoLDSizeFfhqCI}{\mbox{[0.229, 0.248]}}
 \newcommand{\ExDinoTwoLDSizeImdb}{0.131}
 \newcommand{\ExDinoTwoLDSizeImdbCI}{\mbox{[0.127, 0.136]}}
+\newcommand{\ExDinoTwoLGateFakeApcer}{25.6\%}
+\newcommand{\ExDinoTwoLGateFakeApcerPath}{JPEG 95}
+\newcommand{\ExDinoTwoLGateImdbBpcer}{32.8\%}
+\newcommand{\ExDinoTwoLGateImdbBpcerPath}{112\,px+JPEG 75}
 \newcommand{\ExDinoTwoLOrigFakeAnyAcceptAnyPath}{31.4\%}
 \newcommand{\ExDinoTwoLOrigFakeAnyAcceptAnyPathCI}{\mbox{[30.1\%, 32.6\%]}}
+\newcommand{\ExDinoTwoLOrigFakeAnyAcceptTwoTries}{27.0\%}
+\newcommand{\ExDinoTwoLOrigFakeAnyAcceptTwoTriesCI}{\mbox{[25.8\%, 28.1\%]}}
 \newcommand{\ExDinoTwoLOrigFakeApcerHalf}{13.2\%}
 \newcommand{\ExDinoTwoLOrigFakeApcerHalfCI}{\mbox{[12.3\%, 14.1\%]}}
 \newcommand{\ExDinoTwoLOrigFakeApcerHalfJpegSeventyFive}{4.2\%}
@@ -17736,6 +17904,8 @@
 \newcommand{\ExDinoTwoLSdxlDSizeImdbCI}{\mbox{[0.127, 0.136]}}
 \newcommand{\ExDinoTwoLSdxlOrigFakeAnyAcceptAnyPath}{31.4\%}
 \newcommand{\ExDinoTwoLSdxlOrigFakeAnyAcceptAnyPathCI}{\mbox{[30.2\%, 32.6\%]}}
+\newcommand{\ExDinoTwoLSdxlOrigFakeAnyAcceptTwoTries}{27.0\%}
+\newcommand{\ExDinoTwoLSdxlOrigFakeAnyAcceptTwoTriesCI}{\mbox{[25.8\%, 28.2\%]}}
 \newcommand{\ExDinoTwoLSdxlOrigFakeApcerHalf}{13.2\%}
 \newcommand{\ExDinoTwoLSdxlOrigFakeApcerHalfCI}{\mbox{[12.3\%, 14.1\%]}}
 \newcommand{\ExDinoTwoLSdxlOrigFakeApcerHalfJpegSeventyFive}{4.2\%}
@@ -18003,6 +18173,8 @@
 \newcommand{\ExDinoTwoLSdxlOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.025, 0.032]}}
 \newcommand{\ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath}{8.3\%}
 \newcommand{\ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPathCI}{\mbox{[7.0\%, 9.5\%]}}
+\newcommand{\ExDinoTwoLSdxlOrigSdxlAnyAcceptTwoTries}{6.9\%}
+\newcommand{\ExDinoTwoLSdxlOrigSdxlAnyAcceptTwoTriesCI}{\mbox{[5.8\%, 7.9\%]}}
 \newcommand{\ExDinoTwoLSdxlOrigSdxlApcerHalf}{1.9\%}
 \newcommand{\ExDinoTwoLSdxlOrigSdxlApcerHalfCI}{\mbox{[1.3\%, 2.5\%]}}
 \newcommand{\ExDinoTwoLSdxlOrigSdxlApcerHalfJpegSeventyFive}{2.7\%}
@@ -18141,6 +18313,8 @@
 \newcommand{\ExDinoTwoLSdxlWFiftyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}1.7, \ensuremath{-}0.8]}}
 \newcommand{\ExDinoTwoLSdxlWFiftyFakeAnyAcceptAnyPath}{29.2\%}
 \newcommand{\ExDinoTwoLSdxlWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[28.1\%, 30.4\%]}}
+\newcommand{\ExDinoTwoLSdxlWFiftyFakeAnyAcceptTwoTries}{23.5\%}
+\newcommand{\ExDinoTwoLSdxlWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[22.4\%, 24.6\%]}}
 \newcommand{\ExDinoTwoLSdxlWFiftyFakeApcerHalf}{18.3\%}
 \newcommand{\ExDinoTwoLSdxlWFiftyFakeApcerHalfCI}{\mbox{[17.3\%, 19.2\%]}}
 \newcommand{\ExDinoTwoLSdxlWFiftyFakeApcerHalfJpegSeventyFive}{6.7\%}
@@ -18484,6 +18658,8 @@
 \newcommand{\ExDinoTwoLSdxlWFiftyOrigOnSdxlEvadeRateCI}{\mbox{[3.8\%, 5.7\%]}}
 \newcommand{\ExDinoTwoLSdxlWFiftySdxlAnyAcceptAnyPath}{7.6\%}
 \newcommand{\ExDinoTwoLSdxlWFiftySdxlAnyAcceptAnyPathCI}{\mbox{[6.4\%, 8.8\%]}}
+\newcommand{\ExDinoTwoLSdxlWFiftySdxlAnyAcceptTwoTries}{5.8\%}
+\newcommand{\ExDinoTwoLSdxlWFiftySdxlAnyAcceptTwoTriesCI}{\mbox{[4.8\%, 6.7\%]}}
 \newcommand{\ExDinoTwoLSdxlWFiftySdxlApcerHalf}{3.4\%}
 \newcommand{\ExDinoTwoLSdxlWFiftySdxlApcerHalfCI}{\mbox{[2.7\%, 4.2\%]}}
 \newcommand{\ExDinoTwoLSdxlWFiftySdxlApcerHalfJpegSeventyFive}{2.7\%}
@@ -18620,6 +18796,8 @@
 \newcommand{\ExDinoTwoLSdxlWNinetyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}0.8, +0.5]}}
 \newcommand{\ExDinoTwoLSdxlWNinetyFakeAnyAcceptAnyPath}{34.4\%}
 \newcommand{\ExDinoTwoLSdxlWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[33.1\%, 35.5\%]}}
+\newcommand{\ExDinoTwoLSdxlWNinetyFakeAnyAcceptTwoTries}{29.7\%}
+\newcommand{\ExDinoTwoLSdxlWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[28.6\%, 30.8\%]}}
 \newcommand{\ExDinoTwoLSdxlWNinetyFakeApcerHalf}{14.0\%}
 \newcommand{\ExDinoTwoLSdxlWNinetyFakeApcerHalfCI}{\mbox{[13.1\%, 14.9\%]}}
 \newcommand{\ExDinoTwoLSdxlWNinetyFakeApcerHalfJpegSeventyFive}{3.6\%}
@@ -18963,6 +19141,8 @@
 \newcommand{\ExDinoTwoLSdxlWNinetyOrigOnSdxlEvadeRateCI}{\mbox{[3.3\%, 5.1\%]}}
 \newcommand{\ExDinoTwoLSdxlWNinetySdxlAnyAcceptAnyPath}{10.2\%}
 \newcommand{\ExDinoTwoLSdxlWNinetySdxlAnyAcceptAnyPathCI}{\mbox{[9.0\%, 11.4\%]}}
+\newcommand{\ExDinoTwoLSdxlWNinetySdxlAnyAcceptTwoTries}{8.1\%}
+\newcommand{\ExDinoTwoLSdxlWNinetySdxlAnyAcceptTwoTriesCI}{\mbox{[7.2\%, 9.0\%]}}
 \newcommand{\ExDinoTwoLSdxlWNinetySdxlApcerHalf}{2.5\%}
 \newcommand{\ExDinoTwoLSdxlWNinetySdxlApcerHalfCI}{\mbox{[1.9\%, 3.0\%]}}
 \newcommand{\ExDinoTwoLSdxlWNinetySdxlApcerHalfJpegSeventyFive}{0.9\%}
@@ -19099,6 +19279,8 @@
 \newcommand{\ExDinoTwoLSdxlWSeventyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}1.7, \ensuremath{-}0.6]}}
 \newcommand{\ExDinoTwoLSdxlWSeventyFakeAnyAcceptAnyPath}{29.3\%}
 \newcommand{\ExDinoTwoLSdxlWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[28.0\%, 30.4\%]}}
+\newcommand{\ExDinoTwoLSdxlWSeventyFakeAnyAcceptTwoTries}{24.6\%}
+\newcommand{\ExDinoTwoLSdxlWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[23.4\%, 25.7\%]}}
 \newcommand{\ExDinoTwoLSdxlWSeventyFakeApcerHalf}{15.0\%}
 \newcommand{\ExDinoTwoLSdxlWSeventyFakeApcerHalfCI}{\mbox{[14.1\%, 16.0\%]}}
 \newcommand{\ExDinoTwoLSdxlWSeventyFakeApcerHalfJpegSeventyFive}{5.0\%}
@@ -19442,6 +19624,8 @@
 \newcommand{\ExDinoTwoLSdxlWSeventyOrigOnSdxlEvadeRateCI}{\mbox{[3.6\%, 5.5\%]}}
 \newcommand{\ExDinoTwoLSdxlWSeventySdxlAnyAcceptAnyPath}{7.9\%}
 \newcommand{\ExDinoTwoLSdxlWSeventySdxlAnyAcceptAnyPathCI}{\mbox{[6.7\%, 9.0\%]}}
+\newcommand{\ExDinoTwoLSdxlWSeventySdxlAnyAcceptTwoTries}{6.2\%}
+\newcommand{\ExDinoTwoLSdxlWSeventySdxlAnyAcceptTwoTriesCI}{\mbox{[5.2\%, 7.1\%]}}
 \newcommand{\ExDinoTwoLSdxlWSeventySdxlApcerHalf}{2.9\%}
 \newcommand{\ExDinoTwoLSdxlWSeventySdxlApcerHalfCI}{\mbox{[2.2\%, 3.5\%]}}
 \newcommand{\ExDinoTwoLSdxlWSeventySdxlApcerHalfJpegSeventyFive}{2.1\%}
@@ -19578,6 +19762,8 @@
 \newcommand{\ExDinoTwoLSdxlWTenDiffSdxlEvadeCI}{\mbox{[+2.5, +4.1]}}
 \newcommand{\ExDinoTwoLSdxlWTenFakeAnyAcceptAnyPath}{42.2\%}
 \newcommand{\ExDinoTwoLSdxlWTenFakeAnyAcceptAnyPathCI}{\mbox{[40.9\%, 43.5\%]}}
+\newcommand{\ExDinoTwoLSdxlWTenFakeAnyAcceptTwoTries}{25.9\%}
+\newcommand{\ExDinoTwoLSdxlWTenFakeAnyAcceptTwoTriesCI}{\mbox{[24.7\%, 27.0\%]}}
 \newcommand{\ExDinoTwoLSdxlWTenFakeApcerHalf}{32.3\%}
 \newcommand{\ExDinoTwoLSdxlWTenFakeApcerHalfCI}{\mbox{[31.1\%, 33.4\%]}}
 \newcommand{\ExDinoTwoLSdxlWTenFakeApcerHalfJpegSeventyFive}{14.2\%}
@@ -19921,6 +20107,8 @@
 \newcommand{\ExDinoTwoLSdxlWTenOrigOnSdxlEvadeRateCI}{\mbox{[3.7\%, 5.5\%]}}
 \newcommand{\ExDinoTwoLSdxlWTenSdxlAnyAcceptAnyPath}{11.7\%}
 \newcommand{\ExDinoTwoLSdxlWTenSdxlAnyAcceptAnyPathCI}{\mbox{[10.1\%, 13.3\%]}}
+\newcommand{\ExDinoTwoLSdxlWTenSdxlAnyAcceptTwoTries}{6.4\%}
+\newcommand{\ExDinoTwoLSdxlWTenSdxlAnyAcceptTwoTriesCI}{\mbox{[5.3\%, 7.5\%]}}
 \newcommand{\ExDinoTwoLSdxlWTenSdxlApcerHalf}{5.7\%}
 \newcommand{\ExDinoTwoLSdxlWTenSdxlApcerHalfCI}{\mbox{[4.7\%, 6.7\%]}}
 \newcommand{\ExDinoTwoLSdxlWTenSdxlApcerHalfJpegSeventyFive}{6.0\%}
@@ -20057,6 +20245,8 @@
 \newcommand{\ExDinoTwoLSdxlWThirtyDiffSdxlEvadeCI}{\mbox{[\ensuremath{-}0.8, +0.3]}}
 \newcommand{\ExDinoTwoLSdxlWThirtyFakeAnyAcceptAnyPath}{32.0\%}
 \newcommand{\ExDinoTwoLSdxlWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[30.8\%, 33.1\%]}}
+\newcommand{\ExDinoTwoLSdxlWThirtyFakeAnyAcceptTwoTries}{23.3\%}
+\newcommand{\ExDinoTwoLSdxlWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[22.2\%, 24.4\%]}}
 \newcommand{\ExDinoTwoLSdxlWThirtyFakeApcerHalf}{23.0\%}
 \newcommand{\ExDinoTwoLSdxlWThirtyFakeApcerHalfCI}{\mbox{[22.0\%, 24.0\%]}}
 \newcommand{\ExDinoTwoLSdxlWThirtyFakeApcerHalfJpegSeventyFive}{8.8\%}
@@ -20400,6 +20590,8 @@
 \newcommand{\ExDinoTwoLSdxlWThirtyOrigOnSdxlEvadeRateCI}{\mbox{[3.9\%, 5.7\%]}}
 \newcommand{\ExDinoTwoLSdxlWThirtySdxlAnyAcceptAnyPath}{8.2\%}
 \newcommand{\ExDinoTwoLSdxlWThirtySdxlAnyAcceptAnyPathCI}{\mbox{[6.9\%, 9.5\%]}}
+\newcommand{\ExDinoTwoLSdxlWThirtySdxlAnyAcceptTwoTries}{5.5\%}
+\newcommand{\ExDinoTwoLSdxlWThirtySdxlAnyAcceptTwoTriesCI}{\mbox{[4.6\%, 6.5\%]}}
 \newcommand{\ExDinoTwoLSdxlWThirtySdxlApcerHalf}{3.9\%}
 \newcommand{\ExDinoTwoLSdxlWThirtySdxlApcerHalfCI}{\mbox{[3.0\%, 4.7\%]}}
 \newcommand{\ExDinoTwoLSdxlWThirtySdxlApcerHalfJpegSeventyFive}{3.6\%}
@@ -20527,6 +20719,8 @@
 \newcommand{\ExDinoTwoLWFiftyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}5.9, \ensuremath{-}4.9]}}
 \newcommand{\ExDinoTwoLWFiftyFakeAnyAcceptAnyPath}{29.2\%}
 \newcommand{\ExDinoTwoLWFiftyFakeAnyAcceptAnyPathCI}{\mbox{[28.1\%, 30.4\%]}}
+\newcommand{\ExDinoTwoLWFiftyFakeAnyAcceptTwoTries}{23.5\%}
+\newcommand{\ExDinoTwoLWFiftyFakeAnyAcceptTwoTriesCI}{\mbox{[22.3\%, 24.6\%]}}
 \newcommand{\ExDinoTwoLWFiftyFakeApcerHalf}{18.3\%}
 \newcommand{\ExDinoTwoLWFiftyFakeApcerHalfCI}{\mbox{[17.3\%, 19.2\%]}}
 \newcommand{\ExDinoTwoLWFiftyFakeApcerHalfJpegSeventyFive}{6.7\%}
@@ -20894,6 +21088,8 @@
 \newcommand{\ExDinoTwoLWNinetyDiffImdbBpcerWorstPerSourceCI}{\mbox{[+6.2, +7.1]}}
 \newcommand{\ExDinoTwoLWNinetyFakeAnyAcceptAnyPath}{34.4\%}
 \newcommand{\ExDinoTwoLWNinetyFakeAnyAcceptAnyPathCI}{\mbox{[33.2\%, 35.6\%]}}
+\newcommand{\ExDinoTwoLWNinetyFakeAnyAcceptTwoTries}{29.7\%}
+\newcommand{\ExDinoTwoLWNinetyFakeAnyAcceptTwoTriesCI}{\mbox{[28.6\%, 30.9\%]}}
 \newcommand{\ExDinoTwoLWNinetyFakeApcerHalf}{14.0\%}
 \newcommand{\ExDinoTwoLWNinetyFakeApcerHalfCI}{\mbox{[13.0\%, 14.9\%]}}
 \newcommand{\ExDinoTwoLWNinetyFakeApcerHalfJpegSeventyFive}{3.6\%}
@@ -21261,6 +21457,8 @@
 \newcommand{\ExDinoTwoLWSeventyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}0.8, +0.1]}}
 \newcommand{\ExDinoTwoLWSeventyFakeAnyAcceptAnyPath}{29.3\%}
 \newcommand{\ExDinoTwoLWSeventyFakeAnyAcceptAnyPathCI}{\mbox{[28.1\%, 30.4\%]}}
+\newcommand{\ExDinoTwoLWSeventyFakeAnyAcceptTwoTries}{24.6\%}
+\newcommand{\ExDinoTwoLWSeventyFakeAnyAcceptTwoTriesCI}{\mbox{[23.5\%, 25.8\%]}}
 \newcommand{\ExDinoTwoLWSeventyFakeApcerHalf}{15.0\%}
 \newcommand{\ExDinoTwoLWSeventyFakeApcerHalfCI}{\mbox{[14.1\%, 16.0\%]}}
 \newcommand{\ExDinoTwoLWSeventyFakeApcerHalfJpegSeventyFive}{5.0\%}
@@ -21628,6 +21826,8 @@
 \newcommand{\ExDinoTwoLWTenDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}8.9, \ensuremath{-}7.5]}}
 \newcommand{\ExDinoTwoLWTenFakeAnyAcceptAnyPath}{42.2\%}
 \newcommand{\ExDinoTwoLWTenFakeAnyAcceptAnyPathCI}{\mbox{[40.9\%, 43.4\%]}}
+\newcommand{\ExDinoTwoLWTenFakeAnyAcceptTwoTries}{25.9\%}
+\newcommand{\ExDinoTwoLWTenFakeAnyAcceptTwoTriesCI}{\mbox{[24.8\%, 27.0\%]}}
 \newcommand{\ExDinoTwoLWTenFakeApcerHalf}{32.3\%}
 \newcommand{\ExDinoTwoLWTenFakeApcerHalfCI}{\mbox{[31.1\%, 33.5\%]}}
 \newcommand{\ExDinoTwoLWTenFakeApcerHalfJpegSeventyFive}{14.2\%}
@@ -21995,6 +22195,8 @@
 \newcommand{\ExDinoTwoLWThirtyDiffImdbBpcerWorstPerSourceCI}{\mbox{[\ensuremath{-}9.1, \ensuremath{-}7.8]}}
 \newcommand{\ExDinoTwoLWThirtyFakeAnyAcceptAnyPath}{32.0\%}
 \newcommand{\ExDinoTwoLWThirtyFakeAnyAcceptAnyPathCI}{\mbox{[30.7\%, 33.1\%]}}
+\newcommand{\ExDinoTwoLWThirtyFakeAnyAcceptTwoTries}{23.3\%}
+\newcommand{\ExDinoTwoLWThirtyFakeAnyAcceptTwoTriesCI}{\mbox{[22.2\%, 24.5\%]}}
 \newcommand{\ExDinoTwoLWThirtyFakeApcerHalf}{23.0\%}
 \newcommand{\ExDinoTwoLWThirtyFakeApcerHalfCI}{\mbox{[21.9\%, 24.1\%]}}
 \newcommand{\ExDinoTwoLWThirtyFakeApcerHalfJpegSeventyFive}{8.8\%}
@@ -22339,8 +22541,21 @@
 \newcommand{\ExDinoTwoLWThirtySizeImdbMatched}{0.958}
 \newcommand{\ExDinoTwoLWThirtySizeImdbRealSide}{\ensuremath{-}0.003}
 \newcommand{\ExDinoTwoLWThirtySizeImdbRealSideCI}{\mbox{[\ensuremath{-}0.003, \ensuremath{-}0.002]}}
+\newcommand{\ExGateMaxDrop}{2.4}
+\newcommand{\ExNprBlindFakeApcer}{90.6\%}
+\newcommand{\ExNprBlindFakeApcerCI}{\mbox{[90.0\%, 91.3\%]}}
+\newcommand{\ExNprBlindFakeApcerPath}{JPEG 95}
+\newcommand{\ExNprBlindImdbBpcer}{91.9\%}
+\newcommand{\ExNprBlindImdbBpcerCI}{\mbox{[91.4\%, 92.4\%]}}
+\newcommand{\ExNprBlindImdbBpcerPath}{112\,px+JPEG 75}
+\newcommand{\ExNprGateFakeApcer}{100.0\%}
+\newcommand{\ExNprGateFakeApcerPath}{JPEG 50}
+\newcommand{\ExNprGateImdbBpcer}{98.2\%}
+\newcommand{\ExNprGateImdbBpcerPath}{112\,px}
 \newcommand{\ExNprOrigFakeAnyAcceptAnyPath}{100.0\%}
 \newcommand{\ExNprOrigFakeAnyAcceptAnyPathCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigFakeAnyAcceptTwoTries}{91.9\%}
+\newcommand{\ExNprOrigFakeAnyAcceptTwoTriesCI}{\mbox{[91.3\%, 92.5\%]}}
 \newcommand{\ExNprOrigFakeApcerHalf}{0.9\%}
 \newcommand{\ExNprOrigFakeApcerHalfCI}{\mbox{[0.6\%, 1.1\%]}}
 \newcommand{\ExNprOrigFakeApcerHalfJpegSeventyFive}{4.9\%}
@@ -22608,6 +22823,8 @@
 \newcommand{\ExNprOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.264, 0.295]}}
 \newcommand{\ExNprOrigSdxlAnyAcceptAnyPath}{100.0\%}
 \newcommand{\ExNprOrigSdxlAnyAcceptAnyPathCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigSdxlAnyAcceptTwoTries}{99.5\%}
+\newcommand{\ExNprOrigSdxlAnyAcceptTwoTriesCI}{\mbox{[99.0\%, 99.9\%]}}
 \newcommand{\ExNprOrigSdxlApcerHalf}{0.0\%}
 \newcommand{\ExNprOrigSdxlApcerHalfCI}{\mbox{[0.0\%, 0.0\%]}}
 \newcommand{\ExNprOrigSdxlApcerHalfJpegSeventyFive}{18.1\%}
@@ -22710,8 +22927,20 @@
 \newcommand{\ExNprOrigSizeImdbMatched}{0.791}
 \newcommand{\ExNprOrigSizeImdbRealSide}{0.437}
 \newcommand{\ExNprOrigSizeImdbRealSideCI}{\mbox{[0.431, 0.443]}}
+\newcommand{\ExSpBlindFakeApcer}{26.0\%}
+\newcommand{\ExSpBlindFakeApcerCI}{\mbox{[24.9\%, 27.0\%]}}
+\newcommand{\ExSpBlindFakeApcerPath}{JPEG 95}
+\newcommand{\ExSpBlindImdbBpcer}{1.3\%}
+\newcommand{\ExSpBlindImdbBpcerCI}{\mbox{[1.1\%, 1.5\%]}}
+\newcommand{\ExSpBlindImdbBpcerPath}{112\,px+JPEG 75}
+\newcommand{\ExSpGateFakeApcer}{57.9\%}
+\newcommand{\ExSpGateFakeApcerPath}{112\,px+JPEG 75}
+\newcommand{\ExSpGateImdbBpcer}{12.1\%}
+\newcommand{\ExSpGateImdbBpcerPath}{WebP 75}
 \newcommand{\ExSpOrigFakeAnyAcceptAnyPath}{62.9\%}
 \newcommand{\ExSpOrigFakeAnyAcceptAnyPathCI}{\mbox{[61.8\%, 64.1\%]}}
+\newcommand{\ExSpOrigFakeAnyAcceptTwoTries}{29.9\%}
+\newcommand{\ExSpOrigFakeAnyAcceptTwoTriesCI}{\mbox{[28.8\%, 30.9\%]}}
 \newcommand{\ExSpOrigFakeApcerHalf}{29.0\%}
 \newcommand{\ExSpOrigFakeApcerHalfCI}{\mbox{[27.9\%, 30.0\%]}}
 \newcommand{\ExSpOrigFakeApcerHalfJpegSeventyFive}{57.9\%}
@@ -22979,6 +23208,8 @@
 \newcommand{\ExSpOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.000, 0.002]}}
 \newcommand{\ExSpOrigSdxlAnyAcceptAnyPath}{55.4\%}
 \newcommand{\ExSpOrigSdxlAnyAcceptAnyPathCI}{\mbox{[52.4\%, 58.5\%]}}
+\newcommand{\ExSpOrigSdxlAnyAcceptTwoTries}{5.0\%}
+\newcommand{\ExSpOrigSdxlAnyAcceptTwoTriesCI}{\mbox{[3.7\%, 6.4\%]}}
 \newcommand{\ExSpOrigSdxlApcerHalf}{7.4\%}
 \newcommand{\ExSpOrigSdxlApcerHalfCI}{\mbox{[5.9\%, 9.1\%]}}
 \newcommand{\ExSpOrigSdxlApcerHalfJpegSeventyFive}{53.6\%}
@@ -23081,8 +23312,20 @@
 \newcommand{\ExSpOrigSizeImdbMatched}{0.931}
 \newcommand{\ExSpOrigSizeImdbRealSide}{\ensuremath{-}0.001}
 \newcommand{\ExSpOrigSizeImdbRealSideCI}{\mbox{[\ensuremath{-}0.002, \ensuremath{-}0.001]}}
+\newcommand{\ExUnivfdBlindFakeApcer}{47.0\%}
+\newcommand{\ExUnivfdBlindFakeApcerCI}{\mbox{[45.8\%, 48.3\%]}}
+\newcommand{\ExUnivfdBlindFakeApcerPath}{JPEG 95}
+\newcommand{\ExUnivfdBlindImdbBpcer}{8.1\%}
+\newcommand{\ExUnivfdBlindImdbBpcerCI}{\mbox{[7.6\%, 8.8\%]}}
+\newcommand{\ExUnivfdBlindImdbBpcerPath}{112\,px+JPEG 75}
+\newcommand{\ExUnivfdGateFakeApcer}{72.9\%}
+\newcommand{\ExUnivfdGateFakeApcerPath}{160\,px+JPEG 85}
+\newcommand{\ExUnivfdGateImdbBpcer}{9.3\%}
+\newcommand{\ExUnivfdGateImdbBpcerPath}{JPEG 50}
 \newcommand{\ExUnivfdOrigFakeAnyAcceptAnyPath}{87.2\%}
 \newcommand{\ExUnivfdOrigFakeAnyAcceptAnyPathCI}{\mbox{[86.5\%, 88.0\%]}}
+\newcommand{\ExUnivfdOrigFakeAnyAcceptTwoTries}{50.0\%}
+\newcommand{\ExUnivfdOrigFakeAnyAcceptTwoTriesCI}{\mbox{[48.8\%, 51.2\%]}}
 \newcommand{\ExUnivfdOrigFakeApcerHalf}{53.5\%}
 \newcommand{\ExUnivfdOrigFakeApcerHalfCI}{\mbox{[52.2\%, 54.7\%]}}
 \newcommand{\ExUnivfdOrigFakeApcerHalfJpegSeventyFive}{57.3\%}
@@ -23350,6 +23593,8 @@
 \newcommand{\ExUnivfdOrigJpegFfhqSdxlRealSideCI}{\mbox{[0.025, 0.040]}}
 \newcommand{\ExUnivfdOrigSdxlAnyAcceptAnyPath}{100.0\%}
 \newcommand{\ExUnivfdOrigSdxlAnyAcceptAnyPathCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExUnivfdOrigSdxlAnyAcceptTwoTries}{96.7\%}
+\newcommand{\ExUnivfdOrigSdxlAnyAcceptTwoTriesCI}{\mbox{[95.6\%, 97.8\%]}}
 \newcommand{\ExUnivfdOrigSdxlApcerHalf}{91.5\%}
 \newcommand{\ExUnivfdOrigSdxlApcerHalfCI}{\mbox{[89.8\%, 93.2\%]}}
 \newcommand{\ExUnivfdOrigSdxlApcerHalfJpegSeventyFive}{94.3\%}

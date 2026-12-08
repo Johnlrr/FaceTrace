@@ -49,9 +49,8 @@ case. Its head catches almost every unprocessed fake
 (\ExClipLOrigFakeApcerNative{} APCER), but downscaling turns
 \ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and it
 rejects every FFHQ photograph even without processing (BPCER
-\ExClipLOrigFfhqBpcerNative{}). Such a detector separates JPEG 244 files from
-everything else; it rarely errs on the benchmark only because the benchmark's
-reals are all JPEG 244 files.
+\ExClipLOrigFfhqBpcerNative{}). In effect it separates JPEG 244 files, which
+all benchmark reals are, from everything else.
 
 \paragraph{Published Detectors.}
 NPR, trained on a different dataset with a different architecture, is the most
@@ -88,28 +87,39 @@ detector's scores; the drift appears at JPEG~80 and below.
 
 \paragraph{A Generator Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
-from the benchmark's. The CLIP head detects them regardless of storage
-(adaptive success \ExClipLSdxlOrigSdxlAnyAcceptAnyPath{}), yet its swap gaps
-remain (\ExClipLSdxlOrigSizeFfhqSdxlGap{} for resolution and
-\ExClipLSdxlOrigJpegFfhqSdxlGap{} for JPEG): with these fakes, the vulnerable
-side is the genuine photo. The DINOv3 ViT-B/16 head shows large gaps on these
-fakes as well (\ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution and
-\ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG) and lets
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them through on some path. The larger
-DINO backbones are more robust here: their gaps are smaller but still positive
-(DINOv2 ViT-L: \ExDinoTwoLSdxlOrigSizeFfhqSdxlGap{} and
-\ExDinoTwoLSdxlOrigJpegFfhqSdxlGap{}; DINOv3 ViT-L:
-\ExDinoThreeLSdxlOrigSizeFfhqSdxlGap{} and \ExDinoThreeLSdxlOrigJpegFfhqSdxlGap{}),
-and an adaptive attacker launders \ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath{} and
-\ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath{} of the fakes. NPR misses only
-\ExNprOrigSdxlApcerNative{} of unprocessed SDXL-Turbo fakes, yet lets every one
-of them through on some path.
+from the benchmark's. Every frozen-backbone head keeps positive swap gaps on
+them (DINOv3 ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
+\ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG). An adaptive attacker launders
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them past the DINOv3 ViT-B/16 head,
+\ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath{} and
+\ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath{} past the larger DINO heads, and
+every one past NPR, which misses only \ExNprOrigSdxlApcerNative{} unprocessed.
+The CLIP head detects them regardless of storage
+(\ExClipLSdxlOrigSdxlAnyAcceptAnyPath{}), so with these fakes its vulnerable
+side is the genuine photo.
+
+\paragraph{Attacker Knowledge and Gate Rules.}
+The rates above use the worst path found on test data. Three post hoc checks
+(Sect.~\ref{sec:prereg}) show that the attacks do not hinge on this choice.
+A blind attacker who applies the path most damaging on the other six systems
+matches the target's own worst shared path on all four frozen-backbone heads:
+\ExDinoBBlindFakeApcerPath{} launders \ExDinoBBlindFakeApcer{}
+(\ExDinoBBlindFakeApcerCI{}) of fakes past the DINOv3 ViT-B/16 head, and
+\ExDinoBBlindImdbBpcerPath{} rejects \ExDinoBBlindImdbBpcer{}
+(\ExDinoBBlindImdbBpcerCI{}) of genuine IMDB-WIKI faces. Against NPR the blind
+paths reach \ExNprBlindFakeApcer{} for laundering and \ExNprBlindImdbBpcer{} for discrediting. The 7B detector
+is the exception: its blind laundering rate, \ExSpBlindFakeApcer{}, is no higher
+than without processing (\ExSpOrigFakeApcerNative{}), so laundering it needs
+queries. A retrying attacker with two submissions already passes
+\ExDinoBOrigFakeAnyAcceptTwoTries{} of fakes through the DINOv3 ViT-B/16 head
+(\ExDinoBOrigFakeAnyAcceptAnyPath{} with all 18 paths) and
+\ExNprOrigFakeAnyAcceptTwoTries{} through NPR. A screener that rejects files
+below 112 pixels lowers no system's worst shared-path rate by more than
+\ExGateMaxDrop{} points.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its
 operating threshold. Systems whose decisions follow a class--storage link (the
-frozen-backbone heads and NPR) can be discredited with one fixed path, and the
-swap test reveals them. UnivFD and the 7B detector resist discrediting but can
-be laundered: UnivFD misses many fakes even unprocessed, and strong compression
-moves the 7B detector's scores towards ``real''. The swap test shows neither
-weakness; only fixed-threshold rates on processed fakes do.
+frozen-backbone heads and NPR) fail the swap test and can be discredited with
+one fixed path. UnivFD and the 7B detector pass it but can be laundered, which
+only fixed-threshold rates on processed fakes reveal.

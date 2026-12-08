@@ -31,17 +31,14 @@ example by downscaling it, so that it is flagged as generated; this attacks
 authentic evidence and the person in it. Both use operations that every image
 editor offers and that platforms apply routinely.
 
-Our measurements rest on three designs. A \emph{swap test} crosses JPEG
-compression and resolution between real and fake images from held-out
-generators on the same images, so that any change in AUROC is caused by storage
-alone. A \emph{training intervention} reweights fixed resolution variants of the
-same images to change only the resolution--label link, to test whether the
-weakness follows that link. An \emph{attack evaluation} applies 18
-everyday processing paths at a fixed operating threshold and lets the attacker
-pick a path per image, for seven systems and for faces from a generator
-outside AI-Face. The swap test and the training intervention were preregistered; the
-backbone sweep, the attack evaluation and the defenses are exploratory
-(Sect.~\ref{sec:prereg}).
+Our measurements rest on three designs: a \emph{swap test} that crosses JPEG
+compression and resolution between real and fake images on the same images, so
+that any change in AUROC is caused by storage alone; a \emph{training
+intervention} that reweights fixed resolution variants to change only the
+resolution--label link; and an \emph{attack evaluation} of 18 everyday
+processing paths at a fixed threshold, for seven systems and a generator
+outside AI-Face. The first two were preregistered; the backbone sweep, the
+attack evaluation and the defenses are exploratory (Sect.~\ref{sec:prereg}).
 
 The detectors respond strongly to storage. For a linear head on frozen DINOv3
 ViT-B/16 features, swapping which class is compressed changes AUROC by
@@ -50,8 +47,6 @@ changes it by \ExDinoBOrigSizeFfhqGap{}. At its operating threshold, downscaling
 alone flips \ExDinoBOrigImdbToFakeSize{} of genuine IMDB-WIKI faces to
 ``fake'', and the most damaging of the 18 paths raises their false-rejection
 rate from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
-Reweighting only the resolution--label link moves the swap gap monotonically for
-all four frozen backbones and reverses its sign on IMDB-WIKI for all four.
 Re-saving fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the
 published NPR detector~\cite{tan2024npr}, and downscaling flips
 \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
@@ -79,9 +74,8 @@ the resolution link \emph{increases} the attacker's success.
 \paragraph{Contributions.}
 \begin{itemize}
 \item A threat model in which the submitter controls storage, with two attacks
-(laundering and discrediting) and an evaluation protocol for them: a paired swap
-test on fixed images, fixed-threshold error rates on 18 processing paths, and a
-per-image adaptive attacker (Sects.~\ref{sec:threat} and~\ref{sec:swap}).
+(laundering and discrediting), three attacker strengths and an evaluation
+protocol for them (Sects.~\ref{sec:threat} and~\ref{sec:swap}).
 \item Controlled evidence that the resolution weakness follows the class--storage
 link in training: changing only that link moves and reverses the bias on four
 frozen backbones (Sect.~\ref{sec:intervention}).

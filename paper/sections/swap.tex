@@ -66,20 +66,17 @@ three retained groups positive. The two exclusions cannot be separated.
 
 % Added during the 06/12 review; Linh to integrate with the surrounding results.
 \paragraph{Fourier Control: Resolution on FFHQ.}\label{sec:fourier-control}
-The Fourier head has a mean swap gap of \BaoFourierSizeGap{} (90\% CI
-\BaoFourierSizeGapNinetyCI{}), meeting the numerical small-net-difference criterion.
-Group gaps are \BaoFourierSizeGapGroupOne{}, \BaoFourierSizeGapGroupTwo{},
-\BaoFourierSizeGapGroupThree{}, and \BaoFourierSizeGapGroupFour{} for groups 1--4.
-Its mean real-side effect is \BaoFourierSizeReal{} (95\% CI
-\BaoFourierSizeRealCI{}), with negative effects in three of four groups, satisfying
-the negative-direction rule. The small net gap therefore does not establish
-insensitivity to processing. Because Fourier does not show a directional
-swap gap here, it does not serve as a sensitivity control for this factor;
-the original head's result is unaffected, as its label is not a small net difference.
-Under the predefined combined source/pilot exclusion, the gap becomes
-\BaoSensitivityFourierSizeGap{} (95\% CI \BaoSensitivityFourierSizeGapCI{}) and
-the real-side effect \BaoSensitivityFourierSizeReal{} (\BaoSensitivityFourierSizeRealCI{});
-both decisions become inconclusive.
+The Fourier head's mean swap gap, \BaoFourierSizeGap{} (90\% CI
+\BaoFourierSizeGapNinetyCI{}), meets the small-net-difference criterion only
+because group gaps of opposite sign cancel (\BaoFourierSizeGapGroupOne{},
+\BaoFourierSizeGapGroupTwo{}, \BaoFourierSizeGapGroupThree{},
+\BaoFourierSizeGapGroupFour{}), and its real-side effect, \BaoFourierSizeReal{}
+(95\% CI \BaoFourierSizeRealCI{}), meets the negative-direction rule. Fourier is
+therefore no sensitivity control for resolution; the original head's result
+does not rely on it. Under the combined source/pilot exclusion, the gap
+(\BaoSensitivityFourierSizeGap{}, \BaoSensitivityFourierSizeGapCI{}) and
+real-side effect (\BaoSensitivityFourierSizeReal{},
+\BaoSensitivityFourierSizeRealCI{}) both become inconclusive.
 
 \paragraph{Operating Points.}\label{sec:operating-points}
 At \opThreshTargetBpcerPct{} validation BPCER (Sect.~\ref{sec:metrics}),
@@ -90,12 +87,7 @@ moving from $(R,F)$ to $(F,R)$ raises the original head's FFHQ APCER/BPCER from
 \opOrigSizeFfhqApcerRevPct{}/\opOrigSizeFfhqBpcerRevPct{} for resolution.
 FFHQ BPCER exceeds the target even under benchmark processing; IMDB-WIKI
 BPCER matches it (\opOrigSizeImdbBpcerBenchPct{}) but rises to
-\opOrigSizeImdbBpcerRevPct{}, so the swing is not specific to FFHQ. The balanced
-head narrows but does not remove these swings
-(IMDB-WIKI BPCER \opBalancedSizeImdbBpcerBenchPct{} to
-\opBalancedSizeImdbBpcerRevPct{}; FFHQ APCER \opBalancedSizeFfhqApcerBenchPct{}
-to \opBalancedSizeFfhqApcerRevPct{}, BPCER \opBalancedSizeFfhqBpcerBenchPct{}
-to \opBalancedSizeFfhqBpcerRevPct{}).
+\opOrigSizeImdbBpcerRevPct{}, so the swing is not specific to FFHQ.
 
 \begin{figure}[t]
 \centering

@@ -1,11 +1,9 @@
 % Phụ trách: Bảo. Viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~1,2 trang.
 \section{Discussion and Limitations}\label{sec:discussion}
 \paragraph{AUROC Understates the Risk.}
-Swap gaps measured in AUROC rank the frozen backbones from CLIP and DINOv3
-ViT-B/16 (large gaps) to DINOv2 ViT-L/14 (\ExDinoTwoLOrigSizeFfhqGap{}). At a
-fixed threshold the ranking matters less than the level: even the least
-sensitive backbone rejects \ExDinoTwoLOrigImdbBpcerWorst{} of genuine faces on
-one storage path. Conversely, a swap test at mild levels can miss a weakness entirely:
+Even the backbone with the smallest swap gap, DINOv2 ViT-L/14
+(\ExDinoTwoLOrigSizeFfhqGap{}), rejects \ExDinoTwoLOrigImdbBpcerWorst{} of
+genuine faces on one storage path. Conversely, a swap test at mild levels can miss a weakness entirely:
 the 7B detector passes it, yet downscaling and JPEG~75 launder
 \ExSpOrigSdxlFlipAcceptHalfJpegSeventyFive{} of the SDXL-Turbo fakes it catches
 unprocessed (Sect.~\ref{sec:prevalence}). Bias studies that
@@ -13,13 +11,12 @@ report AUROC or accuracy should add fixed-threshold error rates on processed
 inputs of \emph{both} classes.
 
 \paragraph{Discrediting Is the Neglected Attack.}
-Robustness work asks whether fakes survive processing. Our results show that
-genuine photos are at least as exposed: on four of the seven systems,
-downscaling alone moves between \ExDinoThreeLOrigImdbToFakeSize{} and
-\ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces to ``fake'', and
-platforms downscale photos routinely. A detector that brands
-authentic images as generated harms the people in them, and lets anyone
-dismiss inconvenient evidence.
+Robustness work asks whether fakes survive processing, yet genuine photos are
+at least as exposed: on four of the seven systems, downscaling alone moves
+\ExDinoThreeLOrigImdbToFakeSize{} to \ExClipLOrigImdbToFakeSize{} of genuine
+IMDB-WIKI faces to ``fake''. A detector that brands authentic images as
+generated harms the people in them and lets anyone dismiss inconvenient
+evidence.
 
 \paragraph{Recommendations.}
 (i)~Report swap tests, in which storage is crossed between classes on fixed
@@ -42,10 +39,11 @@ shifts; the swap test and real-side effects isolate storage, the rates do not.
 Folds share training data and FFHQ images; intervals capture image sampling
 with fixed heads, not independent generator replications. Our 18 paths are a
 small, fixed set of benign operations, so the attack rates are lower bounds for
-an attacker with more options, and the per-image attacker assumes either score
-feedback or a surrogate. The analyses beyond the swap test and the
-intervention are exploratory; three of their metrics were added after two
-systems had been scored (Sect.~\ref{sec:prereg}). Exploratory local pooling
+an attacker with more options and the same feedback; blind and two-submission
+attacks already reach most of the adaptive rates on the frozen-backbone heads.
+The analyses beyond the swap test and the intervention are exploratory; three of
+their metrics were added after two systems had been scored, and the
+attacker-knowledge checks after all were (Sect.~\ref{sec:prereg}). Exploratory local pooling
 (top-32 patch activations) gives smaller point estimates than CLS (FFHQ gaps
 \BaoLocalJpegGap{} and \BaoLocalSizeGap{}) without establishing an advantage.
 
