@@ -88,16 +88,27 @@ discrediting risk on IMDB-WIKI: the worst-path BPCER falls from
 It also lowers evasion on jointly detected fakes (\ExDinoBCanonDiffFakeEvade{}
 points, \ExDinoBCanonDiffFakeEvadeCI{}). The price is detection. Unprocessed
 fakes are missed more often (\ExDinoBCanonFakeApcerNative{} against
-\ExDinoBOrigFakeApcerNative{}), same-path AUROC between FFHQ photographs and
-fakes on JPEG~95 changes by \ExDinoBCanonFfhqAurocJpegNinetyFiveDiff{}
-(\ExDinoBCanonFfhqAurocJpegNinetyFiveDiffCI{}), and FFHQ photographs are still
-rejected at \ExDinoBCanonFfhqBpcerWorst{} on the worst path. Because it loses
-about as many unprocessed fakes as it saves from processing, the adaptive
-attacker's overall success does not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{}
-against \ExDinoBOrigFakeAnyAcceptAnyPath{}). Adding four-variant training gives
-the largest drop in evasion (\ExDinoBCanonJointDiffFakeEvade{} points,
-\ExDinoBCanonJointDiffFakeEvadeCI{}), yet the attacker still succeeds on
-\ExDinoBCanonJointFakeAnyAcceptAnyPath{} of the fakes.
+\ExDinoBOrigFakeApcerNative{}), and the adaptive attacker's overall success does
+not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
+\ExDinoBOrigFakeAnyAcceptAnyPath{}). The loss is not only storage cues: same-path
+AUROC between FFHQ photographs and fakes on JPEG~95 falls from
+\ExDinoBOrigFfhqAurocJpegNinetyFive{} to \ExDinoBCanonFfhqAurocJpegNinetyFive{},
+although both classes share that storage. Canonicalizing to the backbone's
+input size of 224 pixels instead keeps more of the signal (AUROC
+\ExDinoBCanonLargeFfhqAurocJpegNinetyFive{}) and gives the lowest adaptive
+success (\ExDinoBCanonLargeFakeAnyAcceptAnyPath{}), but it rejects more genuine
+faces on the worst path (\ExDinoBCanonLargeImdbBpcerWorst{},
+\ExDinoBCanonLargeJointImdbBpcerWorst{} with four-variant training). The
+canonical size thus trades detection against discrediting. DINOv3 ViT-L/16
+shows the same trade (Fig.~\ref{fig:attack-defense}b): at 112 pixels its
+worst-path BPCER falls from \ExDinoThreeLOrigImdbBpcerWorst{} to
+\ExDinoThreeLCanonImdbBpcerWorst{} while AUROC on JPEG~95 falls from
+\ExDinoThreeLOrigFfhqAurocJpegNinetyFive{} to
+\ExDinoThreeLCanonFfhqAurocJpegNinetyFive{} and adaptive success rises from
+\ExDinoThreeLOrigFakeAnyAcceptAnyPath{} to
+\ExDinoThreeLCanonFakeAnyAcceptAnyPath{}; at 224 pixels AUROC stays at
+\ExDinoThreeLCanonLargeFfhqAurocJpegNinetyFive{} and BPCER at
+\ExDinoThreeLCanonLargeImdbBpcerWorst{}.
 
 \paragraph{A Generator Outside the Benchmark.}
 The picture changes on SDXL-Turbo fakes, which none of the heads saw and whose
@@ -120,9 +131,9 @@ sources, part of what the original head detects is their storage, and a
 defense that removes storage cues gives up that part.
 
 \paragraph{What the Defenses Buy.}
-Canonicalization is the only defense that sharply reduces discrediting and
-lowers evasion on both kinds of fakes, and it is cheap to deploy, but on the
-benchmark's sources it misses more unprocessed fakes, and it protects only
-against the operations it overwrites. Training-side debiasing, the remedy
+Canonicalization is the only defense that sharply reduces discrediting on both
+backbones, and it is cheap to deploy, but its size trades that gain against
+detection, on the benchmark's sources it misses more unprocessed fakes, and it
+protects only against the operations it overwrites. Training-side debiasing, the remedy
 suggested by prior bias studies~\cite{grommelt2024fake}, lowers AUROC-based
 bias measures but raises what an attacker achieves on the benchmark's sources.

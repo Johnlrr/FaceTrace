@@ -3,7 +3,8 @@
  "spec": "docs/ADDENDUM_20261207.md",
  "inputs": {
   "/kaggle/input/notebooks/dinhbaobao/facetrace-extract:cls.npy": "d47feeabe7951b3c",
-  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-dinov3b:feats.npy": "d2ca8748bbf282d5"
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-dinov3b:feats.npy": "d2ca8748bbf282d5",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/def224_dinov3_vitb16:feats.npy": "f4bb496cdebdcf91"
  },
  "external": {},
  "path_order": [
@@ -26,7 +27,7 @@
   "png96",
   "png112"
  ],
- "score_rows": 4916142,
+ "score_rows": 5932696,
  "all_converged": true,
- "seconds": 1589.7
+ "seconds": 1943.3
 }

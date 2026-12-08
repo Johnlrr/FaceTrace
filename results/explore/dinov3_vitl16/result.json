@@ -2,7 +2,10 @@
  "name": "dinov3_vitl16",
  "spec": "docs/ADDENDUM_20261207.md",
  "inputs": {
-  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch2/dinov3_vitl16:feats.npy": "84972848935713e4"
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch2/dinov3_vitl16:feats.npy": "84972848935713e4",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/def_dinov3_vitl16:feats.npy": "dbf2f037db6a30b8",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/def224_dinov3_vitl16:feats.npy": "884963cc5fbc5218",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/ffhqdev_dinov3_vitl16:feats.npy": "b7f99a29af925ae2"
  },
  "external": {},
  "path_order": [
@@ -25,7 +28,7 @@
   "png96",
   "png112"
  ],
- "score_rows": 3147222,
+ "score_rows": 5932696,
  "all_converged": true,
- "seconds": 1102.7
+ "seconds": 2429.6
 }
