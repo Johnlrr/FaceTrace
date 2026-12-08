@@ -106,13 +106,16 @@ def test_render_and_check_track_sources_outputs_and_readonly_status(source_root,
     report = mod.run(root=source_root, out_dir=out)
     assert report["finite_cells"] == 245
     assert report["missing_cells"] == 7
-    assert report["source_finite_cells"] == 246
-    assert report["source_absent_cells"] == 6
+    # 08/12 final analyses: DINOv3 ViT-L/16 now also scores IMDB-WIKI at JPEG 95 (from its defense features);
+    # like B/16 it is hidden as not applicable, so the figure is unchanged
+    assert report["source_finite_cells"] == 247
+    assert report["source_absent_cells"] == 5
     assert report["counts"]["apcer"]["above_5_percent"] == 87
     assert report["counts"]["bpcer"]["above_5_percent"] == 84
-    assert report["omitted_redundant_source_observations"] == [{
-        "system": "dinov3_vitb16_full", "head": "orig_head", "pop": "imdb_wiki",
-        "metric": "bpcer", "path": "jpeg244", "estimate": 0.0494428641726774}]
+    omitted = report["omitted_redundant_source_observations"]
+    assert [(o["system"], o["path"], o["pop"]) for o in omitted] == [
+        ("dinov3_vitb16_full", "jpeg244", "imdb_wiki"), ("dinov3_vitl16", "jpeg244", "imdb_wiki")]
+    assert omitted[0]["estimate"] == pytest.approx(0.0494428641726774)
     assert report["size_mm"] == [122, 40]
     manifest = out / "figure_attack_heatmap_manifest.json"
     assert (out / "figure_attack_heatmap.pdf").read_bytes().startswith(b"%PDF")

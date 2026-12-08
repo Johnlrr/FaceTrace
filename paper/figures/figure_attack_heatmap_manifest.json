@@ -19,17 +19,17 @@
   "inputs_sha256": {
     "results/explore/clip_vitl14/rates_mean.csv": "f0bc8fe7ee441890d7f8d49ce2a591211d1d4e07cb97950255fb5d243449ae88",
     "results/explore/dinov2_vitl14/rates_mean.csv": "80d56638d6ff6a33570f7d223890ab1f933385f3964b18ffa8005f363daed61d",
-    "results/explore/dinov3_vitb16_full/rates_mean.csv": "86b7d7b1240a88233ee3734815e89d431f2b7cf0e20f7fe6797555801eba65d2",
-    "results/explore/dinov3_vitl16/rates_mean.csv": "4f51ddf151c570c4e059b6c5a06108d36d1b54a241bf7a31aa22de73da13373d",
+    "results/explore/dinov3_vitb16_full/rates_mean.csv": "df83c4e41c157baba720bcf6c5c3f540956ac2ed7425fef7ff8c59d1fc5fab72",
+    "results/explore/dinov3_vitl16/rates_mean.csv": "ee624126ca612a8fbb6f32d6fbf33587a592029b7861cfd8ec4e595a623d621c",
     "results/explore/npr/rates_mean.csv": "3a0f876b4c1d48cb1072a31a2c54c478a418f8f51d451df26813dd743c082070",
-    "results/explore/sp_dinov3lin/rates_mean.csv": "4904a4cc476aaabc84d0bae5d666166e87720c50057f83ef0de8f77186183d0c",
+    "results/explore/sp_dinov3lin/rates_mean.csv": "bb8739e501e67c0d769db547f0dbb76eef8bb8e2742de725a613a65abe3061cf",
     "results/explore/univfd/rates_mean.csv": "2256af168e3687a5ade51fcb66efafd11f4d73e8a45a980cdd1c1de33b77bcdb",
     "scripts/figure_attack_heatmap.py": "cff464393f98926e5efd017a57440b1954835ce49e0eb0e3f9ed9be04749041f",
     "scripts/paper_explore_numbers.py": "cc8339f5be55b53fb2ee7d3334c691849d30bca0623ef29085493b45fa6a5e48",
     "src/swaptest/explore_variants.py": "39ae3e9e233b298ab0240b4067a6ce04228a60c7a1c7243d05a68d81f26c6659"
   },
   "marker_rule": "estimate > 0.05 (not significance)",
-  "matplotlib_version": "3.9.2",
+  "matplotlib_version": "3.11.2",
   "min_font_pt": 6,
   "missing_cells": 7,
   "missing_note": "Blank JPEG 95 cells on IMDB-WIKI: its original files are already JPEG 95; the redundant path is omitted from the figure.",
@@ -41,11 +41,19 @@
       "path": "jpeg244",
       "pop": "imdb_wiki",
       "system": "dinov3_vitb16_full"
+    },
+    {
+      "estimate": 0.0513234934684575,
+      "head": "orig_head",
+      "metric": "bpcer",
+      "path": "jpeg244",
+      "pop": "imdb_wiki",
+      "system": "dinov3_vitl16"
     }
   ],
   "outputs_sha256": {
-    "figure_attack_heatmap.pdf": "57a0f5fc46d02d7e42ec0d3998611b7726724d327f7b0c69fa91542b632cc119",
-    "figure_attack_heatmap.png": "4863119ce7df0c92d1ed2d9e0ffa9fb4ec954b5321023855c4c9393438da42aa"
+    "figure_attack_heatmap.pdf": "618a8a247caf8fae736b577f522e22478b65f5b04b3888bb748cf0a0f48374d2",
+    "figure_attack_heatmap.png": "275409e1438012031ed72dfc9a38050ed6409b4bb95746ffc715914500398190"
   },
   "panels": [
     {
@@ -101,8 +109,8 @@
     122,
     40
   ],
-  "source_absent_cells": 6,
-  "source_finite_cells": 246,
+  "source_absent_cells": 5,
+  "source_finite_cells": 247,
   "systems": [
     {
       "directory": "dinov3_vitb16_full",
