@@ -37,14 +37,13 @@ use it.
 
 \paragraph{Attacks and Robustness.}
 Adversarial perturbations evade deepfake detectors in white- and black-box
-settings~\cite{carlini2020evading,hussain2021adversarial}, and anti-forensic
-processing can hide compression traces from forensic
-analysis~\cite{stamm2011antiforensics}; our attacker needs neither and only
-chooses among routine storage operations. Robustness evaluations degrade fakes
-by compression or resizing~\cite{wang2020cnn,corvi2023detection} and report the
-loss of detection. Such one-sided edits confound removing the generator's traces
-with moving the fake's storage towards that of the training reals; processing
-real images alone leaves the generator's traces untouched, and the swap test
-crosses both. A robustness failure calls for better features, whereas a learned
-storage shortcut is a channel the attacker can steer in either direction,
-including against genuine photos.
+settings~\cite{carlini2020evading,hussain2021adversarial}; Carlini and Farid
+also cause genuine images to be classified as fake, and motivate detection with
+the screening of profile photos. Anti-forensic processing can hide compression traces
+from forensic analysis~\cite{stamm2011antiforensics}. Our attacker needs neither
+and only chooses among routine storage operations. Robustness evaluations
+compress or resize test images~\cite{wang2020cnn,corvi2023detection} and report
+the loss of detection, but do not cross storage between the classes. The swap
+test does so on fixed images, which separates a detector that reads the
+generator's traces from one that reads how each class is stored, and we report
+class-wise errors at a threshold calibrated on genuine images.

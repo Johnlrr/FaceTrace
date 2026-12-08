@@ -5,8 +5,7 @@ proofing, in account and profile screening, and in content moderation. Such a
 gate never sees a face. It sees a file, and the person who submits the file
 chooses how it is saved: as JPEG or PNG, at which quality, at which resolution.
 These choices are free, legitimate and routine. If a detector's decision
-depends on them, the submitter can steer it without editing the depicted face
-and without any knowledge of the model.
+depends on them, the submitter can steer it without editing the depicted face or knowing the model.
 
 Benchmarks give detectors every reason to depend on storage. In the AI-Face
 files~\cite{lin2025aiface} we study, every IMDB-WIKI real image is a
@@ -20,16 +19,15 @@ Recent results show that a linear head on frozen DINOv3 features generalizes
 across generators~\cite{huang2025rethinking,zhou2026simplicity}, and that
 frozen-probe accuracy can reflect what a benchmark makes easy rather than
 forensic understanding~\cite{pagon2026benchmarks}. Whether such a detector
-recognizes unseen \emph{faces} or unseen \emph{files} decides whether its
+recognizes unseen \emph{faces} or \emph{files} decides whether its
 accuracy survives an adversary who controls the file.
 
 We treat storage format as an attack surface and measure it as one. An attacker
 has two moves (Sect.~\ref{sec:threat}). \emph{Laundering} re-saves a generated
 face so that it looks, as a file, like the real images the detector was trained
-on, and is accepted. \emph{Discrediting} re-saves a genuine photograph, for
-example by downscaling it, so that it is flagged as generated; this attacks
+on, and is accepted. \emph{Discrediting} re-saves a genuine photograph, for example downscaled, so that it is flagged as generated; this attacks
 authentic evidence and the person in it. Both use operations that every image
-editor offers and that platforms apply routinely.
+editor offers and platforms apply routinely.
 
 Our measurements rest on three designs: a \emph{swap test} that crosses JPEG
 compression and resolution between real and fake images on the same images, so
@@ -37,8 +35,8 @@ that any change in AUROC is caused by storage alone; a \emph{training
 intervention} that reweights fixed resolution variants to change only the
 resolution--label link; and an \emph{attack evaluation} of 18 everyday
 processing paths at a fixed threshold, for seven systems and a generator
-outside AI-Face. The first two were preregistered; the backbone sweep, the
-attack evaluation and the defenses are exploratory (Sect.~\ref{sec:prereg}).
+outside AI-Face. The first two were preregistered; the rest is exploratory
+(Sect.~\ref{sec:prereg}).
 
 The detectors respond strongly to storage. For a linear head on frozen DINOv3
 ViT-B/16 features, swapping which class is compressed changes AUROC by

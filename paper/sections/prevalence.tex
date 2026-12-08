@@ -48,9 +48,9 @@ JPEG~75, so a discrediting attacker need not search. CLIP is the extreme
 case. Its head catches almost every unprocessed fake
 (\ExClipLOrigFakeApcerNative{} APCER), but downscaling turns
 \ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and it
-rejects every FFHQ photograph even without processing (BPCER
-\ExClipLOrigFfhqBpcerNative{}). In effect it separates JPEG 244 files, which
-all benchmark reals are, from everything else.
+rejects almost every FFHQ photograph even without processing (BPCER
+\ExClipLOrigFfhqBpcerNative{}). It behaves as if only JPEG 244 files, which all
+benchmark reals are, could be real.
 
 \paragraph{Published Detectors.}
 NPR, trained on a different dataset with a different architecture, is the most
@@ -94,28 +94,31 @@ them (DINOv3 ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
 \ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath{} and
 \ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath{} past the larger DINO heads, and
 every one past NPR, which misses only \ExNprOrigSdxlApcerNative{} unprocessed.
-The CLIP head detects them regardless of storage
-(\ExClipLSdxlOrigSdxlAnyAcceptAnyPath{}), so with these fakes its vulnerable
-side is the genuine photo.
+CLIP detects almost all of them on every path (adaptive success
+\ExClipLSdxlOrigSdxlAnyAcceptAnyPath{}); its weak side here is the genuine photo.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
-The rates above use the worst path found on test data. Three post hoc checks
-(Sect.~\ref{sec:prereg}) show that the attacks do not hinge on this choice.
-A blind attacker who applies the path most damaging on the other six systems
-matches the target's own worst shared path on all four frozen-backbone heads:
-\ExDinoBBlindFakeApcerPath{} launders \ExDinoBBlindFakeApcer{}
-(\ExDinoBBlindFakeApcerCI{}) of fakes past the DINOv3 ViT-B/16 head, and
-\ExDinoBBlindImdbBpcerPath{} rejects \ExDinoBBlindImdbBpcer{}
-(\ExDinoBBlindImdbBpcerCI{}) of genuine IMDB-WIKI faces. Against NPR the blind
-paths reach \ExNprBlindFakeApcer{} for laundering and \ExNprBlindImdbBpcer{} for discrediting. The 7B detector
-is the exception: its blind laundering rate, \ExSpBlindFakeApcer{}, is no higher
-than without processing (\ExSpOrigFakeApcerNative{}), so laundering it needs
-queries. A retrying attacker with two submissions already passes
-\ExDinoBOrigFakeAnyAcceptTwoTries{} of fakes through the DINOv3 ViT-B/16 head
-(\ExDinoBOrigFakeAnyAcceptAnyPath{} with all 18 paths) and
-\ExNprOrigFakeAnyAcceptTwoTries{} through NPR. A screener that rejects files
-below 112 pixels lowers no system's worst shared-path rate by more than
-\ExGateMaxDrop{} points.
+The worst-path rates above choose the path on test data. Three post hoc checks
+(Sect.~\ref{sec:prereg}) measure how much of each attack survives without that
+choice. A blind attacker who applies the path most damaging on average over the
+other six systems matches the target's own worst shared path for laundering on
+all four frozen-backbone heads, and for discrediting on three of them (CLIP:
+\ExClipLBlindImdbBpcer{} against \ExClipLOrigImdbBpcerWorst{}). On the DINOv3
+ViT-B/16 head, \ExDinoBBlindFakeApcerPath{} launders \ExDinoBBlindFakeApcer{}
+(\ExDinoBBlindFakeApcerCI{}) of fakes and \ExDinoBBlindImdbBpcerPath{} rejects
+\ExDinoBBlindImdbBpcer{} (\ExDinoBBlindImdbBpcerCI{}) of genuine IMDB-WIKI
+faces; intervals condition on the chosen path. Against NPR the blind paths reach
+\ExNprBlindFakeApcer{} for laundering and \ExNprBlindImdbBpcer{} for
+discrediting. Against the 7B detector the transferred path does not raise APCER
+above its unprocessed level (\ExSpBlindFakeApcer{} against
+\ExSpOrigFakeApcerNative{}), although another fixed path,
+\ExSpOrigFakeApcerWorstPath{}, reaches \ExSpOrigFakeApcerWorst{}. One retry
+after a rejection raises the share of fakes the DINOv3 ViT-B/16 head accepts
+from \ExDinoBOrigFakeApcerNative{} to \ExDinoBOrigFakeAnyAcceptTwoTries{}, against
+\ExDinoBOrigFakeAnyAcceptAnyPath{} with all 18 paths; NPR accepts
+\ExNprOrigFakeAnyAcceptTwoTries{}. If the screener refuses files below 112
+pixels, the most damaging admissible path is at most \ExGateMaxDrop{} points
+less damaging than the worst shared path, for every system and both attacks.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its

@@ -6,10 +6,10 @@ receives an image file, decodes it to RGB pixels and scores it with a detector
 $s(\cdot)$; larger scores mean ``generated''. The file is rejected if $s>t$, and
 the submitter sees the decision and may upload again. The threshold $t$ is fixed
 once, on validation real images in their original storage, at 5\% false
-rejection, and is not adapted to the input; APCER and BPCER are named as in
-ISO/IEC 30107-3~\cite{iso30107part3}. The detector reads pixels only: no
-filenames, metadata or container fields. Remote identity proofing meets the same
-situation when a file is injected in place of a camera
+rejection, and is not adapted to the input; we borrow the error names APCER and
+BPCER from ISO/IEC 30107-3~\cite{iso30107part3}. The detector reads pixels only:
+no filenames, metadata or container fields. Remote identity proofing reaches the
+same situation once an attacker has injected a file in place of a camera
 capture~\cite{enisa2022remote,cen18099}.
 
 \paragraph{Attacker.}
@@ -18,16 +18,16 @@ attacker applies a processing path $\pi\in\Pi$ before submission, where $\Pi$
 contains the unchanged file and everyday storage operations: re-encoding as JPEG (quality 50--100) or
 WebP (quality 50--90), downscaling (to 64--200 pixels), and their combinations
 (Table~\ref{tab:paths}). These operations do not alter facial content, need no
-skill, and are indistinguishable from what upload pipelines, messengers and
-thumbnailers do to honest photos. The attacker knows neither the model nor its
+skill, and are of the kinds that upload pipelines, messengers and thumbnailers
+apply to honest photos. The attacker knows neither the model nor its
 gradients and does not optimize pixels. We consider three strengths. A
 \emph{blind} attacker applies one path chosen without querying the target, for
-example the path most damaging on other detectors. A \emph{retrying} attacker
+example the path most damaging on other detectors. A \emph{retrying} launderer
 submits the unchanged file and, if it is rejected, one JPEG~95 re-save. An
 \emph{adaptive} attacker may try all $|\Pi|=18$ paths on an image and keep any
-that succeeds (at most 18 submissions, or a surrogate detector). Our tables
+that succeeds (at most 18 submissions with decision feedback). Our tables
 report the worst fixed path found on test data, which can overstate a blind
-choice; Sect.~\ref{sec:prevalence} tests the blind choice directly.
+choice; Sect.~\ref{sec:prevalence} compares the two.
 
 \paragraph{Goals.}
 \emph{Laundering}: for a generated face $x_f$, find $\pi$ with
@@ -40,9 +40,8 @@ processing. \emph{Discrediting}: for a genuine face $x_r$, find $\pi$ with
 $s(\pi(x_r))>t$, so that an authentic photo is branded as generated. This needs
 control only over the copy that is checked, such as a downscaled re-post sent to
 a labeling or fact-checking tool. We report
-BPCER per path and the fraction of genuine faces that a single storage change
-moves from ``real'' to ``fake''. Discrediting also has a benign twin: the same
-paths applied by platforms raise false rejections without any adversary.
+BPCER per path and the fraction of genuine faces that one storage change moves from ``real'' to ``fake''. Discrediting has a benign twin: platforms applying the same paths raise false
+rejections with no adversary.
 
 \paragraph{Defender.}
 The defender may change training or intake but not the threshold rule. We
@@ -54,8 +53,8 @@ JPEG~90) in training and at intake, before scoring.
 \paragraph{Out of Scope.}
 Pixel-level adversarial perturbations, white-box attacks, recapture, metadata
 forgery (the detector reads no metadata) and per-input threshold recalibration.
-Our attacker is deliberately weak: every success reported here is available to
-anyone with an image editor.
+Our attacker is deliberately weak: every success reported here needs only an
+image editor and, except for blind attacks, repeated submissions.
 
 \begin{table}[t]
 \centering
