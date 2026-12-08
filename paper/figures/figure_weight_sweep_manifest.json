@@ -2,8 +2,8 @@
   "inputs_sha256": {
     "results/explore/clip_vitl14/quantities.csv": "09d685f182813c099acb6ba427ae547a5c3b08eee6179fb4ffc5486e07963bac",
     "results/explore/dinov2_vitl14/quantities.csv": "b1a4313be744b722bf4df7d793672387db5c60e67606d425f73c0490272969ce",
-    "results/explore/dinov3_vitb16_full/quantities.csv": "840b09801030c9d639834f7b0643220f3765c16dfbed1544cbe5478b34cc84c5",
-    "results/explore/dinov3_vitl16/quantities.csv": "be29f20ac6478e3fe71d1c927f0b1d483ce745152858e69977296483781c17af",
+    "results/explore/dinov3_vitb16_full/quantities.csv": "a3621b0b17a0ebd42059603687ed38b64c50cb1437961ec197ca144a3846983c",
+    "results/explore/dinov3_vitl16/quantities.csv": "905fe46de2e6e9d6d1a49b432cae0dae4173f5586bb224cac0ee1b08f798b42f",
     "scripts/figure_weight_sweep.py": "d70f34ffcadba350524a58a2f356fd45f0cfb922a989204cef76f30253cc4ae6"
   },
   "matplotlib_version": "3.9.2",
