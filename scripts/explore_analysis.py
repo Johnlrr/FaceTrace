@@ -181,6 +181,12 @@ def main() -> None:
     all_ids = store.row.index.get_level_values(0).unique()
     ext = {src: sorted(i for i in all_ids if str(i).startswith(src + "/")) for src in EXTERNAL_SOURCES}
     ext = {src: ids for src, ids in ext.items() if ids and (args.external or src == "sdxl_turbo")}
+    excluded_path = REPO_ROOT / "results/explore/ext_excluded.csv"  # addendum 08/12 section 6: alignment geometry only
+    if excluded_path.exists():
+        excluded = set(pd.read_csv(excluded_path).image_id)
+        ext = {src: [i for i in ids if i not in excluded] for src, ids in ext.items()}
+        ext = {src: ids for src, ids in ext.items() if len(ids) >= 100}
+    result["external_images"] = {src: len(ids) for src, ids in ext.items()}
     for ids in ext.values():
         store.native |= set(ids)  # external orig is already the 244 px PNG
     sdxl_ids = [i for ids in ext.values() for i in ids]

@@ -1,4 +1,4 @@
-# Addendum 08/12 section 6, external part of batch5 under boinhbo: aligned SDXL-Turbo and PixArt-Sigma faces from
+# Addendum 08/12 section 6, external part of batch5 under boinhbo: aligned PixArt-Sigma faces (SDXL-Turbo dropped: its tight crops cannot be FFHQ-aligned) from
 # boinhbo/facetrace-explore-ext2 for every system, with the defense variants on DINOv3 ViT-B/16 and ViT-L/16.
 #   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_extract/kernel_batch5c.yaml --source kaggle_jobs/explore_extract
 kernel:
@@ -24,13 +24,13 @@ kernel:
     - boinhbo/facetrace-explore-ext2r
   parameters:
     runs:
-      - {backbone: dinov3_vitb16, job_sets: "ext,ext_defense,ext_defense224", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_dinov3_vitb16}
-      - {backbone: dinov3_vitl16, job_sets: "ext,ext_defense,ext_defense224", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_dinov3_vitl16}
-      - {backbone: dinov2_vitl14, job_sets: "ext", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_dinov2_vitl14}
-      - {backbone: clip_vitl14, job_sets: "ext", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_clip_vitl14}
-      - {backbone: npr, job_sets: "ext", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_npr}
-      - {backbone: univfd, job_sets: "ext", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_univfd}
-      - {backbone: sp_dinov3lin, job_sets: "ext", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, batch_size: 64, out_subdir: ext_sp_dinov3lin}
+      - {backbone: dinov3_vitb16, job_sets: "ext,ext_defense,ext_defense224", ext_dirs: {pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_dinov3_vitb16}
+      - {backbone: dinov3_vitl16, job_sets: "ext,ext_defense,ext_defense224", ext_dirs: {pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_dinov3_vitl16}
+      - {backbone: dinov2_vitl14, job_sets: "ext", ext_dirs: {pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_dinov2_vitl14}
+      - {backbone: clip_vitl14, job_sets: "ext", ext_dirs: {pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_clip_vitl14}
+      - {backbone: npr, job_sets: "ext", ext_dirs: {pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_npr}
+      - {backbone: univfd, job_sets: "ext", ext_dirs: {pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_univfd}
+      - {backbone: sp_dinov3lin, job_sets: "ext", ext_dirs: {pixart_sigma_aligned: ext/pixart_sigma_aligned}, batch_size: 64, out_subdir: ext_sp_dinov3lin}
   timeout_seconds: 32400
   poll_interval_seconds: 60
   expected_hardware_contains: "RTX PRO 6000"
