@@ -1,0 +1,41 @@
+# Addendum 08/12 (docs/ADDENDUM_20261208.md): defense variants of DINOv3 ViT-L/16 (section 5), 224 px
+# canonicalization for DINOv3 ViT-B/16 (section 5), FFHQ development images for every system (section 4).
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_extract/kernel_batch5.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: dinhbaobao/facetrace-explore-batch5
+  title: FaceTrace Explore Batch5
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+    - dinhbaobao/dinov3-vitb16
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-pack
+    - dinhbaobao/facetrace-sp-pack-a
+    - dinhbaobao/facetrace-sp-pack-b
+  parameters:
+    runs:
+      - {backbone: dinov3_vitl16, job_sets: defense, out_subdir: def_dinov3_vitl16}
+      - {backbone: dinov3_vitb16, job_sets: defense224, out_subdir: def224_dinov3_vitb16}
+      - {backbone: dinov3_vitb16, job_sets: ffhqdev, out_subdir: ffhqdev_dinov3_vitb16}
+      - {backbone: dinov3_vitl16, job_sets: ffhqdev, out_subdir: ffhqdev_dinov3_vitl16}
+      - {backbone: dinov2_vitl14, job_sets: ffhqdev, out_subdir: ffhqdev_dinov2_vitl14}
+      - {backbone: clip_vitl14, job_sets: ffhqdev, out_subdir: ffhqdev_clip_vitl14}
+      - {backbone: npr, job_sets: ffhqdev, out_subdir: ffhqdev_npr}
+      - {backbone: univfd, job_sets: ffhqdev, out_subdir: ffhqdev_univfd}
+      - {backbone: sp_dinov3lin, job_sets: ffhqdev, batch_size: 64, out_subdir: ffhqdev_sp_dinov3lin}
+  timeout_seconds: 21600
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, def_dinov3_vitl16/feats.npy, def224_dinov3_vitb16/feats.npy, ffhqdev_npr/feats.npy, ffhqdev_sp_dinov3lin/feats.npy]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
