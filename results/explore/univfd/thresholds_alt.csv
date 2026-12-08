@@ -1,0 +1,4 @@
+rule,head,fold,threshold
+q90,detector,0,-1.5398958921432495
+q99,detector,0,0.9634544849395752
+ffhqdev,detector,0,-2.38779354095459
