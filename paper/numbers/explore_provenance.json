@@ -34,7 +34,7 @@
   "results/explore/npr/path_auroc.csv": "a8e30b3817b2362d80ab13ec6511f90c776f2efd74de8a7cd8fa5ca2d1121608",
   "results/explore/npr/quantities.csv": "e700e8e49a9dc5af893126a0322601385346bc9612c3e2e6121946d2530f1765",
   "results/explore/npr/rates_mean.csv": "3a0f876b4c1d48cb1072a31a2c54c478a418f8f51d451df26813dd743c082070",
-  "results/explore/npr/thresholds_alt.csv": "11ffbc4c9dc2a89a3606fc8ec03fe8f15028810e55668959913316becd962aeb",
+  "results/explore/npr/thresholds_alt.csv": "e8d5790aa84f92226728beafe18fdcc030f9f6427faee23d07fa1259286048d0",
   "results/explore/sp_dinov3lin/path_auroc.csv": "21b49c437529bc360c31582ba6aa90601b2717453b769c980d56752908a81d73",
   "results/explore/sp_dinov3lin/quantities.csv": "f80bfd2cf7ce61dbf316c27845a63af0c3d019aad986a148effb77b35b407f1a",
   "results/explore/sp_dinov3lin/rates_mean.csv": "4904a4cc476aaabc84d0bae5d666166e87720c50057f83ef0de8f77186183d0c",
@@ -42,7 +42,7 @@
   "results/explore/univfd/path_auroc.csv": "2dab30a0e9b59ff6de25e4b2e096bd8622134038e6865a9c6f97e15a87aba03b",
   "results/explore/univfd/quantities.csv": "a2ea69ce75d92e6379aacfd60a1a0cf4293e04151aa924a0812a301e314d7666",
   "results/explore/univfd/rates_mean.csv": "2256af168e3687a5ade51fcb66efafd11f4d73e8a45a980cdd1c1de33b77bcdb",
-  "results/explore/univfd/thresholds_alt.csv": "a6e4025ecd20d29ddde636ba0ed8dbdaecf19b8834c5583c711759073ac55e10"
+  "results/explore/univfd/thresholds_alt.csv": "6b431baa03d035a2a5ec6eae7e68c18dd13c258661d974c9b0b200751fd946d2"
  },
  "macros": {
   "ExClipLBlindFakeApcer": {
@@ -293425,6 +293425,1862 @@
    "rule": "worst shared path among paths of at least 112 pixels",
    "worst_all_paths": 0.999892699308655
   },
+  "ExNprOrigAtFfhqDevFakeAnyAcceptAnyMild": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeAnyAcceptAnyMildCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeAnyAcceptAnyPath": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeAnyAcceptAnyPathCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerHalf": {
+   "estimate": 0.3133228129768038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerHalfCI": {
+   "ci95": [
+    0.3015189645065997,
+    0.3248871559125988
+   ],
+   "estimate": 0.3133228129768038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerHalfJpegSeventyFive": {
+   "estimate": 0.7413379562849987,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.7304709445250117,
+    0.7518300013227474
+   ],
+   "estimate": 0.7413379562849987,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegEighty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegEightyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegFifty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegFiftyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegHundred": {
+   "estimate": 0.9995659765142152,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegHundredCI": {
+   "ci95": [
+    0.9988229295426452,
+    1.0
+   ],
+   "estimate": 0.9995659765142152,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegNinety": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegNinetyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegNinetyFive": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegNinetyFiveCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegSeventy": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegSeventyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegSixty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerJpegSixtyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerNative": {
+   "estimate": 0.7772726325394952,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerNativeCI": {
+   "ci95": [
+    0.7665075218650456,
+    0.7880285841697671
+   ],
+   "estimate": 0.7772726325394952,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerNinetySix": {
+   "estimate": 0.3494033629493241,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerNinetySixCI": {
+   "ci95": [
+    0.3382417111812316,
+    0.36144629555354
+   ],
+   "estimate": 0.3494033629493241,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerOneSixty": {
+   "estimate": 0.7132505544731191,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerOneSixtyCI": {
+   "ci95": [
+    0.7015471502061832,
+    0.7244138349007331
+   ],
+   "estimate": 0.7132505544731191,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFive": {
+   "estimate": 0.9964281007009824,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    0.9949277481034596,
+    0.9978006805828588
+   ],
+   "estimate": 0.9964281007009824,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerSixtyFour": {
+   "estimate": 0.0668967434149393,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerSixtyFourCI": {
+   "ci95": [
+    0.0600124361032826,
+    0.0739220195943129
+   ],
+   "estimate": 0.0668967434149393,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerTwoHundred": {
+   "estimate": 0.8538239491217383,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerTwoHundredCI": {
+   "ci95": [
+    0.8444544182852103,
+    0.863430332162341
+   ],
+   "estimate": 0.8538239491217383,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWebpFifty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWebpFiftyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWebpNinety": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWebpNinetyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWebpSeventyFive": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWebpSeventyFiveCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorst": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstMild": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstMildCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstPath": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "aiface4",
+   "worst_path": "jpeg244"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstPerSource": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstPerSourceCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstPerSourceMild": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFakeApcerWorstPerSourceMildCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "aiface4"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerHalf": {
+   "estimate": 0.715,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerHalfCI": {
+   "ci95": [
+    0.686,
+    0.743
+   ],
+   "estimate": 0.715,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFive": {
+   "estimate": 0.271,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.244,
+    0.298
+   ],
+   "estimate": 0.271,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegEighty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegEightyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegFifty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegFiftyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegHundred": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegHundredCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegNinety": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegNinetyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegNinetyFive": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpeg244",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegNinetyFiveCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpeg244",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegSeventy": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegSeventyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegSixty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerJpegSixtyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerNative": {
+   "estimate": 0.038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerNativeCI": {
+   "ci95": [
+    0.027,
+    0.05
+   ],
+   "estimate": 0.038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerNinetySix": {
+   "estimate": 0.709,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerNinetySixCI": {
+   "ci95": [
+    0.679975,
+    0.736
+   ],
+   "estimate": 0.709,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerOneSixty": {
+   "estimate": 0.178,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerOneSixtyCI": {
+   "ci95": [
+    0.155,
+    0.202
+   ],
+   "estimate": 0.178,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFive": {
+   "estimate": 0.002,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    0.0,
+    0.005
+   ],
+   "estimate": 0.002,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerSixtyFour": {
+   "estimate": 0.984,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerSixtyFourCI": {
+   "ci95": [
+    0.976,
+    0.991
+   ],
+   "estimate": 0.984,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerTwoHundred": {
+   "estimate": 0.036,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerTwoHundredCI": {
+   "ci95": [
+    0.025,
+    0.048
+   ],
+   "estimate": 0.036,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWebpFifty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWebpFiftyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWebpNinety": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWebpNinetyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWebpSeventyFive": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWebpSeventyFiveCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorst": {
+   "estimate": 0.984,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstCI": {
+   "ci95": [
+    0.976,
+    0.991
+   ],
+   "estimate": 0.984,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstMild": {
+   "estimate": 0.038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstMildCI": {
+   "ci95": [
+    0.028,
+    0.051
+   ],
+   "estimate": 0.038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstPath": {
+   "estimate": 0.984,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "ffhq",
+   "worst_path": "png64"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstPerSource": {
+   "estimate": 0.984,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstPerSourceCI": {
+   "ci95": [
+    0.976,
+    0.991
+   ],
+   "estimate": 0.984,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstPerSourceMild": {
+   "estimate": 0.038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevFfhqBpcerWorstPerSourceMildCI": {
+   "ci95": [
+    0.028,
+    0.051
+   ],
+   "estimate": 0.038,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "ffhq"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerHalf": {
+   "estimate": 0.3983614827252345,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerHalfCI": {
+   "ci95": [
+    0.3891686981959824,
+    0.4074750530416463
+   ],
+   "estimate": 0.3983614827252345,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerHalfJpegSeventyFive": {
+   "estimate": 0.1405212047714311,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.1347328397248084,
+    0.1467544643762114
+   ],
+   "estimate": 0.1405212047714311,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegEighty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegEightyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegFifty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegFiftyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegHundred": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegHundredCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegNinety": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegNinetyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegSeventy": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegSeventyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegSixty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerJpegSixtyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerNative": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerNativeCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerNinetySix": {
+   "estimate": 0.3753307912826424,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerNinetySixCI": {
+   "ci95": [
+    0.3657245437983956,
+    0.3841011769899431
+   ],
+   "estimate": 0.3753307912826424,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerOneSixty": {
+   "estimate": 0.0130013450761883,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerOneSixtyCI": {
+   "ci95": [
+    0.0112267753417537,
+    0.014894110041741
+   ],
+   "estimate": 0.0130013450761883,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFive": {
+   "estimate": 0.0021242967181188,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    0.0014386670977917,
+    0.0028773444041793
+   ],
+   "estimate": 0.0021242967181188,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerSixtyFour": {
+   "estimate": 0.8932395733789921,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerSixtyFourCI": {
+   "ci95": [
+    0.8876639759425414,
+    0.8989361433224203
+   ],
+   "estimate": 0.8932395733789921,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerTwoHundred": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerTwoHundredCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWebpFifty": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWebpFiftyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWebpNinety": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWebpNinetyCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWebpSeventyFive": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWebpSeventyFiveCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorst": {
+   "estimate": 0.8932395733789921,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstCI": {
+   "ci95": [
+    0.8876639759425414,
+    0.8989361433224203
+   ],
+   "estimate": 0.8932395733789921,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstMild": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstMildCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstPath": {
+   "estimate": 0.8932395733789921,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "imdb_wiki",
+   "worst_path": "png64"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstPerSource": {
+   "estimate": 0.9045,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstPerSourceCI": {
+   "ci95": [
+    0.8965682201195797,
+    0.914532065663422
+   ],
+   "estimate": 0.9045,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstPerSourceMild": {
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevImdbBpcerWorstPerSourceMildCI": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExNprOrigAtFfhqDevSdxlAnyAcceptAnyMild": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlAnyAcceptAnyMildCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlAnyAcceptAnyPath": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlAnyAcceptAnyPathCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerHalf": {
+   "estimate": 0.118,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerHalfCI": {
+   "ci95": [
+    0.098975,
+    0.138
+   ],
+   "estimate": 0.118,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerHalfJpegSeventyFive": {
+   "estimate": 0.985,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.977,
+    0.992
+   ],
+   "estimate": 0.985,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegEighty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegEightyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegFifty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegFiftyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegHundred": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegHundredCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegNinety": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegNinetyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegNinetyFive": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegNinetyFiveCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegSeventy": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegSeventyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegSixty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerJpegSixtyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerNative": {
+   "estimate": 0.985,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerNativeCI": {
+   "ci95": [
+    0.977,
+    0.992
+   ],
+   "estimate": 0.985,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerNinetySix": {
+   "estimate": 0.197,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerNinetySixCI": {
+   "ci95": [
+    0.173,
+    0.222
+   ],
+   "estimate": 0.197,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerOneSixty": {
+   "estimate": 0.837,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerOneSixtyCI": {
+   "ci95": [
+    0.813,
+    0.859
+   ],
+   "estimate": 0.837,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFive": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerSixtyFour": {
+   "estimate": 0.042,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerSixtyFourCI": {
+   "ci95": [
+    0.03,
+    0.054
+   ],
+   "estimate": 0.042,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerTwoHundred": {
+   "estimate": 0.979,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerTwoHundredCI": {
+   "ci95": [
+    0.97,
+    0.987
+   ],
+   "estimate": 0.979,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWebpFifty": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWebpFiftyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWebpNinety": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWebpNinetyCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWebpSeventyFive": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWebpSeventyFiveCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorst": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstMild": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstMildCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstPath": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "sdxl_turbo",
+   "worst_path": "jpeg244"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstPerSource": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstPerSourceCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstPerSourceMild": {
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExNprOrigAtFfhqDevSdxlApcerWorstPerSourceMildCI": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "estimate": 1.0,
+   "file": "results/explore/npr/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "sdxl_turbo"
+  },
   "ExNprOrigAtQNinetyFakeAnyAcceptAnyMild": {
    "estimate": 0.9911518513135732,
    "file": "results/explore/npr/rates_mean.csv",
@@ -310950,6 +312806,1862 @@
    "pop": "imdb_wiki",
    "rule": "worst shared path among paths of at least 112 pixels",
    "worst_all_paths": 0.0925720637627343
+  },
+  "ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyMild": {
+   "estimate": 0.5388110630573253,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyMildCI": {
+   "ci95": [
+    0.5266555134970975,
+    0.5510082156730524
+   ],
+   "estimate": 0.5388110630573253,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyPath": {
+   "estimate": 0.6980143155253796,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyPathCI": {
+   "ci95": [
+    0.6874459664215385,
+    0.7090143406223385
+   ],
+   "estimate": 0.6980143155253796,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerHalf": {
+   "estimate": 0.2831929490397289,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerHalfCI": {
+   "ci95": [
+    0.2710041806964595,
+    0.2952733657225379
+   ],
+   "estimate": 0.2831929490397289,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerHalfJpegSeventyFive": {
+   "estimate": 0.3310647576158003,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.3196453221928522,
+    0.3433608079692219
+   ],
+   "estimate": 0.3310647576158003,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegEighty": {
+   "estimate": 0.2847120279744792,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegEightyCI": {
+   "ci95": [
+    0.2729756804693229,
+    0.2957092613922212
+   ],
+   "estimate": 0.2847120279744792,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegFifty": {
+   "estimate": 0.2600537691771476,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegFiftyCI": {
+   "ci95": [
+    0.2485389903526207,
+    0.2721168082640313
+   ],
+   "estimate": 0.2600537691771476,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegHundred": {
+   "estimate": 0.2687263970705433,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegHundredCI": {
+   "ci95": [
+    0.2573122076948711,
+    0.2803732942078513
+   ],
+   "estimate": 0.2687263970705433,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegNinety": {
+   "estimate": 0.3119786462952565,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegNinetyCI": {
+   "ci95": [
+    0.3002338837513185,
+    0.3241738959552185
+   ],
+   "estimate": 0.3119786462952565,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegNinetyFive": {
+   "estimate": 0.2683656529075985,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegNinetyFiveCI": {
+   "ci95": [
+    0.2563808852761619,
+    0.2792645092173531
+   ],
+   "estimate": 0.2683656529075985,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegSeventy": {
+   "estimate": 0.2577498556567666,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegSeventyCI": {
+   "ci95": [
+    0.2461785535425976,
+    0.2687867584575014
+   ],
+   "estimate": 0.2577498556567666,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegSixty": {
+   "estimate": 0.2392823841401673,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerJpegSixtyCI": {
+   "ci95": [
+    0.227859660115588,
+    0.2503270731938701
+   ],
+   "estimate": 0.2392823841401673,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerNative": {
+   "estimate": 0.2106521418187975,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerNativeCI": {
+   "ci95": [
+    0.1998656463871482,
+    0.2216327894305848
+   ],
+   "estimate": 0.2106521418187975,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerNinetySix": {
+   "estimate": 0.3941961520375709,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerNinetySixCI": {
+   "ci95": [
+    0.3820531791825399,
+    0.4064000932233795
+   ],
+   "estimate": 0.3941961520375709,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerOneSixty": {
+   "estimate": 0.2424593851540421,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerOneSixtyCI": {
+   "ci95": [
+    0.2313453514700897,
+    0.253650634244505
+   ],
+   "estimate": 0.2424593851540421,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFive": {
+   "estimate": 0.5071755064083106,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    0.4952155805240665,
+    0.5196790231330622
+   ],
+   "estimate": 0.5071755064083106,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerSixtyFour": {
+   "estimate": 0.5101651193997967,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerSixtyFourCI": {
+   "ci95": [
+    0.4967547370398965,
+    0.5224774737256608
+   ],
+   "estimate": 0.5101651193997967,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerTwoHundred": {
+   "estimate": 0.2491912952101856,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerTwoHundredCI": {
+   "ci95": [
+    0.2376758736340475,
+    0.2606830718819079
+   ],
+   "estimate": 0.2491912952101856,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWebpFifty": {
+   "estimate": 0.4377322368538531,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWebpFiftyCI": {
+   "ci95": [
+    0.4254148966830067,
+    0.450088175882567
+   ],
+   "estimate": 0.4377322368538531,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWebpNinety": {
+   "estimate": 0.4335474916519016,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWebpNinetyCI": {
+   "ci95": [
+    0.4216924160475489,
+    0.4457003501073715
+   ],
+   "estimate": 0.4335474916519016,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWebpSeventyFive": {
+   "estimate": 0.4465565116985809,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWebpSeventyFiveCI": {
+   "ci95": [
+    0.4338335852456355,
+    0.4587083356289235
+   ],
+   "estimate": 0.4465565116985809,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorst": {
+   "estimate": 0.5101651193997967,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstCI": {
+   "ci95": [
+    0.4998794099229914,
+    0.5227785791366694
+   ],
+   "estimate": 0.5101651193997967,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstMild": {
+   "estimate": 0.4465565116985809,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstMildCI": {
+   "ci95": [
+    0.4338834428265401,
+    0.4587083356289235
+   ],
+   "estimate": 0.4465565116985809,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstPath": {
+   "estimate": 0.5101651193997967,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "aiface4",
+   "worst_path": "png64"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSource": {
+   "estimate": 0.5151094951723554,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSourceCI": {
+   "ci95": [
+    0.5055200868623876,
+    0.5287737582186544
+   ],
+   "estimate": 0.5151094951723554,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSourceMild": {
+   "estimate": 0.4650474916519016,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSourceMildCI": {
+   "ci95": [
+    0.453308244155494,
+    0.4771309466881797
+   ],
+   "estimate": 0.4650474916519016,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "aiface4"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerHalf": {
+   "estimate": 0.101,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerHalfCI": {
+   "ci95": [
+    0.083,
+    0.12
+   ],
+   "estimate": 0.101,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFive": {
+   "estimate": 0.143,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.121,
+    0.164
+   ],
+   "estimate": 0.143,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegEighty": {
+   "estimate": 0.068,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegEightyCI": {
+   "ci95": [
+    0.053,
+    0.084
+   ],
+   "estimate": 0.068,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegFifty": {
+   "estimate": 0.117,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegFiftyCI": {
+   "ci95": [
+    0.098,
+    0.138
+   ],
+   "estimate": 0.117,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegHundred": {
+   "estimate": 0.037,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegHundredCI": {
+   "ci95": [
+    0.025,
+    0.049
+   ],
+   "estimate": 0.037,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinety": {
+   "estimate": 0.028,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinetyCI": {
+   "ci95": [
+    0.018,
+    0.039
+   ],
+   "estimate": 0.028,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinetyFive": {
+   "estimate": 0.034,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpeg244",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinetyFiveCI": {
+   "ci95": [
+    0.023,
+    0.046
+   ],
+   "estimate": 0.034,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpeg244",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSeventy": {
+   "estimate": 0.101,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSeventyCI": {
+   "ci95": [
+    0.082,
+    0.12
+   ],
+   "estimate": 0.101,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSixty": {
+   "estimate": 0.109,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSixtyCI": {
+   "ci95": [
+    0.09,
+    0.129
+   ],
+   "estimate": 0.109,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerNative": {
+   "estimate": 0.053,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerNativeCI": {
+   "ci95": [
+    0.04,
+    0.068
+   ],
+   "estimate": 0.053,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerNinetySix": {
+   "estimate": 0.085,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerNinetySixCI": {
+   "ci95": [
+    0.068,
+    0.103
+   ],
+   "estimate": 0.085,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixty": {
+   "estimate": 0.089,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixtyCI": {
+   "ci95": [
+    0.072,
+    0.107
+   ],
+   "estimate": 0.089,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFive": {
+   "estimate": 0.026,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    0.016,
+    0.0360249999999998
+   ],
+   "estimate": 0.026,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerSixtyFour": {
+   "estimate": 0.058,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerSixtyFourCI": {
+   "ci95": [
+    0.044,
+    0.073
+   ],
+   "estimate": 0.058,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerTwoHundred": {
+   "estimate": 0.071,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerTwoHundredCI": {
+   "ci95": [
+    0.055,
+    0.087
+   ],
+   "estimate": 0.071,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWebpFifty": {
+   "estimate": 0.068,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWebpFiftyCI": {
+   "ci95": [
+    0.053,
+    0.084
+   ],
+   "estimate": 0.068,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWebpNinety": {
+   "estimate": 0.035,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWebpNinetyCI": {
+   "ci95": [
+    0.024,
+    0.047
+   ],
+   "estimate": 0.035,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWebpSeventyFive": {
+   "estimate": 0.046,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWebpSeventyFiveCI": {
+   "ci95": [
+    0.034,
+    0.059
+   ],
+   "estimate": 0.046,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorst": {
+   "estimate": 0.143,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstCI": {
+   "ci95": [
+    0.122,
+    0.164
+   ],
+   "estimate": 0.143,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstMild": {
+   "estimate": 0.071,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstMildCI": {
+   "ci95": [
+    0.058975,
+    0.088
+   ],
+   "estimate": 0.071,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPath": {
+   "estimate": 0.143,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "ffhq",
+   "worst_path": "png112_jpegq75"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSource": {
+   "estimate": 0.143,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSourceCI": {
+   "ci95": [
+    0.122,
+    0.164
+   ],
+   "estimate": 0.143,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSourceMild": {
+   "estimate": 0.071,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSourceMildCI": {
+   "ci95": [
+    0.058975,
+    0.088
+   ],
+   "estimate": 0.071,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "ffhq"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerHalf": {
+   "estimate": 0.1745602844951676,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerHalfCI": {
+   "ci95": [
+    0.1660518070854493,
+    0.1833325068249335
+   ],
+   "estimate": 0.1745602844951676,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerHalfJpegSeventyFive": {
+   "estimate": 0.2529477992286984,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.2428736902047231,
+    0.263204202498719
+   ],
+   "estimate": 0.2529477992286984,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png112_jpegq75",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegEighty": {
+   "estimate": 0.177308476373871,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegEightyCI": {
+   "ci95": [
+    0.169193934690335,
+    0.1858760841543247
+   ],
+   "estimate": 0.177308476373871,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq80",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegFifty": {
+   "estimate": 0.267272150737921,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegFiftyCI": {
+   "ci95": [
+    0.257874008362421,
+    0.2774017366296402
+   ],
+   "estimate": 0.267272150737921,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq50",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegHundred": {
+   "estimate": 0.1764630974659852,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegHundredCI": {
+   "ci95": [
+    0.1684290551385559,
+    0.1848216720181418
+   ],
+   "estimate": 0.1764630974659852,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq100",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegNinety": {
+   "estimate": 0.1960184756805463,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegNinetyCI": {
+   "ci95": [
+    0.1874532699631493,
+    0.2045862971570489
+   ],
+   "estimate": 0.1960184756805463,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq90",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegSeventy": {
+   "estimate": 0.2131999156038103,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegSeventyCI": {
+   "ci95": [
+    0.204367669003014,
+    0.222410329569955
+   ],
+   "estimate": 0.2131999156038103,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq70",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegSixty": {
+   "estimate": 0.2455527816213628,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerJpegSixtyCI": {
+   "ci95": [
+    0.2363123552613785,
+    0.2553244747919287
+   ],
+   "estimate": 0.2455527816213628,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "jpegq60",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerNative": {
+   "estimate": 0.1590976094238227,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerNativeCI": {
+   "ci95": [
+    0.1514373476774858,
+    0.1673020845573666
+   ],
+   "estimate": 0.1590976094238227,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png244",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerNinetySix": {
+   "estimate": 0.1087588151253552,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerNinetySixCI": {
+   "ci95": [
+    0.1019636363975921,
+    0.1158379543138634
+   ],
+   "estimate": 0.1087588151253552,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png96",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerOneSixty": {
+   "estimate": 0.2116205194102237,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerOneSixtyCI": {
+   "ci95": [
+    0.2015500948635988,
+    0.2212206608189704
+   ],
+   "estimate": 0.2116205194102237,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFive": {
+   "estimate": 0.0744758381286511,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    0.0687997849426129,
+    0.0802815624115452
+   ],
+   "estimate": 0.0744758381286511,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png160_jpegq85",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerSixtyFour": {
+   "estimate": 0.0884777574301117,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerSixtyFourCI": {
+   "ci95": [
+    0.0827164292499458,
+    0.0946537260614475
+   ],
+   "estimate": 0.0884777574301117,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png64",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerTwoHundred": {
+   "estimate": 0.1793241142331107,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerTwoHundredCI": {
+   "ci95": [
+    0.1704008611551598,
+    0.1881035966881419
+   ],
+   "estimate": 0.1793241142331107,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "png200",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWebpFifty": {
+   "estimate": 0.1067013379317109,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWebpFiftyCI": {
+   "ci95": [
+    0.1005860564464843,
+    0.1134338720797624
+   ],
+   "estimate": 0.1067013379317109,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq50",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWebpNinety": {
+   "estimate": 0.0740759625568679,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWebpNinetyCI": {
+   "ci95": [
+    0.0686181560407976,
+    0.0798024768835847
+   ],
+   "estimate": 0.0740759625568679,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq90",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWebpSeventyFive": {
+   "estimate": 0.0797533572009515,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWebpSeventyFiveCI": {
+   "ci95": [
+    0.0743115734945705,
+    0.0855021537980956
+   ],
+   "estimate": 0.0797533572009515,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "webpq75",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorst": {
+   "estimate": 0.267272150737921,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstCI": {
+   "ci95": [
+    0.257874008362421,
+    0.2774017366296402
+   ],
+   "estimate": 0.267272150737921,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstMild": {
+   "estimate": 0.1960184756805463,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstMildCI": {
+   "ci95": [
+    0.1874532699631493,
+    0.2045862971570489
+   ],
+   "estimate": 0.1960184756805463,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstPath": {
+   "estimate": 0.267272150737921,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst",
+   "pop": "imdb_wiki",
+   "worst_path": "jpegq50"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSource": {
+   "estimate": 0.2911525334733525,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSourceCI": {
+   "ci95": [
+    0.2727511085739817,
+    0.3104080494170707
+   ],
+   "estimate": 0.2911525334733525,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSourceMild": {
+   "estimate": 0.2144919926489892,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSourceMildCI": {
+   "ci95": [
+    0.1987304236169594,
+    0.2319154492867616
+   ],
+   "estimate": 0.2144919926489892,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "bpcer",
+   "path": "worst_per_source_mild",
+   "pop": "imdb_wiki"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyMild": {
+   "estimate": 0.974,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyMildCI": {
+   "ci95": [
+    0.964,
+    0.983
+   ],
+   "estimate": 0.974,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyPath": {
+   "estimate": 0.996,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyPathCI": {
+   "ci95": [
+    0.992,
+    0.999
+   ],
+   "estimate": 0.996,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "any_accept",
+   "path": "any_first_18",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerHalf": {
+   "estimate": 0.789,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerHalfCI": {
+   "ci95": [
+    0.763975,
+    0.813
+   ],
+   "estimate": 0.789,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerHalfJpegSeventyFive": {
+   "estimate": 0.84,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerHalfJpegSeventyFiveCI": {
+   "ci95": [
+    0.818,
+    0.863
+   ],
+   "estimate": 0.84,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png112_jpegq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegEighty": {
+   "estimate": 0.862,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegEightyCI": {
+   "ci95": [
+    0.84,
+    0.8830249999999998
+   ],
+   "estimate": 0.862,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq80",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegFifty": {
+   "estimate": 0.843,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegFiftyCI": {
+   "ci95": [
+    0.8199749999999999,
+    0.864
+   ],
+   "estimate": 0.843,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegHundred": {
+   "estimate": 0.86,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegHundredCI": {
+   "ci95": [
+    0.838,
+    0.8800249999999998
+   ],
+   "estimate": 0.86,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq100",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinety": {
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinetyCI": {
+   "ci95": [
+    0.933,
+    0.9600249999999998
+   ],
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinetyFive": {
+   "estimate": 0.895,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinetyFiveCI": {
+   "ci95": [
+    0.875,
+    0.914
+   ],
+   "estimate": 0.895,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpeg244",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegSeventy": {
+   "estimate": 0.871,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegSeventyCI": {
+   "ci95": [
+    0.849,
+    0.891
+   ],
+   "estimate": 0.871,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq70",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegSixty": {
+   "estimate": 0.835,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerJpegSixtyCI": {
+   "ci95": [
+    0.811,
+    0.856
+   ],
+   "estimate": 0.835,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "jpegq60",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerNative": {
+   "estimate": 0.806,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerNativeCI": {
+   "ci95": [
+    0.78,
+    0.83
+   ],
+   "estimate": 0.806,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png244",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerNinetySix": {
+   "estimate": 0.889,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerNinetySixCI": {
+   "ci95": [
+    0.87,
+    0.908
+   ],
+   "estimate": 0.889,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png96",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerOneSixty": {
+   "estimate": 0.579,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerOneSixtyCI": {
+   "ci95": [
+    0.547,
+    0.61
+   ],
+   "estimate": 0.579,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFive": {
+   "estimate": 0.885,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFiveCI": {
+   "ci95": [
+    0.865,
+    0.904
+   ],
+   "estimate": 0.885,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png160_jpegq85",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerSixtyFour": {
+   "estimate": 0.931,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerSixtyFourCI": {
+   "ci95": [
+    0.915,
+    0.946
+   ],
+   "estimate": 0.931,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png64",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerTwoHundred": {
+   "estimate": 0.559,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerTwoHundredCI": {
+   "ci95": [
+    0.528,
+    0.588
+   ],
+   "estimate": 0.559,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "png200",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWebpFifty": {
+   "estimate": 0.896,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWebpFiftyCI": {
+   "ci95": [
+    0.877975,
+    0.914
+   ],
+   "estimate": 0.896,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq50",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWebpNinety": {
+   "estimate": 0.929,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWebpNinetyCI": {
+   "ci95": [
+    0.913,
+    0.945
+   ],
+   "estimate": 0.929,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq90",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWebpSeventyFive": {
+   "estimate": 0.908,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWebpSeventyFiveCI": {
+   "ci95": [
+    0.89,
+    0.925
+   ],
+   "estimate": 0.908,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "webpq75",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorst": {
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstCI": {
+   "ci95": [
+    0.934,
+    0.9600249999999998
+   ],
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstMild": {
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstMildCI": {
+   "ci95": [
+    0.933,
+    0.9600249999999998
+   ],
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstPath": {
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst",
+   "pop": "sdxl_turbo",
+   "worst_path": "jpegq90"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSource": {
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSourceCI": {
+   "ci95": [
+    0.934,
+    0.9600249999999998
+   ],
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSourceMild": {
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "sdxl_turbo"
+  },
+  "ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSourceMildCI": {
+   "ci95": [
+    0.933,
+    0.9600249999999998
+   ],
+   "estimate": 0.947,
+   "file": "results/explore/univfd/rates_mean.csv",
+   "head": "detector",
+   "metric": "apcer",
+   "path": "worst_per_source_mild",
+   "pop": "sdxl_turbo"
   },
   "ExUnivfdOrigAtQNinetyFakeAnyAcceptAnyMild": {
    "estimate": 0.6432124690232477,

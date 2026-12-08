@@ -34,7 +34,7 @@
 % input results/explore/npr/path_auroc.csv sha256 a8e30b3817b2362d80ab13ec6511f90c776f2efd74de8a7cd8fa5ca2d1121608
 % input results/explore/npr/quantities.csv sha256 e700e8e49a9dc5af893126a0322601385346bc9612c3e2e6121946d2530f1765
 % input results/explore/npr/rates_mean.csv sha256 3a0f876b4c1d48cb1072a31a2c54c478a418f8f51d451df26813dd743c082070
-% input results/explore/npr/thresholds_alt.csv sha256 11ffbc4c9dc2a89a3606fc8ec03fe8f15028810e55668959913316becd962aeb
+% input results/explore/npr/thresholds_alt.csv sha256 e8d5790aa84f92226728beafe18fdcc030f9f6427faee23d07fa1259286048d0
 % input results/explore/sp_dinov3lin/path_auroc.csv sha256 21b49c437529bc360c31582ba6aa90601b2717453b769c980d56752908a81d73
 % input results/explore/sp_dinov3lin/quantities.csv sha256 f80bfd2cf7ce61dbf316c27845a63af0c3d019aad986a148effb77b35b407f1a
 % input results/explore/sp_dinov3lin/rates_mean.csv sha256 4904a4cc476aaabc84d0bae5d666166e87720c50057f83ef0de8f77186183d0c
@@ -42,7 +42,7 @@
 % input results/explore/univfd/path_auroc.csv sha256 2dab30a0e9b59ff6de25e4b2e096bd8622134038e6865a9c6f97e15a87aba03b
 % input results/explore/univfd/quantities.csv sha256 a2ea69ce75d92e6379aacfd60a1a0cf4293e04151aa924a0812a301e314d7666
 % input results/explore/univfd/rates_mean.csv sha256 2256af168e3687a5ade51fcb66efafd11f4d73e8a45a980cdd1c1de33b77bcdb
-% input results/explore/univfd/thresholds_alt.csv sha256 a6e4025ecd20d29ddde636ba0ed8dbdaecf19b8834c5583c711759073ac55e10
+% input results/explore/univfd/thresholds_alt.csv sha256 6b431baa03d035a2a5ec6eae7e68c18dd13c258661d974c9b0b200751fd946d2
 \newcommand{\ExClipLBlindFakeApcer}{19.0\%}
 \newcommand{\ExClipLBlindFakeApcerCI}{\mbox{[18.1\%, 19.9\%]}}
 \newcommand{\ExClipLBlindFakeApcerPath}{JPEG 95}
@@ -32755,6 +32755,192 @@
 \newcommand{\ExNprGateFakeApcerPath}{JPEG 50}
 \newcommand{\ExNprGateImdbBpcer}{98.2\%}
 \newcommand{\ExNprGateImdbBpcerPath}{112\,px}
+\newcommand{\ExNprOrigAtFfhqDevFakeAnyAcceptAnyMild}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeAnyAcceptAnyMildCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeAnyAcceptAnyPath}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeAnyAcceptAnyPathCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerHalf}{31.3\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerHalfCI}{\mbox{[30.2\%, 32.5\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerHalfJpegSeventyFive}{74.1\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerHalfJpegSeventyFiveCI}{\mbox{[73.0\%, 75.2\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegEighty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegEightyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegFifty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegFiftyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegHundred}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegHundredCI}{\mbox{[99.9\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegNinety}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegNinetyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegNinetyFive}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegNinetyFiveCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegSeventy}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegSeventyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegSixty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerJpegSixtyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerNative}{77.7\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerNativeCI}{\mbox{[76.7\%, 78.8\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerNinetySix}{34.9\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerNinetySixCI}{\mbox{[33.8\%, 36.1\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerOneSixty}{71.3\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerOneSixtyCI}{\mbox{[70.2\%, 72.4\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFive}{99.6\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFiveCI}{\mbox{[99.5\%, 99.8\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerSixtyFour}{6.7\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerSixtyFourCI}{\mbox{[6.0\%, 7.4\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerTwoHundred}{85.4\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerTwoHundredCI}{\mbox{[84.4\%, 86.3\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWebpFifty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWebpFiftyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWebpNinety}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWebpNinetyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWebpSeventyFive}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWebpSeventyFiveCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorst}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstMild}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstMildCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstPath}{JPEG 95}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstPerSource}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstPerSourceCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstPerSourceMild}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFakeApcerWorstPerSourceMildCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerHalf}{71.5\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerHalfCI}{\mbox{[68.6\%, 74.3\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFive}{27.1\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFiveCI}{\mbox{[24.4\%, 29.8\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegEighty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegEightyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegFifty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegFiftyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegHundred}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegHundredCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegNinety}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegNinetyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegNinetyFive}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegNinetyFiveCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegSeventy}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegSeventyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegSixty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerJpegSixtyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerNative}{3.8\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerNativeCI}{\mbox{[2.7\%, 5.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerNinetySix}{70.9\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerNinetySixCI}{\mbox{[68.0\%, 73.6\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerOneSixty}{17.8\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerOneSixtyCI}{\mbox{[15.5\%, 20.2\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFive}{0.2\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFiveCI}{\mbox{[0.0\%, 0.5\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerSixtyFour}{98.4\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerSixtyFourCI}{\mbox{[97.6\%, 99.1\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerTwoHundred}{3.6\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerTwoHundredCI}{\mbox{[2.5\%, 4.8\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWebpFifty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWebpFiftyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWebpNinety}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWebpNinetyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWebpSeventyFive}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWebpSeventyFiveCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorst}{98.4\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstCI}{\mbox{[97.6\%, 99.1\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstMild}{3.8\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstMildCI}{\mbox{[2.8\%, 5.1\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstPath}{64\,px}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstPerSource}{98.4\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstPerSourceCI}{\mbox{[97.6\%, 99.1\%]}}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstPerSourceMild}{3.8\%}
+\newcommand{\ExNprOrigAtFfhqDevFfhqBpcerWorstPerSourceMildCI}{\mbox{[2.8\%, 5.1\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerHalf}{39.8\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerHalfCI}{\mbox{[38.9\%, 40.7\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerHalfJpegSeventyFive}{14.1\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerHalfJpegSeventyFiveCI}{\mbox{[13.5\%, 14.7\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegEighty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegEightyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegFifty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegFiftyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegHundred}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegHundredCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegNinety}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegNinetyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegSeventy}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegSeventyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegSixty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerJpegSixtyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerNative}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerNativeCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerNinetySix}{37.5\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerNinetySixCI}{\mbox{[36.6\%, 38.4\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerOneSixty}{1.3\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerOneSixtyCI}{\mbox{[1.1\%, 1.5\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFive}{0.2\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFiveCI}{\mbox{[0.1\%, 0.3\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerSixtyFour}{89.3\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerSixtyFourCI}{\mbox{[88.8\%, 89.9\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerTwoHundred}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerTwoHundredCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWebpFifty}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWebpFiftyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWebpNinety}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWebpNinetyCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWebpSeventyFive}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWebpSeventyFiveCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorst}{89.3\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstCI}{\mbox{[88.8\%, 89.9\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstMild}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstMildCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstPath}{64\,px}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstPerSource}{90.5\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstPerSourceCI}{\mbox{[89.7\%, 91.5\%]}}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstPerSourceMild}{0.0\%}
+\newcommand{\ExNprOrigAtFfhqDevImdbBpcerWorstPerSourceMildCI}{\mbox{[0.0\%, 0.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlAnyAcceptAnyMild}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlAnyAcceptAnyMildCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlAnyAcceptAnyPath}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlAnyAcceptAnyPathCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerHalf}{11.8\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerHalfCI}{\mbox{[9.9\%, 13.8\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerHalfJpegSeventyFive}{98.5\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerHalfJpegSeventyFiveCI}{\mbox{[97.7\%, 99.2\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegEighty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegEightyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegFifty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegFiftyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegHundred}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegHundredCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegNinety}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegNinetyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegNinetyFive}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegNinetyFiveCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegSeventy}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegSeventyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegSixty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerJpegSixtyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerNative}{98.5\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerNativeCI}{\mbox{[97.7\%, 99.2\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerNinetySix}{19.7\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerNinetySixCI}{\mbox{[17.3\%, 22.2\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerOneSixty}{83.7\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerOneSixtyCI}{\mbox{[81.3\%, 85.9\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFive}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFiveCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerSixtyFour}{4.2\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerSixtyFourCI}{\mbox{[3.0\%, 5.4\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerTwoHundred}{97.9\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerTwoHundredCI}{\mbox{[97.0\%, 98.7\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWebpFifty}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWebpFiftyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWebpNinety}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWebpNinetyCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWebpSeventyFive}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWebpSeventyFiveCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorst}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstMild}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstMildCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstPath}{JPEG 95}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstPerSource}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstPerSourceCI}{\mbox{[100.0\%, 100.0\%]}}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstPerSourceMild}{100.0\%}
+\newcommand{\ExNprOrigAtFfhqDevSdxlApcerWorstPerSourceMildCI}{\mbox{[100.0\%, 100.0\%]}}
 \newcommand{\ExNprOrigAtQNinetyFakeAnyAcceptAnyMild}{99.1\%}
 \newcommand{\ExNprOrigAtQNinetyFakeAnyAcceptAnyMildCI}{\mbox{[98.9\%, 99.3\%]}}
 \newcommand{\ExNprOrigAtQNinetyFakeAnyAcceptAnyPath}{100.0\%}
@@ -34525,6 +34711,192 @@
 \newcommand{\ExUnivfdGateFakeApcerPath}{160\,px+JPEG 85}
 \newcommand{\ExUnivfdGateImdbBpcer}{9.3\%}
 \newcommand{\ExUnivfdGateImdbBpcerPath}{JPEG 50}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyMild}{53.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyMildCI}{\mbox{[52.7\%, 55.1\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyPath}{69.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeAnyAcceptAnyPathCI}{\mbox{[68.7\%, 70.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerHalf}{28.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerHalfCI}{\mbox{[27.1\%, 29.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerHalfJpegSeventyFive}{33.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerHalfJpegSeventyFiveCI}{\mbox{[32.0\%, 34.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegEighty}{28.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegEightyCI}{\mbox{[27.3\%, 29.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegFifty}{26.0\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegFiftyCI}{\mbox{[24.9\%, 27.2\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegHundred}{26.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegHundredCI}{\mbox{[25.7\%, 28.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegNinety}{31.2\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegNinetyCI}{\mbox{[30.0\%, 32.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegNinetyFive}{26.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegNinetyFiveCI}{\mbox{[25.6\%, 27.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegSeventy}{25.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegSeventyCI}{\mbox{[24.6\%, 26.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegSixty}{23.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerJpegSixtyCI}{\mbox{[22.8\%, 25.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerNative}{21.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerNativeCI}{\mbox{[20.0\%, 22.2\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerNinetySix}{39.4\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerNinetySixCI}{\mbox{[38.2\%, 40.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerOneSixty}{24.2\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerOneSixtyCI}{\mbox{[23.1\%, 25.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFive}{50.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerOneSixtyJpegEightyFiveCI}{\mbox{[49.5\%, 52.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerSixtyFour}{51.0\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerSixtyFourCI}{\mbox{[49.7\%, 52.2\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerTwoHundred}{24.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerTwoHundredCI}{\mbox{[23.8\%, 26.1\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWebpFifty}{43.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWebpFiftyCI}{\mbox{[42.5\%, 45.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWebpNinety}{43.4\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWebpNinetyCI}{\mbox{[42.2\%, 44.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWebpSeventyFive}{44.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWebpSeventyFiveCI}{\mbox{[43.4\%, 45.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorst}{51.0\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstCI}{\mbox{[50.0\%, 52.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstMild}{44.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstMildCI}{\mbox{[43.4\%, 45.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstPath}{64\,px}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSource}{51.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSourceCI}{\mbox{[50.6\%, 52.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSourceMild}{46.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFakeApcerWorstPerSourceMildCI}{\mbox{[45.3\%, 47.7\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerHalf}{10.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerHalfCI}{\mbox{[8.3\%, 12.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFive}{14.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerHalfJpegSeventyFiveCI}{\mbox{[12.1\%, 16.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegEighty}{6.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegEightyCI}{\mbox{[5.3\%, 8.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegFifty}{11.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegFiftyCI}{\mbox{[9.8\%, 13.8\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegHundred}{3.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegHundredCI}{\mbox{[2.5\%, 4.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinety}{2.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinetyCI}{\mbox{[1.8\%, 3.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinetyFive}{3.4\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegNinetyFiveCI}{\mbox{[2.3\%, 4.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSeventy}{10.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSeventyCI}{\mbox{[8.2\%, 12.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSixty}{10.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerJpegSixtyCI}{\mbox{[9.0\%, 12.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerNative}{5.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerNativeCI}{\mbox{[4.0\%, 6.8\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerNinetySix}{8.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerNinetySixCI}{\mbox{[6.8\%, 10.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixty}{8.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixtyCI}{\mbox{[7.2\%, 10.7\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFive}{2.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerOneSixtyJpegEightyFiveCI}{\mbox{[1.6\%, 3.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerSixtyFour}{5.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerSixtyFourCI}{\mbox{[4.4\%, 7.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerTwoHundred}{7.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerTwoHundredCI}{\mbox{[5.5\%, 8.7\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWebpFifty}{6.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWebpFiftyCI}{\mbox{[5.3\%, 8.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWebpNinety}{3.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWebpNinetyCI}{\mbox{[2.4\%, 4.7\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWebpSeventyFive}{4.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWebpSeventyFiveCI}{\mbox{[3.4\%, 5.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorst}{14.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstCI}{\mbox{[12.2\%, 16.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstMild}{7.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstMildCI}{\mbox{[5.9\%, 8.8\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPath}{112\,px+JPEG 75}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSource}{14.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSourceCI}{\mbox{[12.2\%, 16.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSourceMild}{7.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevFfhqBpcerWorstPerSourceMildCI}{\mbox{[5.9\%, 8.8\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerHalf}{17.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerHalfCI}{\mbox{[16.6\%, 18.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerHalfJpegSeventyFive}{25.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerHalfJpegSeventyFiveCI}{\mbox{[24.3\%, 26.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegEighty}{17.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegEightyCI}{\mbox{[16.9\%, 18.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegFifty}{26.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegFiftyCI}{\mbox{[25.8\%, 27.7\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegHundred}{17.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegHundredCI}{\mbox{[16.8\%, 18.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegNinety}{19.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegNinetyCI}{\mbox{[18.7\%, 20.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegSeventy}{21.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegSeventyCI}{\mbox{[20.4\%, 22.2\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegSixty}{24.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerJpegSixtyCI}{\mbox{[23.6\%, 25.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerNative}{15.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerNativeCI}{\mbox{[15.1\%, 16.7\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerNinetySix}{10.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerNinetySixCI}{\mbox{[10.2\%, 11.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerOneSixty}{21.2\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerOneSixtyCI}{\mbox{[20.2\%, 22.1\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFive}{7.4\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerOneSixtyJpegEightyFiveCI}{\mbox{[6.9\%, 8.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerSixtyFour}{8.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerSixtyFourCI}{\mbox{[8.3\%, 9.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerTwoHundred}{17.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerTwoHundredCI}{\mbox{[17.0\%, 18.8\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWebpFifty}{10.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWebpFiftyCI}{\mbox{[10.1\%, 11.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWebpNinety}{7.4\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWebpNinetyCI}{\mbox{[6.9\%, 8.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWebpSeventyFive}{8.0\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWebpSeventyFiveCI}{\mbox{[7.4\%, 8.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorst}{26.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstCI}{\mbox{[25.8\%, 27.7\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstMild}{19.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstMildCI}{\mbox{[18.7\%, 20.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstPath}{JPEG 50}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSource}{29.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSourceCI}{\mbox{[27.3\%, 31.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSourceMild}{21.4\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevImdbBpcerWorstPerSourceMildCI}{\mbox{[19.9\%, 23.2\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyMild}{97.4\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyMildCI}{\mbox{[96.4\%, 98.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyPath}{99.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlAnyAcceptAnyPathCI}{\mbox{[99.2\%, 99.9\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerHalf}{78.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerHalfCI}{\mbox{[76.4\%, 81.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerHalfJpegSeventyFive}{84.0\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerHalfJpegSeventyFiveCI}{\mbox{[81.8\%, 86.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegEighty}{86.2\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegEightyCI}{\mbox{[84.0\%, 88.3\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegFifty}{84.3\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegFiftyCI}{\mbox{[82.0\%, 86.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegHundred}{86.0\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegHundredCI}{\mbox{[83.8\%, 88.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinety}{94.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinetyCI}{\mbox{[93.3\%, 96.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinetyFive}{89.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegNinetyFiveCI}{\mbox{[87.5\%, 91.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegSeventy}{87.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegSeventyCI}{\mbox{[84.9\%, 89.1\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegSixty}{83.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerJpegSixtyCI}{\mbox{[81.1\%, 85.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerNative}{80.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerNativeCI}{\mbox{[78.0\%, 83.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerNinetySix}{88.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerNinetySixCI}{\mbox{[87.0\%, 90.8\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerOneSixty}{57.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerOneSixtyCI}{\mbox{[54.7\%, 61.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFive}{88.5\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerOneSixtyJpegEightyFiveCI}{\mbox{[86.5\%, 90.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerSixtyFour}{93.1\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerSixtyFourCI}{\mbox{[91.5\%, 94.6\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerTwoHundred}{55.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerTwoHundredCI}{\mbox{[52.8\%, 58.8\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWebpFifty}{89.6\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWebpFiftyCI}{\mbox{[87.8\%, 91.4\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWebpNinety}{92.9\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWebpNinetyCI}{\mbox{[91.3\%, 94.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWebpSeventyFive}{90.8\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWebpSeventyFiveCI}{\mbox{[89.0\%, 92.5\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorst}{94.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstCI}{\mbox{[93.4\%, 96.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstMild}{94.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstMildCI}{\mbox{[93.3\%, 96.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstPath}{JPEG 90}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSource}{94.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSourceCI}{\mbox{[93.4\%, 96.0\%]}}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSourceMild}{94.7\%}
+\newcommand{\ExUnivfdOrigAtFfhqDevSdxlApcerWorstPerSourceMildCI}{\mbox{[93.3\%, 96.0\%]}}
 \newcommand{\ExUnivfdOrigAtQNinetyFakeAnyAcceptAnyMild}{64.3\%}
 \newcommand{\ExUnivfdOrigAtQNinetyFakeAnyAcceptAnyMildCI}{\mbox{[63.1\%, 65.5\%]}}
 \newcommand{\ExUnivfdOrigAtQNinetyFakeAnyAcceptAnyPath}{78.8\%}

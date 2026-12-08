@@ -38,7 +38,16 @@ SYSTEMS = {  # macro word -> (run directory, fake population of its main swap ro
     "ClipLSdxl": "clip_vitl14_sdxl",
     "DinoTwoLSdxl": "dinov2_vitl14_sdxl",
     "DinoThreeLSdxl": "dinov3_vitl16_sdxl",
+    # addendum 08/12 section 6: separate runs with the aligned PixArt-Sigma faces; only their PixArt rows are used
+    "DinoBExt": "dinov3_vitb16_full_ext",
+    "ClipLExt": "clip_vitl14_ext",
+    "DinoTwoLExt": "dinov2_vitl14_ext",
+    "DinoThreeLExt": "dinov3_vitl16_ext",
+    "NprExt": "npr_ext",
+    "UnivfdExt": "univfd_ext",
+    "SpExt": "sp_dinov3lin_ext",
 }
+EXT_POPS = {"pixart_sigma_aligned"}
 HEADS = {"orig_head": "Orig", "detector": "Orig", "w90": "WNinety", "w70": "WSeventy", "w50": "WFifty",
          "w30": "WThirty", "w10": "WTen", "joint_balanced": "Joint", "canon_orig": "Canon",
          "canon_joint": "CanonJoint", "canon224_orig": "CanonLarge", "canon224_joint": "CanonLargeJoint"}
@@ -106,12 +115,15 @@ def generate() -> tuple[str, dict]:
         if not qpath.exists():
             continue
         q = read(qpath).drop_duplicates()
+        ext_run = word.endswith("Ext")
+        if ext_run:
+            q = q[q.fake.isin(EXT_POPS)]
         mean = q[q.fold_group == 0]
         for row in mean.itertuples(index=False):
             if row.quantity not in ("swap_gap", "matched_mean", "real_side", "D") or row.head not in (*HEADS, "w90-w10"):
                 continue
             head = "D" if row.head == "w90-w10" else HEADS[row.head]
-            fake = "" if row.fake == "aiface4" else "Sdxl"
+            fake = "" if row.fake == "aiface4" else POPS.get(row.fake, "Sdxl") if row.fake != "sdxl_turbo" else "Sdxl"
             qword = {"swap_gap": "Gap", "matched_mean": "Matched", "real_side": "RealSide", "D": ""}[row.quantity]
             name = f"Ex{word}{head}{FACTORS[row.factor]}{REALS[row.real_source]}{fake}{qword}"
             src = dict(file=str(qpath.relative_to(ROOT)), head=row.head, factor=row.factor,
@@ -137,6 +149,8 @@ def generate() -> tuple[str, dict]:
         if not rpath.exists():
             continue
         r = read(rpath)
+        if ext_run:
+            r = r[r["pop"].isin(EXT_POPS)]
         tpath = RESULTS / run / "thresholds_alt.csv"
         full_dev = False  # the FFHQ-dev rule counts only if every development image was scored
         if tpath.exists():
@@ -205,6 +219,8 @@ def generate() -> tuple[str, dict]:
             for row in read(apath).itertuples(index=False):
                 fake = getattr(row, "fake", "aiface4")
                 fake = "aiface4" if pd.isna(fake) else fake
+                if ext_run and fake not in EXT_POPS:
+                    continue
                 if row.head not in HEADS or row.path not in PATHS or fake not in POPS:
                     continue
                 fword = "" if fake == "aiface4" else POPS[fake]

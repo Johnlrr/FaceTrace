@@ -1,0 +1,25 @@
+# Addendum 08/12 section 6 (post hoc): PixArt-Sigma faces (aligned, crops inside the frame) for every system,
+# in a separate run so the bootstrap draws of the main analysis are unchanged.
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_analysis/kernel_ext_dinov2.yaml --source kaggle_jobs/explore_analysis
+kernel:
+  id: boinhbo/facetrace-ext-dinov2
+  title: FaceTrace Ext dinov2
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-batch2
+    - boinhbo/facetrace-explore-batch5a
+    - boinhbo/facetrace-explore-batch5c
+  parameters:
+    runs:
+      - {name: dinov2_vitl14_ext, features: [facetrace-explore-batch2/dinov2_vitl14/feats.npy, facetrace-explore-batch5a/ffhqdev_dinov2_vitl14/feats.npy, facetrace-explore-batch5c/ext_dinov2_vitl14/feats.npy], external: true, detector: false, path_order: dinov2_vitl14}
+  timeout_seconds: 14400
+  poll_interval_seconds: 60
+  required_outputs: [result.json, dinov2_vitl14_ext/rates_mean.csv, dinov2_vitl14_ext/path_auroc.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

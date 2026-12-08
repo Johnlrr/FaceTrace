@@ -1,4 +1,4 @@
-rule,head,fold,threshold
-q90,detector,0,-6.907883167266846
-q99,detector,0,13.707162857055664
-ffhqdev,detector,0,56.756744384765625
+rule,head,fold,threshold,n_images
+q90,detector,0,-6.907883167266846,4000
+q99,detector,0,13.707162857055664,4000
+ffhqdev,detector,0,56.756744384765625,300
