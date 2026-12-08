@@ -81,25 +81,21 @@ worst-path BPCER falls from \ExDinoThreeLOrigImdbBpcerWorst{} to
 \ExDinoThreeLCanonLargeFfhqAurocJpegNinetyFive{} and BPCER at
 \ExDinoThreeLCanonLargeImdbBpcerWorst{}.
 
-\paragraph{A Generator Outside the Benchmark.}
-The picture changes on SDXL-Turbo fakes, which none of the heads saw and whose
-storage history differs from the benchmark's sources. Here every defense lowers
-evasion on jointly detected fakes relative to the original head, the balanced
-head by \ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{} points
-(\ExDinoBSdxlWFiftyDiffSdxlEvadeCI{}) and canonicalization by
-\ExDinoBSdxlCanonDiffSdxlEvadeAbs{} points (\ExDinoBSdxlCanonDiffSdxlEvadeCI{}).
-For reweighting the gain comes from the weighted training itself, not from
-removing the link: the balanced and linked heads differ by
-\ExDinoBSdxlWFiftyMinusWNinetySdxlEvade{} points
-(\ExDinoBSdxlWFiftyMinusWNinetySdxlEvadeCI{}). Canonicalization also misses fewer
-unprocessed SDXL-Turbo fakes (\ExDinoBSdxlCanonSdxlApcerNative{} against
-\ExDinoBSdxlOrigSdxlApcerNative{}), and the adaptive attacker's success falls
-from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}
-(\ExDinoBSdxlCanonJointSdxlAnyAcceptAnyPath{} with four-variant training). Whether a defense helps
-therefore depends on the generator it meets: on the benchmark's own held-out
-sources, part of what the original head detects is their storage, and a
-defense that removes storage cues gives up that part.
+\paragraph{Generators Outside the Benchmark.}
+On SDXL-Turbo fakes, which no head saw, every defense lowers evasion on jointly
+detected fakes, the balanced head by \ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{}
+points (\ExDinoBSdxlWFiftyDiffSdxlEvadeCI{}) and canonicalization by
+\ExDinoBSdxlCanonDiffSdxlEvadeAbs{} (\ExDinoBSdxlCanonDiffSdxlEvadeCI{}). For
+reweighting the gain comes from weighted training, not from removing the link
+(balanced minus linked: \ExDinoBSdxlWFiftyMinusWNinetySdxlEvade{},
+\ExDinoBSdxlWFiftyMinusWNinetySdxlEvadeCI{}). Canonicalization also lowers the
+adaptive attacker's success from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
+\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}. On aligned PixArt-$\Sigma$ faces it
+instead raises evasion at 112 pixels (\ExDinoBExtCanonDiffPixartEvade{}
+points), while at 224 pixels adaptive success falls from
+\ExDinoBExtOrigPixartAnyAcceptAnyPath{} to
+\ExDinoBExtCanonLargePixartAnyAcceptAnyPath{}. Whether a defense helps
+depends on the generator it meets.
 
 \paragraph{What the Defenses Buy.}
 Canonicalization is the only defense that sharply reduces discrediting, but its

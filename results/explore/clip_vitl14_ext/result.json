@@ -1,0 +1,38 @@
+{
+ "name": "clip_vitl14_ext",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-clip:feats.npy": "84f544741d64aafb",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/ffhqdev_clip_vitl14:feats.npy": "a186cdd59d7c3f85",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5c/ext_clip_vitl14:feats.npy": "bddff669d2398396"
+ },
+ "external_images": {
+  "pixart_sigma_aligned": 826
+ },
+ "external": {
+  "pixart_sigma_aligned": 826
+ },
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "webpq90",
+  "jpegq80",
+  "jpegq50",
+  "jpegq60",
+  "jpegq70",
+  "webpq75",
+  "webpq50",
+  "jpegq100",
+  "png160_jpegq85",
+  "png200",
+  "png112_jpegq75",
+  "png160",
+  "png64",
+  "png96",
+  "png112"
+ ],
+ "score_rows": 3504054,
+ "all_converged": true,
+ "seconds": 1000.1
+}

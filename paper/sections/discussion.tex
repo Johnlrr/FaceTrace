@@ -3,20 +3,18 @@
 \paragraph{AUROC Understates the Risk.}
 Even the backbone with the smallest swap gap, DINOv2 ViT-L/14
 (\ExDinoTwoLOrigSizeFfhqGap{}), rejects \ExDinoTwoLOrigImdbBpcerWorst{} of
-genuine faces on one storage path. Conversely, a swap test at mild levels can miss a weakness entirely:
-the 7B detector passes it, yet downscaling and JPEG~75 launder
+genuine faces on one storage path. Conversely, the 7B detector passes the swap
+test, yet downscaling and JPEG~75 launder
 \ExSpOrigSdxlFlipAcceptHalfJpegSeventyFive{} of the SDXL-Turbo fakes it catches
-unprocessed (Sect.~\ref{sec:prevalence}). Bias studies that
-report AUROC or accuracy should add fixed-threshold error rates on processed
+unprocessed. Bias studies should add fixed-threshold error rates on processed
 inputs of \emph{both} classes.
 
 \paragraph{Discrediting Is the Neglected Attack.}
 Robustness work asks whether fakes survive processing, yet genuine photos are
 at least as exposed: on four of the seven systems, downscaling alone moves
 \ExDinoThreeLOrigImdbToFakeSize{} to \ExClipLOrigImdbToFakeSize{} of genuine
-IMDB-WIKI faces to ``fake''. A detector that brands authentic images as
-generated harms the people in them and lets anyone dismiss inconvenient
-evidence.
+IMDB-WIKI faces to ``fake'', which harms the people in them and lets anyone
+dismiss inconvenient evidence.
 
 \paragraph{Recommendations.}
 (i)~Report swap tests, in which storage is crossed between classes on fixed
@@ -32,8 +30,9 @@ do not inherit the training link.
 \paragraph{Scope and Uncertainty.}
 All heads we fit are trained on one benchmark, and the four held-out sources share its
 storage conventions. The published detectors and the out-of-benchmark
-generator extend the scope but are themselves limited: the detectors were not
-trained on AI-Face, and the SDXL-Turbo portraits are not aligned like FFHQ. FFHQ and IMDB-WIKI differ in
+generators extend the scope but are themselves limited: the detectors were not
+trained on AI-Face, the SDXL-Turbo portraits are not aligned like FFHQ, and the
+aligned PixArt-$\Sigma$ set keeps only crops inside the frame. FFHQ and IMDB-WIKI differ in
 more than storage, so unprocessed FFHQ error rates mix storage with other
 shifts; the swap test and real-side effects isolate storage, the rates do not.
 Folds share training data and FFHQ images; intervals capture image sampling
@@ -42,8 +41,8 @@ small, fixed set of benign operations, so the attack rates are lower bounds for
 an attacker with more options and the same feedback. The analyses beyond the
 swap test and the intervention are exploratory, several of them post hoc
 (Sect.~\ref{sec:prereg}). Local pooling
-(top-32 patch activations) gives smaller point estimates than CLS (FFHQ gaps
-\BaoLocalJpegGap{} and \BaoLocalSizeGap{}) without establishing an advantage.
+(top-32 patches) gives smaller gaps than CLS (\BaoLocalJpegGap{},
+\BaoLocalSizeGap{}) without establishing an advantage.
 
 \paragraph{Ethics.}
 The attacks we describe need no tools beyond an image editor and are already

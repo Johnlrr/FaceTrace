@@ -88,17 +88,21 @@ transmission that its authors report~\cite{zhou2026simplicity}. The swap test
 does not reveal it because its levels, JPEG~95 and 112 pixels, barely move this
 detector's scores; the drift appears at JPEG~80 and below.
 
-\paragraph{A Generator Outside the Benchmark.}
+\paragraph{Generators Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
 from the benchmark's. Every frozen-backbone head keeps positive swap gaps on
 them (DINOv3 ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
 \ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG). An adaptive attacker launders
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them past the DINOv3 ViT-B/16 head,
-\ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath{} and
-\ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath{} past the larger DINO heads, and
-every one past NPR, which misses only \ExNprOrigSdxlApcerNative{} unprocessed.
-CLIP detects almost all of them on every path (adaptive success
-\ExClipLSdxlOrigSdxlAnyAcceptAnyPath{}); its weak side here is the genuine photo.
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them past the DINOv3 ViT-B/16 head
+and every one past NPR, which misses only \ExNprOrigSdxlApcerNative{}
+unprocessed; CLIP detects almost all of them on every path. We also aligned
+PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces with the FFHQ recipe, keeping
+the \ExPixartImages{} whose crop lies inside the image (post hoc). The link
+survives alignment (resolution gap \ExDinoBExtOrigSizeFfhqPixartGap{} on
+ViT-B/16), JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
+\ExNprExtOrigPixartApcerJpegNinetyFive{}, and downscaling with JPEG~75 moves
+the 7B detector's from \ExSpExtOrigPixartApcerNative{} to
+\ExSpExtOrigPixartApcerWorst{}, its worst path on SDXL-Turbo too.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
 The worst-path rates above choose the path on test data. Post hoc checks

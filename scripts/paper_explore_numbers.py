@@ -296,6 +296,13 @@ def generate() -> tuple[str, dict]:
                 low = min(vals, key=vals.get)
                 add(f"ExMin{RULES[rule]}{mword}", pct(vals[low]), dict(rule=f"minimum over the seven systems at {rule}",
                                                                       system=low, values=vals))
+        # addendum 08/12 section 6: aligned PixArt-Sigma faces kept (crop inside the frame) out of those generated
+        rj = RESULTS / "dinov3_vitb16_full_ext" / "result.json"
+        if rj.exists():
+            n = json.loads(rj.read_text()).get("external_images", {}).get("pixart_sigma_aligned")
+            if n:
+                inputs[str(rj.relative_to(ROOT))] = hashlib.sha256(rj.read_bytes()).hexdigest()
+                add("ExPixartImages", f"{n:,}", dict(file=str(rj.relative_to(ROOT)), images=n))
         drop, word, aword = max(drops)
         add("ExGateMaxDrop", f"{100 * drop:.1f}", dict(rule="largest drop of a worst shared path under the 112-pixel gate",
                                                        system=word, attack=aword, drop=drop))
