@@ -89,7 +89,7 @@ def generate_pixart(n: int, result: dict) -> Path:
     for _, row in prompts.iterrows():
         pe, pm, ne, nm = (t.to("cuda") for t in embeds[row.prompt])
         gen = torch.Generator("cuda").manual_seed(int(row.seed))
-        image = pipe(prompt=None, prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=ne,
+        image = pipe(prompt=None, negative_prompt=None, prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=ne,
                      negative_prompt_attention_mask=nm, num_inference_steps=20, guidance_scale=4.5,
                      height=512, width=512, generator=gen, use_resolution_binning=False).images[0]
         image.save(out / row.file, format="PNG", compress_level=6)
