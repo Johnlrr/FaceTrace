@@ -2,10 +2,33 @@
  "name": "dinov3_vitl16_sdxl",
  "spec": "docs/ADDENDUM_20261207.md",
  "inputs": {
-  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch2/dinov3_vitl16:feats.npy": "84972848935713e4",
-  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch3/sdxl_dinov3_vitl16:feats.npy": "c1902ae8c5e6df5a"
+  "/kaggle/input/facetrace-explore-batch2/dinov3_vitl16:feats.npy": "84972848935713e4",
+  "/kaggle/input/facetrace-explore-batch3/sdxl_dinov3_vitl16:feats.npy": "c1902ae8c5e6df5a"
  },
- "score_rows": 3381594,
+ "external": {
+  "sdxl_turbo": 1000
+ },
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "webpq90",
+  "jpegq80",
+  "jpegq50",
+  "jpegq70",
+  "jpegq60",
+  "webpq75",
+  "webpq50",
+  "jpegq100",
+  "png160_jpegq85",
+  "png200",
+  "png112_jpegq75",
+  "png64",
+  "png160",
+  "png96",
+  "png112"
+ ],
+ "score_rows": 3579222,
  "all_converged": true,
- "seconds": 1304.0
+ "seconds": 1397.0
 }
