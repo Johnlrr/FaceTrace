@@ -1,6 +1,6 @@
 # FaceTrace v2 — Thiết kế thí nghiệm: khuôn mặt hay cái file?
 
-**Đích:** hội nghị WISTP 2027, bài ngắn tối đa 8 trang (định dạng Springer LNCS, không tính tài liệu tham khảo). Phản biện ẩn danh hai chiều, nộp qua EDAS.
+**Đích:** hội nghị WISTP 2027, bài đầy đủ (full paper) tối đa 16 trang định dạng Springer LNCS, không tính tài liệu tham khảo và phụ lục. Nhóm chốt ngày 07/12/2026 chuyển từ bài ngắn 8 trang sang bài đầy đủ; các chỗ nhắc "8 trang" phía dưới là kế hoạch cũ. Phản biện ẩn danh hai chiều, nộp qua EDAS.
 
 **Hạn nộp:** 23:59 ngày 09/12/2026 giờ AoE (18:59 ngày 10/12 giờ Việt Nam). Nhóm định nộp trước 12:00 ngày 09/12.
 

@@ -1,6 +1,6 @@
 # FaceTrace v2 Reproducibility Guide
 
-This guide documents the end-to-end procedure for reproducing the statistical tables, operating-point evaluation, figures, and LaTeX number macros for the FaceTrace v2 short paper (WISTP 2027, LNCS). FaceTrace v2 evaluates whether a frozen DINOv3 backbone trained for AI-generated face detection relies on facial cues or file-storage artifacts using a same-image storage-format swap test (JPEG compression and resolution) and training-time interventions. Every commit hash, file path, SHA-256 digest, hardware specification, and runtime below is taken directly from repository records (`PREREGISTRATION.md`, `results/`, and `runs/experiments/`).
+This guide documents the end-to-end procedure for reproducing the statistical tables, operating-point evaluation, figures, and LaTeX number macros for the FaceTrace v2 full paper (WISTP 2027, LNCS, 16 pages). FaceTrace v2 evaluates whether a frozen DINOv3 backbone trained for AI-generated face detection relies on facial cues or file-storage artifacts using a same-image storage-format swap test (JPEG compression and resolution) and training-time interventions. Every commit hash, file path, SHA-256 digest, hardware specification, and runtime below is taken directly from repository records (`PREREGISTRATION.md`, `results/`, and `runs/experiments/`).
 
 ---
 
