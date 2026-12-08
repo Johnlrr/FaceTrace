@@ -1,0 +1,26 @@
+# PixArt-Sigma generation and face alignment (docs/ADDENDUM_20261208.md section 6) on RTX, offline: weights, T5
+# prompt embeddings and YuNet come from boinhbo/facetrace-explore-ext2-pack; the SDXL-Turbo images from batch1.
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_ext2/kernel_rtx.yaml --source kaggle_jobs/explore_ext2
+kernel:
+  id: boinhbo/facetrace-explore-ext2r
+  title: FaceTrace Explore Ext2r
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources: []
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-batch1
+    - boinhbo/facetrace-explore-ext2-pack
+  parameters:
+    n_images: 1000
+  timeout_seconds: 10800
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, align_report.csv, prompts.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

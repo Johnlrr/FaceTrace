@@ -21,7 +21,7 @@ kernel:
     - dinhbaobao/facetrace-explore-pack
     - dinhbaobao/facetrace-sp-pack-a
     - dinhbaobao/facetrace-sp-pack-b
-    - boinhbo/facetrace-explore-ext2
+    - boinhbo/facetrace-explore-ext2r
   parameters:
     runs:
       - {backbone: dinov3_vitb16, job_sets: "ext,ext_defense,ext_defense224", ext_dirs: {sdxl_turbo_aligned: ext/sdxl_turbo_aligned, pixart_sigma_aligned: ext/pixart_sigma_aligned}, out_subdir: ext_dinov3_vitb16}

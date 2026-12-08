@@ -54,6 +54,62 @@ def prompts_table(n: int):
     return pd.DataFrame(rows)
 
 
+def find_pack() -> Path | None:
+    """pixart_pack of kaggle_jobs/explore_ext2_pack, when attached (offline RTX run)."""
+    hits = sorted({h for d in range(6) for h in glob.glob("/kaggle/input/" + "*/" * d + "pixart_pack/embeds.pt")})
+    assert len(hits) <= 1, f"several PixArt packs: {hits}"
+    return Path(hits[0]).parent if hits else None
+
+
+def generate_pixart_offline(pack: Path, n: int, result: dict) -> Path:
+    """Same images as generate_pixart, from packed weights and T5 embeddings (encoded on CPU in float32)."""
+    import torch
+    from diffusers import PixArtSigmaPipeline, Transformer2DModel
+
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    meta = json.loads((pack.parent / "result.json").read_text()) if (pack.parent / "result.json").exists() else {}
+    result["pixart"] = {"pack": str(pack), "transformer": meta.get("transformer"), "pipeline": meta.get("pipeline"),
+                        "embeddings": meta.get("encoder_dtype", "packed")}
+    transformer = Transformer2DModel.from_pretrained(pack / "transformer_repo", subfolder="transformer", torch_dtype=torch.float16)
+    pipe = PixArtSigmaPipeline.from_pretrained(pack / "pipeline", transformer=transformer, text_encoder=None,
+                                               tokenizer=None, torch_dtype=torch.float16)
+    embeds = torch.load(pack / "embeds.pt")
+    return run_pixart(pipe, embeds, n, result)
+
+
+def run_pixart(pipe, embeds: dict, n: int, result: dict) -> Path:
+    import torch
+
+    prompts = prompts_table(n)
+    missing = set(prompts.prompt) - set(embeds)
+    if missing:
+        raise KeyError(f"no embedding for {sorted(missing)[:3]}")
+    pipe.transformer.to("cuda")
+    pipe.vae.to("cuda")
+    pipe.set_progress_bar_config(disable=True)
+    out = OUT / "pixart_sigma"
+    out.mkdir(parents=True, exist_ok=True)
+    start = time.time()
+    for _, row in prompts.iterrows():
+        pe, pm, ne, nm = (t.to("cuda") for t in embeds[row.prompt])
+        pe, ne = pe.half(), ne.half()
+        gen = torch.Generator("cuda").manual_seed(int(row.seed))
+        image = pipe(prompt=None, negative_prompt=None, prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=ne,
+                     negative_prompt_attention_mask=nm, num_inference_steps=20, guidance_scale=4.5,
+                     height=512, width=512, generator=gen, use_resolution_binning=False).images[0]
+        image.save(out / row.file, format="PNG", compress_level=6)
+        if row.seed % 50 == 0:
+            el = time.time() - start
+            print(f"pixart {row.seed + 1}/{n} {el:.0f}s eta {el / (row.seed + 1) * (n - row.seed - 1) / 60:.1f} min", flush=True)
+    prompts["sha256"] = [sha256(out / f) for f in prompts.file]
+    prompts.to_csv(OUT / "prompts.csv", index=False)
+    result["pixart"].update(images=n, seconds=round(time.time() - start, 1), steps=20, guidance_scale=4.5, size=512,
+                            dtype="float16", gpu=torch.cuda.get_device_name(0))
+    del pipe
+    torch.cuda.empty_cache()
+    return out
+
+
 def generate_pixart(n: int, result: dict) -> Path:
     import torch
     from diffusers import PixArtSigmaPipeline, Transformer2DModel
@@ -166,11 +222,23 @@ def main() -> dict:
     import cv2
     import pandas as pd
 
+    import torch
+
     n = int(PARAMETERS.get("n_images", 1000))
-    result: dict = {"stage": "generate", "parameters": PARAMETERS}
-    pixart = generate_pixart(n, result) if not PARAMETERS.get("skip_generate") else None
+    result: dict = {"stage": "generate", "parameters": PARAMETERS, "gpu": torch.cuda.get_device_name(0)}
+    pack = find_pack()
+    if PARAMETERS.get("skip_generate"):
+        pixart = None
+    elif pack is not None:
+        pixart = generate_pixart_offline(pack, n, result)
+    else:
+        pixart = generate_pixart(n, result)
     result["stage"] = "align"
-    model = yunet(result)
+    if pack is not None:
+        model = pack / "yunet.onnx"
+        result["yunet"] = {"path": str(model), "sha256": sha256(model)}
+    else:
+        model = yunet(result)
     detector = cv2.FaceDetectorYN.create(str(model), "", (512, 512), SCORE, 0.3, 5000)
     sdxl = sorted({h for d in range(6) for h in glob.glob("/kaggle/input/" + "*/" * d + "sdxl_gen/sdxl_turbo")})
     assert len(sdxl) == 1, f"expected one sdxl_gen/sdxl_turbo, found {sdxl}"

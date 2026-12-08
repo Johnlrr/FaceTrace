@@ -1,0 +1,17 @@
+# Offline pack for the RTX run of the PixArt-Sigma job (docs/ADDENDUM_20261208.md section 6): transformer, VAE,
+# scheduler, T5 prompt embeddings computed on CPU, YuNet. The RTX kernel has no internet.
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_ext2_pack/kernel.yaml --source kaggle_jobs/explore_ext2_pack
+kernel:
+  id: boinhbo/facetrace-explore-ext2-pack
+  title: FaceTrace Explore Ext2 Pack
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: true
+  dataset_sources: []
+  timeout_seconds: 10800
+  poll_interval_seconds: 60
+  required_outputs: [result.json, artifact_manifest.json, pixart_pack/embeds.pt, pixart_pack/yunet.onnx]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
