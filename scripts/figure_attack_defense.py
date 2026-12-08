@@ -32,6 +32,7 @@ DEFENSES = {"orig_head": "Original", "w90": "Linked", "w50": "Balanced", "joint_
             "canon_orig": "Canon. 112", "canon_joint": "Canon. 112+4v", "canon224_orig": "Canon. 224",
             "canon224_joint": "Canon. 224+4v"}
 DEFENSE_COLORS = ["#333333", "#7f7f7f", "#6a3d9a", "#b15928", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99"]
+LABEL_OFFSETS = {"Canon. 112+4v": (4, -13), "Canon. 224+4v": (-22, 6)}
 BACKBONES = {"dinov3_vitb16_full": ("B/16", "o", True), "dinov3_vitl16": ("L/16", "s", False)}
 
 
@@ -89,7 +90,9 @@ def draw() -> dict:
                             fmt=marker, ms=3.2, mfc=col if filled else "white", mec=col, ecolor=col, elinewidth=.4,
                             label=f"{label}" if filled else None)
                 if filled:
-                    bx.annotate(label, (x.estimate * 100, y.estimate * 100), xytext=(3, 2), textcoords="offset points",
+                    offset = LABEL_OFFSETS.get(label, (3, 2))  # keep neighbouring labels apart
+                    bx.annotate(label, (x.estimate * 100, y.estimate * 100), xytext=offset,
+                                textcoords="offset points",
                                 fontsize=FONT_PT - 1, color=col)
         bx.set_xlabel("Genuine faces rejected, worst path (%)")
         bx.set_ylabel("Fakes accepted, 18 paths (%)")
