@@ -101,9 +101,9 @@ CLIP detects almost all of them on every path (adaptive success
 \ExClipLSdxlOrigSdxlAnyAcceptAnyPath{}); its weak side here is the genuine photo.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
-The worst-path rates above choose the path on test data. Three post hoc checks
+The worst-path rates above choose the path on test data. Post hoc checks
 (Sect.~\ref{sec:prereg}) measure how much of each attack survives without that
-choice. A blind attacker who applies the path most damaging on average over the
+choice, with fewer submissions, with milder storage and at other thresholds. A blind attacker who applies the path most damaging on average over the
 other six systems matches the target's own worst shared path for laundering on
 all four frozen-backbone heads, and for discrediting on three of them (CLIP:
 \ExClipLBlindImdbBpcer{} against \ExClipLOrigImdbBpcerWorst{}). On the DINOv3
@@ -115,11 +115,30 @@ faces; intervals condition on the chosen path. Against NPR the blind paths reach
 discrediting. Against the 7B detector the transferred path does not raise APCER
 above its unprocessed level (\ExSpBlindFakeApcer{} against
 \ExSpOrigFakeApcerNative{}), although another fixed path,
-\ExSpOrigFakeApcerWorstPath{}, reaches \ExSpOrigFakeApcerWorst{}. One retry
-after a rejection raises the share of fakes the DINOv3 ViT-B/16 head accepts
-from \ExDinoBOrigFakeApcerNative{} to \ExDinoBOrigFakeAnyAcceptTwoTries{}, against
-\ExDinoBOrigFakeAnyAcceptAnyPath{} with all 18 paths; NPR accepts
-\ExNprOrigFakeAnyAcceptTwoTries{}. If the screener refuses files below 112
+\ExSpOrigFakeApcerWorstPath{}, reaches \ExSpOrigFakeApcerWorst{}. With paths
+tried in an order fixed from the other six systems
+(Fig.~\ref{fig:attack-defense}a), one retry raises the share of fakes the
+DINOv3 ViT-B/16 head accepts from \ExDinoBOrigFakeApcerNative{} to
+\ExDinoBOrigFakeAnyAcceptTwoTries{}, and six submissions reach
+\ExDinoBOrigFakeAnyAcceptOrderSix{} of the \ExDinoBOrigFakeAnyAcceptAnyPath{}
+reached with all 18 paths; NPR accepts \ExNprOrigFakeAnyAcceptTwoTries{} after
+one retry. Only UnivFD and the 7B detector need more submissions
+(\ExUnivfdOrigFakeAnyAcceptOrderSix{} and \ExSpOrigFakeAnyAcceptOrderSix{}
+after six). Restricted to the eight mild paths of a high-assurance gate
+(Sect.~\ref{sec:threat}), laundering is unchanged on the frozen-backbone heads,
+almost unchanged on NPR, and drops on UnivFD (per-source worst APCER
+\ExUnivfdOrigFakeApcerWorstPerSourceMild{} against
+\ExUnivfdOrigFakeApcerWorstPerSource{}) and the 7B detector
+(\ExSpOrigFakeApcerWorstPerSourceMild{} against
+\ExSpOrigFakeApcerWorstPerSource{}). Discrediting weakens but stays far above
+the 5\% target: the worst mild path rejects \ExDinoBOrigImdbBpcerWorstMild{}
+of genuine IMDB-WIKI faces on DINOv3 ViT-B/16, \ExClipLOrigImdbBpcerWorstMild{}
+on CLIP and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades
+one attack for the other without closing both: at the 90th percentile of
+validation reals every system still rejects at least
+\ExMinQNinetyImdbBpcerWorst{} of genuine faces on its worst path, and
+at the 99th percentile the adaptive attacker still launders at least
+\ExMinQNinetyNineFakeAnyAcceptAnyPath{} of fakes. If the screener refuses files below 112
 pixels, the most damaging admissible path is at most \ExGateMaxDrop{} points
 less damaging than the worst shared path, for every system and both attacks.
 

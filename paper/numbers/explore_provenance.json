@@ -238656,6 +238656,32 @@
    "rule": "largest drop of a worst shared path under the 112-pixel gate",
    "system": "Univfd"
   },
+  "ExMinQNinetyImdbBpcerWorst": {
+   "rule": "minimum over the seven systems at q90",
+   "system": "Univfd",
+   "values": {
+    "ClipL": 0.9998510326419884,
+    "DinoB": 0.7552585314375921,
+    "DinoThreeL": 0.6548164641212257,
+    "DinoTwoL": 0.4194368542670413,
+    "Npr": 0.999892699308655,
+    "Sp": 0.2207422162389542,
+    "Univfd": 0.170140138948763
+   }
+  },
+  "ExMinQNinetyNineFakeAnyAcceptAnyPath": {
+   "rule": "minimum over the seven systems at q99",
+   "system": "DinoThreeL",
+   "values": {
+    "ClipL": 0.4527585779231902,
+    "DinoB": 0.6284479966713424,
+    "DinoThreeL": 0.3444602790735049,
+    "DinoTwoL": 0.5867805885301858,
+    "Npr": 1.0,
+    "Sp": 0.7686784715622336,
+    "Univfd": 0.9517453157892648
+   }
+  },
   "ExNprBlindFakeApcer": {
    "estimate": 0.9063051933471824,
    "file": "results/explore/npr/rates_mean.csv",

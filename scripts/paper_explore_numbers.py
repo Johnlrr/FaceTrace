@@ -267,6 +267,19 @@ def generate() -> tuple[str, dict]:
                 add(f"Ex{word}Gate{aword}", pct(gate.estimate.max()), gsrc)
                 add(f"Ex{word}Gate{aword}Path", PATH_LABELS[gpath], gsrc)
                 drops.append((sub.estimate.max() - gate.estimate.max(), word, aword))
+        # post hoc (addendum 08/12 section 4): the least exposed system at each alternative threshold
+        for rule, pop, metric, path, mword in (("q90", "imdb_wiki", "bpcer", "worst", "ImdbBpcerWorst"),
+                                               ("q99", "aiface4", "any_accept", "any_first_18", "FakeAnyAcceptAnyPath")):
+            vals = {}
+            for word, (rpath, _) in tables.items():
+                r = pd.read_csv(rpath)
+                x = r[(r["head"] == f"{main_heads[word]}@{rule}") & (r["pop"] == pop) & (r.metric == metric) & (r.path == path)]
+                if len(x) == 1:
+                    vals[word] = float(x.estimate.iloc[0])
+            if len(vals) == len(main_heads):
+                low = min(vals, key=vals.get)
+                add(f"ExMin{RULES[rule]}{mword}", pct(vals[low]), dict(rule=f"minimum over the seven systems at {rule}",
+                                                                      system=low, values=vals))
         drop, word, aword = max(drops)
         add("ExGateMaxDrop", f"{100 * drop:.1f}", dict(rule="largest drop of a worst shared path under the 112-pixel gate",
                                                        system=word, attack=aword, drop=drop))
