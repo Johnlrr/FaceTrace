@@ -1,60 +1,60 @@
 % Phụ trách: Nguyên (bản đầu), Bảo viết lại theo định vị bảo mật 07/12/2026. Ngân sách: ~0,8 trang.
 \section{Threat Model}\label{sec:threat}
 \paragraph{System.}
-We model an upload screener, such as a check on profile or listing photos. It
-receives an image file, decodes it to RGB pixels and scores it with a detector
-$s(\cdot)$; larger scores mean ``generated''. The file is rejected if $s>t$, and
-the submitter sees the decision and may upload again. The threshold $t$ is fixed
-once, on validation real images in their original storage, at 5\% false
-rejection, and is not adapted to the input; we borrow the error names APCER and
-BPCER from ISO/IEC 30107-3~\cite{iso30107part3}. The detector reads pixels only:
-no filenames, metadata or container fields. Remote identity proofing reaches the
-same situation once an attacker has injected a file in place of a camera
-capture~\cite{enisa2022remote,cen18099}.
+A detector decodes an uploaded file to RGB pixels (ignoring filenames, metadata
+and containers) and scores it with $s(\cdot)$ (higher means ``generated''),
+rejecting if $s>t$, with $t$ fixed once on original validation reals at 5\%
+false rejection and never adapted. We borrow APCER (attack presentation
+classification error rate) and BPCER (bona fide presentation classification
+error rate) from ISO/IEC 30107-3~\cite{iso30107part3} for uploaded fake and
+genuine files rather than physical capture-device presentations. We study two
+contexts. \emph{High-assurance gates} (remote identity proofing/eKYC) enforce
+quality checks and 0--1 retries, limiting inputs to the eight \emph{mild paths}
+($\ge 200$\,px, JPEG $\ge 80$, WebP $\ge 75$); a photo- or frame-level detector
+there faces a similar setting once an attacker injects synthetic media in place
+of live camera capture~\cite{enisa2022remote,cen18099}. \emph{Open platforms}
+(profile photos, content moderation, fact-checking) allow strong paths
+(downscaling below 200\,px or heavier compression), downscaled reposts and repeated
+submissions. We assume no deduplication hash and no account lockout after
+repeated rejections.
 
 \paragraph{Attacker.}
-The attacker submits files and controls how each one is saved. Formally, the
-attacker applies a processing path $\pi\in\Pi$ before submission, where $\Pi$
-contains the unchanged file and everyday storage operations: re-encoding as JPEG (quality 50--100) or
-WebP (quality 50--90), downscaling (to 64--200 pixels), and their combinations
-(Table~\ref{tab:paths}). These operations do not alter facial content, need no
-skill, and are of the kinds that upload pipelines, messengers and thumbnailers
-apply to honest photos. The attacker knows neither the model nor its
-gradients and does not optimize pixels. We consider three strengths. A
-\emph{blind} attacker applies one path chosen without querying the target, for
-example the path most damaging on other detectors. A \emph{retrying} launderer
-submits the unchanged file and, if it is rejected, one JPEG~95 re-save. An
-\emph{adaptive} attacker may try all $|\Pi|=18$ paths on an image and keep any
-that succeeds (at most 18 submissions with decision feedback). Our tables
-report the worst fixed path found on test data, which can overstate a blind
-choice; Sect.~\ref{sec:prevalence} compares the two.
+The attacker controls file storage by applying a path $\pi\in\Pi$ of routine
+operations---JPEG (50--100), WebP (50--90), downscaling (64--200\,px) and
+combinations (Table~\ref{tab:paths})---without altering facial content,
+accessing the model or gradients, or optimizing pixels. Three strengths map to
+the two contexts. A \emph{blind} attacker chooses one path without querying
+(e.g., worst on other detectors), fitting both contexts. A \emph{retrying}
+launderer submits the unchanged file then, on rejection, one JPEG~95 re-save,
+fitting single-retry gates under mild paths as well as open platforms. An
+\emph{adaptive} attacker tries up to all $|\Pi|=18$ paths with decision
+feedback and keeps any accepted copy, fitting open platforms lacking lockout or
+deduplication. Our tables report the test worst fixed path, which can overstate
+a blind choice (compared in Sect.~\ref{sec:prevalence}).
 
 \paragraph{Goals.}
 \emph{Laundering}: for a generated face $x_f$, find $\pi$ with
-$s(\pi(x_f))\leq t$. We report APCER per path, the worst path shared by all
-sources and each source's own worst path, and the adaptive success rate, the
-fraction of fakes accepted on at least one path, including those accepted
-unprocessed. To compare two detectors
-fairly, we also report adaptive success on the fakes that both detect without
-processing. \emph{Discrediting}: for a genuine face $x_r$, find $\pi$ with
-$s(\pi(x_r))>t$, so that an authentic photo is branded as generated. This needs
-control only over the copy that is checked, such as a downscaled re-post sent to
-a labeling or fact-checking tool. We report
-BPCER per path and the fraction of genuine faces that one storage change moves from ``real'' to ``fake''. Discrediting has a benign twin: platforms applying the same paths raise false
-rejections with no adversary.
+$s(\pi(x_f))\leq t$. We report per-path APCER, the worst shared and per-source
+paths, and adaptive success (fakes accepted on at least one path, unchanged
+included). To compare detectors fairly, we also measure adaptive success on
+fakes both detect unprocessed. \emph{Discrediting}: for a genuine face $x_r$,
+find $\pi$ with $s(\pi(x_r))>t$, branding an authentic photo as generated using
+only control over the checked copy (e.g., a downscaled repost sent to a
+fact-checking tool). We report per-path BPCER and the share of genuine faces
+flipped from ``real'' to ``fake'' by one storage change; benign platform
+re-encoding causes the same false rejections without an adversary.
 
 \paragraph{Defender.}
 The defender may change training or intake but not the threshold rule. We
-evaluate three options (Sect.~\ref{sec:defense}): training on four storage
-variants of every image, reweighting training to remove the resolution--label
-link, and canonicalizing every image (downscale to 112 pixels, re-encode as
-JPEG~90) in training and at intake, before scoring.
+evaluate three options (Sect.~\ref{sec:defense}): four-variant training on
+every image, reweighting to remove the resolution--label link, and
+canonicalizing every image (112\,px, JPEG~90) in training and at intake before
+scoring.
 
 \paragraph{Out of Scope.}
 Pixel-level adversarial perturbations, white-box attacks, recapture, metadata
-forgery (the detector reads no metadata) and per-input threshold recalibration.
-Our attacker is deliberately weak: every success reported here needs only an
-image editor and, except for blind attacks, repeated submissions.
+forgery and per-input threshold recalibration. Every success reported here
+needs only an image editor and, outside blind attacks, repeated submissions.
 
 \begin{table}[t]
 \centering
@@ -67,7 +67,7 @@ stored as PNG unless JPEG is listed.}\label{tab:paths}
 \toprule
 Family & Paths \\
 \midrule
-Unchanged & PNG 244 \\
+Unchanged & Original 244\,px (PNG; JPEG for IMDB-WIKI) \\
 JPEG re-encoding & quality 100, 95, 90, 80, 70, 60, 50 \\
 WebP re-encoding & quality 90, 75, 50 \\
 Downscaling & 200, 160, 112, 96, 64 pixels \\
