@@ -6,12 +6,10 @@ constant within each source. Four baselines fitted on training metadata use
 an extension lookup, logistic regression on log bytes, a depth-two dimensions
 tree, or a depth-three full metadata tree (Table~\ref{tab:audit}).
 The latter achieves AUROC 1 on \BaoAuditPerfectSources{} of
-\BaoAuditMainSources{} held-out generators; STYLEGAN is at
+\BaoAuditMainSources{} held-out generators; StyleGAN is at
 \BaoAuditMainAllMin{}. Mixing IMDB-WIKI and FFHQ real images balances format
 but preserves size-based separation, as does restricting both classes to JPEG.
-DeepFakeFace and ArtiFact~\cite{song2023deepfakeface,rahman2023artifact} use their
-own audit splits, not cross-dataset face-detector evaluation. These results
-motivate the swap test.
+These results motivate the swap test.
 
 \begin{table}[t]
 \centering

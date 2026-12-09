@@ -123,8 +123,9 @@ def run(root: Path = ROOT, out_dir: Path | None = None) -> dict:
     for name, filename in FILES.items():
         fig = draw(data[name], name)
         try:
-            fig.savefig(out_dir / filename, metadata={"Author": None, "Creator": None, "Producer": None,
-                                                      "CreationDate": None, "ModDate": None})
+            with plt.rc_context({"pdf.fonttype": 42}):  # savefig runs outside draw()'s rc_context
+                fig.savefig(out_dir / filename, metadata={"Author": None, "Creator": None, "Producer": None,
+                                                          "CreationDate": None, "ModDate": None})
         finally:
             plt.close(fig)
     report = {**head, "heads": {name: HEAD_LABELS[name] for name in FILES},

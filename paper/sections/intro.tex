@@ -1,8 +1,9 @@
 % Phụ trách: Bảo. Định vị bảo mật (Bảo chốt 07/12/2026). Ngân sách: ~1,5 trang (gồm đóng góp).
 \section{Introduction}\label{sec:intro}
-Detectors of AI-generated faces are deployed as gates: in remote identity
-proofing, in account and profile screening, and in content moderation. Such a
-gate never sees a face. It sees a file, and the person who submits the file
+Detectors of AI-generated faces serve, or are proposed to serve, as gates: in
+profile screening, where generated faces already appear at
+scale~\cite{ricker2024faces}, in content moderation, and in remote identity
+proofing~\cite{enisa2022remote}. Such a gate never sees a face. It sees a file, and the person who submits the file
 chooses how it is saved: as JPEG or PNG, at which quality, at which resolution.
 These choices are free, legitimate and routine. If a detector's decision
 depends on them, the submitter can steer it without editing the depicted face or knowing the model.
@@ -29,62 +30,69 @@ on, and is accepted. \emph{Discrediting} re-saves a genuine photograph, for exam
 authentic evidence and the person in it. Both use operations that every image
 editor offers and platforms apply routinely.
 
-Our measurements rest on three designs: a \emph{swap test} that crosses JPEG
-compression and resolution between real and fake images on the same images, so
-that any change in AUROC is caused by storage alone; a \emph{training
-intervention} that reweights fixed resolution variants to change only the
-resolution--label link; and an \emph{attack evaluation} of 18 everyday
-processing paths at a fixed threshold, for seven systems and two generators
-outside AI-Face. The first two were preregistered; the rest is exploratory
-(Sect.~\ref{sec:prereg}).
+Three designs carry the measurements: a preregistered \emph{swap test} that
+crosses JPEG compression and resolution between real and fake images on the
+same images; a preregistered \emph{training intervention} that changes only the
+resolution--label link; and an exploratory \emph{attack evaluation} of 18
+everyday processing paths at a fixed threshold, for seven systems and two
+generators outside AI-Face (Sect.~\ref{sec:prereg}).
 
-The detectors respond strongly to storage. For a linear head on frozen DINOv3
+Storage acts through two mechanisms. The first is a \emph{learned link} between
+storage and label. For a linear head on frozen DINOv3
 ViT-B/16 features, swapping which class is compressed changes AUROC by
 \ExDinoBOrigJpegFfhqGap{} on FFHQ reals, and swapping which class is downscaled
-changes it by \ExDinoBOrigSizeFfhqGap{}. At its operating threshold, downscaling
-alone flips \ExDinoBOrigImdbToFakeSize{} of genuine IMDB-WIKI faces to
-``fake'', and the most damaging of the 18 paths raises their false-rejection
-rate from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}.
-Re-saving fakes as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the
-published NPR detector~\cite{tan2024npr}, and downscaling flips
-\ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
-UnivFD~\cite{ojha2023univfd} and the 7B-parameter DINOv3-Linear detector of
-Simplicity Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, yet
-processing raises the share of SDXL-Turbo fakes the latter accepts from
-\ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{}.
+changes it by \ExDinoBOrigSizeFfhqGap{}; balancing only the resolution--label
+link in training shrinks the latter in every held-out group. This link enables
+\emph{discrediting}, which matters because a given genuine photo has no
+substitute, with one re-save: the path most damaging to the
+other systems raises the DINOv3 head's false-rejection rate from
+\ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}, against
+\NuDinoBOrigNullImdbBpcerWorst{} for the most damaging near-identity edit, and
+storage-sensitive residual features let downscaling alone flip
+\ExNprOrigImdbToFakeSize{} of genuine faces to ``fake'' on the published NPR
+detector~\cite{tan2024npr}. The second mechanism is
+\emph{loss of signal under degradation}, which enables \emph{laundering} a
+specific fake even where no link exists. UnivFD~\cite{ojha2023univfd} and the
+7B-parameter DINOv3-Linear detector of Simplicity
+Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
+resists discrediting, yet the path most damaging on its AI-Face fakes gets
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo and \NuSpPixartFakeApcerWorst{} of
+PixArt-$\Sigma$ fakes past it in one submission, up from
+\ExSpOrigSdxlApcerNative{} and \NuSpPixartFakeApcerNative{}, against
+\NuSpSdxlNullFakeAny{} of SDXL-Turbo fakes for 18 near-identity resubmissions.
+Resetting its threshold for that storage, with oracle knowledge of genuine faces,
+leaves \NuSpSdxlRecalApcer{} and \NuSpPixartRecalApcer{}: signal, not only the
+threshold, is lost.
 
-Defenses help, but not where one would measure them by default.
-Canonicalizing images in training and at intake (downscale to 112 pixels and
-re-encode before scoring) cuts the DINOv3 ViT-B/16 head's worst-path
-false-rejection rate by
-\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers the adaptive attacker's
-success on SDXL-Turbo fakes from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, yet on the benchmark's own held-out
-sources that success does not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}). Balancing the resolution link in training
-helps the attacker there, even against a head trained with the same
-reweighting that keeps the link.
+Defenses trade one attack for the other. Canonicalizing inputs (downscale to
+112 pixels and re-encode before scoring) and training on all 18 paths cut the
+DINOv3 head's worst-path false-rejection rate by
+\ExDinoBCanonDiffImdbBpcerWorstAbs{} and \AdDinoBAugMinusOrigImdbBpcerWorstAbs{}
+points, yet neither lowers the share of held-out fakes that the searching
+attacker gets accepted.
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item A threat model in which the submitter controls storage, with two attacks
-(laundering and discrediting), three attacker strengths and an evaluation
-protocol for them (Sects.~\ref{sec:threat} and~\ref{sec:swap}).
-\item Preregistered, controlled evidence that the resolution weakness follows
-the class--storage link in training: balancing only that link cuts the DINOv3
-resolution gap by \BaoReduction{} (\BaoReductionCI{}), and exploratory sweeps
-move the bias on four frozen backbones and reverse it on all four with
-IMDB-WIKI reals (Sect.~\ref{sec:intervention}).
-\item An exploratory prevalence study across four frozen backbones, three published detectors
-and two outside generators: every system we tested is open to at least
-one of the two attacks at its operating threshold (Sect.~\ref{sec:prevalence}).
-\item An exploratory evaluation of three defenses under the adaptive attacker, with their
-costs, and concrete recommendations for detector evaluation
-(Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
+\item A threat model in which the submitter controls storage, with two attacks,
+four attacker strengths, two deployment contexts, and controls that say when
+storage beats repetition or fresh fakes (Sect.~\ref{sec:threat}).
+\item \emph{Preregistered} evidence on DINOv3 ViT-B/16 that an imposed
+class--storage link in training is sufficient to set the resolution bias:
+balancing only that link shrinks a linked head's gap by \BaoReduction{}, in all
+four held-out groups (Sect.~\ref{sec:intervention}).
+\item An \emph{exploratory} map across seven systems and two outside
+generators that separates the two mechanisms: the learned link lets one blind
+re-save discredit genuine photos on the systems whose scores track storage, and
+signal loss lets one informed submission launder fakes past the 7B detector,
+which per-storage recalibration only partly repairs
+(Sect.~\ref{sec:prevalence}).
+\item An \emph{exploratory} evaluation of defenses and their costs, and
+recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
 \end{itemize}
 JPEG and size biases in fake-image detection are known~\cite{grommelt2024fake,ricker2026biasid},
 and BIAS-ID already reversed which training class is compressed~\cite{ricker2026biasid};
-we claim neither these findings nor a new detector. Our contribution is to
-treat storage as an adversary's channel against face detectors, to show that the
-resolution bias follows the training link across backbones, and to measure what
-defenses buy under attack.
+we claim neither these findings nor a new detector. We add the adversary's
+view: error rates at the deployment threshold, where swap gaps mislead;
+discrediting as an attack; and controls (near-identity resubmissions, fresh
+fakes, one retry) that show when storage, rather than repetition or
+regeneration, is the attacker's best move.

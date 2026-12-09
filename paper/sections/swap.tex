@@ -1,6 +1,13 @@
 % Phụ trách: Linh (AUROC, khoảng hoán đổi), Nguyên (điểm vận hành). Câu hỏi 2.
 % Kết quả chuẩn: results/swap/README.md.
 \section{The Format Swap Test}\label{sec:swap}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure1_swap_diagram.pdf}
+\caption{The four crossed-processing assignments on the same images.
+$R/F$ denote the benchmark-like real/fake levels for each factor; $A(x,y)$ is
+AUROC. The face icon is schematic.}\label{fig:swap-design}
+\end{figure}
 
 \subsection{Design}\label{sec:swap-design}
 For each held-out generator, we cross processing on fixed real and fake images
@@ -30,22 +37,17 @@ $\geq0.05$, 95\% lower bound $>0$, at least three positive groups),
 and otherwise \emph{inconclusive}. Without a directional Fourier gap, a small
 original-head gap is descriptive only. Groups are fixed and not independent.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/figure1_swap_diagram.pdf}
-\caption{The four crossed-processing assignments on the same images.
-$R/F$ denote the benchmark-like real/fake levels for each factor; $A(x,y)$ is
-AUROC. The face icon is schematic.}\label{fig:swap-design}
-\end{figure}
 
 \subsection{Results}\label{sec:swap-results}
 \paragraph{Original Head.}
 On FFHQ, mean gaps are \swapOrigJpegFfhqSwapGap{} (95\% CI
 \swapOrigJpegFfhqSwapGapCI{}) for JPEG and \swapOrigSizeFfhqSwapGap{}
-(\swapOrigSizeFfhqSwapGapCI{}) for resolution, positive in
-\swapOrigJpegFfhqSwapGapPositiveGroups{} and \swapOrigSizeFfhqSwapGapPositiveGroups{}
-groups; both are labelled \emph{positive} (Fig.~\ref{fig:swap-results}). Processing changes alter AUROC
-on held-out sources, without identifying how the dependence was learned.
+(\swapOrigSizeFfhqSwapGapCI{}) for resolution, positive in all four groups
+each; both are labelled \emph{positive} (Fig.~\ref{fig:swap-results}). These
+image-level intervals hold the heads fixed; with the four groups as replicates,
+$t$-intervals are \AdSizeGapGroupCI{} for resolution and \AdJpegGapGroupCI{}
+for JPEG, whose gap is only \AdJpegGapGroupMin{} in one group, so the
+resolution result is the firmer one.
 
 Changing only real-image processing gives mean effects of
 \swapOrigJpegFfhqRealSide{} (95\% CI \swapOrigJpegFfhqRealSideCI{}) for JPEG
@@ -58,11 +60,10 @@ With IMDB-WIKI real images, the original resolution gap is
 \swapOrigSizeImdbSwapGap{} (95\% CI \swapOrigSizeImdbSwapGapCI{}) and its
 real-side effect is \swapOrigSizeImdbRealSide{}
 (\swapOrigSizeImdbRealSideCI{}); both are labelled \emph{positive}.
-The two real-image sources have different processing histories. Jointly excluding Inpainting
+Jointly excluding Inpainting
 and remaining pilot overlap preserves these original-head decisions, with all
 three retained groups positive. The two exclusions cannot be separated.
-
-The Fourier sensitivity control and its qualification are reported in Appendix~\ref{app:fourier-control}.
+\withapp{Appendix~\ref{app:fourier-control} reports the Fourier control.}
 
 \paragraph{Operating Points.}\label{sec:operating-points}
 At \opThreshTargetBpcerPct{} validation BPCER (Sect.~\ref{sec:metrics}),
