@@ -16,7 +16,7 @@ kernel:
     - dinhbaobao/facetrace-explore-batch1
     - boinhbo/facetrace-explore-batch5c
     - boinhbo/facetrace-explore-aug
-    - boinhbo/facetrace-explore-null
+    - dinhbaobao/facetrace-explore-null
   parameters:
     runs:
       - {name: dinov3_vitb16_null, features: [facetrace-extract/cls.npy, facetrace-explore-dinov3b/feats.npy, facetrace-explore-aug/aug_dinov3_vitb16/feats.npy, facetrace-explore-null/null_dinov3_vitb16/feats.npy, facetrace-explore-batch1/sdxl_dinov3_vitb16/feats.npy, facetrace-explore-batch5c/ext_dinov3_vitb16/feats.npy], external: true, aug: true, extra: true, heads: [orig_head, w90, w50, joint_balanced, aug18], path_order: dinov3_vitb16_full}
