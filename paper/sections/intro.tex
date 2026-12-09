@@ -51,11 +51,12 @@ downscaling alone flips \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''
 on the published NPR detector~\cite{tan2024npr}. \emph{Laundering} matters when
 the attacker must pass a specific face. UnivFD~\cite{ojha2023univfd} and the
 7B-parameter DINOv3-Linear detector of Simplicity
-Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, yet an attacker
-with decision feedback who tries the 18 paths gets \NuSpSdxlFakeAny{} of
-SDXL-Turbo fakes past the latter, up from \ExSpOrigSdxlApcerNative{} and against
-\NuSpSdxlNullFakeAny{} for near-identity resubmissions; with one retry, as at an
-identity-proofing gate, the rate barely moves.
+Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
+resists discrediting, yet the path most damaging on its AI-Face fakes gets
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes past it in one submission, up from
+\ExSpOrigSdxlApcerNative{} and against \NuSpSdxlNullFakeAny{} for 18
+near-identity resubmissions; a path chosen on other systems, or one retry, does
+not help.
 
 Defenses trade one attack for the other. Canonicalizing inputs (downscale to
 112 pixels and re-encode before scoring) and training on all 18 paths cut the
@@ -76,8 +77,8 @@ four held-out groups (Sect.~\ref{sec:intervention}).
 \item An \emph{exploratory} map across seven systems and two outside
 generators: one blind re-save discredits genuine photos on the systems whose
 scores track storage, and storage search launders specific fakes past the
-others, including the 7B detector, where feedback and repeated submissions are
-allowed (Sect.~\ref{sec:prevalence}).
+others, including the 7B detector, given knowledge of the target or decision
+feedback (Sect.~\ref{sec:prevalence}).
 \item An \emph{exploratory} evaluation of defenses and their costs, and
 recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
 \end{itemize}

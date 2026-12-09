@@ -132,21 +132,18 @@ submits the unchanged input and 17 lossless edits (mirroring, 1--2 pixel shifts 
 $\pm$1--2 grey levels; post hoc, Table~\ref{tab:null}). On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
-\NuDinoBOrigSmnFakeAnyCI{}; ViT-L/16: \NuDinoThreeLOrigSmnFakeAny{},
-\NuDinoThreeLOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on detected fakes
-(\NuDinoBOrigNullFakeGain{} of \NuDinoBOrigFakeGain{}; ViT-L/16:
-\NuDinoThreeLOrigNullShareOfGain{}) is reproduced by the lossless edits.
+\NuDinoBOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on
+detected fakes (ViT-L/16: \NuDinoThreeLOrigNullShareOfGain{}) is closeness to the
+threshold, not storage.
 Discrediting is a storage effect: on ViT-B/16 some null edit rejects
 \NuDinoBOrigNullImdbAnyReject{} of genuine IMDB-WIKI faces, some storage path
 \NuDinoBOrigImdbAnyReject{}.
 Both published detectors accept more fakes with storage search than with the
 null on all three fake sets, and the null reproduces at most
-\NuSpNullShareOfGain{} of their gain (Table~\ref{tab:null}). The 7B detector
-accepts \NuSpFakeAny{} of AI-Face fakes on some storage path against
-\NuSpNullFakeAny{} under the null, and \NuSpSdxlFakeAny{} against
-\NuSpSdxlNullFakeAny{} of SDXL-Turbo fakes. Its six unseen paths launder
-\NuSpUnseenFakeAny{} of AI-Face fakes, more than the 18, so the 18-path rates
-are lower bounds. NPR's discrediting is a storage effect on IMDB-WIKI
+\NuSpNullShareOfGain{} of their gain (Table~\ref{tab:null}; 7B on SDXL-Turbo:
+\NuSpSdxlFakeAny{} against \NuSpSdxlNullFakeAny{}). Six unseen paths launder
+\NuSpUnseenFakeAny{} of AI-Face fakes past the 7B detector, more than the 18, so
+the rates depend on the path set and the 18-path rates are not upper bounds. NPR's discrediting is a storage effect on IMDB-WIKI
 (\NuNprNullImdbAnyReject{} under the null against \NuNprImdbAnyReject{}) but
 not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 
@@ -155,13 +152,17 @@ Storage helps the attacker most where nothing else does. The systems with
 large swap gaps (the fitted heads and NPR) can be discredited with one blind
 re-save, beyond the near-identity null and on mild paths; the 7B detector
 resists discrediting (worst path \ExSpOrigImdbBpcerWorst{}). Laundering a
-specific fake past the 7B detector needs feedback: one retry moves its
-SDXL-Turbo acceptance from \ExSpOrigSdxlApcerNative{} to
-\ExSpOrigSdxlAnyAcceptTwoTries{}, 18 storage paths to \NuSpSdxlFakeAny{}. An
+specific fake past it needs knowledge of the target: its worst path on AI-Face
+fakes, \ExSpOrigFakeApcerWorstPath{}, is also its worst on SDXL-Turbo
+(\ExSpOrigSdxlApcerWorst{}) and PixArt-$\Sigma$ (\NuSpPixartFakeApcerWorst{}),
+close to the 18-path rates (\NuSpSdxlFakeAny{}, \NuSpPixartFakeAny{}; chosen
+retrospectively), whereas the path transferred from other systems and one retry
+add nothing (\ExSpOrigSdxlAnyAcceptTwoTries{}). An
 attacker content with any fake does about as well with 18 fresh SDXL-Turbo
 faces (\NuSpSdxlFreshEighteen{} if misses are independent), but not against NPR
 (\NuNprSdxlFreshEighteen{}, against \NuNprSdxlFakeAny{} by storage). Over 30
-system--rule pairs (the primary rule, q90, q99, pooled and FFHQ-dev), the
+system--rule pairs (the primary rule, q90, q99, pooled and FFHQ-dev; pooled18
+exists for two heads only), the
 larger of 18-path laundering and worst-path discrediting is at least
 \ExMinMaxAttackAnyRule{}, a level that for the weak gates partly reflects
 failure before any attack.

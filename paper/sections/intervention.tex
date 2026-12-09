@@ -72,8 +72,9 @@ reverses for the three DINO backbones. CLIP's FFHQ gap is already negative at
 $w=0.9$ (\ExClipLWNinetySizeFfhqGap{}) and falls to \ExClipLWTenSizeFfhqGap{}:
 the link still controls the gap (contrast $D=\ExClipLDSizeFfhq{}$), but CLIP
 also separates FFHQ from IMDB-WIKI reals by cues unrelated to resolution.
-An imposed training link is therefore enough to set the direction of the bias;
-the balanced head's residual gap shows that the link is not its only source.
+An imposed training link is therefore enough to set the direction of the bias
+for the DINO backbones; CLIP on FFHQ and the balanced head's residual gap show
+that the link is not its only source.
 
 
 \begin{figure}[t]

@@ -31,7 +31,7 @@ COLORS = ["#0072B2", "#56B4E9", "#009E73", "#E69F00", "#D55E00", "#CC79A7", "#00
 DEFENSES = {"orig_head": "Original", "w90": "Linked", "w50": "Balanced", "joint_balanced": "Four-var.",
             "canon_orig": "Canon. 112", "canon_joint": "Canon. 112+4v", "canon224_orig": "Canon. 224",
             "canon224_joint": "Canon. 224+4v", "aug18": "Path aug."}
-DEFENSE_COLORS = ["#333333", "#7f7f7f", "#6a3d9a", "#b15928", "#1f78b4", "#17becf", "#e31a1c", "#e377c2", "#33a02c"]
+DEFENSE_COLORS = ["#bcbd22", "#7f7f7f", "#6a3d9a", "#b15928", "#1f78b4", "#17becf", "#e31a1c", "#e377c2", "#33a02c"]
 AUG_RUNS = {"dinov3_vitb16_full": "dinov3_vitb16_aug", "dinov3_vitl16": "dinov3_vitl16_aug"}  # addendum 09/12
 LABEL_OFFSETS = {"Canon. 112+4v": (5, -3), "Canon. 224+4v": (-12, -11), "Canon. 112": (5, -1), "Path aug.": (5, 0)}
 BACKBONES = {"dinov3_vitb16_full": ("B/16", "o", True), "dinov3_vitl16": ("L/16", "s", False)}

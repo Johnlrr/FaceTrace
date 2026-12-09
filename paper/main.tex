@@ -48,20 +48,23 @@
 \begin{abstract}
 Detectors of AI-generated faces receive files, and whoever submits a file decides
 how it is saved. We show that this choice is an attack surface and map where it
-matters. Preregistered tests on AI-Face establish the mechanism: for a linear
+matters. Preregistered tests on AI-Face probe the mechanism: for a linear
 detector on frozen DINOv3 features, AUROC differs by \ExDinoBOrigSizeFfhqGap{}
 between downscaling the reals and downscaling the fakes of held-out generators,
 and balancing only the resolution--label link in training shrinks the gap in all
-four held-out groups. Exploratory tests at fixed thresholds then measure two
+four held-out groups (JPEG effects are less consistent across groups).
+Exploratory, partly post hoc tests at fixed thresholds then measure two
 attacks with 18 routine processing paths. Discrediting genuine photos needs one
 blind re-save: the path most damaging to six other systems raises the DINOv3
 head's false-rejection rate from \ExDinoBOrigImdbBpcerNative{} to
 \ExDinoBBlindImdbBpcer{}, against \NuDinoBOrigNullImdbBpcerWorst{} for the most
-damaging near-identity edit, and it persists on the mild paths of
-identity-proofing gates. Laundering a specific fake needs decision feedback and
-repeated submissions: a published 7B detector then accepts \NuSpSdxlFakeAny{} of
-SDXL-Turbo fakes, against \NuSpSdxlNullFakeAny{} for near-identity
-resubmissions, but barely moves with one retry. No defense we test, including
+damaging near-identity edit; a published 7B detector resists it. Laundering a
+specific fake past that detector needs knowledge of it, not of the generator:
+the path most damaging on its AI-Face fakes gets \ExSpOrigSdxlApcerWorst{} of
+SDXL-Turbo fakes accepted in one submission, up from
+\ExSpOrigSdxlApcerNative{} and against \NuSpSdxlNullFakeAny{} for 18
+near-identity resubmissions, while a path chosen on other systems does not
+transfer. No defense we test, including
 training on all 18 paths, lowers both attacks on both backbones. Detectors
 should be tested against attacker-chosen storage at their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}

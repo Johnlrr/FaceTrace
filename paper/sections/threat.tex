@@ -29,7 +29,7 @@ The attacker controls file storage by applying a path $\pi\in\Pi$ of routine
 operations---JPEG (50--100), WebP (50--90), downscaling (64--200\,px) and
 combinations (Table~\ref{tab:paths})---without altering facial content,
 accessing the model or gradients, or optimizing pixels. Such re-saves need no
-tooling, leave no adversarial trace and are deniable, since platforms and
+tooling, leave no optimized perturbation and are deniable, since platforms and
 cameras apply them routinely. Three strengths map to
 the two contexts. A \emph{blind} attacker chooses one path without querying
 (e.g., worst on other detectors), fitting both contexts. A \emph{retrying}
@@ -49,8 +49,8 @@ $s(\pi(x_f))\leq t$. We report per-path APCER, the worst shared and per-source
 paths, \emph{18-path success} (fakes accepted on at least one path, unchanged
 included) and, as the attack's gain, the share of fakes detected unprocessed
 that another path gets accepted. Laundering matters when the attacker must pass
-a \emph{specific} face (an identity, a fabricated evidence image); one content
-with any fake can generate fresh ones, so we compare against 18 fresh fakes
+a \emph{specific} face (an identity, a fabricated evidence image); an attacker
+content with any fake can generate fresh ones, so we compare against 18 fresh fakes
 failing independently at the unprocessed miss rate. Two further controls
 separate storage from repetition: a single retry, and 18 near-identity
 resubmissions that keep storage fixed (Sect.~\ref{sec:prevalence}).

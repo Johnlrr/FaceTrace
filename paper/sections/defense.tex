@@ -24,16 +24,12 @@ Weighted sampling alone raises the per-source worst APCER
 (linked minus original: \ExDinoBWNinetyDiffFakeApcerWorstPerSource{} points,
 \ExDinoBWNinetyDiffFakeApcerWorstPerSourceCI{}), so we judge removing the link
 against the linked head. The balanced head has a much smaller resolution swap gap
-(\ExDinoBWFiftySizeFfhqGap{} against \ExDinoBWNinetySizeFfhqGap{};
-Sect.~\ref{sec:intervention}) and lowers the worst-path BPCER on IMDB-WIKI by
-\ExDinoBWFiftyMinusWNinetyImdbBpcerWorstAbs{} points
-(\ExDinoBWFiftyMinusWNinetyImdbBpcerWorstCI{}), yet that path still rejects
-\ExDinoBWFiftyImdbBpcerWorst{} of genuine faces. Against the searching attacker
-it is worse: evasion on fakes that both heads detect rises by
+(\ExDinoBWFiftySizeFfhqGap{} against \ExDinoBWNinetySizeFfhqGap{}) and lowers
+the worst-path BPCER by \ExDinoBWFiftyMinusWNinetyImdbBpcerWorstAbs{} points,
+yet that path still rejects \ExDinoBWFiftyImdbBpcerWorst{} of genuine faces,
+and evasion on fakes that both heads detect rises by
 \ExDinoBWFiftyMinusWNinetyFakeEvade{} points
-(\ExDinoBWFiftyMinusWNinetyFakeEvadeCI{}), and the per-source worst APCER by
-\ExDinoBWFiftyMinusWNinetyFakeApcerWorstPerSource{} points
-(\ExDinoBWFiftyMinusWNinetyFakeApcerWorstPerSourceCI{}). Reweighting
+(\ExDinoBWFiftyMinusWNinetyFakeEvadeCI{}). Reweighting
 changes \emph{which} storage the head associates with real faces, and the
 attacker simply chooses another path. Four-variant training, balancing JPEG and
 resolution together, lowers the worst-path BPCER to
@@ -90,8 +86,8 @@ the trade carries to unseen paths.
 
 \paragraph{What the Defenses Buy.}
 Canonicalization at 112 pixels and training on all 18 paths reduce
-discrediting most, but both cost detection. Canonicalizing at 224 pixels comes
-closest to lowering both attacks, on ViT-B/16 only (18-path success
+discrediting most, but both cost detection. Canonicalizing at 224 pixels lowers
+both attacks on ViT-B/16 but not on ViT-L/16 (18-path success
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPath{} points,
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPathCI{}; worst-path BPCER
 \ExDinoBCanonLargeDiffImdbBpcerWorst{}). Removing the link, by data alignment
