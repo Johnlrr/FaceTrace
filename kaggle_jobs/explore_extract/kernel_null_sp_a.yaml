@@ -1,0 +1,39 @@
+# Addendum 09/12 section 7: null set and unseen paths of the 7B detector's held-out fakes, variants [0, 12] of NULL+UNSEEN.
+#   python -m tools.kaggle kernel push --account dinhbaobao --kind experiment --config kaggle_jobs/explore_extract/kernel_null_sp_a.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: dinhbaobao/facetrace-explore-null-sp-a
+  title: FaceTrace Explore Null SP A
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-sp-pack-a
+    - dinhbaobao/facetrace-sp-pack-b
+  kernel_source_expectations:
+    - kernel: dinhbaobao/facetrace-sp-pack-a
+      version: 1
+      manifest: artifact_manifest.json
+      manifest_sha256: 8f2e21998dc0dadd6808b84a1ceafcbd975b8572143ccb5d672e735e2cf7d836
+    - kernel: dinhbaobao/facetrace-sp-pack-b
+      version: 1
+      manifest: artifact_manifest.json
+      manifest_sha256: 1baacdc15975a518ba79d41e0cb1ab8c3dc85eb781bd1f9c3ac6b25857e63f84
+  parameters:
+    runs:
+      - {backbone: sp_dinov3lin, job_sets: nullgrid, null_fakes_only: true, null_variant_slice: [0, 12], eval_only: true, batch_size: 128, out_subdir: null_sp_a}
+  timeout_seconds: 21600
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, null_sp_a/feats.npy, null_sp_a/index.csv.gz]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
