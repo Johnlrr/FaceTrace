@@ -6,14 +6,14 @@
   "inputs_sha256": {
     "results/swap/figures/figure2_effects.csv": "f0cd041bab73cab4a8423b3bc0420dc6b8f231b96d4ba791e8910b72235c23fd",
     "results/swap/figures/render_report.json": "bb945e0321f51380ac05ebca034a741357cdb6dcaed8b0aa90e2507dd4f247fa",
-    "scripts/figure2_paper.py": "824fc75054d4df72f553f7f4722abf5e0a0ec3e8e725408c46f8d6eee6aa168e",
+    "scripts/figure2_paper.py": "52cc0f086c90525752bc05b5a179f98242f6b2a9b1452044d54c7ebefe9ff962",
     "scripts/stats_render.py": "9b7a4a19aeb3c23f4c8560afa909d16df5fde41a58f73aad0d58c47cb4c40f83"
   },
-  "matplotlib_version": "3.9.2",
+  "matplotlib_version": "3.11.2",
   "min_font_pt": 6.5,
   "outputs_sha256": {
-    "figure2_paper.pdf": "1e1975c7c6470074860f15a821df140b68ec130da4c53f75b813b24bbbd9798c",
-    "figure_fourier_appendix.pdf": "050197514ed4f532eac66c79cbe8ce8ce2311874dc94aa3e37b02d5f5160c5f9"
+    "figure2_paper.pdf": "33fa2d175eae94de0447e265b64f5a1fc9fbf9374eef6a57704dabee9d4ae4c3",
+    "figure_fourier_appendix.pdf": "21751a40f54f04c7c98928644c6d57a33cb9c26b5bd6e4cb328595334fa340bf"
   },
   "rows_per_head": 30,
   "schema_version": 2,

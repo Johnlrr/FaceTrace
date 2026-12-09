@@ -41,8 +41,8 @@ Neither head erases prior storage histories.
 \begin{table}[t]
 \centering
 \caption{Signed resolution swap gap $G=A(R,F)-A(F,R)$ (AUROC) with FFHQ real
-images. Full four-cell AUROCs and 95\% intervals, including paired gap intervals,
-are in Tables S1--S4 (Appendix~\ref{app:tables}).}\label{tab:intervention}
+images.\withapp{ Full four-cell AUROCs and 95\% intervals, including paired gap intervals,
+are in Tables S1--S4 (Appendix~\ref{app:tables}).}}\label{tab:intervention}
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -65,7 +65,7 @@ for JPEG in a synthetic setting~\cite{ricker2026biasid}. The weight sweep
 mean gap is below zero at $w=0.1$ and above zero at $w=0.9$, both 95\%
 intervals exclude zero, and at least three of four groups agree. On every
 backbone and both real sources, the mean gap decreases at each step of the
-sweep (Table~\ref{tab:sweep-full}). On IMDB-WIKI reals the sign reverses for all
+sweep\withapp{ (Table~\ref{tab:sweep-full})}. On IMDB-WIKI reals the sign reverses for all
 four backbones (for CLIP only marginally, \ExClipLWNinetySizeImdbGap{} to
 \ExClipLWTenSizeImdbGap{}); on FFHQ it
 reverses for the three DINO backbones. CLIP's FFHQ gap is already negative at
@@ -80,6 +80,6 @@ that the link is not its only source.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/figure_weight_sweep.pdf}
-\caption{Resolution swap gaps with 95\% intervals. Full values and
-endpoint contrasts: Tables~\ref{tab:sweep-full} and~\ref{tab:sweep}.}\label{fig:weight-sweep}
+\caption{Resolution swap gaps with 95\% intervals.\withapp{ Full values and
+endpoint contrasts: Tables~\ref{tab:sweep-full} and~\ref{tab:sweep}.}}\label{fig:weight-sweep}
 \end{figure}

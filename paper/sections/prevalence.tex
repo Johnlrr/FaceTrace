@@ -14,8 +14,8 @@ included) and gain (share of fakes detected unprocessed that another path gets
 accepted), mean of four held-out sources. Discrediting: BPCER on unprocessed and worst-path
 IMDB-WIKI reals, and the share of IMDB-WIKI reals that downscaling to 112 pixels
 alone moves from ``real'' to ``fake''. SDXL-Turbo: APCER unprocessed (PNG) and
-18-path success. Frozen backbones use their original (unweighted) head; 95\% intervals are in
-Appendix~\ref{app:explore}.}\label{tab:prevalence}
+18-path success. Frozen backbones use their original (unweighted) head\withapp{; 95\% intervals are in
+Appendix~\ref{app:explore}}.}\label{tab:prevalence}
 \begingroup\scriptsize\setlength{\tabcolsep}{2.6pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}l rr rrr rrr rr@{}}
@@ -97,7 +97,7 @@ them (DINOv3 ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
 and every one past NPR, which misses only \ExNprOrigSdxlApcerNative{}
 unprocessed; CLIP detects almost all of them on every path. On
 PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces aligned with the FFHQ recipe
-(Appendix~\ref{app:explore}, post hoc), the resolution gap stays positive
+(\withapp{Appendix~\ref{app:explore}, }post hoc), the resolution gap stays positive
 (\ExDinoBExtOrigSizeFfhqPixartGap{} on ViT-B/16) and JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
 \ExNprExtOrigPixartApcerJpegNinetyFive{}.
 
@@ -114,16 +114,16 @@ the transferred path fails (\ExSpBlindFakeApcer{} against
 from the other six systems (Fig.~\ref{fig:attack-defense}a), one retry raises
 the share of fakes the DINOv3 ViT-B/16 head accepts from
 \ExDinoBOrigFakeApcerNative{} to \ExDinoBOrigFakeAnyAcceptTwoTries{} and NPR's
-to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate
-(outside generators: Table~\ref{tab:retry}). On the eight mild paths alone,
+to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate\withapp{
+(outside generators: Table~\ref{tab:retry})}. On the eight mild paths alone,
 the worst path still rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine
-IMDB-WIKI faces on ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades one attack for the other
-(Table~\ref{tab:thresholds}).
+IMDB-WIKI faces on ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades one attack for the other\withapp{
+(Table~\ref{tab:thresholds})}.
 
 \paragraph{Storage Paths and Near-Identity Edits.}
 Small pixel changes can flip decisions near the threshold. A null search
 submits the unchanged input and 17 lossless edits (mirroring, 1--2 pixel shifts and
-$\pm$1--2 grey levels; post hoc, Table~\ref{tab:null}). On ViT-B/16 the
+$\pm$1--2 grey levels; post hoc\withapp{, Table~\ref{tab:null}}). On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
 \NuDinoBOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on
@@ -133,7 +133,7 @@ Discrediting is a storage effect (ViT-B/16: \NuDinoBOrigNullImdbAnyReject{}
 under the null, \NuDinoBOrigImdbAnyReject{} by storage).
 Both published detectors accept more fakes with storage search than with the
 null on all three fake sets, and the null reproduces at most
-\NuSpNullShareOfGain{} of their gain (Table~\ref{tab:null}; 7B on SDXL-Turbo:
+\NuSpNullShareOfGain{} of their gain (\withapp{Table~\ref{tab:null}; }7B on SDXL-Turbo:
 \NuSpSdxlFakeAny{} against \NuSpSdxlNullFakeAny{}). Six unseen paths launder
 \NuSpUnseenFakeAny{} of AI-Face fakes past the 7B detector, more than the 18, so
 the rates depend on the path set and the 18-path rates are not upper bounds. NPR's discrediting is a storage effect on IMDB-WIKI

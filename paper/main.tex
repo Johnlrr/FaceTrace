@@ -18,6 +18,11 @@
 \usepackage{hyperref}
 \hypersetup{pdfauthor={},pdftitle={Faces or Files? Storage Format as an Attack Surface for AI-Generated Face Detectors},pdfsubject={Anonymous review draft}}
 
+% Bản không phụ lục (EDAS đếm phụ lục vào 16 trang): latexmk -pdf -jobname=main_noapp -usepretex='\def\noappendix{}' main.tex
+\newif\ifwithappendix \withappendixtrue
+\ifdefined\noappendix \withappendixfalse\fi
+\DeclareRobustCommand{\withapp}[1]{\ifwithappendix#1\fi}
+
 \graphicspath{{../results/swap/figures/}{figures/}}
 
 % Ghi chú nội bộ; đặt \todofalse (hoặc xóa) trước khi nộp.
@@ -84,7 +89,9 @@ tested against attacker-chosen storage at their deployment threshold.
 \bibliographystyle{splncs04}
 \bibliography{references}
 
+\ifwithappendix
 \clearpage
 \input{sections/appendix}
+\fi
 
 \end{document}

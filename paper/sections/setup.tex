@@ -71,8 +71,8 @@ percentile of real validation scores (IMDB-WIKI originals of group six).
 \emph{Out-of-benchmark generators.} We generate 1,000 SDXL-Turbo~\cite{sauer2023add}
 portraits (one step, seeds 0--999, 36 prompt templates crossing age, gender and
 ethnicity), resize them to $244\times244$ PNG, and score them with all four
-fold heads, none of which saw this generator; PixArt-$\Sigma$ faces are
-described in Appendix~\ref{app:explore}.
+fold heads, none of which saw this generator\withapp{; PixArt-$\Sigma$ faces are
+described in Appendix~\ref{app:explore}}.
 
 \emph{Defenses.} On DINOv3 ViT-B/16 we cross four-variant training (PNG and
 JPEG~95 at 244 and 112 pixels, weight 0.25 each) with canonicalization $C$
@@ -101,6 +101,6 @@ The design followed a pilot and metadata audit; \BaoPilotOverlap{} images overla
 the pilot. Predefined sensitivity analyses exclude Inpainting and remaining pilot
 overlap without refitting. Everything else is exploratory, specified in dated
 protocol addenda (7, 8 and 9 December); analyses specified after related results
-had been seen are marked post hoc in the text, and Table~\ref{tab:status}
-gives the status of each.
+had been seen are marked post hoc in the text\withapp{, and Table~\ref{tab:status}
+gives the status of each}.
 

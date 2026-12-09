@@ -5,7 +5,7 @@ both on DINOv3 ViT-B/16, and the main defenses also on ViT-L/16, against the
 searching attacker of Sect.~\ref{sec:threat}, who picks per image the best of
 the same 18 paths whatever the defense, with canonicalization applied after
 the attacker's path
-(Fig.~\ref{fig:attack-defense}b; Table~\ref{tab:defense} in Appendix~\ref{app:explore}).
+(Fig.~\ref{fig:attack-defense}b\withapp{; Table~\ref{tab:defense} in Appendix~\ref{app:explore}}).
 
 \begin{figure}[t]
 \centering
@@ -57,14 +57,14 @@ pixels raises 18-path success
 
 \paragraph{Generators Outside the Benchmark.}
 On SDXL-Turbo fakes, which no head saw, every ViT-B/16 defense we scored
-lowers evasion on jointly detected fakes (Table~\ref{tab:defense-pairs}), and
+lowers evasion on jointly detected fakes\withapp{ (Table~\ref{tab:defense-pairs})}, and
 canonicalization lowers 18-path success from
 \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{};
 on aligned PixArt-$\Sigma$ faces it does so only at 224 pixels.
 
 \paragraph{Training on the Attack Paths.}
 A head trained on all 18 paths of every training image, weight $1/18$ each
-(Appendix~\ref{app:explore}; post hoc), nearly
+(\withapp{Appendix~\ref{app:explore}; }post hoc), nearly
 removes discrediting on the paths it saw: on ViT-B/16 the worst-path BPCER on
 IMDB-WIKI falls from \ExDinoBOrigImdbBpcerWorst{} to \AdDinoBAugImdbBpcerWorst{}
 (\AdDinoBAugMinusOrigImdbBpcerWorst{} points, \AdDinoBAugMinusOrigImdbBpcerWorstCI{}).
@@ -79,7 +79,7 @@ ViT-L/16 shows the same trade (BPCER \AdDinoThreeLAugMinusOrigImdbBpcerWorst{},
 On six storage paths outside the 18 the trade persists on ViT-B/16: the worst
 unseen-path BPCER falls by \NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points and
 the share of fakes accepted on some unseen path rises by
-\NuDinoBAugMinusOrigUnseenFakeAnyAbs{} (Table~\ref{tab:null}). A defense closes
+\NuDinoBAugMinusOrigUnseenFakeAnyAbs{}\withapp{ (Table~\ref{tab:null})}. A defense closes
 the channel, by a rule fixed before extraction, only if 18-path success and
 worst-path BPCER both fall with intervals excluding zero; this one trades, and
 the trade carries to unseen paths.
