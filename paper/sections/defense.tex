@@ -45,8 +45,7 @@ head's but \ExDinoBJointDiffFakeApcerWorstPerSource{} above the original's
 
 \paragraph{Changing What the Detector Sees.}
 Canonicalization maps every input to one storage before scoring, with the
-head retrained on canonicalized images, so its swap gap
-(\ExDinoBCanonSizeFfhqGap{}) is uninformative. It removes most of the
+head retrained on canonicalized images. It removes most of the
 discrediting risk on IMDB-WIKI: the worst-path BPCER falls from
 \ExDinoBOrigImdbBpcerWorst{} to \ExDinoBCanonImdbBpcerWorst{}
 (\ExDinoBCanonDiffImdbBpcerWorst{} points, \ExDinoBCanonDiffImdbBpcerWorstCI{}).
@@ -55,12 +54,10 @@ points, \ExDinoBCanonDiffFakeEvadeCI{}). The price is detection. Unprocessed
 fakes are missed more often (\ExDinoBCanonFakeApcerNative{} against
 \ExDinoBOrigFakeApcerNative{}), and 18-path success does
 not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}). Detection suffers even when both classes
-share the final storage: same-path AUROC between FFHQ photographs and fakes on
-JPEG~95 falls from \ExDinoBOrigFfhqAurocJpegNinetyFive{} to
-\ExDinoBCanonFfhqAurocJpegNinetyFive{}. Canonicalizing to the backbone's
-input size of 224 pixels keeps more signal (AUROC
-\ExDinoBCanonLargeFfhqAurocJpegNinetyFive{}) and gives the lowest 18-path
+\ExDinoBOrigFakeAnyAcceptAnyPath{}); even same-path AUROC (FFHQ, JPEG~95) falls
+from \ExDinoBOrigFfhqAurocJpegNinetyFive{} to
+\ExDinoBCanonFfhqAurocJpegNinetyFive{}. Canonicalizing to 224 pixels keeps
+more signal (\ExDinoBCanonLargeFfhqAurocJpegNinetyFive{}) and gives the lowest 18-path
 success (\ExDinoBCanonLargeFakeAnyAcceptAnyPath{}) but rejects more genuine
 faces on the worst path (\ExDinoBCanonLargeImdbBpcerWorst{}). ViT-L/16 shows
 the same trade (worst-path BPCER \ExDinoThreeLCanonImdbBpcerWorst{} at 112 and
@@ -79,9 +76,7 @@ the link (Table~\ref{tab:defense-pairs}). Canonicalization also lowers
 18-path success from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
 \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}. On aligned PixArt-$\Sigma$ faces it
 does not at 112 pixels (\ExDinoBExtCanonPixartAnyAcceptAnyPath{} against
-\ExDinoBExtOrigPixartAnyAcceptAnyPath{}; on ViT-L/16
-\ExDinoThreeLExtCanonPixartAnyAcceptAnyPath{} against
-\ExDinoThreeLExtOrigPixartAnyAcceptAnyPath{}), while at 224 pixels the
+\ExDinoBExtOrigPixartAnyAcceptAnyPath{}), while at 224 pixels the
 ViT-B/16 rate falls to \ExDinoBExtCanonLargePixartAnyAcceptAnyPath{}.
 
 \paragraph{Training on the Attack Paths.}
@@ -98,7 +93,12 @@ the share of detected fakes that another path launders does not change
 ViT-L/16 shows the same trade (BPCER \AdDinoThreeLAugMinusOrigImdbBpcerWorst{},
 18-path success \AdDinoThreeLAugMinusOrigFakeAny{} points,
 \AdDinoThreeLAugMinusOrigFakeAnyCI{}).
-By the rule we fixed beforehand, this is another trade, not a closed channel.
+On six storage paths outside the 18 the trade persists on ViT-B/16: the worst
+unseen-path BPCER falls by \NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points and
+the share of fakes accepted on some unseen path rises by
+\NuDinoBAugMinusOrigUnseenFakeAnyAbs{} (Table~\ref{tab:null}). By the rules we
+fixed beforehand, this is another trade, not a closed channel, and it does not
+generalize.
 
 \paragraph{What the Defenses Buy.}
 Canonicalization at 112 pixels and training on all 18 paths reduce

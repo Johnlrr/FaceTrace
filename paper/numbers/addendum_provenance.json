@@ -8,5 +8,7 @@
  "AdUnivfd*": "results/explore/univfd/rates.csv, results/explore/univfd/rates.csv (detector)",
  "AdSp*": "results/explore/sp_dinov3lin/rates.csv, results/explore/sp_dinov3lin/rates.csv (detector)",
  "AdDinoBAug*": "results/explore/dinov3_vitb16_aug/rates_mean.csv",
- "AdDinoThreeLAug*": "results/explore/dinov3_vitl16_aug/rates_mean.csv"
+ "AdDinoThreeLAug*": "results/explore/dinov3_vitl16_aug/rates_mean.csv",
+ "NuDinoB*": "results/explore/dinov3_vitb16_null/rates_mean.csv",
+ "NuDinoThreeL*": "results/explore/dinov3_vitl16_null/rates_mean.csv"
 }

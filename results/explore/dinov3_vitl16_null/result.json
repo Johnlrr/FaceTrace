@@ -1,0 +1,75 @@
+{
+ "name": "dinov3_vitl16_null",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch2/dinov3_vitl16:feats.npy": "84972848935713e4",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5a/def_dinov3_vitl16:feats.npy": "dbf2f037db6a30b8",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-aug/aug_dinov3_vitl16:feats.npy": "681a834b2bf757b6",
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-null/null_dinov3_vitl16:feats.npy": "12a3ebfeee23130e",
+  "/kaggle/input/notebooks/dinhbaobao/facetrace-explore-batch3/sdxl_dinov3_vitl16:feats.npy": "c1902ae8c5e6df5a",
+  "/kaggle/input/notebooks/boinhbo/facetrace-explore-batch5c/ext_dinov3_vitl16:feats.npy": "e21dbe94a4eb0221"
+ },
+ "external_images": {
+  "sdxl_turbo": 1000,
+  "pixart_sigma_aligned": 826
+ },
+ "external": {
+  "sdxl_turbo": 1000,
+  "pixart_sigma_aligned": 826
+ },
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "webpq90",
+  "jpegq80",
+  "jpegq50",
+  "jpegq70",
+  "jpegq60",
+  "webpq75",
+  "webpq50",
+  "jpegq100",
+  "png160_jpegq85",
+  "png200",
+  "png112_jpegq75",
+  "png64",
+  "png160",
+  "png96",
+  "png112"
+ ],
+ "heads": [
+  "orig_head",
+  "aug18",
+  "w90",
+  "w50",
+  "joint_balanced"
+ ],
+ "extra_paths": [
+  "null_flip",
+  "null_sh1l",
+  "null_sh1r",
+  "null_sh1u",
+  "null_sh1d",
+  "null_sh2l",
+  "null_sh2r",
+  "null_sh2u",
+  "null_sh2d",
+  "null_flipsh1l",
+  "null_flipsh1r",
+  "null_flipsh1u",
+  "null_flipsh1d",
+  "null_brp1",
+  "null_brm1",
+  "null_brp2",
+  "null_brm2",
+  "jpegq85",
+  "jpegq40",
+  "webpq60",
+  "webpq30",
+  "png128",
+  "png128_jpegq65"
+ ],
+ "score_rows": 7064790,
+ "all_converged": true,
+ "seconds": 1464.5
+}

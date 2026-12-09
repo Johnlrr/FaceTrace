@@ -58,9 +58,12 @@ attacker gains with 18 routine processing paths. The worst path, chosen on test 
 false-rejection rate of genuine faces from \ExDinoBOrigImdbBpcerNative{} to
 \ExDinoBOrigImdbBpcerWorst{}, and a 7B-parameter detector with near-zero swap
 gaps accepts \ExSpOrigSdxlApcerWorst{} of outside-generator fakes after
-downscaling and compression, up from \ExSpOrigSdxlApcerNative{}. Against an
-attacker who searches the 18 paths, no defense we test lowers both attacks on
-both backbones. Detectors and their defenses should
+downscaling and compression, up from \ExSpOrigSdxlApcerNative{}. A
+content-neutral null of near-identity edits shows that discrediting is a
+storage effect, while \NuDinoBOrigNullShareOfGain{} to
+\NuDinoThreeLOrigNullShareOfGain{} of the laundering gain from repeated
+submissions is repetition alone. No defense we test, including training on all
+18 paths, lowers both attacks on both backbones. Detectors and their defenses should
 be tested against attacker-chosen storage at their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}

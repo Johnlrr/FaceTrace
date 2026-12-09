@@ -55,18 +55,15 @@ Simplicity Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, yet
 processing raises the share of SDXL-Turbo fakes the latter accepts from
 \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{}.
 
-Defenses help against one attack more than the other.
-Canonicalizing images in training and at intake (downscale to 112 pixels and
-re-encode before scoring) cuts the DINOv3 ViT-B/16 head's worst-path
-false-rejection rate by
-\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and lowers the success of an
-attacker who searches the 18 paths on SDXL-Turbo fakes from
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, yet on the benchmark's own held-out
-sources that success does not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
-\ExDinoBOrigFakeAnyAcceptAnyPath{}). Balancing the resolution link in training
-helps the attacker there, even against a head trained with the same
-reweighting that keeps the link.
+Defenses help against one attack more than the other. Canonicalizing images
+in training and at intake (downscale to 112 pixels and re-encode before
+scoring) cuts the DINOv3 ViT-B/16 head's worst-path false-rejection rate by
+\ExDinoBCanonDiffImdbBpcerWorstAbs{} points, and training on all 18 paths by
+\AdDinoBAugMinusOrigImdbBpcerWorstAbs{}, yet neither lowers the share of the
+benchmark's held-out fakes that an attacker who searches the 18 paths gets
+accepted. A content-neutral null shows that discrediting is a storage effect,
+while \NuDinoBOrigNullShareOfGain{} to \NuDinoThreeLOrigNullShareOfGain{} of
+the laundering search's gain on DINOv3 is repetition alone.
 
 \paragraph{Contributions.}
 \begin{itemize}

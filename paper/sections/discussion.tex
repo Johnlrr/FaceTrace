@@ -9,15 +9,13 @@ help dismiss inconvenient evidence.
 
 \paragraph{Recommendations.}
 (i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
-BPCER on processed inputs at the deployment threshold, per source and per
-image, not only on a shared worst path. (iii)~Evaluate defenses against
-attackers who adapt to them~\cite{tramer2020adaptive}, on outside generators
-and on more than one backbone. (iv)~Where false rejection of genuine photos is
-the main risk, canonicalize inputs in training and at intake, recalibrate the
-threshold on canonicalized validation reals, and measure both the fakes this
-lets through and the genuine photos still rejected. (v)~Balance benchmark
-storage across classes at construction, or at least document it; reweighting
-afterwards is no substitute (Sect.~\ref{sec:defense}).
+BPCER on processed inputs at the deployment threshold, per source, with a
+content-neutral null for repeated submissions. (iii)~Evaluate defenses against
+attackers who adapt to them~\cite{tramer2020adaptive}, on unseen paths, outside
+generators and more than one backbone. (iv)~Where discrediting is the main risk,
+canonicalize or train on processed copies, and report the fakes this lets
+through. (v)~Balance benchmark storage across classes at construction;
+reweighting afterwards is no substitute (Sect.~\ref{sec:defense}).
 
 \paragraph{Scope and Uncertainty.}
 All heads we fit are trained on one benchmark, and the four held-out sources share its
@@ -33,9 +31,9 @@ Intervals are pointwise and capture image sampling with fixed heads and
 thresholds, not independent replications; folds share training data, FFHQ
 images and the outside faces. Our 18 paths are a
 small, fixed set of benign operations, so the attack rates are lower bounds for
-an attacker with more options and the same feedback; we have no content-neutral
-baseline for the search, so part of its gain may come from scores near the
-threshold. The analyses beyond the swap test and the intervention are
+an attacker with more options and the same feedback, and part of the
+laundering search's gain is repetition rather than storage (Sect.~\ref{sec:prevalence}).
+The null and unseen paths cover the DINOv3 heads only. The analyses beyond the swap test and the intervention are
 exploratory, several of them post hoc (Sect.~\ref{sec:prereg}).
 
 \paragraph{Ethics.}

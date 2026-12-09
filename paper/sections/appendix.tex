@@ -83,6 +83,19 @@ unchanged; its threshold uses original validation files, as for four-variant
 training. The \emph{pooled18} rule instead fixes the threshold at the 95th
 percentile of validation reals pooled over all 18 paths.
 
+\emph{Content-neutral null and unseen paths (post hoc, second part of the 9
+December addendum, fixed before extraction).} The null search submits the
+unchanged file and 17 near-identity edits of the same 244-pixel image, all saved
+as lossless PNG: a horizontal mirror; shifts by 1 or 2 pixels in each direction
+with edge replication; the mirror shifted by 1 pixel in each direction; and
+$\pm1$ or $\pm2$ grey levels added to every pixel. Its rates measure what 18
+re-presentations achieve without any change of storage; the paired difference
+to the 18 storage paths, within a head and with shared draws, is the storage
+effect of the search. The unseen paths are six storage paths outside the 18:
+JPEG~85, JPEG~40, WebP~60, WebP~30, 128 pixels, and 128 pixels followed by
+JPEG~65. Both were extracted for the test images of DINOv3 ViT-B/16 and
+ViT-L/16 only.
+
 \input{sections/appendix_explore_tables}
 
 \begin{sidewaystable}
@@ -133,6 +146,42 @@ Canon.\ 224 + four-var. & \ex{ExDinoThreeLCanonLargeJointFakeApcerNative} & \ex{
 \end{tabular}}
 \endgroup
 \end{sidewaystable}
+
+\begin{table}[ht]
+\centering
+\caption{Storage or repetition? (post hoc, second part of the 9 December addendum.)
+Fakes accepted on at least one of 18 submissions, on the storage paths and on the
+content-neutral null set (unchanged file and 17 near-identity edits), with their
+paired difference (95\% interval); gain on fakes detected unprocessed for both;
+genuine IMDB-WIKI faces rejected on at least one of the 18 submissions; and, on
+six storage paths outside the 18, fakes accepted on at least one of seven
+submissions and the worst-path BPCER on IMDB-WIKI. AI-Face: mean of four held-out
+sources.}\label{tab:null}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l rrr rr rr rr@{}}
+\toprule
+& \multicolumn{3}{c}{Fakes accepted, 18} & \multicolumn{2}{c}{Gain} & \multicolumn{2}{c}{Reals rejected, 18} & \multicolumn{2}{c}{Unseen paths} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Head & storage & null & $\Delta$ & storage & null & storage & null & fakes & BPCER \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{DINOv3 ViT-B/16}} \\
+Original & \ex{NuDinoBOrigFakeAny} & \ex{NuDinoBOrigNullFakeAny} & \st{\ex{NuDinoBOrigSmnFakeAny}}{\ex{NuDinoBOrigSmnFakeAnyCI}} & \ex{NuDinoBOrigFakeGain} & \ex{NuDinoBOrigNullFakeGain} & \ex{NuDinoBOrigImdbAnyReject} & \ex{NuDinoBOrigNullImdbAnyReject} & \ex{NuDinoBOrigUnseenFakeAny} & \ex{NuDinoBOrigUnseenImdbBpcerWorst} \\
+Linked ($w{=}0.9$) & \ex{NuDinoBWNinetyFakeAny} & \ex{NuDinoBWNinetyNullFakeAny} & \st{\ex{NuDinoBWNinetySmnFakeAny}}{\ex{NuDinoBWNinetySmnFakeAnyCI}} & \ex{NuDinoBWNinetyFakeGain} & \ex{NuDinoBWNinetyNullFakeGain} & \ex{NuDinoBWNinetyImdbAnyReject} & \ex{NuDinoBWNinetyNullImdbAnyReject} & \ex{NuDinoBWNinetyUnseenFakeAny} & \ex{NuDinoBWNinetyUnseenImdbBpcerWorst} \\
+Balanced ($w{=}0.5$) & \ex{NuDinoBWFiftyFakeAny} & \ex{NuDinoBWFiftyNullFakeAny} & \st{\ex{NuDinoBWFiftySmnFakeAny}}{\ex{NuDinoBWFiftySmnFakeAnyCI}} & \ex{NuDinoBWFiftyFakeGain} & \ex{NuDinoBWFiftyNullFakeGain} & \ex{NuDinoBWFiftyImdbAnyReject} & \ex{NuDinoBWFiftyNullImdbAnyReject} & \ex{NuDinoBWFiftyUnseenFakeAny} & \ex{NuDinoBWFiftyUnseenImdbBpcerWorst} \\
+Four-variant & \ex{NuDinoBJointFakeAny} & \ex{NuDinoBJointNullFakeAny} & \st{\ex{NuDinoBJointSmnFakeAny}}{\ex{NuDinoBJointSmnFakeAnyCI}} & \ex{NuDinoBJointFakeGain} & \ex{NuDinoBJointNullFakeGain} & \ex{NuDinoBJointImdbAnyReject} & \ex{NuDinoBJointNullImdbAnyReject} & \ex{NuDinoBJointUnseenFakeAny} & \ex{NuDinoBJointUnseenImdbBpcerWorst} \\
+Path aug.\ (18) & \ex{NuDinoBAugFakeAny} & \ex{NuDinoBAugNullFakeAny} & \st{\ex{NuDinoBAugSmnFakeAny}}{\ex{NuDinoBAugSmnFakeAnyCI}} & \ex{NuDinoBAugFakeGain} & \ex{NuDinoBAugNullFakeGain} & \ex{NuDinoBAugImdbAnyReject} & \ex{NuDinoBAugNullImdbAnyReject} & \ex{NuDinoBAugUnseenFakeAny} & \ex{NuDinoBAugUnseenImdbBpcerWorst} \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{DINOv3 ViT-L/16}} \\
+Original & \ex{NuDinoThreeLOrigFakeAny} & \ex{NuDinoThreeLOrigNullFakeAny} & \st{\ex{NuDinoThreeLOrigSmnFakeAny}}{\ex{NuDinoThreeLOrigSmnFakeAnyCI}} & \ex{NuDinoThreeLOrigFakeGain} & \ex{NuDinoThreeLOrigNullFakeGain} & \ex{NuDinoThreeLOrigImdbAnyReject} & \ex{NuDinoThreeLOrigNullImdbAnyReject} & \ex{NuDinoThreeLOrigUnseenFakeAny} & \ex{NuDinoThreeLOrigUnseenImdbBpcerWorst} \\
+Linked ($w{=}0.9$) & \ex{NuDinoThreeLWNinetyFakeAny} & \ex{NuDinoThreeLWNinetyNullFakeAny} & \st{\ex{NuDinoThreeLWNinetySmnFakeAny}}{\ex{NuDinoThreeLWNinetySmnFakeAnyCI}} & \ex{NuDinoThreeLWNinetyFakeGain} & \ex{NuDinoThreeLWNinetyNullFakeGain} & \ex{NuDinoThreeLWNinetyImdbAnyReject} & \ex{NuDinoThreeLWNinetyNullImdbAnyReject} & \ex{NuDinoThreeLWNinetyUnseenFakeAny} & \ex{NuDinoThreeLWNinetyUnseenImdbBpcerWorst} \\
+Balanced ($w{=}0.5$) & \ex{NuDinoThreeLWFiftyFakeAny} & \ex{NuDinoThreeLWFiftyNullFakeAny} & \st{\ex{NuDinoThreeLWFiftySmnFakeAny}}{\ex{NuDinoThreeLWFiftySmnFakeAnyCI}} & \ex{NuDinoThreeLWFiftyFakeGain} & \ex{NuDinoThreeLWFiftyNullFakeGain} & \ex{NuDinoThreeLWFiftyImdbAnyReject} & \ex{NuDinoThreeLWFiftyNullImdbAnyReject} & \ex{NuDinoThreeLWFiftyUnseenFakeAny} & \ex{NuDinoThreeLWFiftyUnseenImdbBpcerWorst} \\
+Four-variant & \ex{NuDinoThreeLJointFakeAny} & \ex{NuDinoThreeLJointNullFakeAny} & \st{\ex{NuDinoThreeLJointSmnFakeAny}}{\ex{NuDinoThreeLJointSmnFakeAnyCI}} & \ex{NuDinoThreeLJointFakeGain} & \ex{NuDinoThreeLJointNullFakeGain} & \ex{NuDinoThreeLJointImdbAnyReject} & \ex{NuDinoThreeLJointNullImdbAnyReject} & \ex{NuDinoThreeLJointUnseenFakeAny} & \ex{NuDinoThreeLJointUnseenImdbBpcerWorst} \\
+Path aug.\ (18) & \ex{NuDinoThreeLAugFakeAny} & \ex{NuDinoThreeLAugNullFakeAny} & \st{\ex{NuDinoThreeLAugSmnFakeAny}}{\ex{NuDinoThreeLAugSmnFakeAnyCI}} & \ex{NuDinoThreeLAugFakeGain} & \ex{NuDinoThreeLAugNullFakeGain} & \ex{NuDinoThreeLAugImdbAnyReject} & \ex{NuDinoThreeLAugNullImdbAnyReject} & \ex{NuDinoThreeLAugUnseenFakeAny} & \ex{NuDinoThreeLAugUnseenImdbBpcerWorst} \\
+\bottomrule
+\end{tabular}}
+\endgroup
+\end{table}
 
 \begin{table}[tp]
 \centering

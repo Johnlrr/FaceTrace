@@ -119,14 +119,9 @@ from the other six systems (Fig.~\ref{fig:attack-defense}a), one retry raises
 the share of fakes the DINOv3 ViT-B/16 head accepts from
 \ExDinoBOrigFakeApcerNative{} to \ExDinoBOrigFakeAnyAcceptTwoTries{} and NPR's
 to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate
-(outside generators: Table~\ref{tab:retry}). Restricted to the eight mild
-paths, the per-source worst APCER is unchanged on the frozen-backbone heads and
-drops only on UnivFD and the 7B detector (to
-\ExUnivfdOrigFakeApcerWorstPerSourceMild{} and
-\ExSpOrigFakeApcerWorstPerSourceMild{}), while the worst mild path still
-rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine IMDB-WIKI faces on ViT-B/16,
-\ExClipLOrigImdbBpcerWorstMild{} on CLIP and \ExNprOrigImdbBpcerWorstMild{} on
-NPR. Moving the threshold trades one attack for the other
+(outside generators: Table~\ref{tab:retry}). On the eight mild paths alone,
+the worst path still rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine
+IMDB-WIKI faces on ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades one attack for the other
 (Table~\ref{tab:thresholds}): on ViT-B/16 the worst-path BPCER falls from
 \ExDinoBOrigAtQNinetyImdbBpcerWorst{} at the 90th percentile to
 \ExDinoBOrigAtFfhqDevImdbBpcerWorst{} when calibrated on FFHQ development
@@ -140,6 +135,21 @@ the larger of the two is at least \ExMinMaxAttackAnyRule{}. If the screener
 refuses files below 112 pixels, the most damaging admissible path is at most
 \ExGateMaxDrop{} points less damaging than the worst shared path, for every
 system and both attacks.
+
+\paragraph{Storage or Repetition?}
+Eighteen submissions can succeed without any change of storage when scores lie
+near the threshold. A content-neutral null, the unchanged file and 17
+near-identity edits (mirror, 1--2 pixel shifts, $\pm$1--2 grey levels, all
+lossless; post hoc, Table~\ref{tab:null}), separates the two. On ViT-B/16 the
+null search launders \NuDinoBOrigNullFakeAny{} of fakes against
+\NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
+\NuDinoBOrigSmnFakeAnyCI{}; ViT-L/16: \NuDinoThreeLOrigSmnFakeAny{},
+\NuDinoThreeLOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on detected fakes
+(\NuDinoBOrigNullFakeGain{} of \NuDinoBOrigFakeGain{}; ViT-L/16:
+\NuDinoThreeLOrigNullShareOfGain{}) is repetition alone.
+Discrediting is a storage effect: some null edit rejects
+\NuDinoBOrigNullImdbAnyReject{} of genuine IMDB-WIKI faces, some storage path
+\NuDinoBOrigImdbAnyReject{}.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its
