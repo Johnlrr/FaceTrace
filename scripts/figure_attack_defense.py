@@ -22,8 +22,9 @@ import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPLORE = ROOT / "results/explore"
-OUT = ROOT / "paper/figures/figure_attack_defense.pdf"
+OUT = ROOT / ("paper/figures/figure_defense.pdf" if "--only-b" in sys.argv else "paper/figures/figure_attack_defense.pdf")
 WIDTH_MM, HEIGHT_MM, FONT_PT = 122, 50, 6.5
+ONLY_B = "--only-b" in sys.argv  # 10/12: panel (a) moved out of the main text; panel (b) alone, shorter
 SYSTEMS = {"dinov3_vitb16_full": ("orig_head", "DINOv3 B/16"), "dinov3_vitl16": ("orig_head", "DINOv3 L/16"),
            "dinov2_vitl14": ("orig_head", "DINOv2 L/14"), "clip_vitl14": ("orig_head", "CLIP L/14"),
            "npr": ("detector", "NPR"), "univfd": ("detector", "UnivFD"), "sp_dinov3lin": ("detector", "DINOv3-Lin. 7B")}
@@ -65,8 +66,12 @@ def draw() -> dict:
           "xtick.major.width": .5, "ytick.major.width": .5}
     used = {}
     with plt.rc_context(rc):
-        fig, (ax, bx) = plt.subplots(1, 2, figsize=(WIDTH_MM / 25.4, HEIGHT_MM / 25.4),
-                                     gridspec_kw={"width_ratios": [1, 1.15]})
+        if ONLY_B:
+            fig, bx = plt.subplots(1, 1, figsize=(WIDTH_MM / 25.4, 38 / 25.4))
+            ax = plt.figure().add_subplot()  # unused stand-in for panel (a)
+        else:
+            fig, (ax, bx) = plt.subplots(1, 2, figsize=(WIDTH_MM / 25.4, HEIGHT_MM / 25.4),
+                                         gridspec_kw={"width_ratios": [1, 1.15]})
         for color, (system, (head, label)) in zip(COLORS, SYSTEMS.items()):
             c, kind = curve(rates(system), head)
             used[system] = kind
@@ -99,13 +104,16 @@ def draw() -> dict:
                                 fontsize=FONT_PT - .5, color="#222222")
         bx.set_xlim(right=bx.get_xlim()[1] + 4)
         bx.set_xlabel("Genuine faces rejected, worst path (%)")
-        bx.set_ylabel("Fakes accepted, 18 paths (%)")
+        bx.set_ylabel("Fakes accepted,\n18 paths (%)" if ONLY_B else "Fakes accepted, 18 paths (%)")
         bx.grid(lw=.3, alpha=.4)
-        bx.set_title("(b) Defenses (filled B/16, open L/16)", fontsize=FONT_PT, loc="left")
-        handles, labels = ax.get_legend_handles_labels()
-        fig.legend(handles, labels, loc="upper center", ncol=7, frameon=False, handlelength=1.2,
-                   columnspacing=.9, bbox_to_anchor=(.5, 1.0))
-        fig.tight_layout(pad=.3, w_pad=.8, rect=(0, 0, 1, .9))
+        if ONLY_B:
+            fig.tight_layout(pad=.3)
+        else:
+            bx.set_title("(b) Defenses (filled B/16, open L/16)", fontsize=FONT_PT, loc="left")
+            handles, labels = ax.get_legend_handles_labels()
+            fig.legend(handles, labels, loc="upper center", ncol=7, frameon=False, handlelength=1.2,
+                       columnspacing=.9, bbox_to_anchor=(.5, 1.0))
+            fig.tight_layout(pad=.3, w_pad=.8, rect=(0, 0, 1, .9))
         OUT.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(OUT)
         if "--png" in sys.argv:

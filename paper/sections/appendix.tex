@@ -1,6 +1,20 @@
 % Appendix: full Table 2 cells. Same content as supplement.tex; numbers come from numbers/*.tex.
 \appendix
 \renewcommand{\theHsection}{appendix.\Alph{section}}
+\section{Metadata Audit Baselines}\label{app:audit}
+Table~\ref{tab:audit} gives the metadata-only baselines of Sect.~\ref{sec:audit}.
+
+\begin{table}[t]
+\centering
+\caption{Metadata-only baselines: median test AUROC across fake sources under
+each audit's split. Parentheses give source counts. Size uses dimensions only;
+All also includes format, bytes, JPEG properties, and EXIF presence.}
+\label{tab:audit}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{numbers/audit_rows}
+\end{table}
+
 \section{Full Resolution-Cell Tables}\label{app:tables}
 \setcounter{table}{0}
 \renewcommand{\thetable}{S\arabic{table}}
@@ -118,6 +132,40 @@ JPEG~65. Both were extracted for the test images of DINOv3 ViT-B/16 and
 ViT-L/16, and, in the third part of the addendum (also fixed before
 extraction), for NPR's test images and outside faces and for the 7B detector's
 fakes and outside faces.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figure_attack_defense}
+\caption{Attack and defense at fixed thresholds (post hoc). (a)~Share of AI-Face
+fakes accepted within the first $q$ submissions, with paths tried in a
+target-blind order fixed from the other six systems
+(Sect.~\ref{sec:prevalence}). (b)~Defense heads, as in
+Fig.~\ref{fig:attack-defense}. The legend names the systems of panel~(a).}\label{fig:retry}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{The 7B detector (post hoc, Table~\ref{tab:sp}): paired differences in
+APCER (percentage points) with 95\% cluster-bootstrap intervals. Gains over the
+unchanged file at the fixed threshold for one retry and for the informed
+attacker (mild paths: JPEG~80; all 18: 112\,px + JPEG~75). On 112\,px +
+JPEG~75, the separability component is APCER at the threshold giving 5\% BPCER on
+reals processed the same way minus the same quantity on unprocessed files; the
+threshold component is APCER at the fixed threshold minus APCER at that
+matched threshold. Both are computed with IMDB-WIKI test reals and with FFHQ
+reals.}\label{tab:sp-ci}
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}l rrr rr rr@{}}
+\toprule
+& \multicolumn{3}{c}{Gain over unchanged} & \multicolumn{2}{c}{Separability} & \multicolumn{2}{c}{Threshold} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Fake set & one retry & mild & 18 paths & IMDB-WIKI & FFHQ & IMDB-WIKI & FFHQ \\
+\midrule
+\input numbers/sp_ci_rows.tex
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
 
 \input{sections/appendix_explore_tables}
 

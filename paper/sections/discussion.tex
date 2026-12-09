@@ -2,16 +2,16 @@
 \section{Discussion and Limitations}\label{sec:discussion}
 \paragraph{Discrediting Through Storage Is Neglected.}
 Robustness work asks whether fakes survive processing, yet on four of seven
-systems downscaling alone moves \ExDinoThreeLOrigImdbToFakeSize{} to
+systems (three heads fitted on AI-Face, and NPR) downscaling alone moves \ExDinoThreeLOrigImdbToFakeSize{} to
 \ExClipLOrigImdbToFakeSize{} of genuine faces to ``fake''. A gate may abstain on a
 degraded copy; labelling it generated harms the people in it.
 
 \paragraph{Recommendations.}
-(i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
-BPCER on processed inputs at the deployment threshold, per source, with a
-near-identity null and with thresholds recalibrated per storage. (iii)~Evaluate defenses against
-attackers who adapt to them~\cite{tramer2020adaptive}, on unseen paths, outside
-generators and more than one backbone. (iv)~Where discrediting is the main risk,
+(i)~Report swap tests next to cross-generator results, but do not read a small
+gap as robustness. (ii)~Report APCER and BPCER on processed inputs at the
+deployment threshold, per source, with a near-identity null and at thresholds
+matched per storage. (iii)~Evaluate defenses against adaptive
+attackers~\cite{tramer2020adaptive}, on unseen paths and outside generators. (iv)~Where discrediting is the main risk,
 canonicalize or train on processed copies, and report the fakes this lets
 through. (v)~Document storage per class in benchmarks.
 
@@ -20,8 +20,7 @@ Downscaling also
 removes facial detail, so resolution is not purely a file property. Intervals
 capture image sampling with fixed heads and thresholds, without multiplicity
 correction; the four groups of Sect.~\ref{sec:swap} describe between-group
-spread, not a population of generators. Other operations, such as sharpening or cropping, may
-launder more than our 18 paths.
+spread, not a population of generators.
 
 \paragraph{Ethics.}
 The attacks need only an image editor. We will release the code, the
@@ -33,8 +32,8 @@ and informed the authors of the three published detectors before submission.
 
 
 \section{Conclusion}\label{sec:conclusion}
-Whoever submits a file controls its storage, and storage attacks detectors
-through a learned storage--label link, which training can set and which enables
-discrediting, and through signal loss, which launders fakes past even a strong
-detector. Detectors and their defenses should be tested against
+Whoever submits a file controls its storage. That gives an attacker a learned
+storage--label link, which training can set and which enables discrediting, and
+a loss of separability under compression, which launders fakes past a strong
+published detector whose swap gaps are near zero. Detectors and their defenses should be tested against
 attacker-chosen storage at their threshold before they are trusted as gates.

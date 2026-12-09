@@ -4,20 +4,10 @@
 Across \BaoAuditImages{} audited AI-Face files, format and dimensions are
 constant within each source. Four baselines fitted on training metadata use
 an extension lookup, logistic regression on log bytes, a depth-two dimensions
-tree, or a depth-three full metadata tree (Table~\ref{tab:audit}).
+tree, or a depth-three full metadata tree\withapp{ (Table~\ref{tab:audit} in Appendix~\ref{app:audit})}.
 The latter achieves AUROC 1 on \BaoAuditPerfectSources{} of
 \BaoAuditMainSources{} held-out generators; StyleGAN is at
 \BaoAuditMainAllMin{}. Mixing IMDB-WIKI and FFHQ real images balances format
-but preserves size-based separation, as does restricting both classes to JPEG.
+but preserves size-based separation, as does restricting both classes to JPEG;
+DeepFakeFace shows the same size separation, whereas ArtiFact does not.
 These results motivate the swap test.
-
-\begin{table}[t]
-\centering
-\caption{Metadata-only baselines: median test AUROC across fake sources under
-each audit's split. Parentheses give source counts. Size uses dimensions only;
-All also includes format, bytes, JPEG properties, and EXIF presence.}
-\label{tab:audit}
-\small
-\setlength{\tabcolsep}{3pt}
-\input{numbers/audit_rows}
-\end{table}

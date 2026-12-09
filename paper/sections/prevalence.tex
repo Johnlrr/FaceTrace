@@ -54,9 +54,8 @@ rejects \ExClipLOrigFfhqBpcerNative{} of unprocessed FFHQ photographs.
 \paragraph{Published Detectors.}
 NPR, trained on a different dataset with a different architecture, is the
 system whose decisions move most with storage (swap gaps \ExNprOrigSizeFfhqGap{} and
-\ExNprOrigJpegFfhqGap{}). Laundering is trivial: JPEG~50 lets
-\ExNprOrigFakeApcerJpegFifty{} of fakes through, WebP~90 \ExNprOrigFakeApcerWebpNinety{},
-and every fake passes on some path. Discrediting is equally easy (downscaling
+\ExNprOrigJpegFfhqGap{}). Laundering needs no search: JPEG~50 lets
+\ExNprOrigFakeApcerJpegFifty{} of fakes through and WebP~90 \ExNprOrigFakeApcerWebpNinety{}. Discrediting is equally easy (downscaling
 flips \ExNprOrigImdbToFakeSize{} of genuine faces). NPR scores residuals between neighboring pixels, which resampling and lossy
 coding alter directly, so its sensitivity need not come from a learned link. UnivFD shows the opposite
 profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
@@ -65,28 +64,59 @@ profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
 unprocessed AI-Face fakes and \ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo
 faces, failing before any attack.
 
+\begin{table}[t]
+\centering
+\caption{The 7B detector by fake set and attacker knowledge (post hoc): APCER (\%)
+at its fixed threshold. Blind: the path most damaging over the other six
+systems (JPEG~95). One retry: unchanged file, then JPEG~95. Informed: one
+submission on the path with the highest mean APCER over the other AI-Face
+sources (outside generators: over all four), among the eight mild paths (JPEG~80
+for every set) or all 18 (112\,px + JPEG~75 for every set). Matched: that path at
+the threshold giving 5\% BPCER on IMDB-WIKI or FFHQ reals processed the same way
+(oracle). $^\dagger$Outside AI-Face; PixArt-$\Sigma$ faces are aligned, SDXL-Turbo
+faces are not.\withapp{ Paired intervals: Table~\ref{tab:sp-ci}.}}\label{tab:sp}
+\begingroup\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l rrr rr rr@{}}
+\toprule
+& & & & \multicolumn{2}{c}{Informed} & \multicolumn{2}{c}{Matched} \\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Fake set & Unchanged & Blind & One retry & mild & 18 paths & IMDB-WIKI & FFHQ \\
+\midrule
+\input numbers/sp_policy_rows.tex
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
 The DINOv3-Linear detector of Simplicity Prevails, a frozen ViT-7B/16 with a
 linear head trained on GenImage, behaves differently again. Its swap gaps are
 close to zero or slightly negative
 (\ExSpOrigSizeFfhqGap{} for resolution, \ExSpOrigJpegFfhqGap{} for JPEG), and
 genuine faces are hard to discredit (worst-path BPCER
 \ExSpOrigImdbBpcerWorst{}, \ExSpOrigImdbBpcerWorstPath{}; downscaling flips
-\ExSpOrigImdbToFakeSize{}). Yet laundering works through stronger
-compression: downscaling to 112 pixels followed by JPEG~75 raises APCER from
+\ExSpOrigImdbToFakeSize{}). Yet stronger compression launders
+(Table~\ref{tab:sp}): downscaling to 112 pixels followed by JPEG~75 raises APCER from
 \ExSpOrigFakeApcerNative{} to \ExSpOrigFakeApcerWorst{} on AI-Face fakes and
 from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo.
-Degradation shifts all its scores towards ``real'': at the fixed threshold that
-path rejects only \NuSpSmallJpegImdbBpcerFixed{} of genuine IMDB-WIKI faces.
-Resetting the threshold to 5\% BPCER on genuine faces processed the same way,
-an oracle that upper-bounds what per-storage calibration can recover, lowers
-SDXL-Turbo acceptance only to \NuSpSdxlRecalApcer{} (\NuSpSdxlRecalApcerCI{};
-PixArt-$\Sigma$: \NuSpPixartRecalApcer{}), and same-path AUROC against FFHQ falls
-from \NuSpSdxlFfhqAurocNative{} to \NuSpSdxlFfhqAurocSmallJpeg{}: about a third
-of the laundering is threshold drift and the rest lost signal, consistent with
-the weakness to transmission that its authors report~\cite{zhou2026simplicity}.
-The swap test misses it because JPEG~95 and 112 pixels barely move these scores.
-NPR's ranking on the same path inverts (SDXL-Turbo AUROC
-\NuNprSdxlFfhqAurocNative{} to \NuNprSdxlFfhqAurocSmallJpeg{}).
+The path moves both classes towards ``real'' (median logit of IMDB-WIKI reals
+\NtImdbSdxlUnchMedReal{} to \NtImdbSdxlStrongMedReal{}, of SDXL-Turbo fakes
+\NtImdbSdxlUnchMedFake{} to \NtImdbSdxlStrongMedFake{}), the direction a
+JPEG--real association in its training data would predict, and at the fixed
+threshold it rejects only \NuSpSmallJpegImdbBpcerFixed{} of genuine faces.
+To separate a moved threshold from lost separability, we compare each path with
+the unprocessed files at the threshold that gives 5\% BPCER on the \emph{same}
+real population processed the same way (an oracle; post hoc). On SDXL-Turbo
+the path still adds \NtImdbSdxlStrongSepComp{} points (\NtImdbSdxlStrongSepCompCI{})
+over unprocessed files with IMDB-WIKI reals and \NtFfhqSdxlStrongSepComp{}
+(\NtFfhqSdxlStrongSepCompCI{}) with FFHQ reals; the moved threshold adds
+\NtImdbSdxlStrongThrComp{} and \NtFfhqSdxlStrongThrComp{} points more. Compression drives the
+loss: JPEG~70 alone adds \NtImdbSdxlJpegSeventySepComp{} and
+\NtFfhqSdxlJpegSeventySepComp{} points, downscaling alone
+\NtImdbSdxlSmallSepComp{} and \NtFfhqSdxlSmallSepComp{}. Separability also falls on both
+populations for StyleGAN3, commercial and PixArt-$\Sigma$ fakes; on the two
+Stable Diffusion sources the populations disagree. This matches the weakness to
+transmission its authors report~\cite{zhou2026simplicity}; the swap test misses
+it because JPEG~95 and 112 pixels alone barely move these scores.
 
 \paragraph{Generators Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
@@ -102,16 +132,15 @@ PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces aligned with the FFHQ recipe
 \ExNprExtOrigPixartApcerJpegNinetyFive{}.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
-Worst-path rates upper-bound the informed attacker; we also vary the attacker's
-knowledge, the number of submissions, the storage strength and the threshold. A blind attacker applying the path most
+We vary the attacker's knowledge, the number of submissions, the storage
+strength and the threshold. A blind attacker applying the path most
 damaging on average over the other six systems matches the target's worst
 shared path for laundering on all four frozen-backbone heads and for
 discrediting on three (CLIP: \ExClipLBlindImdbBpcer{} against
 \ExClipLOrigImdbBpcerWorst{}); against NPR the blind paths reach
-\ExNprBlindFakeApcer{} and \ExNprBlindImdbBpcer{}, but against the 7B detector
-the transferred path fails (\ExSpBlindFakeApcer{} against
-\ExSpOrigFakeApcerNative{} unprocessed). With paths tried in an order fixed
-from the other six systems (Fig.~\ref{fig:attack-defense}a), one retry raises
+\ExNprBlindFakeApcer{} and \ExNprBlindImdbBpcer{} (7B detector:
+Table~\ref{tab:sp}). With paths tried in an order fixed
+from the other six systems\withapp{ (Fig.~\ref{fig:retry})}, one retry raises
 the share of fakes the DINOv3 ViT-B/16 head accepts from
 \ExDinoBOrigFakeApcerNative{} to \ExDinoBOrigFakeAnyAcceptTwoTries{} and NPR's
 to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate\withapp{
@@ -131,7 +160,7 @@ detected fakes (ViT-L/16: \NuDinoThreeLOrigNullShareOfGain{}) is matched, as a
 ratio of marginal rates, by edits that change no storage property.
 Discrediting is a storage effect (ViT-B/16: \NuDinoBOrigNullImdbAnyReject{}
 under the null, \NuDinoBOrigImdbAnyReject{} by storage).
-Both published detectors accept more fakes with storage search than with the
+NPR and the 7B detector accept more fakes with storage search than with the
 null on all three fake sets, and the null reproduces at most
 \NuSpNullShareOfGain{} of their gain (\withapp{Table~\ref{tab:null}; }7B on SDXL-Turbo:
 \NuSpSdxlFakeAny{} against \NuSpSdxlNullFakeAny{}). Six unseen paths launder
@@ -141,22 +170,23 @@ the rates depend on the path set and the 18-path rates are not upper bounds. NPR
 not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 
 \paragraph{Summary.}
-The two mechanisms separate cleanly. The systems whose scores track storage
-(the fitted heads through a learned link, NPR through its pixel residuals) can
-be discredited with one blind
-re-save, beyond the near-identity null and on mild paths; the 7B detector
-has no link and resists discrediting (worst path \ExSpOrigImdbBpcerWorst{}),
-but loses signal under degradation and so not the informed launderer: its worst path on AI-Face fakes,
-\ExSpOrigFakeApcerWorstPath{}, is also its worst on SDXL-Turbo
-(\ExSpOrigSdxlApcerWorst{}) and PixArt-$\Sigma$ (\NuSpPixartFakeApcerWorst{}),
-close to the 18-path rates (\NuSpSdxlFakeAny{}, \NuSpPixartFakeAny{}), whereas
-the path transferred from other systems and one retry add nothing
-(\ExSpOrigSdxlAnyAcceptTwoTries{}). One informed submission thus passes about
-eleven times as many SDXL-Turbo fakes as one fresh fake
-(\ExSpOrigSdxlApcerNative{}). A high-assurance gate that admits only mild
-paths, rejecting small or heavily compressed files as a quality gate would,
-narrows but does not close this: the mild path worst on AI-Face fakes
-(JPEG~80) passes \NuSpSdxlMildInformedApcer{} of SDXL-Turbo fakes
-(\NuSpSdxlMildInformedApcerCI{}). With 18 tries, fresh fakes catch up
-(\NuSpSdxlFreshEighteen{} if misses are independent), but not against NPR
-(\NuNprSdxlFreshEighteen{}, against \NuNprSdxlFakeAny{} by storage).
+Two patterns emerge. The systems whose scores track storage (the fitted heads
+through a learned link, NPR through its pixel residuals) can be discredited
+with one blind re-save, beyond the near-identity null and on mild paths. The 7B
+detector shows near-zero swap gaps and resists discrediting (worst path
+\ExSpOrigImdbBpcerWorst{}), yet loses separability under compression, so an
+informed attacker launders past it (Table~\ref{tab:sp}). The path chosen on
+other fakes is the same for every fake set and comes close to the 18-path rates
+(SDXL-Turbo \NuSpSdxlFakeAny{}, PixArt-$\Sigma$ \NuSpPixartFakeAny{}), whereas
+the path transferred from other systems and one retry add at most
+\NtSganOneRetryMinusUnchanged{} points. The gain of one informed submission
+depends on the fake set, from \NtPixartInformedallMinusUnchanged{} points
+(PixArt-$\Sigma$) to \NtSganInformedallMinusUnchanged{} (StyleGAN3;
+SDXL-Turbo \NtSdxlInformedallMinusUnchanged{}), and on the intake policy: a
+high-assurance gate that admits only the eight mild paths, as a quality gate
+would, cuts it to between \NtPixartInformedMildMinusUnchanged{} and
+\NtSganInformedMildMinusUnchanged{} points (SDXL-Turbo
+\NtSdxlInformedMildMinusUnchanged{}, \NtSdxlInformedMildMinusUnchangedCI{}).
+With 18 tries, fresh fakes catch up (\NuSpSdxlFreshEighteen{} if misses are
+independent), but not against NPR (\NuNprSdxlFreshEighteen{}, against
+\NuNprSdxlFakeAny{} by storage).

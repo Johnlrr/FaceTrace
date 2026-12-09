@@ -34,6 +34,8 @@
 \InputIfFileExists{numbers/operating}{}{}
 \InputIfFileExists{numbers/explore}{}{}
 \InputIfFileExists{numbers/addendum}{}{}
+\InputIfFileExists{numbers/addendum10}{}{}
+\InputIfFileExists{numbers/addendum10_defense}{}{}
 % \ex{Name}: số liệu khám phá; chưa có kết quả thì in dấu hỏi đỏ (phải hết trước khi nộp).
 \newcommand{\ex}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textcolor{red}{??}\fi}
 \input{numbers/bao}
@@ -52,25 +54,26 @@
 
 \begin{abstract}
 Detectors of AI-generated faces receive files, and whoever submits a file decides
-how it is saved. We show that this choice is an attack surface that works
-through two mechanisms. The first is a learned link between storage and label.
-Preregistered tests on AI-Face trace it to training: for a linear detector on
-frozen DINOv3 features, AUROC differs by \ExDinoBOrigSizeFfhqGap{} between
-downscaling the reals and downscaling the fakes of held-out generators, and
-balancing only the resolution--label link in training shrinks this gap in every
-held-out group. This link lets one blind re-save discredit genuine photos,
-raising the DINOv3 head's false rejection of genuine faces from
-\ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}. The second is loss of
-signal under degradation, which lets fakes pass even a published 7B detector
-that has no such link and resists discrediting. In exploratory tests at fixed
-thresholds, with 18 routine processing paths and a near-identity control, one
-path chosen on the detector's responses to other fakes passes
-\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo and \NuSpPixartFakeApcerWorst{} of
-PixArt-$\Sigma$ fakes in a single submission, up from \ExSpOrigSdxlApcerNative{}
-and \NuSpPixartFakeApcerNative{}; resetting the threshold for that storage, even
-with oracle knowledge, leaves \NuSpSdxlRecalApcer{} and \NuSpPixartRecalApcer{}.
-No defense we test lowers both attacks on both backbones. Detectors should be
-tested against attacker-chosen storage at their deployment threshold.
+how it is saved. We show that this choice is an attack surface. Preregistered
+tests on AI-Face trace one route to training: for a linear detector on frozen
+DINOv3 features, AUROC differs by \ExDinoBOrigSizeFfhqGap{} between downscaling
+the reals and downscaling the fakes of held-out generators, and balancing only
+the resolution--label link in training shrinks this gap in every held-out
+group. This link lets one blind re-save discredit genuine photos, raising the
+head's false rejection of genuine faces from \ExDinoBOrigImdbBpcerNative{} to
+\ExDinoBBlindImdbBpcer{}. A small swap gap is no assurance, however. A
+published 7B detector has near-zero gaps and resists discrediting, yet in
+exploratory tests at its fixed threshold one storage path, chosen on its
+responses to other fakes, passes \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo and
+\NuSpPixartFakeApcerWorst{} of PixArt-$\Sigma$ fakes in a single submission, up
+from \ExSpOrigSdxlApcerNative{} and \NuSpPixartFakeApcerNative{}, against
+\NuSpSdxlNullFakeAny{} for 18 near-identity resubmissions. Compression costs
+the detector separability, not only calibration: at a threshold reset to 5\%
+false rejection on genuine faces processed the same way, the path still adds
+\NtImdbSdxlStrongSepComp{} points on SDXL-Turbo. The attacker's gain depends on
+the fake set and on which files the gate admits. No defense we test lowers both
+attacks on both DINOv3 backbones. Detectors should be tested against
+attacker-chosen storage at their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 

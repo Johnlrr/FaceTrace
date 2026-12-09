@@ -33,8 +33,8 @@ tooling, leave no optimized perturbation and are deniable, since platforms and
 cameras apply them routinely. Four strengths map to the two contexts. A
 \emph{blind} attacker submits once, on a path chosen on other detectors. An
 \emph{informed} attacker submits once, on a path chosen by probing the target
-with fakes other than the one to pass; both fit every context, and a
-perceptual-hash deduplicator cannot stop them. A \emph{retrying} launderer
+with fakes other than the one to pass. Submitting the target once defeats
+perceptual-hash deduplication if the gate admits the path. A \emph{retrying} launderer
 submits the unchanged file and, on rejection, one JPEG~95 re-save, fitting
 single-retry gates. A \emph{searching} attacker tries up to all $|\Pi|=18$
 paths with decision feedback, fitting open platforms without lockout or
