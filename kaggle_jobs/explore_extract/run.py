@@ -5,6 +5,7 @@ Parameters (RESEARCH_HARNESS_PARAMETERS):
              univfd | npr | sp_dinov3lin                                 -> feats.npy (1 column: fake logit)
   job_sets   comma list of: main (official pairs), grid (15 new paths of the test images),
              gridtrain (the same 15 paths of every other image, addendum 09/12),
+             nullgrid (null set and unseen storage paths of the test images, addendum 09/12 section 6),
              sdxl / sdxl_defense (SDXL-Turbo test paths, plain / input-canonicalized),
              defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo),
              defense224 (the canonicalized variants of defense at 224 px, addendum 08/12 section 5),
@@ -93,6 +94,9 @@ def build_jobs(job_sets: list[str]):
             allimg = plan[plan.variant == "orig"][["image_id", "package", "path", "source"]]
             rest = allimg[~allimg.image_id.isin(set(images.image_id))]
             parts.append(rest.merge(pd.DataFrame({"variant": GRID}), how="cross"))
+        elif job_set == "nullgrid":  # addendum 09/12 section 6: null set and unseen storage paths of the test grid
+            from src.swaptest.explore_variants import NULL, UNSEEN
+            parts.append(images.merge(pd.DataFrame({"variant": [*NULL, *UNSEEN]}), how="cross"))
         elif job_set == "defense224":
             allimg = plan[plan.variant == "orig"][["image_id", "package", "path", "source"]]
             canon = [allimg.assign(variant=f"canon224__{v}") for v in ("orig", "jpeg244", "png112", "jpeg112")]

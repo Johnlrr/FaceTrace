@@ -38,6 +38,13 @@ GRID = ("jpegq100", "jpegq90", "jpegq80", "jpegq70", "jpegq60", "jpegq50",
         "png112_jpegq75", "png160_jpegq85")
 # Fixed order of the 18 paths of section 3 (existing three first).
 PATHS = ("png244", "jpeg244", "png112", *GRID)
+# docs/ADDENDUM_20261209.md section 6: content-neutral null set (lossless PNG, storage unchanged)
+# and storage paths outside the 18.
+NULL = ("null_flip",
+        *(f"null_sh{d}{k}" for d in (1, 2) for k in "lrud"),
+        *(f"null_flipsh1{k}" for k in "lrud"),
+        "null_brp1", "null_brm1", "null_brp2", "null_brm2")
+UNSEEN = ("jpegq85", "jpegq40", "webpq60", "webpq30", "png128", "png128_jpegq65")
 CANON_SIZE, CANON_QUALITY = 112, 90
 CANON_PREFIXES = {"canon__": CANON_SIZE, "canon224__": 224}
 _OFFICIAL = {"orig", "png244", "jpeg244", "png112"}
@@ -101,7 +108,36 @@ def make(original_bytes: bytes, variant: str, source: str) -> VariantFile:
     return VariantFile(data, decode(data))
 
 
+def _shift(image: Image.Image, dx: int, dy: int) -> Image.Image:
+    """Translate by (dx, dy) pixels, replicating the edge rows and columns."""
+    import numpy as np
+    a = np.asarray(image.convert("RGB"))
+    h, w = a.shape[:2]
+    rows = np.clip(np.arange(h) - dy, 0, h - 1)
+    cols = np.clip(np.arange(w) - dx, 0, w - 1)
+    return Image.fromarray(a[rows][:, cols])
+
+
+def _null(base: Image.Image, variant: str) -> Image.Image:
+    import numpy as np
+    step = {"l": (-1, 0), "r": (1, 0), "u": (0, -1), "d": (0, 1)}
+    image = base.convert("RGB")
+    if variant == "null_flip":
+        return image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    if m := re.fullmatch(r"null_sh([12])([lrud])", variant):
+        dx, dy = step[m[2]]
+        return _shift(image, dx * int(m[1]), dy * int(m[1]))
+    if m := re.fullmatch(r"null_flipsh1([lrud])", variant):
+        return _shift(image.transpose(Image.Transpose.FLIP_LEFT_RIGHT), *step[m[1]])
+    if m := re.fullmatch(r"null_br([pm])([12])", variant):
+        delta = int(m[2]) * (1 if m[1] == "p" else -1)
+        return Image.fromarray(np.clip(np.asarray(image).astype(np.int16) + delta, 0, 255).astype(np.uint8))
+    raise ValueError(f"unknown null variant {variant!r}")
+
+
 def _grid(base: Image.Image, variant: str) -> bytes:
+    if variant.startswith("null_"):
+        return encode_png(_null(base, variant))
     if m := re.fullmatch(r"jpegq(\d+)", variant):
         return encode_jpeg(base, int(m[1]))
     if m := re.fullmatch(r"webpq(\d+)", variant):

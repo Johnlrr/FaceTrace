@@ -1,0 +1,32 @@
+# Addendum 09/12 section 6 (docs/ADDENDUM_20261209.md, post hoc): null set and unseen storage paths of the
+# test grid, DINOv3 ViT-B/16 and ViT-L/16.
+#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_extract/kernel_null.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: dinhbaobao/facetrace-explore-null
+  title: FaceTrace Explore Null
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+    - dinhbaobao/dinov3-vitb16
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-pack
+  parameters:
+    runs:
+      - {backbone: dinov3_vitb16, job_sets: nullgrid, out_subdir: null_dinov3_vitb16}
+      - {backbone: dinov3_vitl16, job_sets: nullgrid, out_subdir: null_dinov3_vitl16}
+  timeout_seconds: 14400
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, null_dinov3_vitb16/feats.npy, null_dinov3_vitb16/index.csv.gz, null_dinov3_vitl16/feats.npy]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
