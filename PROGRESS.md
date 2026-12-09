@@ -1,5 +1,47 @@
 # Tiến độ FaceTrace v2 (Bảo cập nhật)
 
+## Cập nhật thứ Tư 09/12/2026: đã nộp bài lên EDAS
+
+**Tình hình chung.** Bài đầy đủ đã nộp lên EDAS lúc 13:54 ngày 09/12 (giờ Việt Nam), trước hạn 23:59 AoE ngày 09/12 (18:59 ngày 10/12 giờ Việt Nam). Bài số #58 (mã EDAS 1571390673), hạng mục **Full paper**, trạng thái "Active (has manuscript)". Vẫn nộp lại được đến hạn nếu cần.
+
+### Bản đã nộp
+
+| Mục | Nội dung |
+|---|---|
+| Tiêu đề | Faces or Files? Storage Format as an Attack Surface for AI-Generated Face Detectors |
+| File | `paper/main_noapp.pdf`, 19 trang (thân bài và khai báo GenAI hết ở trang 16, tài liệu tham khảo trang 16–19), commit `4587f78` |
+| Tóm tắt trên EDAS | Trùng tóm tắt trong bài (200 từ) |
+| Tác giả | Không đổi: Đinh Bảo, Nguyễn Thị Khánh Linh, Trần Tất Nguyên. EDAS đã tự gửi email báo thay đổi cho cả ba |
+
+**Vì sao nộp bản không phụ lục.** Bộ kiểm tra tự động của EDAS chỉ trừ phần tài liệu tham khảo, nên tính cả 12 trang phụ lục vào giới hạn 16 trang và từ chối bản đầy đủ 31 trang, dù CFP ghi giới hạn không tính phụ lục. Bản đầy đủ vẫn ở `paper/main.pdf`. Bản không phụ lục dựng từ cùng nguồn bằng công tắc `\withapp` trong `main.tex`; mọi câu nhắc tới phụ lục được bỏ đi khi tắt phụ lục:
+
+```bash
+cd paper && latexmk -pdf -jobname=main_noapp -usepretex='\def\noappendix{}' main.tex
+```
+
+Nếu muốn reviewer thấy phụ lục, cần email chủ tịch chương trình xin nộp bản đầy đủ.
+
+### Định dạng đã kiểm tra trước khi nộp
+
+Lớp `llncs`, không chỉnh lề; khổ US Letter; tác giả và metadata PDF ẩn danh; chỉ có link OSF view-only ẩn danh; mọi font đã nhúng, không còn font Type 3 (Hình 2 trước đó bị Type 3 vì script lưu hình ngoài thiết lập font, đã sửa); không còn dấu `??`; dựng lại từ bản đã commit trong thư mục sạch cho ra file trùng từng byte.
+
+### Những gì đã thay đổi từ 07/12 đến 09/12
+
+- **Định vị bài:** từ "khuôn mặt hay cái file?" sang "kiểu lưu của file là một mặt tấn công": hai tấn công (lọt ảnh giả và làm mất uy tín ảnh thật), bốn mức hiểu biết của kẻ tấn công, ngưỡng vận hành cố định.
+- **Phân tích khám phá thêm** (khai báo trước khi trích trong các phụ lục giao thức ngày 07, 08 và 09/12; phần nào làm sau khi xem kết quả đều ghi "post hoc"): bảy hệ thống gồm ba detector công bố (NPR, UnivFD, DINOv3-Linear 7B), hai generator ngoài benchmark (SDXL-Turbo, PixArt-Σ), 18 đường xử lý, phép thử chỉnh sửa gần như không đổi ảnh, đường chưa thấy, các cách phòng thủ (chuẩn hóa đầu vào, huấn luyện trên 18 đường, đổi trọng số).
+- **Kết quả chính được nhấn mạnh:** một lần lưu lại theo đường chọn trên các hệ khác đã làm head DINOv3 từ chối 67,9% ảnh thật (gốc 5,4%); một đường chọn nhờ dò detector 7B bằng ảnh giả khác cho 53,6% ảnh giả SDXL-Turbo lọt qua trong một lần gửi (gốc 4,9%), và đặt lại ngưỡng lý tưởng cho đúng kiểu lưu vẫn để lọt 36,9%.
+- **Phản biện mô phỏng:** ba vòng gần nhất đều cho Weak Accept ở mọi reviewer (hai qua Codex, một Opus hoặc Gemini); ước tính khả năng được nhận 60–65%. Điểm yếu reviewer nêu nhiều nhất: tính mới ở mức vừa so với BIAS-ID và Grommelt, phòng thủ chỉ thử trên head tuyến tính, và cách mô tả "hai cơ chế" trên detector 7B mạnh hơn bằng chứng.
+- **Công bố có trách nhiệm:** Bảo đã email tác giả ba detector công bố ngày 08/12; phần Ethics có cam kết phát hành code, cách cài đặt các đường xử lý, mã ảnh và các fold (không phát hành ảnh).
+
+### Việc còn lại
+
+| Việc | Ghi chú |
+|---|---|
+| Kiểm tra ngày hết hạn embargo của bản đăng ký OSF `fb4kx` | Nếu embargo hết trước khi phản biện xong, OSF sẽ công khai tên tác giả |
+| Quyết định có xin chủ tịch chương trình cho nộp bản có phụ lục không | Phụ lục chứa khoảng tin cậy đầy đủ và bảng trạng thái từng phân tích |
+| Chuẩn bị gói code ẩn danh để phát hành | Đã cam kết trong bài |
+| Rebuttal | Mở sau 26/01/2027; thông báo kết quả 09/02/2027 |
+
 ## Cập nhật Chủ nhật 06/12/2026: thí nghiệm đã xong, chuyển sang viết bài
 
 **Tình hình chung.** Mọi lần chạy chính thức đã xong và đã được đối chiếu độc lập trước hạn dừng thí nghiệm (23:59 ngày 06/12). Từ giờ chỉ còn viết bài. Gửi bản nháp cho mentor tối thứ Hai 07/12; nộp EDAS trước 12:00 thứ Tư 09/12.
