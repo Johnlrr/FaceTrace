@@ -79,9 +79,8 @@ genuine faces are hard to discredit (worst-path BPCER
 \ExSpOrigImdbToFakeSize{}). Yet laundering works through stronger
 compression: downscaling to 112 pixels followed by JPEG~75 raises APCER from
 \ExSpOrigFakeApcerNative{} to \ExSpOrigFakeApcerWorst{} on AI-Face fakes and
-from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo,
-and searching the 18 paths gets \AdSpFakeGain{} and \AdSpSdxlGain{} of the fakes
-it detects unprocessed accepted. Compression lowers the scores of real images
+from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo (worst
+path, chosen on test data). Compression lowers the scores of real images
 too, so the pattern is a drift towards ``real'' under degradation rather
 than a swap between classes, consistent with the weakness to
 transmission that its authors report~\cite{zhou2026simplicity}. The swap test
@@ -127,18 +126,16 @@ IMDB-WIKI faces on ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving th
 \ExDinoBOrigAtFfhqDevImdbBpcerWorst{} when calibrated on FFHQ development
 photographs, while 18-path success rises from
 \ExDinoBOrigAtQNinetyFakeAnyAcceptAnyPath{} to
-\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}. Calibrating on validation reals
-processed along all 18 paths lowers that BPCER to
-\AdDinoBOrigAtPooledImdbBpcerWorst{} but lets \AdDinoBOrigAtPooledFakeAny{} of
-fakes through (post hoc). Over the 30 system--rule pairs of the five rules other than pooled18,
-the larger of the two is at least \ExMinMaxAttackAnyRule{}. If the screener
+\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}; calibrating on processed
+validation reals behaves alike (Table~\ref{tab:thresholds}, pooled18). Over
+the 30 system--rule pairs of the other five rules, the larger of the two is at least \ExMinMaxAttackAnyRule{}. If the screener
 refuses files below 112 pixels, the most damaging admissible path is at most
 \ExGateMaxDrop{} points less damaging than the worst shared path, for every
 system and both attacks.
 
 \paragraph{Storage Paths and Near-Identity Edits.}
-Small pixel changes can flip decisions near the threshold. The comparison uses
-the unchanged input and 17 lossless edits (mirroring, 1--2 pixel shifts and
+Small pixel changes can flip decisions near the threshold. A null search
+submits the unchanged input and 17 lossless edits (mirroring, 1--2 pixel shifts and
 $\pm$1--2 grey levels; post hoc, Table~\ref{tab:null}). On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
@@ -146,15 +143,19 @@ null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoThreeLOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on detected fakes
 (\NuDinoBOrigNullFakeGain{} of \NuDinoBOrigFakeGain{}; ViT-L/16:
 \NuDinoThreeLOrigNullShareOfGain{}) is reproduced by the lossless edits.
-On ViT-B/16, the null set rejects \NuDinoBOrigNullImdbAnyReject{} of genuine
-IMDB-WIKI faces across submissions, and the storage paths reject
-\NuDinoBOrigImdbAnyReject{} (\NuDinoBOrigSmnImdbAnyReject{} points,
-\NuDinoBOrigSmnImdbAnyRejectCI{}).
+Discrediting is a storage effect: on ViT-B/16 some null edit rejects
+\NuDinoBOrigNullImdbAnyReject{} of genuine IMDB-WIKI faces, some storage path
+\NuDinoBOrigImdbAnyReject{}.
 Both published detectors accept more fakes with storage search than with the
-null across all three evaluation sets (Table~\ref{tab:null}). On SDXL-Turbo,
-the 7B detector accepts \NuSpSdxlFakeAny{} on at least one storage path and
-\NuSpSdxlNullFakeAny{} under the null. NPR's worst unseen-path BPCER on
-IMDB-WIKI is \NuNprUnseenImdbBpcerWorst{}.
+null on all three fake sets, and the null reproduces at most
+\NuSpNullShareOfGain{} of their gain (Table~\ref{tab:null}). The 7B detector
+accepts \NuSpFakeAny{} of AI-Face fakes on some storage path against
+\NuSpNullFakeAny{} under the null, and \NuSpSdxlFakeAny{} against
+\NuSpSdxlNullFakeAny{} of SDXL-Turbo fakes. Its six unseen paths launder
+\NuSpUnseenFakeAny{} of AI-Face fakes, more than the 18, so the 18-path rates
+are lower bounds. NPR's discrediting is a storage effect on IMDB-WIKI
+(\NuNprNullImdbAnyReject{} under the null against \NuNprImdbAnyReject{}) but
+not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its
