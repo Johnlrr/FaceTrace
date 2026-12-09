@@ -150,10 +150,15 @@ def main() -> int:
             if len(parts) == len(AIFACE):
                 q[f"{k}:aiface4"] = np.mean(parts, axis=0)
         for real in ("imdb_wiki", "ffhq"):
-            q[f"bpcer_unchanged:{real}"] = 1 - wmean(real, accepted(real, rule, "unchanged"))
-            per = np.stack([1 - wmean(real, accepted(real, rule, path)) for path in GRID18])
+            # FFHQ has no canonicalized unchanged file (the design has no FFHQ original variant): its
+            # canonicalized worst path is taken over the 17 other paths
+            avail = [path for path in GRID18 if accepted(real, rule, path) is not None]
+            if "unchanged" in avail:
+                q[f"bpcer_unchanged:{real}"] = 1 - wmean(real, accepted(real, rule, "unchanged"))
+            per = np.stack([1 - wmean(real, accepted(real, rule, path)) for path in avail])
             q[f"bpcer_worst:{real}"] = per.max(0)
-            q[f"bpcer_worst_path:{real}"] = np.array([GRID18[int(per[:, 0].argmax())]])
+            q[f"bpcer_worst_path:{real}"] = np.array([avail[int(per[:, 0].argmax())]])
+            q[f"n_paths:{real}"] = np.full(per.shape[1], len(avail) / 100)
         res[rule] = q
 
     rows = []

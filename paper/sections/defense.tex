@@ -51,11 +51,10 @@ lowest 18-path success (\ExDinoBCanonLargeFakeAnyAcceptAnyPath{}) but rejects
 more genuine faces (\ExDinoBCanonLargeImdbBpcerWorst{}).
 
 \paragraph{Generators Outside the Benchmark.}
-On SDXL-Turbo fakes, which no head saw, every ViT-B/16 defense we scored
-lowers evasion on jointly detected fakes\withapp{ (Table~\ref{tab:defense-pairs})}, and
-canonicalization lowers 18-path success from
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{};
-on aligned PixArt-$\Sigma$ faces it does so only at 224 pixels.
+On SDXL-Turbo fakes every ViT-B/16 defense lowers evasion on jointly detected
+fakes\withapp{ (Table~\ref{tab:defense-pairs})}, and canonicalization lowers
+18-path success from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
+\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{} (PixArt-$\Sigma$: only at 224 pixels).
 
 \paragraph{Training on the Attack Paths.}
 A head trained on all 18 paths of every training image, weight $1/18$ each
@@ -87,7 +86,11 @@ both attacks on ViT-B/16 (18-path success
 link by reweighting does not lower laundering on the benchmark's sources; data
 alignment~\cite{grommelt2024fake}, which we did not test, targets the same link. On the released 7B detector (post hoc),
 separate thresholds for files under and over 200 pixels, set on validation
-reals, lower both attacks by under a point (18-path success
-\NtDefWidthMinusFixedAnyEighteenAiface{}, \NtDefWidthMinusFixedAnyEighteenAifaceCI{};
-worst-path BPCER \NtDefWidthMinusFixedBpcerWorstImdb{}); the informed path still
-passes \NtDefWidthApcerInformedSdxl{} of SDXL-Turbo fakes.
+reals, lower both attacks by under a point. Canonicalizing its inputs lowers
+both more (18-path success \NtDefCanonMinusFixedAnyEighteenAiface{} points,
+\NtDefCanonMinusFixedAnyEighteenAifaceCI{}; worst-path BPCER
+\NtDefCanonMinusFixedBpcerWorstImdb{}, \NtDefCanonMinusFixedBpcerWorstImdbCI{})
+but misses more unprocessed fakes (\NtDefFixedApcerUnchangedAiface{} to
+\NtDefCanonApcerUnchangedAiface{}; SDXL-Turbo \NtDefFixedApcerUnchangedSdxl{} to
+\NtDefCanonApcerUnchangedSdxl{}), and the informed path still passes
+\NtDefCanonApcerInformedSdxl{} of SDXL-Turbo fakes.
