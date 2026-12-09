@@ -4,8 +4,8 @@
 Robustness work asks whether fakes survive processing, yet genuine photos are
 also exposed: on four of the seven systems, downscaling alone moves
 \ExDinoThreeLOrigImdbToFakeSize{} to \ExClipLOrigImdbToFakeSize{} of genuine
-IMDB-WIKI faces to ``fake'', a label that can harm the people in them and
-help dismiss inconvenient evidence.
+IMDB-WIKI faces to ``fake''. A gate may fairly abstain on a degraded copy, but
+labelling it generated can harm the people in it and help dismiss evidence.
 
 \paragraph{Recommendations.}
 (i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
@@ -14,8 +14,8 @@ near-identity null for repeated submissions. (iii)~Evaluate defenses against
 attackers who adapt to them~\cite{tramer2020adaptive}, on unseen paths, outside
 generators and more than one backbone. (iv)~Where discrediting is the main risk,
 canonicalize or train on processed copies, and report the fakes this lets
-through. (v)~Balance benchmark storage across classes at construction;
-reweighting afterwards is no substitute (Sect.~\ref{sec:defense}).
+through. (v)~Document storage per class in benchmarks; reweighting afterwards
+did not help here (Sect.~\ref{sec:defense}).
 
 \paragraph{Scope and Uncertainty.}
 All heads we fit are trained on one benchmark, and the four held-out sources share its

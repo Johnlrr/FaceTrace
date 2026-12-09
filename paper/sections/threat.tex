@@ -37,7 +37,8 @@ launderer submits the unchanged file then, on rejection, one JPEG~95 re-save,
 fitting single-retry gates under mild paths as well as open platforms. A
 \emph{searching} attacker tries up to all $|\Pi|=18$ paths with decision
 feedback and keeps any accepted copy, fitting open platforms lacking lockout or
-deduplication. It adapts to decisions, not to the defense: $\Pi$ is the same
+deduplication; a perceptual-hash deduplicator that matches re-saves of one image
+would stop it, but not the blind attacker, who submits once. It adapts to decisions, not to the defense: $\Pi$ is the same
 for every defense, so it is not an adaptive attack in the sense
 of~\cite{tramer2020adaptive}. Worst-path rates choose the path on test data, which can overstate
 a blind choice (compared in Sect.~\ref{sec:prevalence}).
@@ -47,7 +48,13 @@ a blind choice (compared in Sect.~\ref{sec:prevalence}).
 $s(\pi(x_f))\leq t$. We report per-path APCER, the worst shared and per-source
 paths, \emph{18-path success} (fakes accepted on at least one path, unchanged
 included) and, as the attack's gain, the share of fakes detected unprocessed
-that another path gets accepted. \emph{Discrediting}: for a genuine face $x_r$,
+that another path gets accepted. Laundering matters when the attacker must pass
+a \emph{specific} face (an identity, a fabricated evidence image); one content
+with any fake can generate fresh ones, so we compare against 18 fresh fakes
+failing independently at the unprocessed miss rate. Two further controls
+separate storage from repetition: a single retry, and 18 near-identity
+resubmissions that keep storage fixed (Sect.~\ref{sec:prevalence}).
+\emph{Discrediting}: for a genuine face $x_r$,
 find $\pi$ with $s(\pi(x_r))>t$, branding an authentic photo as generated using
 only control over the checked copy (e.g., a downscaled repost sent to a
 fact-checking tool or a moderation queue). We report per-path BPCER and the

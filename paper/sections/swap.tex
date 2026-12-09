@@ -42,10 +42,12 @@ original-head gap is descriptive only. Groups are fixed and not independent.
 \paragraph{Original Head.}
 On FFHQ, mean gaps are \swapOrigJpegFfhqSwapGap{} (95\% CI
 \swapOrigJpegFfhqSwapGapCI{}) for JPEG and \swapOrigSizeFfhqSwapGap{}
-(\swapOrigSizeFfhqSwapGapCI{}) for resolution, positive in
-\swapOrigJpegFfhqSwapGapPositiveGroups{} and \swapOrigSizeFfhqSwapGapPositiveGroups{}
-groups; both are labelled \emph{positive} (Fig.~\ref{fig:swap-results}). Processing changes alter AUROC
-on held-out sources, without identifying how the dependence was learned.
+(\swapOrigSizeFfhqSwapGapCI{}) for resolution, positive in all four groups
+each; both are labelled \emph{positive} (Fig.~\ref{fig:swap-results}). These
+image-level intervals hold the heads fixed; with the four groups as replicates,
+$t$-intervals are \AdSizeGapGroupCI{} for resolution and \AdJpegGapGroupCI{}
+for JPEG, whose gap is only \AdJpegGapGroupMin{} in one group, so the
+resolution result is the firmer one.
 
 Changing only real-image processing gives mean effects of
 \swapOrigJpegFfhqRealSide{} (95\% CI \swapOrigJpegFfhqRealSideCI{}) for JPEG

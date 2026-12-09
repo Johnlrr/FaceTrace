@@ -67,8 +67,7 @@ profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
 \ExUnivfdOrigJpegFfhqGap{}) and its worst-path BPCER is
 \ExUnivfdOrigImdbBpcerWorst{}, but it misses \ExUnivfdOrigFakeApcerNative{} of
 unprocessed AI-Face fakes and \ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo
-faces. Small swap gaps do not make it robust: on each source's worst path its
-APCER reaches \ExUnivfdOrigFakeApcerWorstPerSource{}.
+faces, failing before any attack.
 
 The DINOv3-Linear detector of Simplicity Prevails, a frozen ViT-7B/16 with a
 linear head trained on GenImage, behaves differently again. Its swap gaps are
@@ -83,10 +82,8 @@ from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo (wors
 path, chosen on test data). Compression lowers the scores of real images
 too, so the pattern is a drift towards ``real'' under degradation rather
 than a swap between classes, consistent with the weakness to
-transmission that its authors report~\cite{zhou2026simplicity}. The swap test
-does not reveal it because its levels, JPEG~95 and 112 pixels, barely move this
-detector's scores, while APCER rises from \ExSpOrigFakeApcerJpegNinety{} at
-JPEG~90 to \ExSpOrigFakeApcerJpegFifty{} at JPEG~50.
+transmission that its authors report~\cite{zhou2026simplicity}; the swap test
+misses it because JPEG~95 and 112 pixels barely move this detector's scores.
 
 \paragraph{Generators Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
@@ -121,14 +118,10 @@ to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate
 (outside generators: Table~\ref{tab:retry}). On the eight mild paths alone,
 the worst path still rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine
 IMDB-WIKI faces on ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades one attack for the other
-(Table~\ref{tab:thresholds}): on ViT-B/16 the worst-path BPCER falls from
-\ExDinoBOrigAtQNinetyImdbBpcerWorst{} at the 90th percentile to
-\ExDinoBOrigAtFfhqDevImdbBpcerWorst{} when calibrated on FFHQ development
-photographs, while 18-path success rises from
-\ExDinoBOrigAtQNinetyFakeAnyAcceptAnyPath{} to
-\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}; calibrating on processed
-validation reals behaves alike (Table~\ref{tab:thresholds}, pooled18). Over
-the 30 system--rule pairs of the other five rules, the larger of the two is at least \ExMinMaxAttackAnyRule{}. If the screener
+(Table~\ref{tab:thresholds}): calibrating the ViT-B/16 head on FFHQ development
+photographs lowers the worst-path BPCER to
+\ExDinoBOrigAtFfhqDevImdbBpcerWorst{} but raises 18-path success to
+\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}. If the screener
 refuses files below 112 pixels, the most damaging admissible path is at most
 \ExGateMaxDrop{} points less damaging than the worst shared path, for every
 system and both attacks.
@@ -158,9 +151,17 @@ are lower bounds. NPR's discrediting is a storage effect on IMDB-WIKI
 not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 
 \paragraph{Summary.}
-Every system we tested is open to at least one of the two attacks at its
-operating threshold: 18-path laundering or worst-path discrediting reaches at
-least \ExMinMaxAttackAnyRule{} under every threshold rule. The systems with large swap gaps (the frozen-backbone
-heads and NPR) can be discredited with one fixed path. UnivFD and the 7B
-detector have near-zero gaps but can be laundered, which
-only fixed-threshold rates on processed fakes reveal.
+Storage helps the attacker most where nothing else does. The systems with
+large swap gaps (the fitted heads and NPR) can be discredited with one blind
+re-save, beyond the near-identity null and on mild paths; the 7B detector
+resists discrediting (worst path \ExSpOrigImdbBpcerWorst{}). Laundering a
+specific fake past the 7B detector needs feedback: one retry moves its
+SDXL-Turbo acceptance from \ExSpOrigSdxlApcerNative{} to
+\ExSpOrigSdxlAnyAcceptTwoTries{}, 18 storage paths to \NuSpSdxlFakeAny{}. An
+attacker content with any fake does about as well with 18 fresh SDXL-Turbo
+faces (\NuSpSdxlFreshEighteen{} if misses are independent), but not against NPR
+(\NuNprSdxlFreshEighteen{}, against \NuNprSdxlFakeAny{} by storage). Over 30
+system--rule pairs (the primary rule, q90, q99, pooled and FFHQ-dev), the
+larger of 18-path laundering and worst-path discrediting is at least
+\ExMinMaxAttackAnyRule{}, a level that for the weak gates partly reflects
+failure before any attack.

@@ -1,5 +1,6 @@
 {
  "AdReductionGroup*": "results/swap/intervention_quantities.csv (ffhq, sensitivity_reduction, groups 1-4)",
+ "Ad*GapGroup*": "results/swap/swap_quantities.csv (orig_head, ffhq, swap_gap, groups 1-4)",
  "AdDinoB*": "results/explore/dinov3_vitb16_full/rates.csv, results/explore/dinov3_vitb16_sdxl/rates.csv (orig_head)",
  "AdDinoThreeL*": "results/explore/dinov3_vitl16/rates.csv, results/explore/dinov3_vitl16_sdxl/rates.csv (orig_head)",
  "AdDinoTwoL*": "results/explore/dinov2_vitl14/rates.csv, results/explore/dinov2_vitl14_sdxl/rates.csv (orig_head)",

@@ -61,16 +61,10 @@ pixels raises 18-path success
 
 \paragraph{Generators Outside the Benchmark.}
 On SDXL-Turbo fakes, which no head saw, every ViT-B/16 defense we scored
-lowers evasion on jointly detected fakes, the balanced head by \ExDinoBSdxlWFiftyDiffSdxlEvadeAbs{}
-points (\ExDinoBSdxlWFiftyDiffSdxlEvadeCI{}) and canonicalization by
-\ExDinoBSdxlCanonDiffSdxlEvadeAbs{} (\ExDinoBSdxlCanonDiffSdxlEvadeCI{}), though
-for reweighting the gain comes with the weighted training, not with removing
-the link (Table~\ref{tab:defense-pairs}). Canonicalization also lowers
-18-path success from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}. On aligned PixArt-$\Sigma$ faces it
-does not at 112 pixels (\ExDinoBExtCanonPixartAnyAcceptAnyPath{} against
-\ExDinoBExtOrigPixartAnyAcceptAnyPath{}), while at 224 pixels the
-ViT-B/16 rate falls to \ExDinoBExtCanonLargePixartAnyAcceptAnyPath{}.
+lowers evasion on jointly detected fakes (Table~\ref{tab:defense-pairs}), and
+canonicalization lowers 18-path success from
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{};
+on aligned PixArt-$\Sigma$ faces it does so only at 224 pixels.
 
 \paragraph{Training on the Attack Paths.}
 A head trained on all 18 paths of every training image, weight $1/18$ each
@@ -89,20 +83,18 @@ ViT-L/16 shows the same trade (BPCER \AdDinoThreeLAugMinusOrigImdbBpcerWorst{},
 On six storage paths outside the 18 the trade persists on ViT-B/16: the worst
 unseen-path BPCER falls by \NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points and
 the share of fakes accepted on some unseen path rises by
-\NuDinoBAugMinusOrigUnseenFakeAnyAbs{} (Table~\ref{tab:null}). By the rules we
-fixed before extraction, this is another trade, not a closed channel: the
-protection against discrediting carries to unseen paths, and so does the cost.
+\NuDinoBAugMinusOrigUnseenFakeAnyAbs{} (Table~\ref{tab:null}). A defense closes
+the channel, by a rule fixed before extraction, only if 18-path success and
+worst-path BPCER both fall with intervals excluding zero; this one trades, and
+the trade carries to unseen paths.
 
 \paragraph{What the Defenses Buy.}
 Canonicalization at 112 pixels and training on all 18 paths reduce
-discrediting most, but both cost detection, and their effect on laundering
-changes with backbone and generator. Canonicalizing at 224 pixels comes closest to
-lowering both attacks, on ViT-B/16 only (18-path success
+discrediting most, but both cost detection. Canonicalizing at 224 pixels comes
+closest to lowering both attacks, on ViT-B/16 only (18-path success
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPath{} points,
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPathCI{}; worst-path BPCER
 \ExDinoBCanonLargeDiffImdbBpcerWorst{}). Removing the link, by data alignment
-in~\cite{grommelt2024fake} and here by reweighting, raises what an attacker
-achieves on the benchmark's sources; on ViT-B/16, four-variant training lowers
-the per-source worst APCER relative to the linked head, but not below the
-original's. No defense was attacked with operations chosen against it, such as
-sharpening or upscaling that survive canonicalization.
+in~\cite{grommelt2024fake} or by reweighting here, does not lower laundering on
+the benchmark's sources. No defense was attacked with operations chosen against
+it, such as sharpening or upscaling that survive canonicalization.
