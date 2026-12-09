@@ -13,6 +13,7 @@ D, per-path error rates with paired bootstrap intervals, and (if present) SDXL-T
 
   canon224_orig    as canon_orig at 224 px (docs/ADDENDUM_20261208.md)     (if extracted)
   canon224_joint   as canon_joint at 224 px                                 (if extracted)
+  aug18            all 18 processing paths, weight 1/18 each, both classes  (--aug; docs/ADDENDUM_20261209.md)
 
 Detectors (section 5, --detector): the extracted fake logit is the score, the threshold is the
 95th percentile on imdb_wiki group 6 (development) original files.
@@ -22,6 +23,11 @@ external sources (sdxl_turbo, sdxl_turbo_aligned, pixart_sigma_aligned) as found
 rates and adaptive success (MILD); success within the first k paths of a target-blind order
 (--path-order); alternative thresholds (90/99 percent, pooled val variants, ffhq_dev); paired
 differences between head pairs (PAIRS) with shared bootstrap draws; per-group same-path AUROC.
+
+Addendum 09/12 (docs/ADDENDUM_20261209.md, post hoc): with --aug, the aug18 head and the pooled18
+threshold rule (95th percentile of val reals pooled over all 18 paths) for orig_head and aug18;
+for every run, the share of fakes detected unprocessed that are accepted on at least one other path
+(accept_given_detected) and the largest per-source rate (suffix _maxsrc) next to the source means.
 
   .venv/bin/python scripts/explore_analysis.py --name dinov3_vitb16 \
       --features runs/experiments/exp_0007/artifacts:cls.npy --features .work/kaggle/out/explore-dinov3b:feats.npy
@@ -58,13 +64,17 @@ MILD = ("png244", "jpeg244", "jpegq100", "jpegq90", "jpegq80", "webpq90", "webpq
 PAIRS = (("w50", "w90"), ("joint_balanced", "w90"), ("joint_balanced", "w50"), ("canon_orig", "orig_head"),
          ("canon_joint", "orig_head"), ("canon224_orig", "orig_head"), ("canon224_joint", "orig_head"),
          ("canon224_orig", "canon_orig"), ("canon224_joint", "canon_joint"), ("w90", "orig_head"),
-         ("w50", "orig_head"), ("joint_balanced", "orig_head"))
-ALT_THRESHOLDS = ("q90", "q99", "pooled", "ffhqdev")
+         ("w50", "orig_head"), ("joint_balanced", "orig_head"),
+         ("aug18", "orig_head"), ("aug18", "w90"), ("aug18", "joint_balanced"))  # aug18: addendum 09/12
+ALT_THRESHOLDS = ("q90", "q99", "pooled", "ffhqdev", "pooled18")
+ALT_HEADS = ("orig_head", "detector", "aug18")
 
 
-def head_specs(available: set[str]) -> dict[str, dict]:
+def head_specs(available: set[str], aug: bool = False) -> dict[str, dict]:
     """name -> training rows [(variant, real weight, fake weight)], test prefix, threshold variant."""
     specs = {"orig_head": dict(train=[("orig", 1.0, 1.0)], prefix="", thr="orig")}
+    if aug:  # addendum 09/12: train on all 18 paths of every training image, threshold on original files
+        specs["aug18"] = dict(train=[(q, 1 / len(PATHS), 1 / len(PATHS)) for q in PATHS], prefix="", thr="png244")
     for name, w in SWEEP.items():
         specs[name] = dict(train=[("png244", w, 1 - w), ("png112", 1 - w, w)], prefix="", thr="png244")
     if "jpeg112" in available:
@@ -160,6 +170,8 @@ def main() -> None:
     p.add_argument("--replicates", type=int, default=2000)
     p.add_argument("--external", action="store_true", help="score the external sources found in the features")
     p.add_argument("--path-order", default="", help="comma list: target-blind path order (addendum 08/12 section 3)")
+    p.add_argument("--aug", action="store_true", help="add the aug18 head and pooled18 thresholds (addendum 09/12)")
+    p.add_argument("--heads", default="", help="comma list: keep only these heads (default: all available)")
     args = p.parse_args()
     out = args.out or REPO_ROOT / "results/explore" / args.name
     out.mkdir(parents=True, exist_ok=True)
@@ -206,7 +218,13 @@ def main() -> None:
     if args.detector:
         heads, fold_list = {"detector": dict(prefix="", thr="orig")}, [0]
     else:
-        heads, fold_list = head_specs(store.variants), list(GROUPS)
+        heads, fold_list = head_specs(store.variants, args.aug), list(GROUPS)
+        if args.heads:
+            keep = args.heads.split(",")
+            heads = {h: s for h, s in heads.items() if h in keep}
+            if sorted(heads) != sorted(keep):
+                raise ValueError(f"unknown heads in --heads: {sorted(set(keep) - set(heads))}")
+    result["heads"] = list(heads)
     for fold in fold_list:
         if args.detector:
             val_reals = main_df[(main_df.fold_group == 6) & (main_df.label == 0)].image_id.to_numpy()
@@ -227,6 +245,8 @@ def main() -> None:
             thr_variants = [spec["thr"]]
             if spec["thr"] in ("orig", "png244") and not args.detector:  # addendum 08/12 section 4 (b)
                 thr_variants = list(dict.fromkeys([spec["thr"], "orig", "png244", "jpeg244", "png112"]))
+                if args.aug and head in ALT_HEADS:  # addendum 09/12: val reals on every path (pooled18)
+                    thr_variants = list(dict.fromkeys(thr_variants + list(PATHS)))
             req = [(val_reals, thr_variants), (ffhq_dev_ids, ["png244"])] + [(pools[k][0], list(PATHS)) for k in test_pops]
             for ids, paths in req:
                 for path in paths:
@@ -261,7 +281,7 @@ def main() -> None:
         spec, ids = heads[head], val_ids(fold)
         v = head_logits(ids, spec["thr"], head, fold)
         thr[head, fold] = float(np.quantile(v, explore.THRESHOLD_QUANTILE))
-        if head not in ("orig_head", "detector"):
+        if head not in ALT_HEADS:
             continue
         alt_thr["q90", head, fold] = float(np.quantile(v, 0.90))  # addendum 08/12 section 4
         alt_thr["q99", head, fold] = float(np.quantile(v, 0.99))
@@ -270,6 +290,13 @@ def main() -> None:
         if not args.detector and all(len(x) for x in pooled):
             alt_thr["pooled", head, fold] = float(np.quantile(np.concatenate(pooled), explore.THRESHOLD_QUANTILE))
             alt_n["pooled", head, fold] = sum(len(x) for x in pooled)
+        if args.aug:  # addendum 09/12: 95th percentile over val reals on all 18 paths
+            pooled18 = [head_logits(ids, q, head, fold) for q in PATHS]
+            if all(len(x) == len(ids) for x in pooled18):
+                alt_thr["pooled18", head, fold] = float(np.quantile(np.concatenate(pooled18), explore.THRESHOLD_QUANTILE))
+                alt_n["pooled18", head, fold] = sum(len(x) for x in pooled18)
+            else:
+                print(f"pooled18 skipped for {head}/{fold}: {[len(x) for x in pooled18]} of {len(ids)}", flush=True)
         dev = head_logits(ffhq_dev_ids, "png244", head, fold)
         if len(dev) == len(ffhq_dev_ids):  # every development image, or no FFHQ-dev threshold at all
             alt_thr["ffhqdev", head, fold] = float(np.quantile(dev, explore.THRESHOLD_QUANTILE))
@@ -311,7 +338,7 @@ def main() -> None:
         for qn in qp:
             summ += explore.summarize(qp[qn], qd[qn], grp, name=args.name, head=head, factor=factor,
                                       real_source=rs, fake=fake, quantity=qn)
-    if not args.detector:
+    if not args.detector and "w90" in heads and "w10" in heads:
         for rs in ("ffhq", "imdb_wiki"):
             g90 = [explore.quantities(x)["swap_gap"] for x in blocks["w90", "size", rs, "aiface4"]]
             g10 = [explore.quantities(x)["swap_gap"] for x in blocks["w10", "size", rs, "aiface4"]]
@@ -374,6 +401,9 @@ def main() -> None:
                             flip = base & (mat[:, j] <= t)
                             add((flip.astype(float), base.astype(float)), pop, head=hname, path=path,
                                 metric="flip_to_accept", **base_meta)
+                        gain = base & acc[:, 1:].any(axis=1)  # addendum 09/12: attack gain on detected fakes
+                        add((gain.astype(float), base.astype(float)), pop, head=hname, path="any_first_18",
+                            metric="accept_given_detected", **base_meta)
                         for k in range(1, len(PATHS) + 1):
                             add(acc[:, :k].any(axis=1).astype(float), pop, head=hname, path=f"any_first_{k}",
                                 metric="any_accept", **base_meta)
@@ -416,10 +446,26 @@ def main() -> None:
     by_hpm = {k: g for k, g in meta_df.groupby(["head", "pop_kind", "metric"], sort=False)}
 
     def stat(head, pop_kind, metric, kind):
-        """(point, draws) of a mean rate over units; kind = path name, worst*, worst_per_source*."""
+        """(point, draws) of a mean rate over units; kind = path name, worst*, worst_per_source*;
+        a kind ending in _maxsrc takes the largest unit (source) instead of the mean (addendum 09/12)."""
         sub = by_hpm.get((head, pop_kind, metric))
         if sub is None:
             return None
+        if kind.endswith("_maxsrc"):
+            inner = kind[:-len("_maxsrc")]
+            pts, drs = [], []
+            for _, u in sub.groupby("unit"):
+                idx = u.index.to_numpy()
+                if inner == "worst_per_source":
+                    pts.append(point[idx].max()); drs.append(draws[:, idx].max(axis=1))
+                else:
+                    hit = u.index[u.path == inner].to_numpy()
+                    if len(hit):
+                        pts.append(point[hit].mean()); drs.append(draws[:, hit].mean(axis=1))
+            if not pts:
+                return None
+            k = int(np.argmax(pts))
+            return pts[k], np.max(np.stack(drs), axis=0)
         mild = kind.endswith("_mild")
         paths = [q for q in dict.fromkeys(sub.path) if not mild or q in MILD]
         if kind.startswith("worst_per_source"):
@@ -449,6 +495,10 @@ def main() -> None:
         for path in dict.fromkeys(sub.path):
             pt, dr = stat(head, pop_kind, metric, path)
             agg.append(row(head, pop_kind, metric, path, pt, dr))
+        if metric == "any_accept" and pop_kind == "aiface4":  # addendum 09/12: largest source
+            w = stat(head, pop_kind, metric, "any_first_18_maxsrc")
+            if w is not None:
+                agg.append(row(head, pop_kind, metric, "any_first_18_maxsrc", w[0], w[1]))
         if metric not in ("apcer", "bpcer"):
             continue
         for kind in ("worst", "worst_mild"):
@@ -459,6 +509,11 @@ def main() -> None:
             w = stat(head, pop_kind, metric, kind)
             if w is not None:
                 agg.append(row(head, pop_kind, metric, kind, w[0], w[1]))
+        if metric == "apcer" and pop_kind == "aiface4":  # addendum 09/12: largest source, as ISO/IEC 30107-3
+            for kind in ("png244_maxsrc", "worst_per_source_maxsrc"):
+                w = stat(head, pop_kind, metric, kind)
+                if w is not None:
+                    agg.append(row(head, pop_kind, metric, kind, w[0], w[1]))
         base = head.split("@")[0]
         if base != "orig_head" and "orig_head" in heads and "@" not in head:  # paired difference to the original head
             for kind in ("worst", "worst_per_source"):
@@ -479,7 +534,7 @@ def main() -> None:
                   ("aiface4", "apcer", "worst_mild"), ("aiface4", "any_accept", "any_first_18"),
                   ("aiface4", "any_accept", "any_mild"), ("imdb_wiki", "bpcer", "worst"),
                   ("imdb_wiki", "bpcer", "worst_mild"), ("ffhq", "bpcer", "worst"), ("imdb_wiki", "bpcer", "png244"),
-                  ("ffhq", "bpcer", "png244")]
+                  ("ffhq", "bpcer", "png244"), ("aiface4", "accept_given_detected", "any_first_18")]
     pair_stats += [(src, m, k) for src in ext for m, k in (("apcer", "png244"), ("apcer", "worst"),
                                                            ("any_accept", "any_first_18"), ("any_accept", "any_mild"))]
     for a_head, b_head in pairs:

@@ -1,0 +1,28 @@
+# Addendum 09/12 (docs/ADDENDUM_20261209.md, post hoc): path-augmented head of DINOv3 ViT-L/16 with the original,
+# linked, balanced and four-variant heads, on AI-Face and both outside generators, plus the pooled18 threshold.
+# A separate run, so the bootstrap draws of the saved analyses are unchanged.
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_analysis/kernel_aug_l16.yaml --source kaggle_jobs/explore_analysis
+kernel:
+  id: boinhbo/facetrace-aug-l16
+  title: FaceTrace Aug l16
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-batch2
+    - boinhbo/facetrace-explore-batch5a
+    - dinhbaobao/facetrace-explore-batch3
+    - boinhbo/facetrace-explore-batch5c
+    - boinhbo/facetrace-explore-aug
+  parameters:
+    runs:
+      - {name: dinov3_vitl16_aug, features: [facetrace-explore-batch2/dinov3_vitl16/feats.npy, facetrace-explore-batch5a/def_dinov3_vitl16/feats.npy, facetrace-explore-aug/aug_dinov3_vitl16/feats.npy, facetrace-explore-batch3/sdxl_dinov3_vitl16/feats.npy, facetrace-explore-batch5c/ext_dinov3_vitl16/feats.npy], external: true, aug: true, heads: [orig_head, w90, w50, joint_balanced, aug18], path_order: dinov3_vitl16}
+  timeout_seconds: 14400
+  poll_interval_seconds: 60
+  required_outputs: [result.json, dinov3_vitl16_aug/rates_mean.csv, dinov3_vitl16_aug/thresholds_alt.csv, dinov3_vitl16_aug/path_auroc.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

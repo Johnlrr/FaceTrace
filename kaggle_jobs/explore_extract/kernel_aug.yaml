@@ -1,0 +1,32 @@
+# Addendum 09/12 (docs/ADDENDUM_20261209.md, post hoc): the 15 grid paths of every image outside the test grid,
+# for the path-augmented heads of DINOv3 ViT-B/16 and ViT-L/16. Inputs owned by dinhbaobao are shared with boinhbo.
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_extract/kernel_aug.yaml --source kaggle_jobs/explore_extract
+kernel:
+  id: boinhbo/facetrace-explore-aug
+  title: FaceTrace Explore Aug
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+    - dinhbaobao/dinov3-vitb16
+  kernel_sources:
+    - dinhbaobao/facetrace-explore-pack
+  parameters:
+    runs:
+      - {backbone: dinov3_vitb16, job_sets: gridtrain, out_subdir: aug_dinov3_vitb16}
+      - {backbone: dinov3_vitl16, job_sets: gridtrain, out_subdir: aug_dinov3_vitl16}
+  timeout_seconds: 14400
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, aug_dinov3_vitb16/feats.npy, aug_dinov3_vitb16/index.csv.gz, aug_dinov3_vitl16/feats.npy]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
