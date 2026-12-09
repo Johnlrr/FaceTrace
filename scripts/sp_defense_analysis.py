@@ -73,7 +73,9 @@ def main() -> int:
     man = pd.read_csv(ROOT / "manifests/aiface_main.csv", usecols=["image_id", "generator", "fold_group", "person_cluster", "label"])
     excluded = set(pd.read_csv(ROOT / "results/explore/ext_excluded.csv").image_id)
     t0 = float(pd.read_csv(ROOT / "results/explore/sp_dinov3lin_null/thresholds.csv").threshold.iloc[0])
-    has_canon = df.variant.str.startswith("canon__").any()
+    # canonicalized test scores exist (not only the validation reals)
+    has_canon = ((df.source == "imdb_wiki") & (df.variant == "canon__orig") & ~df.image_id.isin(
+        set(man.loc[man.fold_group == 6, "image_id"]))).any()
 
     # ---- thresholds from group-6 validation reals
     val_ids = man.loc[(man.fold_group == 6) & (man.label == 0), "image_id"].to_numpy()
@@ -83,7 +85,7 @@ def main() -> int:
         return v
     t_narrow = float(np.quantile(np.concatenate([val_scores(q) for q in NARROW]), 0.95))
     t_wide = float(np.quantile(np.concatenate([val_scores(q) for q in WIDE]), 0.95))
-    t_canon = float(np.quantile(val_scores("unchanged", True), 0.95)) if has_canon else np.nan
+    t_canon = float(np.quantile(val_scores("unchanged", True), 0.95))
     thresholds = {"fixed": t0, "width_narrow": t_narrow, "width_wide": t_wide, "canon": t_canon}
     print(thresholds)
 

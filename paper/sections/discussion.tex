@@ -10,10 +10,8 @@ degraded copy; labelling it generated harms the people in it.
 (i)~Report swap tests next to cross-generator results, but do not read a small
 gap as robustness. (ii)~Report APCER and BPCER on processed inputs at the
 deployment threshold, per source, with a near-identity null and at thresholds
-matched per storage. (iii)~Evaluate defenses against adaptive
-attackers~\cite{tramer2020adaptive}, on unseen paths and outside generators. (iv)~Where discrediting is the main risk,
-canonicalize or train on processed copies, and report the fakes this lets
-through. (v)~Document storage per class in benchmarks.
+matched per storage. (iii)~Evaluate defenses against attackers who adapt to
+them~\cite{tramer2020adaptive}, as we did not, and on unseen paths. (iv)~Report the fakes that a defense against discrediting lets through. (v)~Document storage per class in benchmarks.
 
 \paragraph{Scope and Uncertainty.}
 Downscaling also
@@ -23,17 +21,17 @@ correction; the four groups of Sect.~\ref{sec:swap} describe between-group
 spread, not a population of generators.
 
 \paragraph{Ethics.}
-The attacks need only an image editor. We will release the code, the
-processing-path implementations, image identifiers and fold assignments, but
-not the images, whose licences forbid redistribution. We follow the datasets'
+The attacks need only an image editor. We will release the code, path
+implementations, image identifiers and folds, but not the images, whose licenses
+forbid redistribution. We follow the datasets'
 research-use terms, have not tested commercial services,
 and informed the authors of the three published detectors before submission.
 % Bảo gửi email cho tác giả NPR, UnivFD và Simplicity Prevails ngày 08/12/2026 (quy định đạo đức của WISTP).
 
 
 \section{Conclusion}\label{sec:conclusion}
-Whoever submits a file controls its storage. That gives an attacker a learned
-storage--label link, which training can set and which enables discrediting, and
-a loss of separability under compression, which launders fakes past a strong
-published detector whose swap gaps are near zero. Detectors and their defenses should be tested against
-attacker-chosen storage at their threshold before they are trusted as gates.
+Whoever submits a file controls its storage. A learned storage--label link,
+which training can set, enables discrediting; a loss of separability under
+compression launders fakes past a strong detector whose swap gaps are near zero.
+Detectors and defenses should be tested against attacker-chosen storage at their
+threshold before they are trusted as gates.

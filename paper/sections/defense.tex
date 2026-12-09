@@ -48,10 +48,7 @@ fakes are missed more often (\ExDinoBCanonFakeApcerNative{} against
 not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
 \ExDinoBOrigFakeAnyAcceptAnyPath{}). Canonicalizing to 224 pixels gives the
 lowest 18-path success (\ExDinoBCanonLargeFakeAnyAcceptAnyPath{}) but rejects
-more genuine faces (\ExDinoBCanonLargeImdbBpcerWorst{}); on ViT-L/16 even 224
-pixels raises 18-path success
-(\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPath{} points,
-\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPathCI{}).
+more genuine faces (\ExDinoBCanonLargeImdbBpcerWorst{}).
 
 \paragraph{Generators Outside the Benchmark.}
 On SDXL-Turbo fakes, which no head saw, every ViT-B/16 defense we scored
@@ -68,9 +65,7 @@ IMDB-WIKI falls from \ExDinoBOrigImdbBpcerWorst{} to \AdDinoBAugImdbBpcerWorst{}
 (\AdDinoBAugMinusOrigImdbBpcerWorst{} points, \AdDinoBAugMinusOrigImdbBpcerWorstCI{}).
 Detection again suffers: unprocessed APCER rises from \ExDinoBOrigFakeApcerNative{} to
 \AdDinoBAugFakeApcerNative{} and 18-path success by
-\AdDinoBAugMinusOrigFakeAny{} points (\AdDinoBAugMinusOrigFakeAnyCI{}), and
-evasion on jointly detected fakes by \AdDinoBAugDiffFakeEvade{}
-(\AdDinoBAugDiffFakeEvadeCI{}).
+\AdDinoBAugMinusOrigFakeAny{} points (\AdDinoBAugMinusOrigFakeAnyCI{}).
 ViT-L/16 shows the same trade (BPCER \AdDinoThreeLAugMinusOrigImdbBpcerWorst{},
 18-path success \AdDinoThreeLAugMinusOrigFakeAny{} points,
 \AdDinoThreeLAugMinusOrigFakeAnyCI{}).
@@ -79,8 +74,7 @@ unseen-path BPCER falls by \NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points 
 the share of fakes accepted on some unseen path rises by
 \NuDinoBAugMinusOrigUnseenFakeAnyAbs{}\withapp{ (Table~\ref{tab:null})}. By a criterion fixed
 before this analysis, a defense closes the channel only if 18-path success and
-worst-path BPCER both fall with intervals excluding zero; this one trades, and
-the trade carries to unseen paths.
+worst-path BPCER both fall with intervals excluding zero; this one trades.
 
 \paragraph{What the Defenses Buy.}
 Canonicalization at 112 pixels and training on all 18 paths reduce
@@ -88,7 +82,12 @@ discrediting most, but both cost detection. At 224 pixels, canonicalizing lowers
 both attacks on ViT-B/16 (18-path success
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPath{} points,
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPathCI{}; worst-path BPCER
-\ExDinoBCanonLargeDiffImdbBpcerWorst{}) but not on ViT-L/16. Removing the
+\ExDinoBCanonLargeDiffImdbBpcerWorst{}) but not on ViT-L/16 (18-path success
+\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPath{}). Removing the
 link by reweighting does not lower laundering on the benchmark's sources; data
-alignment~\cite{grommelt2024fake}, which we did not test, targets the same link. No defense was attacked with operations chosen against
-it, such as sharpening or upscaling that survive canonicalization.
+alignment~\cite{grommelt2024fake}, which we did not test, targets the same link. On the released 7B detector (post hoc),
+separate thresholds for files under and over 200 pixels, set on validation
+reals, lower both attacks by under a point (18-path success
+\NtDefWidthMinusFixedAnyEighteenAiface{}, \NtDefWidthMinusFixedAnyEighteenAifaceCI{};
+worst-path BPCER \NtDefWidthMinusFixedBpcerWorstImdb{}); the informed path still
+passes \NtDefWidthApcerInformedSdxl{} of SDXL-Turbo fakes.
