@@ -576,7 +576,8 @@ def main() -> None:
                    ("aiface4", "any_accept", "any_null_18"), ("imdb_wiki", "any_reject", "any_first_18"),
                    ("imdb_wiki", "any_reject", "any_null_18")]  # addendum 09/12 section 6
     pair_stats += [(src, m, k) for src in ext for m, k in (("apcer", "png244"), ("apcer", "worst"),
-                                                           ("any_accept", "any_first_18"), ("any_accept", "any_mild"))]
+                                                           ("any_accept", "any_first_18"), ("any_accept", "any_mild"),
+                                                           ("any_accept", "any_unseen_7"), ("any_accept", "any_null_18"))]
     for a_head, b_head in pairs:
         for pop_kind, metric, kind in pair_stats:
             a, b = stat(a_head, pop_kind, metric, kind), stat(b_head, pop_kind, metric, kind)
@@ -590,6 +591,9 @@ def main() -> None:
                      ("ffhq", "any_reject", "any_first_18", "any_reject", "any_null_18"),
                      ("imdb_wiki", "bpcer", "worst", "bpcer_null", "worst"),
                      ("ffhq", "bpcer", "worst", "bpcer_null", "worst")]
+        contrasts += [(src, m1, "any_first_18", m1, "any_null_18") for src in ext  # addendum 09/12 section 7
+                      for m1 in ("any_accept", "accept_given_detected")]
+        contrasts += [(src, "apcer", "worst", "apcer_null", "worst") for src in ext]
         for head in heads:
             for pop_kind, m1, k1, m2, k2 in contrasts:
                 a, b = stat(head, pop_kind, m1, k1), stat(head, pop_kind, m2, k2)
