@@ -79,17 +79,18 @@ genuine faces are hard to discredit (worst-path BPCER
 compression: downscaling to 112 pixels followed by JPEG~75 raises APCER from
 \ExSpOrigFakeApcerNative{} to \ExSpOrigFakeApcerWorst{} on AI-Face fakes and
 from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo.
-The detector keeps its signal on that path: AUROC against FFHQ on the same path
-is \NuSpSdxlFfhqAurocSmallJpeg{} for SDXL-Turbo (\NuSpSdxlFfhqAurocNative{}
-unprocessed) and \NuSpFfhqAurocSmallJpeg{} for AI-Face
-(\NuSpFfhqAurocNative{}). Degradation shifts all scores towards ``real'', so the
-threshold set on unprocessed images fails, consistent with the weakness to
-transmission that its authors report~\cite{zhou2026simplicity}; the swap test
-misses it because JPEG~95 and 112 pixels barely move these scores. NPR fails
-differently: on the same path its SDXL-Turbo AUROC falls from
-\NuNprSdxlFfhqAurocNative{} to \NuNprSdxlFfhqAurocSmallJpeg{}, so its signal
-itself inverts. A threshold calibrated per storage could thus help the 7B
-detector but not NPR.
+Degradation shifts all its scores towards ``real'': at the fixed threshold that
+path rejects only \NuSpSmallJpegImdbBpcerFixed{} of genuine IMDB-WIKI faces.
+Resetting the threshold to 5\% BPCER on genuine faces processed the same way,
+an oracle that upper-bounds what per-storage calibration can recover, lowers
+SDXL-Turbo acceptance only to \NuSpSdxlRecalApcer{} (\NuSpSdxlRecalApcerCI{};
+PixArt-$\Sigma$: \NuSpPixartRecalApcer{}), and same-path AUROC against FFHQ falls
+from \NuSpSdxlFfhqAurocNative{} to \NuSpSdxlFfhqAurocSmallJpeg{}: about a third
+of the laundering is threshold drift and the rest lost signal, consistent with
+the weakness to transmission that its authors report~\cite{zhou2026simplicity}.
+The swap test misses it because JPEG~95 and 112 pixels barely move these scores.
+NPR's ranking on the same path inverts (SDXL-Turbo AUROC
+\NuNprSdxlFfhqAurocNative{} to \NuNprSdxlFfhqAurocSmallJpeg{}).
 
 \paragraph{Generators Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
@@ -107,7 +108,7 @@ the 7B detector's from \ExSpExtOrigPixartApcerNative{} to
 \ExSpExtOrigPixartApcerWorst{}, its worst path on SDXL-Turbo too.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
-Worst-path rates bound the informed attacker; we also vary the attacker's
+Worst-path rates upper-bound the informed attacker; we also vary the attacker's
 knowledge, the number of submissions, the storage strength and the threshold. A blind attacker applying the path most
 damaging on average over the other six systems matches the target's worst
 shared path for laundering on all four frozen-backbone heads and for
@@ -138,8 +139,8 @@ $\pm$1--2 grey levels; post hoc, Table~\ref{tab:null}). On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
 \NuDinoBOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on
-detected fakes (ViT-L/16: \NuDinoThreeLOrigNullShareOfGain{}) is closeness to the
-threshold, not storage.
+detected fakes (ViT-L/16: \NuDinoThreeLOrigNullShareOfGain{}) is matched, as a
+ratio of marginal rates, by edits that change no storage property.
 Discrediting is a storage effect: on ViT-B/16 some null edit rejects
 \NuDinoBOrigNullImdbAnyReject{} of genuine IMDB-WIKI faces, some storage path
 \NuDinoBOrigImdbAnyReject{}.
@@ -164,6 +165,9 @@ close to the 18-path rates (\NuSpSdxlFakeAny{}, \NuSpPixartFakeAny{}), whereas
 the path transferred from other systems and one retry add nothing
 (\ExSpOrigSdxlAnyAcceptTwoTries{}). One informed submission thus passes about
 eleven times as many SDXL-Turbo fakes as one fresh fake
-(\ExSpOrigSdxlApcerNative{}); with 18 tries, fresh fakes catch up
+(\ExSpOrigSdxlApcerNative{}). A high-assurance gate that admits only mild
+paths narrows but does not close this: the mild path worst on AI-Face fakes
+(JPEG~80) passes \NuSpSdxlMildInformedApcer{} of SDXL-Turbo fakes
+(\NuSpSdxlMildInformedApcerCI{}). With 18 tries, fresh fakes catch up
 (\NuSpSdxlFreshEighteen{} if misses are independent), but not against NPR
 (\NuNprSdxlFreshEighteen{}, against \NuNprSdxlFakeAny{} by storage).

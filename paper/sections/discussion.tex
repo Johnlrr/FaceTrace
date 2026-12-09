@@ -10,8 +10,7 @@ labelling it generated can harm the people in it and help dismiss evidence.
 \paragraph{Recommendations.}
 (i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
 BPCER on processed inputs at the deployment threshold, per source, with a
-near-identity null, and check whether storage moves the threshold or the
-signal; where only the threshold moves, test calibration per storage. (iii)~Evaluate defenses against
+near-identity null and with thresholds recalibrated per storage. (iii)~Evaluate defenses against
 attackers who adapt to them~\cite{tramer2020adaptive}, on unseen paths, outside
 generators and more than one backbone. (iv)~Where discrediting is the main risk,
 canonicalize or train on processed copies, and report the fakes this lets
@@ -23,8 +22,8 @@ The fitted heads share one benchmark's storage conventions; the published
 detectors and outside generators widen this scope in part. Downscaling also
 removes facial detail, so resolution is not purely a file property. Intervals
 capture image sampling with fixed heads and thresholds, without multiplicity
-correction; the group-level intervals of Sect.~\ref{sec:swap} are the
-replication-level ones. Other operations, such as sharpening or cropping, may
+correction; the four groups of Sect.~\ref{sec:swap} describe between-group
+spread, not a population of generators. Other operations, such as sharpening or cropping, may
 launder more than our 18 paths.
 
 \paragraph{Ethics.}

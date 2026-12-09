@@ -59,9 +59,8 @@ from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}. Laundering
 needs only knowledge of the target: one path, chosen on a published 7B
 detector's responses to other fakes, gets \ExSpOrigSdxlApcerWorst{} of
 SDXL-Turbo fakes past it in a single submission, up from
-\ExSpOrigSdxlApcerNative{}, although the detector still ranks them well
-(AUROC \NuSpSdxlFfhqAurocSmallJpeg{}): its threshold, not its signal, fails under
-storage change. No defense we test lowers both attacks on both backbones.
+\ExSpOrigSdxlApcerNative{}; even a threshold reset for that storage with oracle
+knowledge of genuine faces leaves \NuSpSdxlRecalApcer{} accepted. No defense we test lowers both attacks on both backbones.
 Detectors should be calibrated and tested against attacker-chosen storage at
 their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}

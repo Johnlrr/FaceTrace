@@ -278,6 +278,19 @@ def main() -> int:
                 for path, qtag in (("png244", "Native"), ("png112_jpegq75", "SmallJpeg")):
                     if (path, "ffhq", fake) in au.index:
                         macros[f"Nu{key}{ftag}FfhqAuroc{qtag}"] = f"{au[(path, 'ffhq', fake)]:.2f}"
+        rc = ROOT / "results/explore" / run / "recalibration.csv"
+        if rc.exists():
+            for r in pd.read_csv(rc).itertuples():
+                ftag = {"sdxl_turbo": "Sdxl", "pixart_sigma_aligned": "Pixart"}[r.source]
+                if r.path.startswith("mild_informed"):
+                    macros[f"Nu{key}{ftag}MildInformedApcer"] = pct(r.estimate)
+                    macros[f"Nu{key}{ftag}MildInformedApcerCI"] = f"[{100 * r.ci95_low:.1f}, {100 * r.ci95_high:.1f}]"
+                    macros[f"Nu{key}MildInformedPath"] = r.path.split(":")[1]
+                elif r.path == "png112_jpegq75" and r.metric == "imdb_bpcer_fixed":
+                    macros[f"Nu{key}SmallJpegImdbBpcerFixed"] = pct(r.estimate)
+                elif r.path == "png112_jpegq75" and r.metric == "apcer_recalibrated":
+                    macros[f"Nu{key}{ftag}RecalApcer"] = pct(r.estimate)
+                    macros[f"Nu{key}{ftag}RecalApcerCI"] = f"[{100 * r.ci95_low:.1f}, {100 * r.ci95_high:.1f}]"
         # fresh-fake baseline: 18 independent new fakes at the unprocessed miss rate
         for pop, ptag in (("aiface4", ""), ("sdxl_turbo", "Sdxl")):
             ix = ("detector", pop, "apcer", "png244")

@@ -1,0 +1,15 @@
+source,path,metric,estimate,ci95_low,ci95_high,n_fakes,n_reals
+sdxl_turbo,unprocessed,apcer_fixed,0.049,0.036,0.063,1000,16678
+sdxl_turbo,unprocessed,apcer_recalibrated,0.046,0.033,0.05902499999999986,1000,16678
+sdxl_turbo,unprocessed,imdb_bpcer_fixed,0.045928768437462526,0.04243151994006323,0.04930465337210655,1000,16678
+sdxl_turbo,png112_jpegq75,apcer_fixed,0.536,0.506,0.5690249999999998,1000,16678
+sdxl_turbo,png112_jpegq75,apcer_recalibrated,0.369,0.335,0.4050249999999999,1000,16678
+sdxl_turbo,png112_jpegq75,imdb_bpcer_fixed,0.012651397050005996,0.010950874230815769,0.014420288567519767,1000,16678
+pixart_sigma_aligned,unprocessed,apcer_fixed,0.0,0.0,0.0,826,16678
+pixart_sigma_aligned,unprocessed,apcer_recalibrated,0.0,0.0,0.0,826,16678
+pixart_sigma_aligned,unprocessed,imdb_bpcer_fixed,0.045928768437462526,0.04255830411408543,0.04926705957560315,826,16678
+pixart_sigma_aligned,png112_jpegq75,apcer_fixed,0.1162227602905569,0.09561138014527845,0.1368341404358352,826,16678
+pixart_sigma_aligned,png112_jpegq75,apcer_recalibrated,0.026634382566585957,0.01694915254237288,0.039951573849878935,826,16678
+pixart_sigma_aligned,png112_jpegq75,imdb_bpcer_fixed,0.012651397050005996,0.010876687433537369,0.014431854339036166,826,16678
+sdxl_turbo,mild_informed:jpegq80,apcer_fixed,0.123,0.103,0.144,1000,0
+pixart_sigma_aligned,mild_informed:jpegq80,apcer_fixed,0.0,0.0,0.0,826,0

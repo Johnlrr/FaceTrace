@@ -55,9 +55,9 @@ Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
 resists discrediting, yet the path most damaging on its AI-Face fakes gets
 \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes past it in one submission, up from
 \ExSpOrigSdxlApcerNative{} and against \NuSpSdxlNullFakeAny{} for 18
-near-identity resubmissions. Its same-path AUROC stays at
-\NuSpSdxlFfhqAurocSmallJpeg{}: storage moves its threshold, not its signal,
-whereas NPR's signal inverts (AUROC \NuNprSdxlFfhqAurocSmallJpeg{}).
+near-identity resubmissions. Resetting its threshold for that storage, with oracle
+knowledge of genuine faces, recovers only a third of this (\NuSpSdxlRecalApcer{}),
+and NPR's ranking inverts (AUROC \NuNprSdxlFfhqAurocSmallJpeg{}).
 
 Defenses trade one attack for the other. Canonicalizing inputs (downscale to
 112 pixels and re-encode before scoring) and training on all 18 paths cut the
@@ -78,7 +78,7 @@ four held-out groups (Sect.~\ref{sec:intervention}).
 \item An \emph{exploratory} map across seven systems and two outside
 generators: one blind re-save discredits genuine photos on the systems whose
 scores track storage, and one informed submission launders specific fakes past
-the 7B detector, whose threshold, not its signal, fails under storage change
+the 7B detector, which per-storage recalibration only partly repairs
 (Sect.~\ref{sec:prevalence}).
 \item An \emph{exploratory} evaluation of defenses and their costs, and
 recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
