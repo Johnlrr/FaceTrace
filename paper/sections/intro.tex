@@ -37,27 +37,32 @@ resolution--label link; and an exploratory \emph{attack evaluation} of 18
 everyday processing paths at a fixed threshold, for seven systems and two
 generators outside AI-Face (Sect.~\ref{sec:prereg}).
 
-The detectors respond strongly to storage. For a linear head on frozen DINOv3
+Storage acts through two mechanisms. The first is a \emph{learned link} between
+storage and label. For a linear head on frozen DINOv3
 ViT-B/16 features, swapping which class is compressed changes AUROC by
 \ExDinoBOrigJpegFfhqGap{} on FFHQ reals, and swapping which class is downscaled
 changes it by \ExDinoBOrigSizeFfhqGap{}; balancing only the resolution--label
-link in training shrinks the latter in every held-out group. Whether this is an
-attack depends on what the attacker needs. \emph{Discrediting} a given genuine
-photo has no substitute and needs one re-save: the path most damaging to the
+link in training shrinks the latter in every held-out group. This link enables
+\emph{discrediting}, which matters because a given genuine photo has no
+substitute, with one re-save: the path most damaging to the
 other systems raises the DINOv3 head's false-rejection rate from
 \ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}, against
 \NuDinoBOrigNullImdbBpcerWorst{} for the most damaging near-identity edit, and
-downscaling alone flips \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''
-on the published NPR detector~\cite{tan2024npr}. \emph{Laundering} matters when
-the attacker must pass a specific face. UnivFD~\cite{ojha2023univfd} and the
+storage-sensitive residual features let downscaling alone flip
+\ExNprOrigImdbToFakeSize{} of genuine faces to ``fake'' on the published NPR
+detector~\cite{tan2024npr}. The second mechanism is
+\emph{loss of signal under degradation}, which enables \emph{laundering} a
+specific fake even where no link exists. UnivFD~\cite{ojha2023univfd} and the
 7B-parameter DINOv3-Linear detector of Simplicity
 Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
 resists discrediting, yet the path most damaging on its AI-Face fakes gets
-\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes past it in one submission, up from
-\ExSpOrigSdxlApcerNative{} and against \NuSpSdxlNullFakeAny{} for 18
-near-identity resubmissions. Resetting its threshold for that storage, with oracle
-knowledge of genuine faces, recovers only a third of this (\NuSpSdxlRecalApcer{}),
-and NPR's ranking inverts (AUROC \NuNprSdxlFfhqAurocSmallJpeg{}).
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo and \NuSpPixartFakeApcerWorst{} of
+PixArt-$\Sigma$ fakes past it in one submission, up from
+\ExSpOrigSdxlApcerNative{} and \NuSpPixartFakeApcerNative{}, against
+\NuSpSdxlNullFakeAny{} of SDXL-Turbo fakes for 18 near-identity resubmissions.
+Resetting its threshold for that storage, with oracle knowledge of genuine faces,
+leaves \NuSpSdxlRecalApcer{} and \NuSpPixartRecalApcer{}: signal, not only the
+threshold, is lost.
 
 Defenses trade one attack for the other. Canonicalizing inputs (downscale to
 112 pixels and re-encode before scoring) and training on all 18 paths cut the
@@ -76,9 +81,10 @@ class--storage link in training is sufficient to set the resolution bias:
 balancing only that link shrinks a linked head's gap by \BaoReduction{}, in all
 four held-out groups (Sect.~\ref{sec:intervention}).
 \item An \emph{exploratory} map across seven systems and two outside
-generators: one blind re-save discredits genuine photos on the systems whose
-scores track storage, and one informed submission launders specific fakes past
-the 7B detector, which per-storage recalibration only partly repairs
+generators that separates the two mechanisms: the learned link lets one blind
+re-save discredit genuine photos on the systems whose scores track storage, and
+signal loss lets one informed submission launder fakes past the 7B detector,
+which per-storage recalibration only partly repairs
 (Sect.~\ref{sec:prevalence}).
 \item An \emph{exploratory} evaluation of defenses and their costs, and
 recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).

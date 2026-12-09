@@ -297,8 +297,9 @@ DINOv3-Lin.\ 7B & AI-Face (4 sources) & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpO
 \caption{Attack surface at each system's threshold, for each of the 18
 storage paths: APCER on AI-Face fakes (mean of four held-out sources) and BPCER
 on genuine IMDB-WIKI faces. Marked cells exceed 5\%, the BPCER target of each
-threshold and, for APCER, a reference level only. JPEG~95 is not
-applicable to IMDB-WIKI, whose files are already stored that way.}\label{fig:attack-heatmap}
+threshold and, for APCER, a reference level only. IMDB-WIKI originals are
+already JPEG at 244 pixels, so on them the JPEG~95 path equals the unchanged
+file and is left blank.}\label{fig:attack-heatmap}
 \end{figure}
 \clearpage
 

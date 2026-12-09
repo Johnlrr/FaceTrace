@@ -49,9 +49,7 @@ JPEG~75, so a discrediting attacker need not search. CLIP is the extreme
 case. Its head catches almost every unprocessed fake
 (\ExClipLOrigFakeApcerNative{} APCER), but downscaling turns
 \ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and it
-rejects almost every FFHQ photograph even without processing (BPCER
-\ExClipLOrigFfhqBpcerNative{}), as if the storage of the benchmark reals marked
-a real face.
+rejects \ExClipLOrigFfhqBpcerNative{} of unprocessed FFHQ photographs.
 
 \paragraph{Published Detectors.}
 NPR, trained on a different dataset with a different architecture, is the
@@ -59,10 +57,8 @@ system whose decisions move most with storage (swap gaps \ExNprOrigSizeFfhqGap{}
 \ExNprOrigJpegFfhqGap{}). Laundering is trivial: JPEG~50 lets
 \ExNprOrigFakeApcerJpegFifty{} of fakes through, WebP~90 \ExNprOrigFakeApcerWebpNinety{},
 and every fake passes on some path. Discrediting is equally easy (downscaling
-flips \ExNprOrigImdbToFakeSize{} of genuine faces). We measure these responses,
-not their cause: NPR scores residuals between neighboring pixels, which
-resampling and lossy coding alter directly, so its sensitivity need not come
-from a storage--label link in its training data. UnivFD shows the opposite
+flips \ExNprOrigImdbToFakeSize{} of genuine faces). NPR scores residuals between neighboring pixels, which resampling and lossy
+coding alter directly, so its sensitivity need not come from a learned link. UnivFD shows the opposite
 profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
 \ExUnivfdOrigJpegFfhqGap{}) and its worst-path BPCER is
 \ExUnivfdOrigImdbBpcerWorst{}, but it misses \ExUnivfdOrigFakeApcerNative{} of
@@ -102,10 +98,8 @@ and every one past NPR, which misses only \ExNprOrigSdxlApcerNative{}
 unprocessed; CLIP detects almost all of them on every path. On
 PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces aligned with the FFHQ recipe
 (Appendix~\ref{app:explore}, post hoc), the resolution gap stays positive
-(\ExDinoBExtOrigSizeFfhqPixartGap{} on ViT-B/16), JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
-\ExNprExtOrigPixartApcerJpegNinetyFive{}, and downscaling with JPEG~75 moves
-the 7B detector's from \ExSpExtOrigPixartApcerNative{} to
-\ExSpExtOrigPixartApcerWorst{}, its worst path on SDXL-Turbo too.
+(\ExDinoBExtOrigSizeFfhqPixartGap{} on ViT-B/16) and JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
+\ExNprExtOrigPixartApcerJpegNinetyFive{}.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
 Worst-path rates upper-bound the informed attacker; we also vary the attacker's
@@ -124,13 +118,7 @@ to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate
 (outside generators: Table~\ref{tab:retry}). On the eight mild paths alone,
 the worst path still rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine
 IMDB-WIKI faces on ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades one attack for the other
-(Table~\ref{tab:thresholds}): calibrating the ViT-B/16 head on FFHQ development
-photographs lowers the worst-path BPCER to
-\ExDinoBOrigAtFfhqDevImdbBpcerWorst{} but raises 18-path success to
-\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}. If the screener
-refuses files below 112 pixels, the most damaging admissible path is at most
-\ExGateMaxDrop{} points less damaging than the worst shared path, for every
-system and both attacks.
+(Table~\ref{tab:thresholds}).
 
 \paragraph{Storage Paths and Near-Identity Edits.}
 Small pixel changes can flip decisions near the threshold. A null search
@@ -141,9 +129,8 @@ null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on
 detected fakes (ViT-L/16: \NuDinoThreeLOrigNullShareOfGain{}) is matched, as a
 ratio of marginal rates, by edits that change no storage property.
-Discrediting is a storage effect: on ViT-B/16 some null edit rejects
-\NuDinoBOrigNullImdbAnyReject{} of genuine IMDB-WIKI faces, some storage path
-\NuDinoBOrigImdbAnyReject{}.
+Discrediting is a storage effect (ViT-B/16: \NuDinoBOrigNullImdbAnyReject{}
+under the null, \NuDinoBOrigImdbAnyReject{} by storage).
 Both published detectors accept more fakes with storage search than with the
 null on all three fake sets, and the null reproduces at most
 \NuSpNullShareOfGain{} of their gain (Table~\ref{tab:null}; 7B on SDXL-Turbo:
@@ -154,11 +141,12 @@ the rates depend on the path set and the 18-path rates are not upper bounds. NPR
 not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 
 \paragraph{Summary.}
-Storage helps the attacker most where nothing else does. The systems with
-large swap gaps (the fitted heads and NPR) can be discredited with one blind
+The two mechanisms separate cleanly. The systems whose scores track storage
+(the fitted heads through a learned link, NPR through its pixel residuals) can
+be discredited with one blind
 re-save, beyond the near-identity null and on mild paths; the 7B detector
-resists discrediting (worst path \ExSpOrigImdbBpcerWorst{}) but not the
-informed launderer: its worst path on AI-Face fakes,
+has no link and resists discrediting (worst path \ExSpOrigImdbBpcerWorst{}),
+but loses signal under degradation and so not the informed launderer: its worst path on AI-Face fakes,
 \ExSpOrigFakeApcerWorstPath{}, is also its worst on SDXL-Turbo
 (\ExSpOrigSdxlApcerWorst{}) and PixArt-$\Sigma$ (\NuSpPixartFakeApcerWorst{}),
 close to the 18-path rates (\NuSpSdxlFakeAny{}, \NuSpPixartFakeAny{}), whereas
@@ -166,7 +154,8 @@ the path transferred from other systems and one retry add nothing
 (\ExSpOrigSdxlAnyAcceptTwoTries{}). One informed submission thus passes about
 eleven times as many SDXL-Turbo fakes as one fresh fake
 (\ExSpOrigSdxlApcerNative{}). A high-assurance gate that admits only mild
-paths narrows but does not close this: the mild path worst on AI-Face fakes
+paths, rejecting small or heavily compressed files as a quality gate would,
+narrows but does not close this: the mild path worst on AI-Face fakes
 (JPEG~80) passes \NuSpSdxlMildInformedApcer{} of SDXL-Turbo fakes
 (\NuSpSdxlMildInformedApcerCI{}). With 18 tries, fresh fakes catch up
 (\NuSpSdxlFreshEighteen{} if misses are independent), but not against NPR
