@@ -6,6 +6,8 @@ Parameters (RESEARCH_HARNESS_PARAMETERS):
   job_sets   comma list of: main (official pairs), grid (15 new paths of the test images),
              gridtrain (the same 15 paths of every other image, addendum 09/12),
              nullgrid (null set and unseen storage paths of the test images, addendum 09/12 section 6),
+             nullext (null set and unseen paths of SDXL-Turbo and ext_dirs, addendum 09/12 section 7;
+             null_fakes_only restricts nullgrid to fakes),
              sdxl / sdxl_defense (SDXL-Turbo test paths, plain / input-canonicalized),
              defense (JPEG x size training variants and canonicalized inputs), sdxl (SDXL-Turbo),
              defense224 (the canonicalized variants of defense at 224 px, addendum 08/12 section 5),
@@ -96,7 +98,21 @@ def build_jobs(job_sets: list[str]):
             parts.append(rest.merge(pd.DataFrame({"variant": GRID}), how="cross"))
         elif job_set == "nullgrid":  # addendum 09/12 section 6: null set and unseen storage paths of the test grid
             from src.swaptest.explore_variants import NULL, UNSEEN
-            parts.append(images.merge(pd.DataFrame({"variant": [*NULL, *UNSEEN]}), how="cross"))
+            chosen = images
+            if PARAMETERS.get("null_fakes_only"):  # addendum 09/12 section 7: the 7B detector's fakes only
+                chosen = images[images.image_id.isin(set(main.loc[main.label == 1, "image_id"]))]
+            parts.append(chosen.merge(pd.DataFrame({"variant": [*NULL, *UNSEEN]}), how="cross"))
+        elif job_set == "nullext":  # addendum 09/12 section 7: null set and unseen paths of the outside generators
+            from src.swaptest.explore_variants import NULL, UNSEEN
+            roots = {"sdxl_turbo": Path(PARAMETERS["sdxl_dir"]) if PARAMETERS.get("sdxl_dir") else find("sdxl_turbo", "dir")}
+            for source, directory in PARAMETERS.get("ext_dirs", {}).items():
+                roots[source] = Path(directory) if Path(directory).is_absolute() else find(directory, "dir")
+            for source, root in roots.items():
+                files = sorted(root.glob("*.png"))
+                assert files, f"no PNGs for {source} under {root}"
+                ext = pd.DataFrame({"image_id": [f"{source}/{f.name}" for f in files], "package": "file",
+                                    "path": [str(f) for f in files], "source": source})
+                parts.append(ext.merge(pd.DataFrame({"variant": [*NULL, *UNSEEN]}), how="cross"))
         elif job_set == "defense224":
             allimg = plan[plan.variant == "orig"][["image_id", "package", "path", "source"]]
             canon = [allimg.assign(variant=f"canon224__{v}") for v in ("orig", "jpeg244", "png112", "jpeg112")]
@@ -144,10 +160,10 @@ def build_jobs(job_sets: list[str]):
             raise ValueError(f"unknown job set {job_set!r}")
     jobs = pd.concat(parts, ignore_index=True)[cols]
     if PARAMETERS.get("eval_only"):
-        from src.swaptest.explore_variants import EXTERNAL_SOURCES, PATHS
+        from src.swaptest.explore_variants import EXTERNAL_SOURCES, NULL, PATHS, UNSEEN
         test_ids = set(images.image_id)
         val_reals = set(main.loc[(main.fold_group == 6) & (main.label == 0), "image_id"])
-        keep = ((jobs.image_id.isin(test_ids) & jobs.variant.isin([*PATHS, "orig"]))
+        keep = ((jobs.image_id.isin(test_ids) & jobs.variant.isin([*PATHS, "orig", *NULL, *UNSEEN]))
                 | (jobs.image_id.isin(val_reals) & (jobs.variant == "orig")) | jobs.source.isin(EXTERNAL_SOURCES)
                 | jobs.image_id.isin(set(ffhq_dev.image_id)))
         jobs = jobs[keep].reset_index(drop=True)
