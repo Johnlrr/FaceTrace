@@ -22,7 +22,9 @@ balanced \swapBalancedSizeFfhqSwapGap{}. Mean reduction is
 \swapInterventionFfhqReduction{} (95\% CI
 \swapInterventionFfhqReductionCI{}), positive in
 \swapInterventionFfhqReductionPositiveGroups{} of
-\swapInterventionFfhqReductionGroupCount{} groups, meeting the reduction rule.
+\swapInterventionFfhqReductionGroupCount{} groups, meeting the reduction rule;
+with the four generator groups as replicates, a $t$-interval is
+\AdReductionGroupCI{}.
 Mean retention \swapInterventionFfhqRetention{} (90\% CI
 \swapInterventionFfhqRetentionNinetyCI{}) meets the margin, with
 \swapInterventionFfhqRetentionPositiveGroups{} positive and
@@ -30,16 +32,11 @@ Mean retention \swapInterventionFfhqRetention{} (90\% CI
 The balanced gap's 90\% interval \swapBalancedSizeFfhqSwapGapNinetyCI{}
 does not meet the small-gap criterion: removal is not demonstrated.
 
-In Table~\ref{tab:intervention}'s source order, $T_k$ values are \swapInterventionFfhqGroupOneRetention{},
-\swapInterventionFfhqGroupTwoRetention{}, \swapInterventionFfhqGroupThreeRetention{}
-and \swapInterventionFfhqGroupFourRetention{}.
-
 IMDB-WIKI gives $\Delta=\swapInterventionImdbReduction{}$ (95\% CI
 \swapInterventionImdbReductionCI{}) and $T=\swapInterventionImdbRetention{}$
 (90\% CI \swapInterventionImdbRetentionNinetyCI{}), meeting both criteria
 despite negative $T$. The combined source/pilot exclusion retains both decisions.
-Linked weights do not reproduce benchmark frequencies; neither head erases
-prior resizing or compression histories.
+Neither head erases prior storage histories.
 
 \begin{table}[t]
 \centering
@@ -68,18 +65,20 @@ for JPEG in a synthetic setting~\cite{ricker2026biasid}. The weight sweep
 mean gap is below zero at $w=0.1$ and above zero at $w=0.9$, both 95\%
 intervals exclude zero, and at least three of four groups agree. On every
 backbone and both real sources, the mean gap decreases at each step of the
-sweep (Table~\ref{tab:sweep-full}). On IMDB-WIKI reals the sign reverses for all four backbones; on FFHQ it
+sweep (Table~\ref{tab:sweep-full}). On IMDB-WIKI reals the sign reverses for all
+four backbones (for CLIP only marginally, \ExClipLWNinetySizeImdbGap{} to
+\ExClipLWTenSizeImdbGap{}); on FFHQ it
 reverses for the three DINO backbones. CLIP's FFHQ gap is already negative at
 $w=0.9$ (\ExClipLWNinetySizeFfhqGap{}) and falls to \ExClipLWTenSizeFfhqGap{}:
 the link still controls the gap (contrast $D=\ExClipLDSizeFfhq{}$), but CLIP
 also separates FFHQ from IMDB-WIKI reals by cues unrelated to resolution.
-The training link therefore does not merely coincide with the bias; it sets
-its direction.
+An imposed training link is therefore enough to set the direction of the bias;
+the balanced head's residual gap shows that the link is not its only source.
 
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/figure_weight_sweep.pdf}
-\caption{Resolution swap gaps with saved 95\% intervals. Full values and
+\caption{Resolution swap gaps with 95\% intervals. Full values and
 endpoint contrasts: Tables~\ref{tab:sweep-full} and~\ref{tab:sweep}.}\label{fig:weight-sweep}
 \end{figure}

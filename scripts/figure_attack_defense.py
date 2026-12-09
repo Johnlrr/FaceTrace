@@ -30,7 +30,7 @@ SYSTEMS = {"dinov3_vitb16_full": ("orig_head", "DINOv3 B/16"), "dinov3_vitl16": 
 COLORS = ["#0072B2", "#56B4E9", "#009E73", "#E69F00", "#D55E00", "#CC79A7", "#000000"]
 DEFENSES = {"orig_head": "Original", "w90": "Linked", "w50": "Balanced", "joint_balanced": "Four-var.",
             "canon_orig": "Canon. 112", "canon_joint": "Canon. 112+4v", "canon224_orig": "Canon. 224",
-            "canon224_joint": "Canon. 224+4v", "aug18": "18-path aug."}
+            "canon224_joint": "Canon. 224+4v", "aug18": "Path aug."}
 DEFENSE_COLORS = ["#333333", "#7f7f7f", "#6a3d9a", "#b15928", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99", "#33a02c"]
 AUG_RUNS = {"dinov3_vitb16_full": "dinov3_vitb16_aug", "dinov3_vitl16": "dinov3_vitl16_aug"}  # addendum 09/12
 LABEL_OFFSETS = {"Canon. 112+4v": (4, -13), "Canon. 224+4v": (-22, 6)}

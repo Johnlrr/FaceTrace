@@ -8,12 +8,13 @@ reals, preprocessed as the head preprocesses its inputs, and never adapted to
 the input (Sect.~\ref{sec:prevalence} varies this rule). We borrow APCER (attack presentation
 classification error rate) and BPCER (bona fide presentation classification
 error rate) from ISO/IEC 30107-3~\cite{iso30107part3} for uploaded fake and
-genuine files rather than physical capture-device presentations. We study two
-contexts. For \emph{high-assurance gates} (remote identity proofing/eKYC) we
+genuine files rather than physical presentations, and average APCER over fake
+sources (the per-source maximum is in Table~\ref{tab:gain}). We study two
+contexts. For \emph{high-assurance gates} (remote identity proofing) we
 assume, without measuring a service, quality checks and 0--1 retries that admit
-at most the eight \emph{mild paths} ($\ge 200$\,px, JPEG $\ge 80$, WebP $\ge 75$); a photo- or frame-level detector
+at most the eight \emph{mild paths} ($\ge 200$\,px, JPEG $\ge 80$, WebP $\ge 75$); a frame-level detector
 there faces a similar setting once an attacker injects synthetic media in place
-of live camera capture~\cite{enisa2022remote,cen18099}. \emph{Open platforms}
+of live capture~\cite{enisa2022remote,cen18099}. \emph{Open platforms}
 (profile photos, content moderation, fact-checking) allow strong paths
 (downscaling below 200\,px or heavier compression), downscaled reposts and repeated
 submissions; our 18-path results assume decision feedback, no deduplication
@@ -23,39 +24,42 @@ hash and no lockout after repeated rejections.
 The attacker controls file storage by applying a path $\pi\in\Pi$ of routine
 operations---JPEG (50--100), WebP (50--90), downscaling (64--200\,px) and
 combinations (Table~\ref{tab:paths})---without altering facial content,
-accessing the model or gradients, or optimizing pixels. Three strengths map to
+accessing the model or gradients, or optimizing pixels. Such re-saves need no
+tooling, leave no adversarial trace and are deniable, since platforms and
+cameras apply them routinely. Three strengths map to
 the two contexts. A \emph{blind} attacker chooses one path without querying
 (e.g., worst on other detectors), fitting both contexts. A \emph{retrying}
 launderer submits the unchanged file then, on rejection, one JPEG~95 re-save,
-fitting single-retry gates under mild paths as well as open platforms. An
-\emph{adaptive} attacker tries up to all $|\Pi|=18$ paths with decision
+fitting single-retry gates under mild paths as well as open platforms. A
+\emph{searching} attacker tries up to all $|\Pi|=18$ paths with decision
 feedback and keeps any accepted copy, fitting open platforms lacking lockout or
-deduplication. Our tables report the test worst fixed path, which can overstate
+deduplication. It adapts to decisions, not to the defense: $\Pi$ is the same
+for every defense, so it is not an adaptive attack in the sense
+of~\cite{tramer2020adaptive}. Worst-path rates choose the path on test data, which can overstate
 a blind choice (compared in Sect.~\ref{sec:prevalence}).
 
 \paragraph{Goals.}
 \emph{Laundering}: for a generated face $x_f$, find $\pi$ with
 $s(\pi(x_f))\leq t$. We report per-path APCER, the worst shared and per-source
-paths, and adaptive success (fakes accepted on at least one path, unchanged
-included). To compare detectors fairly, we also measure adaptive success on
-fakes both detect unprocessed. \emph{Discrediting}: for a genuine face $x_r$,
+paths, \emph{18-path success} (fakes accepted on at least one path, unchanged
+included) and, as the attack's gain, the share of fakes detected unprocessed
+that another path gets accepted. \emph{Discrediting}: for a genuine face $x_r$,
 find $\pi$ with $s(\pi(x_r))>t$, branding an authentic photo as generated using
 only control over the checked copy (e.g., a downscaled repost sent to a
-fact-checking tool). We report per-path BPCER and the share of genuine faces
-flipped from ``real'' to ``fake'' by one storage change; benign platform
-re-encoding causes the same false rejections without an adversary.
+fact-checking tool or a moderation queue). We report per-path BPCER and the
+share of genuine faces flipped from ``real'' to ``fake'' by one storage change.
+Where victims submit their own photo, as in identity proofing, the same false
+rejection is a reliability failure rather than an attack.
 
 \paragraph{Defender.}
 The defender may change training or intake but not the threshold rule. We
-evaluate three options (Sect.~\ref{sec:defense}): four-variant training on
-every image, reweighting to remove the resolution--label link, and
-canonicalizing every image (112\,px, JPEG~90) in training and at intake before
-scoring.
+evaluate (Sect.~\ref{sec:defense}) reweighting to remove the resolution--label
+link, four-variant training on every image, training on all 18 paths, and
+canonicalizing every image (112\,px, JPEG~90) in training and at intake.
 
 \paragraph{Out of Scope.}
 Pixel-level adversarial perturbations, white-box attacks, recapture, metadata
-forgery and per-input threshold recalibration. Every success reported here
-needs only an image editor and, outside blind attacks, repeated submissions.
+forgery and per-input threshold recalibration.
 
 \begin{table}[t]
 \centering

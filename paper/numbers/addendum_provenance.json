@@ -1,0 +1,12 @@
+{
+ "AdReductionGroup*": "results/swap/intervention_quantities.csv (ffhq, sensitivity_reduction, groups 1-4)",
+ "AdDinoB*": "results/explore/dinov3_vitb16_full/rates.csv, results/explore/dinov3_vitb16_sdxl/rates.csv (orig_head)",
+ "AdDinoThreeL*": "results/explore/dinov3_vitl16/rates.csv, results/explore/dinov3_vitl16_sdxl/rates.csv (orig_head)",
+ "AdDinoTwoL*": "results/explore/dinov2_vitl14/rates.csv, results/explore/dinov2_vitl14_sdxl/rates.csv (orig_head)",
+ "AdClipL*": "results/explore/clip_vitl14/rates.csv, results/explore/clip_vitl14_sdxl/rates.csv (orig_head)",
+ "AdNpr*": "results/explore/npr/rates.csv, results/explore/npr/rates.csv (detector)",
+ "AdUnivfd*": "results/explore/univfd/rates.csv, results/explore/univfd/rates.csv (detector)",
+ "AdSp*": "results/explore/sp_dinov3lin/rates.csv, results/explore/sp_dinov3lin/rates.csv (detector)",
+ "AdDinoBAug*": "results/explore/dinov3_vitb16_aug/rates_mean.csv",
+ "AdDinoThreeLAug*": "results/explore/dinov3_vitl16_aug/rates_mean.csv"
+}

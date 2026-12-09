@@ -3,6 +3,9 @@
 % Biên dịch: cd paper && latexmk -pdf main.tex
 % Bản nháp phần Bảo; các phần Linh/Nguyên và các mục cần tác giả duyệt còn đánh dấu TODO.
 % Sinh số liệu: .venv/bin/python scripts/paper_bao_numbers.py và scripts/paper_explore_numbers.py (từ thư mục gốc repo).
+\pdfsuppressptexinfo=-1
+\pdfinfoomitdate=1
+\pdftrailerid{}
 \documentclass[runningheads]{llncs}
 
 \usepackage[T1]{fontenc}
@@ -11,22 +14,26 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{rotating}
 \usepackage{hyperref}
 \hypersetup{pdfauthor={},pdftitle={Faces or Files? Storage Format as an Attack Surface for AI-Generated Face Detectors},pdfsubject={Anonymous review draft}}
 
 \graphicspath{{../results/swap/figures/}{figures/}}
 
 % Ghi chú nội bộ; đặt \todofalse (hoặc xóa) trước khi nộp.
-\newif\iftodo \todotrue
+\newif\iftodo \todofalse
 \newcommand{\todo}[1]{\iftodo\textcolor{red}{[TODO: #1]}\fi}
 
 % Macro số liệu sinh tự động từ results/ (không gõ số bằng tay).
 \InputIfFileExists{numbers/swap}{}{}
 \InputIfFileExists{numbers/operating}{}{}
 \InputIfFileExists{numbers/explore}{}{}
+\InputIfFileExists{numbers/addendum}{}{}
 % \ex{Name}: số liệu khám phá; chưa có kết quả thì in dấu hỏi đỏ (phải hết trước khi nộp).
 \newcommand{\ex}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textcolor{red}{??}\fi}
 \input{numbers/bao}
+% Estimate with its interval stacked below (appendix tables).
+\newcommand{\st}[2]{\begin{tabular}[t]{@{}r@{}}#1\\[-1pt]#2\end{tabular}}
 
 \begin{document}
 
@@ -40,31 +47,21 @@
 
 \begin{abstract}
 Detectors of AI-generated faces receive files, and whoever submits a file decides
-how it is saved. We show that this choice is an attack surface. On AI-Face, we
-cross JPEG compression and resolution between real and fake images from held-out
-generators. In a preregistered test, swapping which class is compressed or
-downscaled changes the AUROC of a linear detector on frozen DINOv3 features by
-\ExDinoBOrigJpegFfhqGap{} and \ExDinoBOrigSizeFfhqGap{}, and the resolution
-bias follows the training data: balancing only the resolution--label link in
-training cuts it from \BaoLinkSizeGap{} to \BaoBalancedSizeGap{} (reduction
-\BaoReduction{}, 95\% interval \BaoReductionCI{}), though it does not remove it. Exploratory analyses at fixed
-operating thresholds show what an attacker gains. One of 18 everyday processing
-paths raises the false-rejection rate of genuine IMDB-WIKI faces from
-\ExDinoBOrigImdbBpcerNative{} to \ExDinoBOrigImdbBpcerWorst{}; re-saving fakes
-as WebP lets \ExNprOrigFakeApcerWebpNinety{} of them past the published NPR
-detector; and a 7B-parameter DINOv3 detector with near-zero swap gaps accepts
-\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo faces after downscaling and JPEG
-compression, up from \ExSpOrigSdxlApcerNative{}. Defenses trade one attack for
-another. Canonicalizing images to 112 pixels in training and at intake cuts
-the ViT-B/16 head's worst false-rejection rate by
-\ExDinoBCanonDiffImdbBpcerWorstAbs{} points and an adaptive attacker's success
-on SDXL-Turbo faces from
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{}, but on the benchmark's own held-out
-sources it misses more unprocessed fakes, and balancing the training data
-raises that attacker's success. Detectors and their defenses should be tested
-against attacker-chosen storage and on generators from outside the training
-benchmark.
+how it is saved. We show that this choice is an attack surface. On AI-Face, a
+preregistered swap test crosses JPEG compression and resolution between real and
+fake images from held-out generators: for a linear detector on frozen DINOv3
+features, swapping which class is downscaled changes AUROC by
+\ExDinoBOrigSizeFfhqGap{}, and balancing only the resolution--label link in
+training shrinks a linked head's gap in all four held-out generator groups,
+though it does not remove it. Exploratory tests at fixed thresholds show what an
+attacker gains with 18 routine processing paths. The worst path, chosen on test data, raises the
+false-rejection rate of genuine faces from \ExDinoBOrigImdbBpcerNative{} to
+\ExDinoBOrigImdbBpcerWorst{}, and a 7B-parameter detector with near-zero swap
+gaps accepts \ExSpOrigSdxlApcerWorst{} of outside-generator fakes after
+downscaling and compression, up from \ExSpOrigSdxlApcerNative{}. Against an
+attacker who searches the 18 paths, no defense we test lowers both attacks on
+both backbones. Detectors and their defenses should
+be tested against attacker-chosen storage at their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 
@@ -83,6 +80,7 @@ benchmark.
 \bibliographystyle{splncs04}
 \bibliography{references}
 
+\clearpage
 \input{sections/appendix}
 
 \end{document}

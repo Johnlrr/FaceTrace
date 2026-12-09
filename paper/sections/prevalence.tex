@@ -8,12 +8,13 @@ threshold).
 \begin{table}[t]
 \centering
 \caption{Storage as an attack channel across systems. Swap gaps $G$ (AUROC)
-use FFHQ reals. Laundering: APCER on unprocessed fakes (PNG 244), on each
-source's own worst path, and adaptive success (accepted on at least one of 18
-paths, the unchanged file included), mean of four held-out sources. Discrediting: BPCER on unprocessed and worst-path
+use FFHQ reals. Laundering: APCER on unprocessed fakes (PNG 244),
+18-path success (accepted on at least one of 18 paths, the unchanged file
+included) and gain (share of fakes detected unprocessed that another path gets
+accepted), mean of four held-out sources. Discrediting: BPCER on unprocessed and worst-path
 IMDB-WIKI reals, and the share of IMDB-WIKI reals that downscaling to 112 pixels
-alone moves from ``real'' to ``fake''. SDXL-Turbo: APCER unprocessed and
-adaptive. Frozen backbones use their original (unweighted) head; 95\% intervals are in
+alone moves from ``real'' to ``fake''. SDXL-Turbo: APCER unprocessed (PNG) and
+18-path success. Frozen backbones use their original (unweighted) head; 95\% intervals are in
 Appendix~\ref{app:explore}.}\label{tab:prevalence}
 \begingroup\scriptsize\setlength{\tabcolsep}{2.6pt}
 \resizebox{\linewidth}{!}{%
@@ -21,16 +22,16 @@ Appendix~\ref{app:explore}.}\label{tab:prevalence}
 \toprule
 & \multicolumn{2}{c}{Swap gap} & \multicolumn{3}{c}{Laundering (APCER)} & \multicolumn{3}{c}{Discrediting (IMDB-WIKI)} & \multicolumn{2}{c}{SDXL-Turbo} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-11}
-System & size & JPEG & PNG & worst/src. & adapt. & BPCER & worst & to fake & PNG & adapt. \\
+System & size & JPEG & PNG & 18-path & gain & BPCER & worst & to fake & PNG & 18-path \\
 \midrule
-DINOv3 B/16 & \ex{ExDinoBOrigSizeFfhqGap} & \ex{ExDinoBOrigJpegFfhqGap} & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeApcerWorstPerSource} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & \ex{ExDinoBOrigImdbBpcerNative} & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigImdbToFakeSize} & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
-DINOv3 L/16 & \ex{ExDinoThreeLOrigSizeFfhqGap} & \ex{ExDinoThreeLOrigJpegFfhqGap} & \ex{ExDinoThreeLOrigFakeApcerNative} & \ex{ExDinoThreeLOrigFakeApcerWorstPerSource} & \ex{ExDinoThreeLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoThreeLOrigImdbBpcerNative} & \ex{ExDinoThreeLOrigImdbBpcerWorst} & \ex{ExDinoThreeLOrigImdbToFakeSize} & \ex{ExDinoThreeLSdxlOrigSdxlApcerNative} & \ex{ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath} \\
-DINOv2 L/14 & \ex{ExDinoTwoLOrigSizeFfhqGap} & \ex{ExDinoTwoLOrigJpegFfhqGap} & \ex{ExDinoTwoLOrigFakeApcerNative} & \ex{ExDinoTwoLOrigFakeApcerWorstPerSource} & \ex{ExDinoTwoLOrigFakeAnyAcceptAnyPath} & \ex{ExDinoTwoLOrigImdbBpcerNative} & \ex{ExDinoTwoLOrigImdbBpcerWorst} & \ex{ExDinoTwoLOrigImdbToFakeSize} & \ex{ExDinoTwoLSdxlOrigSdxlApcerNative} & \ex{ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath} \\
-CLIP L/14 & \ex{ExClipLOrigSizeFfhqGap} & \ex{ExClipLOrigJpegFfhqGap} & \ex{ExClipLOrigFakeApcerNative} & \ex{ExClipLOrigFakeApcerWorstPerSource} & \ex{ExClipLOrigFakeAnyAcceptAnyPath} & \ex{ExClipLOrigImdbBpcerNative} & \ex{ExClipLOrigImdbBpcerWorst} & \ex{ExClipLOrigImdbToFakeSize} & \ex{ExClipLSdxlOrigSdxlApcerNative} & \ex{ExClipLSdxlOrigSdxlAnyAcceptAnyPath} \\
+DINOv3 B/16 & \ex{ExDinoBOrigSizeFfhqGap} & \ex{ExDinoBOrigJpegFfhqGap} & \ex{ExDinoBOrigFakeApcerNative} & \ex{ExDinoBOrigFakeAnyAcceptAnyPath} & \ex{AdDinoBFakeGain} & \ex{ExDinoBOrigImdbBpcerNative} & \ex{ExDinoBOrigImdbBpcerWorst} & \ex{ExDinoBOrigImdbToFakeSize} & \ex{ExDinoBSdxlOrigSdxlApcerNative} & \ex{ExDinoBSdxlOrigSdxlAnyAcceptAnyPath} \\
+DINOv3 L/16 & \ex{ExDinoThreeLOrigSizeFfhqGap} & \ex{ExDinoThreeLOrigJpegFfhqGap} & \ex{ExDinoThreeLOrigFakeApcerNative} & \ex{ExDinoThreeLOrigFakeAnyAcceptAnyPath} & \ex{AdDinoThreeLFakeGain} & \ex{ExDinoThreeLOrigImdbBpcerNative} & \ex{ExDinoThreeLOrigImdbBpcerWorst} & \ex{ExDinoThreeLOrigImdbToFakeSize} & \ex{ExDinoThreeLSdxlOrigSdxlApcerNative} & \ex{ExDinoThreeLSdxlOrigSdxlAnyAcceptAnyPath} \\
+DINOv2 L/14 & \ex{ExDinoTwoLOrigSizeFfhqGap} & \ex{ExDinoTwoLOrigJpegFfhqGap} & \ex{ExDinoTwoLOrigFakeApcerNative} & \ex{ExDinoTwoLOrigFakeAnyAcceptAnyPath} & \ex{AdDinoTwoLFakeGain} & \ex{ExDinoTwoLOrigImdbBpcerNative} & \ex{ExDinoTwoLOrigImdbBpcerWorst} & \ex{ExDinoTwoLOrigImdbToFakeSize} & \ex{ExDinoTwoLSdxlOrigSdxlApcerNative} & \ex{ExDinoTwoLSdxlOrigSdxlAnyAcceptAnyPath} \\
+CLIP L/14 & \ex{ExClipLOrigSizeFfhqGap} & \ex{ExClipLOrigJpegFfhqGap} & \ex{ExClipLOrigFakeApcerNative} & \ex{ExClipLOrigFakeAnyAcceptAnyPath} & \ex{AdClipLFakeGain} & \ex{ExClipLOrigImdbBpcerNative} & \ex{ExClipLOrigImdbBpcerWorst} & \ex{ExClipLOrigImdbToFakeSize} & \ex{ExClipLSdxlOrigSdxlApcerNative} & \ex{ExClipLSdxlOrigSdxlAnyAcceptAnyPath} \\
 \midrule
-NPR~\cite{tan2024npr} & \ex{ExNprOrigSizeFfhqGap} & \ex{ExNprOrigJpegFfhqGap} & \ex{ExNprOrigFakeApcerNative} & \ex{ExNprOrigFakeApcerWorstPerSource} & \ex{ExNprOrigFakeAnyAcceptAnyPath} & \ex{ExNprOrigImdbBpcerNative} & \ex{ExNprOrigImdbBpcerWorst} & \ex{ExNprOrigImdbToFakeSize} & \ex{ExNprOrigSdxlApcerNative} & \ex{ExNprOrigSdxlAnyAcceptAnyPath} \\
-UnivFD~\cite{ojha2023univfd} & \ex{ExUnivfdOrigSizeFfhqGap} & \ex{ExUnivfdOrigJpegFfhqGap} & \ex{ExUnivfdOrigFakeApcerNative} & \ex{ExUnivfdOrigFakeApcerWorstPerSource} & \ex{ExUnivfdOrigFakeAnyAcceptAnyPath} & \ex{ExUnivfdOrigImdbBpcerNative} & \ex{ExUnivfdOrigImdbBpcerWorst} & \ex{ExUnivfdOrigImdbToFakeSize} & \ex{ExUnivfdOrigSdxlApcerNative} & \ex{ExUnivfdOrigSdxlAnyAcceptAnyPath} \\
-DINOv3-Lin.\ 7B~\cite{zhou2026simplicity} & \ex{ExSpOrigSizeFfhqGap} & \ex{ExSpOrigJpegFfhqGap} & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigFakeApcerWorstPerSource} & \ex{ExSpOrigFakeAnyAcceptAnyPath} & \ex{ExSpOrigImdbBpcerNative} & \ex{ExSpOrigImdbBpcerWorst} & \ex{ExSpOrigImdbToFakeSize} & \ex{ExSpOrigSdxlApcerNative} & \ex{ExSpOrigSdxlAnyAcceptAnyPath} \\
+NPR~\cite{tan2024npr} & \ex{ExNprOrigSizeFfhqGap} & \ex{ExNprOrigJpegFfhqGap} & \ex{ExNprOrigFakeApcerNative} & \ex{ExNprOrigFakeAnyAcceptAnyPath} & \ex{AdNprFakeGain} & \ex{ExNprOrigImdbBpcerNative} & \ex{ExNprOrigImdbBpcerWorst} & \ex{ExNprOrigImdbToFakeSize} & \ex{ExNprOrigSdxlApcerNative} & \ex{ExNprOrigSdxlAnyAcceptAnyPath} \\
+UnivFD~\cite{ojha2023univfd} & \ex{ExUnivfdOrigSizeFfhqGap} & \ex{ExUnivfdOrigJpegFfhqGap} & \ex{ExUnivfdOrigFakeApcerNative} & \ex{ExUnivfdOrigFakeAnyAcceptAnyPath} & \ex{AdUnivfdFakeGain} & \ex{ExUnivfdOrigImdbBpcerNative} & \ex{ExUnivfdOrigImdbBpcerWorst} & \ex{ExUnivfdOrigImdbToFakeSize} & \ex{ExUnivfdOrigSdxlApcerNative} & \ex{ExUnivfdOrigSdxlAnyAcceptAnyPath} \\
+DINOv3-Lin.\ 7B~\cite{zhou2026simplicity} & \ex{ExSpOrigSizeFfhqGap} & \ex{ExSpOrigJpegFfhqGap} & \ex{ExSpOrigFakeApcerNative} & \ex{ExSpOrigFakeAnyAcceptAnyPath} & \ex{AdSpFakeGain} & \ex{ExSpOrigImdbBpcerNative} & \ex{ExSpOrigImdbBpcerWorst} & \ex{ExSpOrigImdbToFakeSize} & \ex{ExSpOrigSdxlApcerNative} & \ex{ExSpOrigSdxlAnyAcceptAnyPath} \\
 \bottomrule
 \end{tabular}}
 \endgroup
@@ -49,8 +50,8 @@ case. Its head catches almost every unprocessed fake
 (\ExClipLOrigFakeApcerNative{} APCER), but downscaling turns
 \ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and it
 rejects almost every FFHQ photograph even without processing (BPCER
-\ExClipLOrigFfhqBpcerNative{}), consistent with treating the storage of the
-benchmark reals (JPEG, 244 pixels) as a sign of a real face.
+\ExClipLOrigFfhqBpcerNative{}), as if the storage of the benchmark reals marked
+a real face.
 
 \paragraph{Published Detectors.}
 NPR, trained on a different dataset with a different architecture, is the
@@ -75,13 +76,12 @@ close to zero or slightly negative
 (\ExSpOrigSizeFfhqGap{} for resolution, \ExSpOrigJpegFfhqGap{} for JPEG), and
 genuine faces are hard to discredit (worst-path BPCER
 \ExSpOrigImdbBpcerWorst{}, \ExSpOrigImdbBpcerWorstPath{}; downscaling flips
-\ExSpOrigImdbToFakeSize{}). It catches most unprocessed SDXL-Turbo fakes
-(APCER \ExSpOrigSdxlApcerNative{}). Yet laundering works through stronger
+\ExSpOrigImdbToFakeSize{}). Yet laundering works through stronger
 compression: downscaling to 112 pixels followed by JPEG~75 raises APCER from
 \ExSpOrigFakeApcerNative{} to \ExSpOrigFakeApcerWorst{} on AI-Face fakes and
 from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo,
-and an adaptive attacker succeeds on \ExSpOrigFakeAnyAcceptAnyPath{} and
-\ExSpOrigSdxlAnyAcceptAnyPath{}. Compression lowers the scores of real images
+and searching the 18 paths gets \AdSpFakeGain{} and \AdSpSdxlGain{} of the fakes
+it detects unprocessed accepted. Compression lowers the scores of real images
 too, so the pattern is a drift towards ``real'' under degradation rather
 than a swap between classes, consistent with the weakness to
 transmission that its authors report~\cite{zhou2026simplicity}. The swap test
@@ -93,67 +93,58 @@ JPEG~90 to \ExSpOrigFakeApcerJpegFifty{} at JPEG~50.
 SDXL-Turbo portraits were never seen by any head, and their framing differs
 from the benchmark's. Every frozen-backbone head keeps positive swap gaps on
 them (DINOv3 ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
-\ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG). An adaptive attacker launders
+\ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG). Searching the 18 paths launders
 \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them past the DINOv3 ViT-B/16 head
 and every one past NPR, which misses only \ExNprOrigSdxlApcerNative{}
-unprocessed; CLIP detects almost all of them on every path. We also aligned
-PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces with the FFHQ recipe, keeping
-the \ExPixartImages{} of 1,000 whose crop lies inside the image; aligning the
-SDXL-Turbo portraits failed, as nearly every crop needed padding (both post
-hoc). On these aligned faces the resolution gap stays positive
+unprocessed; CLIP detects almost all of them on every path. On
+PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces aligned with the FFHQ recipe
+(Appendix~\ref{app:explore}, post hoc), the resolution gap stays positive
 (\ExDinoBExtOrigSizeFfhqPixartGap{} on ViT-B/16), JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
 \ExNprExtOrigPixartApcerJpegNinetyFive{}, and downscaling with JPEG~75 moves
 the 7B detector's from \ExSpExtOrigPixartApcerNative{} to
 \ExSpExtOrigPixartApcerWorst{}, its worst path on SDXL-Turbo too.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
-The worst-path rates above choose the path on test data. Post hoc checks
-(Sect.~\ref{sec:prereg}) measure how much of each attack survives without that
-choice, with fewer submissions, with milder storage and at other thresholds. A blind attacker who applies the path most damaging on average over the
-other six systems matches the target's own worst shared path for laundering on
-all four frozen-backbone heads, and for discrediting on three of them (CLIP:
-\ExClipLBlindImdbBpcer{} against \ExClipLOrigImdbBpcerWorst{}). Against NPR the blind paths reach
-\ExNprBlindFakeApcer{} for laundering and \ExNprBlindImdbBpcer{} for
-discrediting. Against the 7B detector the transferred path does not raise APCER
-above its unprocessed level (\ExSpBlindFakeApcer{} against
-\ExSpOrigFakeApcerNative{}), although another fixed path,
-\ExSpOrigFakeApcerWorstPath{}, reaches \ExSpOrigFakeApcerWorst{}. With paths
-tried in an order fixed from the other six systems
-(Fig.~\ref{fig:attack-defense}a), one retry raises the share of fakes the
-DINOv3 ViT-B/16 head accepts from \ExDinoBOrigFakeApcerNative{} to
-\ExDinoBOrigFakeAnyAcceptTwoTries{}, and six submissions reach
-\ExDinoBOrigFakeAnyAcceptOrderSix{} of the \ExDinoBOrigFakeAnyAcceptAnyPath{}
-reached with all 18 paths; NPR accepts \ExNprOrigFakeAnyAcceptTwoTries{} after
-one retry, an attack that fits a high-assurance gate. On outside generators
-the same retry raises the ViT-B/16 head's acceptance from
-\ExDinoBSdxlOrigSdxlAnyAcceptOrderOne{} to \ExDinoBSdxlOrigSdxlAnyAcceptOrderTwo{}
-on SDXL-Turbo but only from \ExDinoBExtOrigPixartAnyAcceptOrderOne{} to
-\ExDinoBExtOrigPixartAnyAcceptOrderTwo{} on PixArt-$\Sigma$, while NPR reaches
-\ExNprOrigSdxlAnyAcceptOrderTwo{} and \ExNprExtOrigPixartAnyAcceptOrderTwo{} and
-the 7B detector barely moves (Table~\ref{tab:retry}). UnivFD and the 7B detector keep gaining
-beyond six submissions (Fig.~\ref{fig:attack-defense}a). The eight mild paths bound what
-such a gate admits (Sect.~\ref{sec:threat}); restricted to them, the per-source
-worst APCER is unchanged on the frozen-backbone heads, almost unchanged on NPR, and drops on UnivFD (per-source worst APCER
-\ExUnivfdOrigFakeApcerWorstPerSourceMild{} against
-\ExUnivfdOrigFakeApcerWorstPerSource{}) and the 7B detector
-(\ExSpOrigFakeApcerWorstPerSourceMild{} against
-\ExSpOrigFakeApcerWorstPerSource{}). Discrediting weakens but stays far above
-the 5\% target: the worst mild path rejects \ExDinoBOrigImdbBpcerWorstMild{}
-of genuine IMDB-WIKI faces on DINOv3 ViT-B/16, \ExClipLOrigImdbBpcerWorstMild{}
-on CLIP and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades
-one attack for the other (Table~\ref{tab:thresholds}): on DINOv3 ViT-B/16 the
-worst-path BPCER falls from \ExDinoBOrigAtQNinetyImdbBpcerWorst{} at the 90th
-percentile to \ExDinoBOrigAtFfhqDevImdbBpcerWorst{} when calibrated on FFHQ
-development photographs, while adaptive laundering rises from
+The worst-path rates above choose the path on test data; post hoc checks
+(Sect.~\ref{sec:prereg}) relax that choice, the number of submissions, the
+storage strength and the threshold. A blind attacker applying the path most
+damaging on average over the other six systems matches the target's worst
+shared path for laundering on all four frozen-backbone heads and for
+discrediting on three (CLIP: \ExClipLBlindImdbBpcer{} against
+\ExClipLOrigImdbBpcerWorst{}); against NPR the blind paths reach
+\ExNprBlindFakeApcer{} and \ExNprBlindImdbBpcer{}, but against the 7B detector
+the transferred path fails (\ExSpBlindFakeApcer{} against
+\ExSpOrigFakeApcerNative{} unprocessed). With paths tried in an order fixed
+from the other six systems (Fig.~\ref{fig:attack-defense}a), one retry raises
+the share of fakes the DINOv3 ViT-B/16 head accepts from
+\ExDinoBOrigFakeApcerNative{} to \ExDinoBOrigFakeAnyAcceptTwoTries{} and NPR's
+to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate
+(outside generators: Table~\ref{tab:retry}). Restricted to the eight mild
+paths, the per-source worst APCER is unchanged on the frozen-backbone heads and
+drops only on UnivFD and the 7B detector (to
+\ExUnivfdOrigFakeApcerWorstPerSourceMild{} and
+\ExSpOrigFakeApcerWorstPerSourceMild{}), while the worst mild path still
+rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine IMDB-WIKI faces on ViT-B/16,
+\ExClipLOrigImdbBpcerWorstMild{} on CLIP and \ExNprOrigImdbBpcerWorstMild{} on
+NPR. Moving the threshold trades one attack for the other
+(Table~\ref{tab:thresholds}): on ViT-B/16 the worst-path BPCER falls from
+\ExDinoBOrigAtQNinetyImdbBpcerWorst{} at the 90th percentile to
+\ExDinoBOrigAtFfhqDevImdbBpcerWorst{} when calibrated on FFHQ development
+photographs, while 18-path success rises from
 \ExDinoBOrigAtQNinetyFakeAnyAcceptAnyPath{} to
-\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}; over all 30 system--rule pairs, the
-larger of the two is never below \ExMinMaxAttackAnyRule{}. If the screener refuses files below 112
-pixels, the most damaging admissible path is at most \ExGateMaxDrop{} points
-less damaging than the worst shared path, for every system and both attacks.
+\ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}. Calibrating on validation reals
+processed along all 18 paths lowers that BPCER to
+\AdDinoBOrigAtPooledImdbBpcerWorst{} but lets \AdDinoBOrigAtPooledFakeAny{} of
+fakes through (post hoc). Over the 30 system--rule pairs of the first five rules,
+the larger of the two is at least \ExMinMaxAttackAnyRule{}. If the screener
+refuses files below 112 pixels, the most damaging admissible path is at most
+\ExGateMaxDrop{} points less damaging than the worst shared path, for every
+system and both attacks.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its
-operating threshold. The systems with large swap gaps (the frozen-backbone
+operating threshold: 18-path laundering or worst-path discrediting reaches at
+least \ExMinMaxAttackAnyRule{} under every threshold rule. The systems with large swap gaps (the frozen-backbone
 heads and NPR) can be discredited with one fixed path. UnivFD and the 7B
 detector have near-zero gaps but can be laundered, which
 only fixed-threshold rates on processed fakes reveal.

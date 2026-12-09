@@ -43,7 +43,9 @@ def pct(x: float) -> str:
 
 
 def pp(x: float, sign: bool = True) -> str:
-    return f"{100 * x:+.1f}" if sign else f"{100 * abs(x):.1f}"
+    if not sign:
+        return f"{100 * abs(x):.1f}"
+    return f"{100 * x:+.1f}".replace("-", "\\ensuremath{-}")  # same minus as numbers/explore.tex
 
 
 def ci(lo: float, hi: float, fmt=pct) -> str:
@@ -137,6 +139,8 @@ def main() -> int:
             put(f"Ad{key}AugMinus{rtag}FakeApcerNative", pair, "aiface4", "apcer", "png244", fmt="pp")
             put(f"Ad{key}AugMinus{rtag}ImdbBpcerWorst", pair, "imdb_wiki", "bpcer", "worst", fmt="pp")
             put(f"Ad{key}AugMinus{rtag}FfhqBpcerWorst", pair, "ffhq", "bpcer", "worst", fmt="pp")
+            put(f"Ad{key}AugMinus{rtag}FakeGain", pair, "aiface4", "accept_given_detected", "any_first_18", fmt="pp")
+            put(f"Ad{key}AugMinus{rtag}FfhqBpcerNative", pair, "ffhq", "bpcer", "png244", fmt="pp")
             for src, stag in (("sdxl_turbo", "Sdxl"), ("pixart_sigma_aligned", "Pixart")):
                 put(f"Ad{key}AugMinus{rtag}{stag}Any", pair, src, "any_accept", "any_first_18", fmt="pp")
         ev = m.reset_index()

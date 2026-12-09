@@ -4,32 +4,29 @@
 
 \paragraph{Storage Biases in Fake-Image Detection.}
 Grommelt et al.~\cite{grommelt2024fake} showed JPEG and size biases on
-GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy, and Sect.~4.2
+GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy, and their aligned training set
 filtered real images to 450--550\,px ($\sim$320k to $\sim$75k) with JPEG~96
 and crop/resize on end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
 separates transformation bias from low robustness and tracks per-image score
 shifts. In a synthetic RAISE-1k/FLUX example it trains detectors with either
 class compressed and reports accuracy at a 0.5 threshold over a grid of real
 and fake JPEG qualities, the closest precedent for our swap test and for
-reversing the training link; it also studies resizing, but not on faces.
+reversing the training link; it also studies resizing.
 Stay-Positive~\cite{rajan2025staypositive} shows that detectors exploit
 spurious real-image cues such as compression and proposes objectives that
-ignore real-image features. Unlike Grommelt et al.\ and BIAS-ID, we show that a
-low AUROC swap gap gives a false sense of security versus class-wise errors
-(APCER/BPCER, Sect.~\ref{sec:threat}) at a fixed threshold calibrated to a
-target false-rejection rate, that discrediting genuine photos via storage
-changes is a distinct threat separate from laundering, and that defenses must
-be evaluated against an adaptive attacker choosing storage paths rather than
-static test processing. We claim neither the biases nor the idea of processing the classes
-separately as new.
+ignore real-image features. Beyond Grommelt et al.\ and BIAS-ID, we show on
+two of seven systems that a low AUROC swap gap coexists with high class-wise
+errors (APCER/BPCER, Sect.~\ref{sec:threat}) at a threshold calibrated to a
+target false-rejection rate, treat discrediting genuine photos via storage as a
+threat distinct from laundering, and evaluate defenses against an attacker who
+chooses storage paths rather than against static test processing.
 
 \paragraph{Frozen Foundation-Model Detectors.}
 Linear probes on frozen foundation models are strong cross-generator
 detectors: UnivFD~\cite{ojha2023univfd} on CLIP features, frozen
 DINOv3~\cite{huang2025rethinking}, and DINOv3-Linear in Simplicity
-Prevails~\cite{zhou2026simplicity}, which matches specialized detectors and
-improves in-the-wild accuracy, yet remains vulnerable to recapture,
-transmission, VAE reconstruction and localized editing. Pagon et
+Prevails~\cite{zhou2026simplicity}, whose authors report weaknesses to
+transmission and recapture. Pagon et
 al.~\cite{pagon2026benchmarks} use frozen self-supervised probes to audit
 deepfake benchmarks and argue that their scores partly reflect what generic
 representations already separate. We ask a complementary question of these
@@ -39,12 +36,13 @@ generalize \emph{on}, and whether an attacker can exploit it.
 \paragraph{Attacks and Robustness.}
 Adversarial perturbations evade deepfake detectors in white- and black-box
 settings~\cite{carlini2020evading,hussain2021adversarial}; Carlini and Farid
-also cause genuine images to be classified as fake, and motivate detection with
-the screening of profile photos. Anti-forensic processing can hide compression traces
-from forensic analysis~\cite{stamm2011antiforensics}. Our attacker needs neither
-and only chooses among routine storage operations. Robustness evaluations
+also cause genuine images to be classified as fake, and genuine images can be
+made to look watermarked~\cite{saberi2024robustness}. Anti-forensic processing
+can hide compression traces~\cite{stamm2011antiforensics}, and image-scaling
+attacks craft pixels that a known resizer turns into another
+image~\cite{xiao2019seeing,quiring2020adversarial}, making preprocessing an
+attack surface. Our attacker needs none of this and only chooses among routine
+storage operations. Robustness evaluations
 compress or resize test images~\cite{wang2020cnn,corvi2023detection} and report
-the loss of detection, but do not cross storage between the classes. The swap
-test does so on fixed images, which measures how much a detector's ranking
-depends on how each class is stored, and we report
-class-wise errors at a threshold calibrated on genuine images.
+the loss of detection, but do not cross storage between the classes, as the
+swap test does on fixed images.

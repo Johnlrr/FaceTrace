@@ -32,7 +32,9 @@ Fourier features, training-only standardization, and L2 logistic regression
 \emph{linked} and \emph{balanced} heads share both variants of every training
 image and equal-weight standardization over variants. Linked real 244/112 weights
 are $0.9/0.1$, fake weights $0.1/0.9$; balanced weights are $0.5/0.5$ for both
-classes. Each image's total weight is one.
+classes. Each image's total weight is one. Training fakes stored below 244
+pixels are upsampled for their 244-pixel variant, so a head can still learn
+upsampling traces.
 
 \subsection{Evaluation}\label{sec:metrics}
 AUROC treats fake as positive and equally averages four generator groups.
@@ -46,7 +48,7 @@ original files for original/Fourier, 244-pixel variants for intervention heads.
 APCER is the fake fraction with $s\leq t$; BPCER the real fraction with $s>t$.
 Thresholds stay fixed across test cells; test BPCER need not equal 5\%.
 
-\subsection{Further Systems, Generator and Defenses}\label{sec:systems}
+\subsection{Further Systems, Generators and Defenses}\label{sec:systems}
 \emph{Backbones.} We repeat the original head and a sweep of resolution weights
 on frozen CLIP ViT-L/14~\cite{radford2021clip} (projected image embedding),
 DINOv2 ViT-L/14~\cite{oquab2024dinov2} and DINOv3 ViT-L/16 (final CLS), with the
@@ -58,30 +60,33 @@ $w=0.5$ are the linked and balanced heads, and $w=0.1$ reverses the link
 
 \emph{Published detectors.} NPR~\cite{tan2024npr} and
 UnivFD~\cite{ojha2023univfd} are scored with their released weights and the
-preprocessing of their official test scripts, and
+preprocessing of their official test scripts (UnivFD upsamples inputs below its
+224-pixel crop instead of padding), and
 the DINOv3-Linear detector of Simplicity Prevails~\cite{zhou2026simplicity}
 (frozen ViT-7B/16 and a linear head) with its released checkpoint. They were
 not trained on AI-Face, so they show how released detectors respond to
 storage, not the effect of AI-Face's link. Their threshold is the 95th
 percentile of real validation scores (IMDB-WIKI originals of group six).
 
-\emph{Out-of-benchmark generator.} We generate 1,000 SDXL-Turbo~\cite{sauer2023add}
+\emph{Out-of-benchmark generators.} We generate 1,000 SDXL-Turbo~\cite{sauer2023add}
 portraits (one step, seeds 0--999, 36 prompt templates crossing age, gender and
 ethnicity), resize them to $244\times244$ PNG, and score them with all four
-fold heads, none of which saw this generator.
+fold heads, none of which saw this generator; PixArt-$\Sigma$ faces are
+described in Appendix~\ref{app:explore}.
 
 \emph{Defenses.} On DINOv3 ViT-B/16 we cross four-variant training (PNG and
 JPEG~95 at 244 and 112 pixels, weight 0.25 each) with canonicalization $C$
 (downscale to 112 pixels, JPEG~90, applied in training and, at test time, after the attacker's path).
-Thresholds follow each head's preprocessing of validation reals.
+\emph{Path augmentation} trains on all 18 paths of every image, weight $1/18$
+each. Thresholds follow each head's preprocessing of validation reals.
 
 \subsection{Attack Metrics}\label{sec:attack-metrics}
 At each head's fixed threshold we compute, per path, APCER on the four held-out
 PNG sources (equally averaged) and BPCER on test IMDB-WIKI and FFHQ. The
 \emph{worst path} is the single path with the highest mean rate; the
 \emph{per-source worst} lets each source take its own path; both are reselected
-in every bootstrap draw. \emph{Adaptive
-success} is the fraction of fakes accepted on at least one of the 18 paths.
+in every bootstrap draw. \emph{18-path success} is the fraction of fakes
+accepted on at least one of the 18 paths.
 Defenses are compared on the fakes that both the defended and the original head
 detect without processing, with paired differences. \emph{Same-path AUROC}
 passes reals and fakes through the same path; it separates loss of
@@ -96,12 +101,13 @@ The design followed a pilot and metadata audit; \BaoPilotOverlap{} images overla
 the pilot. Predefined sensitivity analyses exclude Inpainting and remaining pilot
 overlap without refitting. Local pooling, added after the first lock, is exploratory, as are the
 analyses of Sects.~\ref{sec:systems} and~\ref{sec:attack-metrics}. Except as noted next, these were
-specified in a dated addendum to the registration before their test scores were computed. The
-per-source worst path, the adaptive comparison and same-path AUROC were added to the addendum after
+specified in a dated protocol addendum (7 December) before their test scores were computed. The
+per-source worst path, the paired defense comparison and same-path AUROC were added to it after
 the DINOv3 ViT-B/16 and CLIP results had been seen, but before any other system was scored. The
 blind and size-gate analyses of Sect.~\ref{sec:prevalence}, and reading the prespecified cumulative
 success curve at two submissions, were added after all systems had been scored and are post hoc, as
 are the comparisons against the linked head, mild paths, the target-blind path order, alternative
 thresholds, and the ViT-L/16, 224-pixel and aligned-source analyses, all specified in a second dated
-addendum (8 December).
+addendum (8 December). A third (9 December) added path augmentation, a threshold
+calibrated on processed genuine images, the attack's gain and per-source maxima.
 
