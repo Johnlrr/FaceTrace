@@ -270,6 +270,14 @@ def main() -> int:
             put(f"Nu{key}{ptag}AnyReject", "detector", pop, "any_reject", "any_first_18")
             put(f"Nu{key}Null{ptag}AnyReject", "detector", pop, "any_reject", "any_null_18")
             put(f"Nu{key}Smn{ptag}AnyReject", sn, pop, "any_reject", "any_first_18", fmt="pp")
+        # same-path AUROC (FFHQ reals) unprocessed and on the worst laundering path: signal kept, threshold drifts
+        pa = ROOT / "results/explore" / run / "path_auroc.csv"
+        if pa.exists():
+            au = pd.read_csv(pa).set_index(["path", "real_source", "fake"]).auroc
+            for fake, ftag in (("aiface4", ""), ("sdxl_turbo", "Sdxl")):
+                for path, qtag in (("png244", "Native"), ("png112_jpegq75", "SmallJpeg")):
+                    if (path, "ffhq", fake) in au.index:
+                        macros[f"Nu{key}{ftag}FfhqAuroc{qtag}"] = f"{au[(path, 'ffhq', fake)]:.2f}"
         # fresh-fake baseline: 18 independent new fakes at the unprocessed miss rate
         for pop, ptag in (("aiface4", ""), ("sdxl_turbo", "Sdxl")):
             ix = ("detector", pop, "apcer", "png244")

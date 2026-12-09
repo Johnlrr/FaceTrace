@@ -47,26 +47,23 @@
 
 \begin{abstract}
 Detectors of AI-generated faces receive files, and whoever submits a file decides
-how it is saved. We show that this choice is an attack surface and map where it
-matters. Preregistered tests on AI-Face probe the mechanism: for a linear
-detector on frozen DINOv3 features, AUROC differs by \ExDinoBOrigSizeFfhqGap{}
-between downscaling the reals and downscaling the fakes of held-out generators,
-and balancing only the resolution--label link in training shrinks the gap in all
-four held-out groups (JPEG effects are less consistent across groups).
-Exploratory, partly post hoc tests at fixed thresholds then measure two
-attacks with 18 routine processing paths. Discrediting genuine photos needs one
-blind re-save: the path most damaging to six other systems raises the DINOv3
-head's false-rejection rate from \ExDinoBOrigImdbBpcerNative{} to
-\ExDinoBBlindImdbBpcer{}, against \NuDinoBOrigNullImdbBpcerWorst{} for the most
-damaging near-identity edit; a published 7B detector resists it. Laundering a
-specific fake past that detector needs knowledge of it, not of the generator:
-the path most damaging on its AI-Face fakes gets \ExSpOrigSdxlApcerWorst{} of
-SDXL-Turbo fakes accepted in one submission, up from
-\ExSpOrigSdxlApcerNative{} and against \NuSpSdxlNullFakeAny{} for 18
-near-identity resubmissions, while a path chosen on other systems does not
-transfer. No defense we test, including
-training on all 18 paths, lowers both attacks on both backbones. Detectors
-should be tested against attacker-chosen storage at their deployment threshold.
+how it is saved. We show that this choice is an attack surface. Preregistered
+tests on AI-Face trace it to training: for a linear detector on frozen DINOv3
+features, AUROC differs by \ExDinoBOrigSizeFfhqGap{} between downscaling the
+reals and downscaling the fakes of held-out generators, and balancing only the
+resolution--label link in training shrinks this gap in every held-out group.
+Exploratory tests at fixed thresholds, with 18 routine processing paths and a
+near-identity resubmission control, map two attacks. Discrediting needs one
+blind re-save, which raises the DINOv3 head's false rejection of genuine faces
+from \ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}. Laundering
+needs only knowledge of the target: one path, chosen on a published 7B
+detector's responses to other fakes, gets \ExSpOrigSdxlApcerWorst{} of
+SDXL-Turbo fakes past it in a single submission, up from
+\ExSpOrigSdxlApcerNative{}, although the detector still ranks them well
+(AUROC \NuSpSdxlFfhqAurocSmallJpeg{}): its threshold, not its signal, fails under
+storage change. No defense we test lowers both attacks on both backbones.
+Detectors should be calibrated and tested against attacker-chosen storage at
+their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 

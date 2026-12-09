@@ -55,8 +55,9 @@ Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
 resists discrediting, yet the path most damaging on its AI-Face fakes gets
 \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes past it in one submission, up from
 \ExSpOrigSdxlApcerNative{} and against \NuSpSdxlNullFakeAny{} for 18
-near-identity resubmissions; a path chosen on other systems, or one retry, does
-not help.
+near-identity resubmissions. Its same-path AUROC stays at
+\NuSpSdxlFfhqAurocSmallJpeg{}: storage moves its threshold, not its signal,
+whereas NPR's signal inverts (AUROC \NuNprSdxlFfhqAurocSmallJpeg{}).
 
 Defenses trade one attack for the other. Canonicalizing inputs (downscale to
 112 pixels and re-encode before scoring) and training on all 18 paths cut the
@@ -68,7 +69,7 @@ attacker gets accepted.
 \paragraph{Contributions.}
 \begin{itemize}
 \item A threat model in which the submitter controls storage, with two attacks,
-three attacker strengths, two deployment contexts, and baselines that say when
+four attacker strengths, two deployment contexts, and controls that say when
 storage beats repetition or fresh fakes (Sect.~\ref{sec:threat}).
 \item \emph{Preregistered} evidence on DINOv3 ViT-B/16 that an imposed
 class--storage link in training is sufficient to set the resolution bias:
@@ -76,9 +77,9 @@ balancing only that link shrinks a linked head's gap by \BaoReduction{}, in all
 four held-out groups (Sect.~\ref{sec:intervention}).
 \item An \emph{exploratory} map across seven systems and two outside
 generators: one blind re-save discredits genuine photos on the systems whose
-scores track storage, and storage search launders specific fakes past the
-others, including the 7B detector, given knowledge of the target or decision
-feedback (Sect.~\ref{sec:prevalence}).
+scores track storage, and one informed submission launders specific fakes past
+the 7B detector, whose threshold, not its signal, fails under storage change
+(Sect.~\ref{sec:prevalence}).
 \item An \emph{exploratory} evaluation of defenses and their costs, and
 recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
 \end{itemize}

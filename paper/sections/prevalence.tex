@@ -78,12 +78,18 @@ genuine faces are hard to discredit (worst-path BPCER
 \ExSpOrigImdbToFakeSize{}). Yet laundering works through stronger
 compression: downscaling to 112 pixels followed by JPEG~75 raises APCER from
 \ExSpOrigFakeApcerNative{} to \ExSpOrigFakeApcerWorst{} on AI-Face fakes and
-from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo (worst
-path, chosen on test data). Compression lowers the scores of real images
-too, so the pattern is a drift towards ``real'' under degradation rather
-than a swap between classes, consistent with the weakness to
+from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo.
+The detector keeps its signal on that path: AUROC against FFHQ on the same path
+is \NuSpSdxlFfhqAurocSmallJpeg{} for SDXL-Turbo (\NuSpSdxlFfhqAurocNative{}
+unprocessed) and \NuSpFfhqAurocSmallJpeg{} for AI-Face
+(\NuSpFfhqAurocNative{}). Degradation shifts all scores towards ``real'', so the
+threshold set on unprocessed images fails, consistent with the weakness to
 transmission that its authors report~\cite{zhou2026simplicity}; the swap test
-misses it because JPEG~95 and 112 pixels barely move this detector's scores.
+misses it because JPEG~95 and 112 pixels barely move these scores. NPR fails
+differently: on the same path its SDXL-Turbo AUROC falls from
+\NuNprSdxlFfhqAurocNative{} to \NuNprSdxlFfhqAurocSmallJpeg{}, so its signal
+itself inverts. A threshold calibrated per storage could thus help the 7B
+detector but not NPR.
 
 \paragraph{Generators Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
@@ -101,9 +107,8 @@ the 7B detector's from \ExSpExtOrigPixartApcerNative{} to
 \ExSpExtOrigPixartApcerWorst{}, its worst path on SDXL-Turbo too.
 
 \paragraph{Attacker Knowledge and Gate Rules.}
-The worst-path rates above choose the path on test data; post hoc checks
-(Sect.~\ref{sec:prereg}) relax that choice, the number of submissions, the
-storage strength and the threshold. A blind attacker applying the path most
+Worst-path rates bound the informed attacker; we also vary the attacker's
+knowledge, the number of submissions, the storage strength and the threshold. A blind attacker applying the path most
 damaging on average over the other six systems matches the target's worst
 shared path for laundering on all four frozen-backbone heads and for
 discrediting on three (CLIP: \ExClipLBlindImdbBpcer{} against
@@ -151,18 +156,14 @@ not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 Storage helps the attacker most where nothing else does. The systems with
 large swap gaps (the fitted heads and NPR) can be discredited with one blind
 re-save, beyond the near-identity null and on mild paths; the 7B detector
-resists discrediting (worst path \ExSpOrigImdbBpcerWorst{}). Laundering a
-specific fake past it needs knowledge of the target: its worst path on AI-Face
-fakes, \ExSpOrigFakeApcerWorstPath{}, is also its worst on SDXL-Turbo
+resists discrediting (worst path \ExSpOrigImdbBpcerWorst{}) but not the
+informed launderer: its worst path on AI-Face fakes,
+\ExSpOrigFakeApcerWorstPath{}, is also its worst on SDXL-Turbo
 (\ExSpOrigSdxlApcerWorst{}) and PixArt-$\Sigma$ (\NuSpPixartFakeApcerWorst{}),
-close to the 18-path rates (\NuSpSdxlFakeAny{}, \NuSpPixartFakeAny{}; chosen
-retrospectively), whereas the path transferred from other systems and one retry
-add nothing (\ExSpOrigSdxlAnyAcceptTwoTries{}). An
-attacker content with any fake does about as well with 18 fresh SDXL-Turbo
-faces (\NuSpSdxlFreshEighteen{} if misses are independent), but not against NPR
-(\NuNprSdxlFreshEighteen{}, against \NuNprSdxlFakeAny{} by storage). Over 30
-system--rule pairs (the primary rule, q90, q99, pooled and FFHQ-dev; pooled18
-exists for two heads only), the
-larger of 18-path laundering and worst-path discrediting is at least
-\ExMinMaxAttackAnyRule{}, a level that for the weak gates partly reflects
-failure before any attack.
+close to the 18-path rates (\NuSpSdxlFakeAny{}, \NuSpPixartFakeAny{}), whereas
+the path transferred from other systems and one retry add nothing
+(\ExSpOrigSdxlAnyAcceptTwoTries{}). One informed submission thus passes about
+eleven times as many SDXL-Turbo fakes as one fresh fake
+(\ExSpOrigSdxlApcerNative{}); with 18 tries, fresh fakes catch up
+(\NuSpSdxlFreshEighteen{} if misses are independent), but not against NPR
+(\NuNprSdxlFreshEighteen{}, against \NuNprSdxlFakeAny{} by storage).

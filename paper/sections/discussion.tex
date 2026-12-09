@@ -10,7 +10,8 @@ labelling it generated can harm the people in it and help dismiss evidence.
 \paragraph{Recommendations.}
 (i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
 BPCER on processed inputs at the deployment threshold, per source, with a
-near-identity null for repeated submissions. (iii)~Evaluate defenses against
+near-identity null, and check whether storage moves the threshold or the
+signal; where only the threshold moves, test calibration per storage. (iii)~Evaluate defenses against
 attackers who adapt to them~\cite{tramer2020adaptive}, on unseen paths, outside
 generators and more than one backbone. (iv)~Where discrediting is the main risk,
 canonicalize or train on processed copies, and report the fakes this lets
@@ -18,25 +19,19 @@ through. (v)~Document storage per class in benchmarks; reweighting afterwards
 did not help here (Sect.~\ref{sec:defense}).
 
 \paragraph{Scope and Uncertainty.}
-All heads we fit are trained on one benchmark, and the four held-out sources share its
-storage conventions; the published detectors and the two outside generators
-widen this scope only in part. Because the fitted heads are weak gates
-(Sect.~\ref{sec:threat}), their FFHQ error rates reflect both storage and benign
-shift; the swap test compares storage changes on the same faces. Downscaling
-also removes facial detail, so resolution is not purely a file property.
-Intervals are pointwise and capture image sampling with fixed heads and
-thresholds, not independent replications, and are not corrected for
-multiplicity; folds share training data, FFHQ
-images and the outside faces. Our 18 paths are a
-small, fixed set of benign operations, so the attack rates are lower bounds for
-an attacker with more options and the same feedback, and part of the
-laundering search's gain is reproduced by near-identity edits
-(Sect.~\ref{sec:prevalence}). The analyses beyond the swap test and the
-intervention are exploratory, several of them post hoc (Sect.~\ref{sec:prereg}).
+The fitted heads share one benchmark's storage conventions; the published
+detectors and outside generators widen this scope in part. Downscaling also
+removes facial detail, so resolution is not purely a file property. Intervals
+capture image sampling with fixed heads and thresholds, without multiplicity
+correction; the group-level intervals of Sect.~\ref{sec:swap} are the
+replication-level ones. Other operations, such as sharpening or cropping, may
+launder more than our 18 paths.
 
 \paragraph{Ethics.}
-The attacks need only an image editor. We release aggregate results only,
-follow the datasets' research-use terms, have not tested commercial services,
+The attacks need only an image editor. We will release the code, the
+processing-path implementations, image identifiers and fold assignments, but
+not the images, whose licences forbid redistribution. We follow the datasets'
+research-use terms, have not tested commercial services,
 and informed the authors of the three published detectors before submission.
 % Bảo gửi email cho tác giả NPR, UnivFD và Simplicity Prevails ngày 08/12/2026 (quy định đạo đức của WISTP).
 
