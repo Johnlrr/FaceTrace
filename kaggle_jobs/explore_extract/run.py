@@ -101,7 +101,8 @@ def build_jobs(job_sets: list[str]):
             chosen = images
             if PARAMETERS.get("null_fakes_only"):  # addendum 09/12 section 7: the 7B detector's fakes only
                 chosen = images[images.image_id.isin(set(main.loc[main.label == 1, "image_id"]))]
-            parts.append(chosen.merge(pd.DataFrame({"variant": [*NULL, *UNSEEN]}), how="cross"))
+            start, stop = PARAMETERS.get("null_variant_slice", [0, None])  # split one backbone across kernels
+            parts.append(chosen.merge(pd.DataFrame({"variant": [*NULL, *UNSEEN][start:stop]}), how="cross"))
         elif job_set == "nullext":  # addendum 09/12 section 7: null set and unseen paths of the outside generators
             from src.swaptest.explore_variants import NULL, UNSEEN
             roots = {"sdxl_turbo": Path(PARAMETERS["sdxl_dir"]) if PARAMETERS.get("sdxl_dir") else find("sdxl_turbo", "dir")}
