@@ -52,7 +52,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.swaptest import explore  # noqa: E402
-from src.swaptest.explore_variants import EXTERNAL_SOURCES, PATHS  # noqa: E402
+from src.swaptest.explore_variants import EXTERNAL_SOURCES, NULL, PATHS, UNSEEN  # noqa: E402
 from src.swaptest.heads import C, MAX_ITER, TOL, standardization  # noqa: E402
 from src.swaptest.scores import fold_roles  # noqa: E402
 from src.swaptest.stats import LEVELS, SOURCE_BY_GROUP, cluster_weights  # noqa: E402
@@ -172,6 +172,8 @@ def main() -> None:
     p.add_argument("--path-order", default="", help="comma list: target-blind path order (addendum 08/12 section 3)")
     p.add_argument("--aug", action="store_true", help="add the aug18 head and pooled18 thresholds (addendum 09/12)")
     p.add_argument("--heads", default="", help="comma list: keep only these heads (default: all available)")
+    p.add_argument("--extra", action="store_true",
+                   help="score the null set and unseen storage paths where present (addendum 09/12 section 6)")
     args = p.parse_args()
     out = args.out or REPO_ROOT / "results/explore" / args.name
     out.mkdir(parents=True, exist_ok=True)
@@ -225,6 +227,8 @@ def main() -> None:
             if sorted(heads) != sorted(keep):
                 raise ValueError(f"unknown heads in --heads: {sorted(set(keep) - set(heads))}")
     result["heads"] = list(heads)
+    extra = [v for v in (*NULL, *UNSEEN) if v in store.variants] if args.extra else []
+    result["extra_paths"] = extra
     for fold in fold_list:
         if args.detector:
             val_reals = main_df[(main_df.fold_group == 6) & (main_df.label == 0)].image_id.to_numpy()
@@ -247,7 +251,7 @@ def main() -> None:
                 thr_variants = list(dict.fromkeys([spec["thr"], "orig", "png244", "jpeg244", "png112"]))
                 if args.aug and head in ALT_HEADS:  # addendum 09/12: val reals on every path (pooled18)
                     thr_variants = list(dict.fromkeys(thr_variants + list(PATHS)))
-            req = [(val_reals, thr_variants), (ffhq_dev_ids, ["png244"])] + [(pools[k][0], list(PATHS)) for k in test_pops]
+            req = [(val_reals, thr_variants), (ffhq_dev_ids, ["png244"])] + [(pools[k][0], list(PATHS) + extra) for k in test_pops]
             for ids, paths in req:
                 for path in paths:
                     variant = spec["prefix"] + path if path != spec["thr"] else path
@@ -416,6 +420,37 @@ def main() -> None:
                             **base_meta)
                     add(acc[:, mild_cols].any(axis=1).astype(float), pop, head=hname, path="any_mild",
                         metric="any_accept", **base_meta)  # addendum 08/12 section 2
+                if extra:  # addendum 09/12 section 6: null search and unseen paths, primary threshold
+                    t = thr[head, fold]
+                    xm = {q: logits.reindex(pd.MultiIndex.from_arrays(
+                        [ids, [q] * len(ids), [head] * len(ids), [fold] * len(ids)])).to_numpy() for q in extra}
+                    sets = {"null": [q for q in NULL if q in xm and not np.isnan(xm[q]).all()],
+                            "unseen": [q for q in UNSEEN if q in xm and not np.isnan(xm[q]).all()]}
+                    kind = "apcer" if is_fake else "bpcer"
+                    if is_fake:
+                        hit0 = mat[:, 0] <= t
+                        hit_paths = (np.nan_to_num(mat, nan=np.inf) <= t)
+                    else:
+                        hit0 = mat[:, 0] > t
+                        hit_paths = (np.nan_to_num(mat, nan=-np.inf) > t)
+                        add(hit_paths.any(axis=1).astype(float), pop, head=head, path="any_first_18",
+                            metric="any_reject", **base_meta)
+                    any_metric = "any_accept" if is_fake else "any_reject"
+                    for name, qs in sets.items():
+                        if not qs:
+                            continue
+                        xs = np.stack([xm[q] for q in qs], axis=1)
+                        hits = (np.nan_to_num(xs, nan=np.inf) <= t) if is_fake else (np.nan_to_num(xs, nan=-np.inf) > t)
+                        for j, q in enumerate(qs):
+                            if not np.isnan(xs[:, j]).all():
+                                add(hits[:, j].astype(float), pop, head=head, path=q, metric=f"{kind}_{name}", **base_meta)
+                        tag = f"any_{name}_{len(qs) + 1}"
+                        add((hit0 | hits.any(axis=1)).astype(float), pop, head=head, path=tag, metric=any_metric,
+                            **base_meta)
+                        if is_fake:
+                            det = ~hit0
+                            add(((det & hits.any(axis=1)).astype(float), det.astype(float)), pop, head=head, path=tag,
+                                metric="accept_given_detected", **base_meta)
     pairs = [(a, b) for a, b in PAIRS if a in heads and b in heads]
     if "orig_head" in heads:  # addendum 8.1 and 08/12 section 1: per-image best of 18 paths, on fakes both heads catch
         refs = [("orig_head", h) for h in heads if h != "orig_head"] + [(b, a) for a, b in pairs if b != "orig_head"]
@@ -499,7 +534,7 @@ def main() -> None:
             w = stat(head, pop_kind, metric, "any_first_18_maxsrc")
             if w is not None:
                 agg.append(row(head, pop_kind, metric, "any_first_18_maxsrc", w[0], w[1]))
-        if metric not in ("apcer", "bpcer"):
+        if metric not in ("apcer", "bpcer", "apcer_null", "bpcer_null", "apcer_unseen", "bpcer_unseen"):
             continue
         for kind in ("worst", "worst_mild"):
             w = stat(head, pop_kind, metric, kind)
@@ -535,6 +570,11 @@ def main() -> None:
                   ("aiface4", "any_accept", "any_mild"), ("imdb_wiki", "bpcer", "worst"),
                   ("imdb_wiki", "bpcer", "worst_mild"), ("ffhq", "bpcer", "worst"), ("imdb_wiki", "bpcer", "png244"),
                   ("ffhq", "bpcer", "png244"), ("aiface4", "accept_given_detected", "any_first_18")]
+    pair_stats += [("aiface4", "any_accept", "any_unseen_7"), ("aiface4", "accept_given_detected", "any_unseen_7"),
+                   ("aiface4", "apcer_unseen", "worst_per_source"), ("imdb_wiki", "bpcer_unseen", "worst"),
+                   ("ffhq", "bpcer_unseen", "worst"), ("imdb_wiki", "any_reject", "any_unseen_7"),
+                   ("aiface4", "any_accept", "any_null_18"), ("imdb_wiki", "any_reject", "any_first_18"),
+                   ("imdb_wiki", "any_reject", "any_null_18")]  # addendum 09/12 section 6
     pair_stats += [(src, m, k) for src in ext for m, k in (("apcer", "png244"), ("apcer", "worst"),
                                                            ("any_accept", "any_first_18"), ("any_accept", "any_mild"))]
     for a_head, b_head in pairs:
@@ -542,6 +582,19 @@ def main() -> None:
             a, b = stat(a_head, pop_kind, metric, kind), stat(b_head, pop_kind, metric, kind)
             if a is not None and b is not None:
                 agg.append(row(f"{a_head}-{b_head}", pop_kind, metric, kind, a[0] - b[0], a[1] - b[1]))
+    if extra:  # addendum 09/12 section 6: storage search minus null search, within a head (shared draws)
+        contrasts = [("aiface4", "any_accept", "any_first_18", "any_accept", "any_null_18"),
+                     ("aiface4", "accept_given_detected", "any_first_18", "accept_given_detected", "any_null_18"),
+                     ("aiface4", "apcer", "worst_per_source", "apcer_null", "worst_per_source"),
+                     ("imdb_wiki", "any_reject", "any_first_18", "any_reject", "any_null_18"),
+                     ("ffhq", "any_reject", "any_first_18", "any_reject", "any_null_18"),
+                     ("imdb_wiki", "bpcer", "worst", "bpcer_null", "worst"),
+                     ("ffhq", "bpcer", "worst", "bpcer_null", "worst")]
+        for head in heads:
+            for pop_kind, m1, k1, m2, k2 in contrasts:
+                a, b = stat(head, pop_kind, m1, k1), stat(head, pop_kind, m2, k2)
+                if a is not None and b is not None:
+                    agg.append(row(f"{head}|storage-null", pop_kind, m1, k1, a[0] - b[0], a[1] - b[1]))
     pd.DataFrame(agg).drop_duplicates(["head", "pop", "metric", "path"]).to_csv(out / "rates_mean.csv", index=False)
 
     # ---------------------------------------------------------------- AUROC on the same path (addendum 8.1)

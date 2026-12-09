@@ -3,7 +3,7 @@
 Parameters (RESEARCH_HARNESS_PARAMETERS):
   runs: [{"name": ..., "features": ["<path suffix under /kaggle/input>/<file>.npy", ...],
           "detector": false, "replicates": 2000, "external": false,
-          "path_order": "<key of results/explore/path_order.json>", "aug": false, "heads": [...]}, ...]
+          "path_order": "<key of results/explore/path_order.json>", "aug": false, "extra": false, "heads": [...]}, ...]
 Each run writes /kaggle/working/<name>/ (quantities, cells, rates, thresholds, fits, result.json).
 """
 
@@ -42,6 +42,8 @@ def main() -> dict:
             args.append("--external")
         if run.get("aug"):  # addendum 09/12: path-augmented head and pooled18 thresholds
             args.append("--aug")
+        if run.get("extra"):  # addendum 09/12 section 6: null set and unseen storage paths
+            args.append("--extra")
         if run.get("heads"):
             args += ["--heads", ",".join(run["heads"])]
         if run.get("path_order"):  # addendum 08/12 section 3: order fixed beforehand from saved aggregates

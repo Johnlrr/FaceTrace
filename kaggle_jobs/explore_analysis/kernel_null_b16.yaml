@@ -1,0 +1,28 @@
+# Addendum 09/12 section 6 (docs/ADDENDUM_20261209.md, post hoc): the heads of kernel_aug_b16.yaml with the
+# content-neutral null set and the unseen storage paths. A separate run; the aug run stays as it is.
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_analysis/kernel_null_b16.yaml --source kaggle_jobs/explore_analysis
+kernel:
+  id: boinhbo/facetrace-null-b16
+  title: FaceTrace Null b16
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-extract
+    - dinhbaobao/facetrace-explore-dinov3b
+    - dinhbaobao/facetrace-explore-batch1
+    - boinhbo/facetrace-explore-batch5c
+    - boinhbo/facetrace-explore-aug
+    - dinhbaobao/facetrace-explore-null
+  parameters:
+    runs:
+      - {name: dinov3_vitb16_null, features: [facetrace-extract/cls.npy, facetrace-explore-dinov3b/feats.npy, facetrace-explore-aug/aug_dinov3_vitb16/feats.npy, facetrace-explore-null/null_dinov3_vitb16/feats.npy, facetrace-explore-batch1/sdxl_dinov3_vitb16/feats.npy, facetrace-explore-batch5c/ext_dinov3_vitb16/feats.npy], external: true, aug: true, extra: true, heads: [orig_head, w90, w50, joint_balanced, aug18], path_order: dinov3_vitb16_full}
+  timeout_seconds: 14400
+  poll_interval_seconds: 60
+  required_outputs: [result.json, dinov3_vitb16_null/rates_mean.csv, dinov3_vitb16_null/thresholds_alt.csv, dinov3_vitb16_null/path_auroc.csv]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}
