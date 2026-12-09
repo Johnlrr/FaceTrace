@@ -130,15 +130,15 @@ photographs, while 18-path success rises from
 \ExDinoBOrigAtFfhqDevFakeAnyAcceptAnyPath{}. Calibrating on validation reals
 processed along all 18 paths lowers that BPCER to
 \AdDinoBOrigAtPooledImdbBpcerWorst{} but lets \AdDinoBOrigAtPooledFakeAny{} of
-fakes through (post hoc). Over the 30 system--rule pairs of the first five rules,
+fakes through (post hoc). Over the 30 system--rule pairs of the five rules other than pooled18,
 the larger of the two is at least \ExMinMaxAttackAnyRule{}. If the screener
 refuses files below 112 pixels, the most damaging admissible path is at most
 \ExGateMaxDrop{} points less damaging than the worst shared path, for every
 system and both attacks.
 
-\paragraph{Storage or Repetition?}
+\paragraph{Storage or Near-Threshold Noise?}
 Eighteen submissions can succeed without any change of storage when scores lie
-near the threshold. A content-neutral null, the unchanged file and 17
+near the threshold. A near-identity null, the unchanged file and 17
 near-identity edits (mirror, 1--2 pixel shifts, $\pm$1--2 grey levels, all
 lossless; post hoc, Table~\ref{tab:null}), separates the two. On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
@@ -146,7 +146,7 @@ null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigSmnFakeAnyCI{}; ViT-L/16: \NuDinoThreeLOrigSmnFakeAny{},
 \NuDinoThreeLOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on detected fakes
 (\NuDinoBOrigNullFakeGain{} of \NuDinoBOrigFakeGain{}; ViT-L/16:
-\NuDinoThreeLOrigNullShareOfGain{}) is repetition alone.
+\NuDinoThreeLOrigNullShareOfGain{}) needs no change of storage.
 Discrediting is a storage effect: some null edit rejects
 \NuDinoBOrigNullImdbAnyReject{} of genuine IMDB-WIKI faces, some storage path
 \NuDinoBOrigImdbAnyReject{}.

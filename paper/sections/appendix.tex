@@ -65,6 +65,28 @@ Rates are percentages, differences are percentage points paired with the
 original head, and brackets give 95\% cluster-bootstrap intervals (2,000 draws,
 shared across heads), conditional on the fitted heads.
 Fig.~\ref{fig:attack-heatmap} shows every system on every storage path.
+Table~\ref{tab:status} gives the status of every analysis.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Status of each analysis. ``Before scores'': specified before any test
+score of that analysis was computed; ``post hoc'': specified after related
+results had been seen.}\label{tab:status}
+\begin{tabular}{@{}p{0.52\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Analysis & Status \\
+\midrule
+Swap test, real-side effect, reweighting intervention, weight sweep, sensitivity analyses & Preregistered (4 Dec.), before fitting and scoring \\
+Local pooling & Exploratory, added after the first lock \\
+Further systems, generators and defenses; attack metrics (Sects.~\ref{sec:systems}--\ref{sec:attack-metrics}) & Exploratory, addendum of 7 Dec., before scores \\
+Per-source worst path, paired defense comparison, same-path AUROC & Added to the 7 Dec.\ addendum after ViT-B/16 and CLIP results, before other systems \\
+Blind and size-gate analyses; success curve read at two submissions & Post hoc, after all systems were scored \\
+Linked-head comparisons, mild paths, target-blind order, alternative thresholds, ViT-L/16, 224-pixel and aligned-source analyses & Post hoc, addendum of 8 Dec. \\
+Path augmentation, pooled18 threshold, gain, per-source maxima & Post hoc, addendum of 9 Dec., before extraction \\
+Near-identity null and unseen paths & Post hoc, addendum of 9 Dec., before extraction \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \emph{PixArt-$\Sigma$ faces (post hoc, 8 December addendum).} We generate 1,000
 images with PixArt-$\Sigma$ XL~\cite{chen2024pixartsigma}
@@ -83,7 +105,7 @@ unchanged; its threshold uses original validation files, as for four-variant
 training. The \emph{pooled18} rule instead fixes the threshold at the 95th
 percentile of validation reals pooled over all 18 paths.
 
-\emph{Content-neutral null and unseen paths (post hoc, second part of the 9
+\emph{Near-identity null and unseen paths (post hoc, second part of the 9
 December addendum, fixed before extraction).} The null search submits the
 unchanged file and 17 near-identity edits of the same 244-pixel image, all saved
 as lossless PNG: a horizontal mirror; shifts by 1 or 2 pixels in each direction
@@ -149,9 +171,9 @@ Canon.\ 224 + four-var. & \ex{ExDinoThreeLCanonLargeJointFakeApcerNative} & \ex{
 
 \begin{table}[ht]
 \centering
-\caption{Storage or repetition? (post hoc, second part of the 9 December addendum.)
+\caption{Storage or near-threshold noise? (post hoc, second part of the 9 December addendum.)
 Fakes accepted on at least one of 18 submissions, on the storage paths and on the
-content-neutral null set (unchanged file and 17 near-identity edits), with their
+near-identity null set (unchanged file and 17 near-identity edits), with their
 paired difference (95\% interval); gain on fakes detected unprocessed for both;
 genuine IMDB-WIKI faces rejected on at least one of the 18 submissions; and, on
 six storage paths outside the 18, fakes accepted on at least one of seven

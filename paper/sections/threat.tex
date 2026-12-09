@@ -18,7 +18,11 @@ of live capture~\cite{enisa2022remote,cen18099}. \emph{Open platforms}
 (profile photos, content moderation, fact-checking) allow strong paths
 (downscaling below 200\,px or heavier compression), downscaled reposts and repeated
 submissions; our 18-path results assume decision feedback, no deduplication
-hash and no lockout after repeated rejections.
+hash and no lockout after repeated rejections. The heads we fit on AI-Face are
+weak gates before any attack (ViT-B/16 misses \ExDinoBOrigFakeApcerNative{} of
+unprocessed fakes and rejects \ExDinoBOrigFfhqBpcerNative{} of unprocessed FFHQ
+photos): they serve the mechanism study, and the published detectors, chiefly
+the 7B detector, are the security case.
 
 \paragraph{Attacker.}
 The attacker controls file storage by applying a path $\pi\in\Pi$ of routine

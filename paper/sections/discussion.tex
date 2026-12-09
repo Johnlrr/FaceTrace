@@ -10,7 +10,7 @@ help dismiss inconvenient evidence.
 \paragraph{Recommendations.}
 (i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
 BPCER on processed inputs at the deployment threshold, per source, with a
-content-neutral null for repeated submissions. (iii)~Evaluate defenses against
+near-identity null for repeated submissions. (iii)~Evaluate defenses against
 attackers who adapt to them~\cite{tramer2020adaptive}, on unseen paths, outside
 generators and more than one backbone. (iv)~Where discrediting is the main risk,
 canonicalize or train on processed copies, and report the fakes this lets
@@ -20,19 +20,17 @@ reweighting afterwards is no substitute (Sect.~\ref{sec:defense}).
 \paragraph{Scope and Uncertainty.}
 All heads we fit are trained on one benchmark, and the four held-out sources share its
 storage conventions; the published detectors and the two outside generators
-widen this scope only in part. The heads we fit
-are weak gates: the ViT-B/16 head misses \ExDinoBOrigFakeApcerNative{} of
-unprocessed fakes and rejects \ExDinoBOrigFfhqBpcerNative{} of unprocessed FFHQ
-photos, so FFHQ rates mix storage with benign shift; the swap test and
-real-side effects isolate storage, the rates do not, and the 7B detector's
-results do not rest on this weakness. Downscaling also removes facial detail,
+widen this scope only in part. Because the fitted heads are weak gates
+(Sect.~\ref{sec:threat}), their FFHQ rates mix storage with benign shift; the
+swap test, the real-side effects and the null isolate storage. Downscaling also removes facial detail,
 so resolution is not purely a file property.
 Intervals are pointwise and capture image sampling with fixed heads and
-thresholds, not independent replications; folds share training data, FFHQ
+thresholds, not independent replications, and are not corrected for
+multiplicity; folds share training data, FFHQ
 images and the outside faces. Our 18 paths are a
 small, fixed set of benign operations, so the attack rates are lower bounds for
 an attacker with more options and the same feedback, and part of the
-laundering search's gain is repetition rather than storage (Sect.~\ref{sec:prevalence}).
+laundering search's gain needs no change of storage (Sect.~\ref{sec:prevalence}).
 The null and unseen paths cover the DINOv3 heads only. The analyses beyond the swap test and the intervention are
 exploratory, several of them post hoc (Sect.~\ref{sec:prereg}).
 

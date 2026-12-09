@@ -4,9 +4,9 @@
 
 \paragraph{Storage Biases in Fake-Image Detection.}
 Grommelt et al.~\cite{grommelt2024fake} showed JPEG and size biases on
-GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy, and their aligned training set
-filtered real images to 450--550\,px ($\sim$320k to $\sim$75k) with JPEG~96
-and crop/resize on end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
+GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy. Their aligned
+training set, filtered to real images of 450--550\,px ($\sim$320k to
+$\sim$75k), adds JPEG~96 and crop/resize, for end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
 separates transformation bias from low robustness and tracks per-image score
 shifts. In a synthetic RAISE-1k/FLUX example it trains detectors with either
 class compressed and reports accuracy at a 0.5 threshold over a grid of real
