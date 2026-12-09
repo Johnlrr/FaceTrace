@@ -1,8 +1,8 @@
 # Addendum 09/12 section 6 (docs/ADDENDUM_20261209.md, post hoc): null set and unseen storage paths of the
 # test grid, DINOv3 ViT-B/16 and ViT-L/16.
-#   python -m tools.kaggle kernel push --account dinhbaobao --config kaggle_jobs/explore_extract/kernel_null.yaml --source kaggle_jobs/explore_extract
+#   python -m tools.kaggle kernel push --account boinhbo --config kaggle_jobs/explore_extract/kernel_null.yaml --source kaggle_jobs/explore_extract
 kernel:
-  id: dinhbaobao/facetrace-explore-null
+  id: boinhbo/facetrace-explore-null
   title: FaceTrace Explore Null
   code_file: boot.py
   kernel_type: script
