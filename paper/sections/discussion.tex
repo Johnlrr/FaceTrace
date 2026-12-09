@@ -21,18 +21,18 @@ reweighting afterwards is no substitute (Sect.~\ref{sec:defense}).
 All heads we fit are trained on one benchmark, and the four held-out sources share its
 storage conventions; the published detectors and the two outside generators
 widen this scope only in part. Because the fitted heads are weak gates
-(Sect.~\ref{sec:threat}), their FFHQ rates mix storage with benign shift; the
-swap test, the real-side effects and the null isolate storage. Downscaling also removes facial detail,
-so resolution is not purely a file property.
+(Sect.~\ref{sec:threat}), their FFHQ error rates reflect both storage and benign
+shift. The swap test compares storage changes on the same faces. Downscaling
+also removes facial detail.
 Intervals are pointwise and capture image sampling with fixed heads and
 thresholds, not independent replications, and are not corrected for
 multiplicity; folds share training data, FFHQ
 images and the outside faces. Our 18 paths are a
 small, fixed set of benign operations, so the attack rates are lower bounds for
 an attacker with more options and the same feedback, and part of the
-laundering search's gain needs no change of storage (Sect.~\ref{sec:prevalence}).
-The null and unseen paths cover the DINOv3 heads only. The analyses beyond the swap test and the intervention are
-exploratory, several of them post hoc (Sect.~\ref{sec:prereg}).
+laundering search's gain is reproduced by near-identity edits
+(Sect.~\ref{sec:prevalence}). The analyses beyond the swap test and the
+intervention are exploratory, several of them post hoc (Sect.~\ref{sec:prereg}).
 
 \paragraph{Ethics.}
 The attacks need only an image editor. We release aggregate results only,

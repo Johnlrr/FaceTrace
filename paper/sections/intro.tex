@@ -61,9 +61,10 @@ scoring) cuts the DINOv3 ViT-B/16 head's worst-path false-rejection rate by
 \ExDinoBCanonDiffImdbBpcerWorstAbs{} points, and training on all 18 paths by
 \AdDinoBAugMinusOrigImdbBpcerWorstAbs{}, yet neither lowers the share of the
 benchmark's held-out fakes that an attacker who searches the 18 paths gets
-accepted. A content-neutral null shows that discrediting is a storage effect,
-while \NuDinoBOrigNullShareOfGain{} to \NuDinoThreeLOrigNullShareOfGain{} of
-the laundering search's gain on DINOv3 is repetition alone.
+accepted. For both original DINOv3 heads, storage paths discredit more genuine
+faces than near-identity edits, and those edits reproduce
+\NuDinoBOrigNullShareOfGain{} to \NuDinoThreeLOrigNullShareOfGain{} of the
+storage search's gain on fakes detected unprocessed.
 
 \paragraph{Contributions.}
 \begin{itemize}

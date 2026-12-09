@@ -50,21 +50,22 @@ Detectors of AI-generated faces receive files, and whoever submits a file decide
 how it is saved. We show that this choice is an attack surface. On AI-Face, a
 preregistered swap test crosses JPEG compression and resolution between real and
 fake images from held-out generators: for a linear detector on frozen DINOv3
-features, swapping which class is downscaled changes AUROC by
-\ExDinoBOrigSizeFfhqGap{}, and balancing only the resolution--label link in
+features, AUROC differs by \ExDinoBOrigSizeFfhqGap{} between downscaling the
+reals and downscaling the fakes, and balancing only the resolution--label link in
 training shrinks a linked head's gap in all four held-out generator groups,
 though it does not remove it. Exploratory tests at fixed thresholds show what an
-attacker gains with 18 routine processing paths. The worst path, chosen on test data, raises the
-false-rejection rate of genuine faces from \ExDinoBOrigImdbBpcerNative{} to
-\ExDinoBOrigImdbBpcerWorst{}, and a 7B-parameter detector with near-zero swap
-gaps accepts \ExSpOrigSdxlApcerWorst{} of outside-generator fakes after
-downscaling and compression, up from \ExSpOrigSdxlApcerNative{}. A
-content-neutral null of near-identity edits shows that discrediting is a
-storage effect, while \NuDinoBOrigNullShareOfGain{} to
-\NuDinoThreeLOrigNullShareOfGain{} of the laundering gain from repeated
-submissions is repetition alone. No defense we test, including training on all
-18 paths, lowers both attacks on both backbones. Detectors and their defenses should
-be tested against attacker-chosen storage at their deployment threshold.
+attacker gains with 18 routine processing paths. The path that rejects the most
+genuine faces on average across six other systems raises this detector's
+false-rejection rate from \ExDinoBOrigImdbBpcerNative{} to
+\ExDinoBBlindImdbBpcer{}. A 7B-parameter detector with near-zero swap gaps accepts
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes on its worst path, selected on test
+data, up from \ExSpOrigSdxlApcerNative{}. For the original ViT-B/16 and ViT-L/16
+heads, near-identity edits without lossy recompression or resizing reproduce
+\NuDinoBOrigNullShareOfGain{} to \NuDinoThreeLOrigNullShareOfGain{} of the
+gain from searching storage paths among fakes detected unprocessed. No defense
+we test, including training on all 18 paths, lowers both attacks on both
+backbones. Detectors and their defenses should be tested against attacker-chosen
+storage at their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 

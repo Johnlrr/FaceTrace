@@ -76,14 +76,14 @@ results had been seen.}\label{tab:status}
 \toprule
 Analysis & Status \\
 \midrule
-Swap test, real-side effect, reweighting intervention, weight sweep, sensitivity analyses & Preregistered (4 Dec.), before fitting and scoring \\
+Swap test, real-side effect, reweighting intervention and sensitivity analyses & Preregistered (4 Dec.), before fitting and scoring \\
 Local pooling & Exploratory, added after the first lock \\
-Further systems, generators and defenses; attack metrics (Sects.~\ref{sec:systems}--\ref{sec:attack-metrics}) & Exploratory, addendum of 7 Dec., before scores \\
+Weight sweep, further systems, generators and defenses, and attack metrics (Sects.~\ref{sec:systems}--\ref{sec:attack-metrics}) & Exploratory, addendum of 7 Dec., before scores \\
 Per-source worst path, paired defense comparison, same-path AUROC & Added to the 7 Dec.\ addendum after ViT-B/16 and CLIP results, before other systems \\
 Blind and size-gate analyses; success curve read at two submissions & Post hoc, after all systems were scored \\
 Linked-head comparisons, mild paths, target-blind order, alternative thresholds, ViT-L/16, 224-pixel and aligned-source analyses & Post hoc, addendum of 8 Dec. \\
 Path augmentation, pooled18 threshold, gain, per-source maxima & Post hoc, addendum of 9 Dec., before extraction \\
-Near-identity null and unseen paths & Post hoc, addendum of 9 Dec., before extraction \\
+Near-identity null and unseen paths (DINOv3 heads; 7B detector and NPR) & Post hoc, addendum of 9 Dec.\ (two parts), before extraction \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -107,16 +107,16 @@ percentile of validation reals pooled over all 18 paths.
 
 \emph{Near-identity null and unseen paths (post hoc, second part of the 9
 December addendum, fixed before extraction).} The null search submits the
-unchanged file and 17 near-identity edits of the same 244-pixel image, all saved
-as lossless PNG: a horizontal mirror; shifts by 1 or 2 pixels in each direction
-with edge replication; the mirror shifted by 1 pixel in each direction; and
-$\pm1$ or $\pm2$ grey levels added to every pixel. Its rates measure what 18
-re-presentations achieve without any change of storage; the paired difference
-to the 18 storage paths, within a head and with shared draws, is the storage
-effect of the search. The unseen paths are six storage paths outside the 18:
+unchanged input and 17 near-identity edits saved as lossless 244-pixel PNGs.
+The edits include a horizontal mirror, shifts by 1 or 2 pixels in each direction with edge
+replication, the mirror shifted by 1 pixel in each direction, and $\pm1$ or
+$\pm2$ grey levels added to every pixel. The paired contrast subtracts the
+null-search rate from the 18-path rate, with shared draws. The six unseen paths are
 JPEG~85, JPEG~40, WebP~60, WebP~30, 128 pixels, and 128 pixels followed by
 JPEG~65. Both were extracted for the test images of DINOv3 ViT-B/16 and
-ViT-L/16 only.
+ViT-L/16, and, in the third part of the addendum (also fixed before
+extraction), for NPR's test images and outside faces and for the 7B detector's
+fakes and outside faces.
 
 \input{sections/appendix_explore_tables}
 
@@ -171,14 +171,16 @@ Canon.\ 224 + four-var. & \ex{ExDinoThreeLCanonLargeJointFakeApcerNative} & \ex{
 
 \begin{table}[ht]
 \centering
-\caption{Storage or near-threshold noise? (post hoc, second part of the 9 December addendum.)
+\caption{Storage paths and near-identity edits (post hoc, 9 December addendum).
 Fakes accepted on at least one of 18 submissions, on the storage paths and on the
 near-identity null set (unchanged file and 17 near-identity edits), with their
 paired difference (95\% interval); gain on fakes detected unprocessed for both;
 genuine IMDB-WIKI faces rejected on at least one of the 18 submissions; and, on
 six storage paths outside the 18, fakes accepted on at least one of seven
-submissions and the worst-path BPCER on IMDB-WIKI. AI-Face: mean of four held-out
-sources.}\label{tab:null}
+submissions and the worst-path BPCER on IMDB-WIKI. AI-Face fake rates average four
+held-out sources. The third part of the addendum extends the comparison to two
+published detectors. Dashes mark the unavailable 7B rates on genuine faces for
+the null set and unseen paths.}\label{tab:null}
 \begingroup\scriptsize\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}l rrr rr rr rr@{}}
@@ -200,6 +202,14 @@ Linked ($w{=}0.9$) & \ex{NuDinoThreeLWNinetyFakeAny} & \ex{NuDinoThreeLWNinetyNu
 Balanced ($w{=}0.5$) & \ex{NuDinoThreeLWFiftyFakeAny} & \ex{NuDinoThreeLWFiftyNullFakeAny} & \st{\ex{NuDinoThreeLWFiftySmnFakeAny}}{\ex{NuDinoThreeLWFiftySmnFakeAnyCI}} & \ex{NuDinoThreeLWFiftyFakeGain} & \ex{NuDinoThreeLWFiftyNullFakeGain} & \ex{NuDinoThreeLWFiftyImdbAnyReject} & \ex{NuDinoThreeLWFiftyNullImdbAnyReject} & \ex{NuDinoThreeLWFiftyUnseenFakeAny} & \ex{NuDinoThreeLWFiftyUnseenImdbBpcerWorst} \\
 Four-variant & \ex{NuDinoThreeLJointFakeAny} & \ex{NuDinoThreeLJointNullFakeAny} & \st{\ex{NuDinoThreeLJointSmnFakeAny}}{\ex{NuDinoThreeLJointSmnFakeAnyCI}} & \ex{NuDinoThreeLJointFakeGain} & \ex{NuDinoThreeLJointNullFakeGain} & \ex{NuDinoThreeLJointImdbAnyReject} & \ex{NuDinoThreeLJointNullImdbAnyReject} & \ex{NuDinoThreeLJointUnseenFakeAny} & \ex{NuDinoThreeLJointUnseenImdbBpcerWorst} \\
 Path aug.\ (18) & \ex{NuDinoThreeLAugFakeAny} & \ex{NuDinoThreeLAugNullFakeAny} & \st{\ex{NuDinoThreeLAugSmnFakeAny}}{\ex{NuDinoThreeLAugSmnFakeAnyCI}} & \ex{NuDinoThreeLAugFakeGain} & \ex{NuDinoThreeLAugNullFakeGain} & \ex{NuDinoThreeLAugImdbAnyReject} & \ex{NuDinoThreeLAugNullImdbAnyReject} & \ex{NuDinoThreeLAugUnseenFakeAny} & \ex{NuDinoThreeLAugUnseenImdbBpcerWorst} \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Published detectors (own thresholds)}} \\
+DINOv3-Lin.\ 7B, AI-Face & \ex{NuSpFakeAny} & \ex{NuSpNullFakeAny} & \st{\ex{NuSpSmnFakeAny}}{\ex{NuSpSmnFakeAnyCI}} & \ex{NuSpFakeGain} & \ex{NuSpNullFakeGain} & \ex{NuSpImdbAnyReject} & -- & \ex{NuSpUnseenFakeAny} & -- \\
+DINOv3-Lin.\ 7B, SDXL-Turbo & \ex{NuSpSdxlFakeAny} & \ex{NuSpSdxlNullFakeAny} & \st{\ex{NuSpSdxlSmnFakeAny}}{\ex{NuSpSdxlSmnFakeAnyCI}} & \ex{NuSpSdxlFakeGain} & \ex{NuSpSdxlNullFakeGain} &  &  & \ex{NuSpSdxlUnseenFakeAny} &  \\
+DINOv3-Lin.\ 7B, PixArt-$\Sigma$ & \ex{NuSpPixartFakeAny} & \ex{NuSpPixartNullFakeAny} & \st{\ex{NuSpPixartSmnFakeAny}}{\ex{NuSpPixartSmnFakeAnyCI}} & \ex{NuSpPixartFakeGain} & \ex{NuSpPixartNullFakeGain} &  &  & \ex{NuSpPixartUnseenFakeAny} &  \\
+NPR, AI-Face & \ex{NuNprFakeAny} & \ex{NuNprNullFakeAny} & \st{\ex{NuNprSmnFakeAny}}{\ex{NuNprSmnFakeAnyCI}} & \ex{NuNprFakeGain} & \ex{NuNprNullFakeGain} & \ex{NuNprImdbAnyReject} & \ex{NuNprNullImdbAnyReject} & \ex{NuNprUnseenFakeAny} & \ex{NuNprUnseenImdbBpcerWorst} \\
+NPR, SDXL-Turbo & \ex{NuNprSdxlFakeAny} & \ex{NuNprSdxlNullFakeAny} & \st{\ex{NuNprSdxlSmnFakeAny}}{\ex{NuNprSdxlSmnFakeAnyCI}} & \ex{NuNprSdxlFakeGain} & \ex{NuNprSdxlNullFakeGain} &  &  & \ex{NuNprSdxlUnseenFakeAny} &  \\
+NPR, PixArt-$\Sigma$ & \ex{NuNprPixartFakeAny} & \ex{NuNprPixartNullFakeAny} & \st{\ex{NuNprPixartSmnFakeAny}}{\ex{NuNprPixartSmnFakeAnyCI}} & \ex{NuNprPixartFakeGain} & \ex{NuNprPixartNullFakeGain} &  &  & \ex{NuNprPixartUnseenFakeAny} &  \\
 \bottomrule
 \end{tabular}}
 \endgroup

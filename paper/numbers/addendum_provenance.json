@@ -10,5 +10,7 @@
  "AdDinoBAug*": "results/explore/dinov3_vitb16_aug/rates_mean.csv",
  "AdDinoThreeLAug*": "results/explore/dinov3_vitl16_aug/rates_mean.csv",
  "NuDinoB*": "results/explore/dinov3_vitb16_null/rates_mean.csv",
- "NuDinoThreeL*": "results/explore/dinov3_vitl16_null/rates_mean.csv"
+ "NuDinoThreeL*": "results/explore/dinov3_vitl16_null/rates_mean.csv",
+ "NuSp*": "results/explore/sp_dinov3lin_null/rates_mean.csv",
+ "NuNpr*": "results/explore/npr_null/rates_mean.csv"
 }

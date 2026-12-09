@@ -136,20 +136,25 @@ refuses files below 112 pixels, the most damaging admissible path is at most
 \ExGateMaxDrop{} points less damaging than the worst shared path, for every
 system and both attacks.
 
-\paragraph{Storage or Near-Threshold Noise?}
-Eighteen submissions can succeed without any change of storage when scores lie
-near the threshold. A near-identity null, the unchanged file and 17
-near-identity edits (mirror, 1--2 pixel shifts, $\pm$1--2 grey levels, all
-lossless; post hoc, Table~\ref{tab:null}), separates the two. On ViT-B/16 the
+\paragraph{Storage Paths and Near-Identity Edits.}
+Small pixel changes can flip decisions near the threshold. The comparison uses
+the unchanged input and 17 lossless edits (mirroring, 1--2 pixel shifts and
+$\pm$1--2 grey levels; post hoc, Table~\ref{tab:null}). On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
 \NuDinoBOrigSmnFakeAnyCI{}; ViT-L/16: \NuDinoThreeLOrigSmnFakeAny{},
 \NuDinoThreeLOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on detected fakes
 (\NuDinoBOrigNullFakeGain{} of \NuDinoBOrigFakeGain{}; ViT-L/16:
-\NuDinoThreeLOrigNullShareOfGain{}) needs no change of storage.
-Discrediting is a storage effect: some null edit rejects
-\NuDinoBOrigNullImdbAnyReject{} of genuine IMDB-WIKI faces, some storage path
-\NuDinoBOrigImdbAnyReject{}.
+\NuDinoThreeLOrigNullShareOfGain{}) is reproduced by the lossless edits.
+On ViT-B/16, the null set rejects \NuDinoBOrigNullImdbAnyReject{} of genuine
+IMDB-WIKI faces across submissions, and the storage paths reject
+\NuDinoBOrigImdbAnyReject{} (\NuDinoBOrigSmnImdbAnyReject{} points,
+\NuDinoBOrigSmnImdbAnyRejectCI{}).
+Both published detectors accept more fakes with storage search than with the
+null across all three evaluation sets (Table~\ref{tab:null}). On SDXL-Turbo,
+the 7B detector accepts \NuSpSdxlFakeAny{} on at least one storage path and
+\NuSpSdxlNullFakeAny{} under the null. NPR's worst unseen-path BPCER on
+IMDB-WIKI is \NuNprUnseenImdbBpcerWorst{}.
 
 \paragraph{Summary.}
 Every system we tested is open to at least one of the two attacks at its

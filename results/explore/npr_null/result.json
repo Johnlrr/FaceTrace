@@ -1,0 +1,70 @@
+{
+ "name": "npr_null",
+ "spec": "docs/ADDENDUM_20261207.md",
+ "inputs": {
+  ".work/kaggle/out/batch1/npr:feats.npy": "aab4ff389934e7a5",
+  ".work/kaggle/det/facetrace-explore-batch5a/ffhqdev_npr:feats.npy": "fb273195ba70d9fb",
+  ".work/kaggle/det/facetrace-explore-batch5c/ext_npr:feats.npy": "3d003d8c5477a160",
+  ".work/kaggle/det/null-ext/null_npr:feats.npy": "f041bfff9c4adda0"
+ },
+ "external_images": {
+  "sdxl_turbo": 1000,
+  "pixart_sigma_aligned": 826
+ },
+ "external": {
+  "sdxl_turbo": 1000,
+  "pixart_sigma_aligned": 826
+ },
+ "path_order": [
+  "png244",
+  "jpeg244",
+  "jpegq90",
+  "png160_jpegq85",
+  "webpq90",
+  "jpegq100",
+  "jpegq80",
+  "png112_jpegq75",
+  "png64",
+  "jpegq50",
+  "jpegq70",
+  "webpq50",
+  "webpq75",
+  "jpegq60",
+  "png200",
+  "png160",
+  "png96",
+  "png112"
+ ],
+ "heads": [
+  "detector"
+ ],
+ "extra_paths": [
+  "null_flip",
+  "null_sh1l",
+  "null_sh1r",
+  "null_sh1u",
+  "null_sh1d",
+  "null_sh2l",
+  "null_sh2r",
+  "null_sh2u",
+  "null_sh2d",
+  "null_flipsh1l",
+  "null_flipsh1r",
+  "null_flipsh1u",
+  "null_flipsh1d",
+  "null_brp1",
+  "null_brm1",
+  "null_brp2",
+  "null_brm2",
+  "jpegq85",
+  "jpegq40",
+  "webpq60",
+  "webpq30",
+  "png128",
+  "png128_jpegq65"
+ ],
+ "score_rows": 1061084,
+ "near_threshold_2e-4": 3,
+ "scored_rows": 1061084,
+ "seconds": 124.7
+}
