@@ -56,28 +56,24 @@
 \maketitle
 
 \begin{abstract}
-Detectors of AI-generated faces receive files, and whoever submits a file decides
-how it is saved. We show that this choice is an attack surface. Preregistered
-tests on AI-Face trace one route to training: for a linear detector on frozen
-DINOv3 features, AUROC differs by \ExDinoBOrigSizeFfhqGap{} between downscaling
-the reals and downscaling the fakes of held-out generators, and balancing only
-the resolution--label link in training shrinks this gap in every held-out
-group. On that head, one blind re-save discredits genuine photos, raising its
-false rejection of genuine faces from \ExDinoBOrigImdbBpcerNative{} to
-\ExDinoBBlindImdbBpcer{}. Swap tests at mild settings can still reassure
-falsely. A published 7B detector has near-zero gaps and resists discrediting, yet in
-exploratory tests at its fixed threshold one storage path, chosen on its
-responses to other fakes, passes \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo and
-\NuSpPixartFakeApcerWorst{} of PixArt-$\Sigma$ fakes in a single submission, up
-from \ExSpOrigSdxlApcerNative{} and \NuSpPixartFakeApcerNative{}, against
-\NuSpSdxlNullFakeAny{} on SDXL-Turbo for 18 near-identity resubmissions. Compression costs
-the detector separability, not only calibration: at a threshold reset to 5\%
-false rejection on genuine faces processed the same way, the path still adds
-\NtImdbSdxlStrongSepComp{} points on SDXL-Turbo. Behind a simulated intake that
-refuses degraded files and re-encodes the rest, the gain falls to
-\NtInGainSdxlTwentyFive{} points. Defenses that lower both attacks do
-so on one backbone only or at a cost in detection. Detectors should be tested against
-attacker-chosen storage at their deployment threshold.
+Detectors of AI-generated faces generalize to unseen generators, but they score
+files, and whoever submits a file chooses how it is stored. We ask whether this
+choice, of JPEG quality and resolution, is an attack channel. On AI-Face,
+preregistered swap tests exchange the storage of real and fake images, and an
+intervention balances the resolution--label link during training; exploratory
+tests then attack seven detectors at their deployment thresholds through 18
+storage paths. Balancing the link reduces the resolution gap in every held-out
+generator group, so training data can create this dependence. Detectors whose
+scores track storage can be made to reject genuine photos with one re-save: a
+linear head on DINOv3 rejects \ExDinoBBlindImdbBpcer{} of them instead of
+\ExDinoBOrigImdbBpcerNative{}. A published 7B detector passes our swap tests, yet
+a storage path chosen by probing it with other fakes lets
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes through instead of
+\ExSpOrigSdxlApcerNative{}, because compression erodes its separability. An
+intake that refuses degraded files and re-encodes the rest removes most of this
+gain. The defenses we tested that lower both attacks do so on one backbone only
+or at a cost in detection. Detectors and their defenses should be evaluated
+against attacker-chosen storage at the threshold where they are deployed.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 
