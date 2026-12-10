@@ -40,7 +40,8 @@ IMDB-WIKI gives $\Delta=\swapInterventionImdbReduction{}$ (95\% CI
 \swapInterventionImdbReductionCI{}) and $T=\swapInterventionImdbRetention{}$
 (90\% CI \swapInterventionImdbRetentionNinetyCI{}), meeting both criteria
 despite negative $T$. The combined source/pilot exclusion retains both decisions.
-Neither head erases prior storage histories.
+Reweighting cannot remove traces of storage that preceded it, such as the
+original JPEG compression of IMDB-WIKI files.
 
 \begin{table}[t]
 \centering
@@ -60,12 +61,12 @@ Held-out fake source & Original & Linked & Balanced \\
 \endgroup
 \end{table}
 
-\paragraph{The Link Moves, and Mostly Reverses, the Bias.}
+\paragraph{Moving and Reversing the Link.}
 If the dependence is learned from the class--storage link, changing the link
 should move the bias and reversing the link should reverse it, as BIAS-ID found
 for JPEG in a synthetic setting~\cite{ricker2026biasid}. The weight sweep
 (Sect.~\ref{sec:systems}) tests this on four frozen backbones
-(Fig.~\ref{fig:weight-sweep}). Our predefined reading calls the sign reversed if the
+(Fig.~\ref{fig:weight-sweep}). Our predefined rule calls the sign reversed if the
 mean gap is below zero at $w=0.1$ and above zero at $w=0.9$, both 95\%
 intervals exclude zero, and at least three of four groups agree. On every
 backbone and both real sources, the mean gap decreases at each step of the

@@ -36,34 +36,25 @@ resolution--label link; and an exploratory \emph{attack evaluation} of 18
 everyday processing paths at a fixed threshold, for seven systems and two
 generators outside AI-Face (Sect.~\ref{sec:prereg}).
 
-Storage reaches the decision in two ways. The first is a \emph{learned link} between
-storage and label. For a linear head on frozen DINOv3
-ViT-B/16 features, swapping which class is compressed changes AUROC by
-\ExDinoBOrigJpegFfhqGap{} on FFHQ reals, and swapping which class is downscaled
-changes it by \ExDinoBOrigSizeFfhqGap{}; balancing only the resolution--label
-link in training shrinks the latter in every held-out group. This head can be
-\emph{discredited} with one re-save, and a given genuine photo has no
-substitute: the path most damaging to the
-other systems raises the DINOv3 head's false-rejection rate from
-\ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}, against
-\NuDinoBOrigNullImdbBpcerWorst{} for the most damaging near-identity edit. On the
-published NPR detector~\cite{tan2024npr}, whose residual features change with
-resampling, downscaling alone flips \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
-
-The second is that swap tests at mild settings can reassure falsely. UnivFD~\cite{ojha2023univfd} and the
-7B-parameter DINOv3-Linear detector of Simplicity
-Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
-resists discrediting, yet the path most damaging on its AI-Face fakes gets
-\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo and \NuSpPixartFakeApcerWorst{} of
-PixArt-$\Sigma$ fakes past it in one submission, up from
-\ExSpOrigSdxlApcerNative{} and \NuSpPixartFakeApcerNative{}, against
-\NuSpSdxlNullFakeAny{} of SDXL-Turbo fakes for 18 near-identity resubmissions.
-The path costs the detector separability, not only calibration: at a threshold
-reset to 5\% false rejection on genuine faces processed the same way, it still adds
-\NtImdbSdxlStrongSepComp{} points on SDXL-Turbo with IMDB-WIKI reals and
-\NtFfhqSdxlStrongSepComp{} with FFHQ reals, and JPEG compression, not downscaling,
-drives the loss. Behind a simulated intake that refuses degraded files and
-re-encodes the rest, the gain falls to \NtInGainSdxlTwentyFive{} points.
+Storage reaches the decision in two ways. A detector can learn a \emph{link}
+between storage and label: for a linear head on frozen DINOv3 ViT-B/16 features,
+swapping which class is downscaled changes AUROC by \ExDinoBOrigSizeFfhqGap{},
+and balancing only the resolution--label link in training shrinks this gap in
+every held-out group. Such a head can be \emph{discredited}, and a genuine photo,
+unlike a fake, has no substitute: one re-save on the path most damaging to the
+other systems makes it reject \ExDinoBBlindImdbBpcer{} of genuine faces instead
+of \ExDinoBOrigImdbBpcerNative{}. The published NPR
+detector~\cite{tan2024npr}, whose residual features change with resampling,
+fails in the same way. Compression can also erode what a detector separates
+without producing a swap gap. The 7B-parameter DINOv3-Linear detector of
+Simplicity Prevails~\cite{zhou2026simplicity} passes our swap tests and resists
+discrediting, yet a path chosen by probing it with other fakes lets
+\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes through instead of
+\ExSpOrigSdxlApcerNative{}. At a threshold reset to 5\% false rejection on
+genuine faces processed the same way, the path still adds
+\NtImdbSdxlStrongSepComp{} points, and JPEG compression, not downscaling, drives
+the loss. Behind a simulated intake that refuses degraded files and re-encodes
+the rest, the gain falls to \NtInGainSdxlTwentyFive{} points.
 
 Defenses mostly trade one attack for the other. Canonicalizing inputs (downscale to
 112 pixels and re-encode before scoring) and training on all 18 paths cut the
@@ -82,13 +73,12 @@ storage beats repetition or fresh fakes (Sect.~\ref{sec:threat}).
 class--storage link in training is sufficient to set the resolution bias:
 balancing only that link shrinks a linked head's gap by \BaoReduction{}, in all
 four held-out groups (Sect.~\ref{sec:intervention}).
-\item An \emph{exploratory} map across seven systems and six fake sets: on the
-systems whose scores track storage (fitted heads, NPR through its
-residuals), one blind re-save discredits genuine photos; on the 7B
-detector, whose swap gaps are near zero, one informed submission launders
-fakes, and the detector loses separability at its operating point on two real
-populations, so per-storage recalibration only partly repairs it
-(Sect.~\ref{sec:prevalence}).
+\item An \emph{exploratory} map across seven systems and six fake sets
+(Sect.~\ref{sec:prevalence}). One blind re-save discredits genuine photos on the
+systems whose scores track storage. The 7B detector, whose swap gaps are near
+zero, loses separability under compression on two real populations, so one
+informed submission launders fakes unless the gate refuses degraded files, and
+per-storage recalibration only partly repairs it.
 \item An \emph{exploratory} evaluation of defenses and their costs, and
 recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
 \end{itemize}

@@ -1,5 +1,5 @@
 % Phụ trách: Bảo. Phân tích khám phá (phụ lục đăng ký 07/12/2026, mục 2, 3, 5, 6). Ngân sách: ~1,5 trang.
-\section{How Widespread Is the Channel?}\label{sec:prevalence}
+\section{Prevalence Across Systems}\label{sec:prevalence}
 We now ask whether storage is an attack channel for other frozen backbones,
 for published detectors that never saw AI-Face, and for fakes from generators
 outside the benchmark (Table~\ref{tab:prevalence}, each system at its own fixed
@@ -123,16 +123,17 @@ rule already rejects \NtNatNativeImdbBpcer{} of unprocessed genuine faces
 positive on all six fake sets (descriptive one-sided sign test, $p=0.016$).
 
 \paragraph{Behind an Intake.}
-A gate that admits only files of at least 200 pixels with JPEG or WebP quality
-at least 75, and re-encodes them at 224 pixels, JPEG~90, before scoring
-(idealized, as quality is read from the path; threshold reset on validation
-reals after intake; post hoc), removes most of the gain. Probing this pipeline
-with 25 other fakes on all 24 paths (the 18 above plus six unseen below; 600 queries, rejections included), one
-submission raises the end-to-end acceptance of SDXL-Turbo fakes by only
-\NtInGainSdxlTwentyFive{} points (\NtInGainSdxlTwentyFiveCI{}; from
-\NtInSdxlUnch{}), of PixArt-$\Sigma$ fakes by \NtInGainPixartTwentyFive{}, and of
-no fake set by more than \NtInGainSganTwentyFive{}; even the admitted path best on
-SDXL-Turbo itself passes \NtInSdxlBest{}. The intake rejects \NtInImdbUnch{} of
+We simulate a gate that admits only files of at least 200 pixels with JPEG or
+WebP quality of at least 75, and re-encodes them at 224 pixels, JPEG~90, before
+scoring (post hoc). The gate is idealized, since it reads quality from the path,
+and the threshold is reset on validation reals after intake. An attacker who
+probes this pipeline with 25 other fakes on all 24 paths (the 18 above and six
+unseen ones; 600 queries, rejections included) raises the acceptance of
+SDXL-Turbo fakes by only \NtInGainSdxlTwentyFive{} points
+(\NtInGainSdxlTwentyFiveCI{}; from \NtInSdxlUnch{}), of PixArt-$\Sigma$ fakes by
+\NtInGainPixartTwentyFive{}, and of no fake set by more than
+\NtInGainSganTwentyFive{}. Even the admitted path that is best on SDXL-Turbo
+itself passes \NtInSdxlBest{}. The intake rejects \NtInImdbUnch{} of
 unchanged genuine IMDB-WIKI faces (\NtInImdbWorst{} on the worst admitted path).
 Under this rule and attacker, the 7B laundering needs a gate that admits
 degraded files; an idealized gate cannot see degradation disguised by upsampling.
@@ -164,9 +165,9 @@ submits the unchanged input and 17 lossless edits (mirroring, 1--2 pixel shifts 
 $\pm$1--2 gray levels; post hoc\withapp{, Table~\ref{tab:null}}). On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
-\NuDinoBOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on
-detected fakes (ViT-L/16: \NuDinoThreeLOrigNullShareOfGain{}) is matched, as a
-ratio of marginal rates, by edits that change no storage property.
+\NuDinoBOrigSmnFakeAnyCI{}). Edits that change no storage property thus
+reproduce \NuDinoBOrigNullShareOfGain{} of the gain on detected fakes (ViT-L/16:
+\NuDinoThreeLOrigNullShareOfGain{}), measured as a ratio of marginal rates.
 Discrediting is a storage effect (ViT-B/16: \NuDinoBOrigNullImdbAnyReject{}
 under the null, \NuDinoBOrigImdbAnyReject{} by storage).
 NPR and the 7B detector accept more fakes with storage search than with the
@@ -179,22 +180,17 @@ the rates depend on the path set and the 18-path rates are not upper bounds. NPR
 not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 
 \paragraph{Summary.}
-Two patterns emerge. The systems whose scores track storage (the fitted heads
-and NPR, through its pixel residuals) can be discredited
-with one blind re-save, beyond the near-identity null and on mild paths. The 7B
-detector shows near-zero swap gaps and resists discrediting (worst path
-\ExSpOrigImdbBpcerWorst{}), yet loses separability under compression, so an
-informed attacker launders past it (Table~\ref{tab:sp}). The path chosen on
-other fakes is the same for every fake set and comes close to the 18-path rates
-(SDXL-Turbo \NuSpSdxlFakeAny{}, PixArt-$\Sigma$ \NuSpPixartFakeAny{}), whereas
-the path transferred from other systems and one retry add at most
-\NtSganOneRetryMinusUnchanged{} points. The gain of one informed submission
-depends on the fake set, from \NtPixartInformedallMinusUnchanged{} points
-(PixArt-$\Sigma$) to \NtSganInformedallMinusUnchanged{} (StyleGAN3;
-SDXL-Turbo \NtSdxlInformedallMinusUnchanged{}), and on the intake: admitting
-only the eight mild paths cuts it to at most \NtSganInformedMildMinusUnchanged{}
-points (SDXL-Turbo \NtSdxlInformedMildMinusUnchanged{}), and also re-encoding
-them to at most \NtInGainSganTwentyFive{}.
-With 18 tries, fresh fakes catch up (\NuSpSdxlFreshEighteen{} if misses are
+Systems whose scores track storage (the fitted heads, and NPR through its pixel
+residuals) can be discredited with one blind re-save, beyond the near-identity
+null and on mild paths. The 7B detector resists discrediting and shows near-zero
+swap gaps, yet loses separability under compression, so an informed attacker
+launders past it (Table~\ref{tab:sp}). The path chosen on other fakes is the
+same for every fake set and comes close to the 18-path rates, whereas the path
+transferred from other systems and one retry add at most
+\NtSganOneRetryMinusUnchanged{} points. The gain depends on the fake set and on
+the intake: admitting only the eight mild paths cuts it to at most
+\NtSganInformedMildMinusUnchanged{} points, and also re-encoding them to at most
+\NtInGainSganTwentyFive{}. With 18 tries, fresh SDXL-Turbo fakes catch up with
+storage search against the 7B detector (\NuSpSdxlFreshEighteen{} if misses are
 independent), but not against NPR (\NuNprSdxlFreshEighteen{}, against
 \NuNprSdxlFakeAny{} by storage).
