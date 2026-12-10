@@ -50,12 +50,6 @@ not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
 lowest 18-path success (\ExDinoBCanonLargeFakeAnyAcceptAnyPath{}) but rejects
 more genuine faces (\ExDinoBCanonLargeImdbBpcerWorst{}).
 
-\paragraph{Generators Outside the Benchmark.}
-On SDXL-Turbo fakes every ViT-B/16 defense lowers evasion on jointly detected
-fakes\withapp{ (Table~\ref{tab:defense-pairs})}, and canonicalization lowers
-18-path success from \ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to
-\ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{} (PixArt-$\Sigma$: only at 224 pixels).
-
 \paragraph{Training on the Attack Paths.}
 A head trained on all 18 paths of every training image, weight $1/18$ each
 (\withapp{Appendix~\ref{app:explore}; }post hoc), sharply
@@ -68,16 +62,12 @@ Detection again suffers: unprocessed APCER rises from \ExDinoBOrigFakeApcerNativ
 ViT-L/16 shows the same trade (BPCER \AdDinoThreeLAugMinusOrigImdbBpcerWorst{},
 18-path success \AdDinoThreeLAugMinusOrigFakeAny{} points,
 \AdDinoThreeLAugMinusOrigFakeAnyCI{}).
-On six storage paths outside the 18 the trade persists on ViT-B/16: the worst
-unseen-path BPCER falls by \NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points and
-the share of fakes accepted on some unseen path rises by
-\NuDinoBAugMinusOrigUnseenFakeAnyAbs{}\withapp{ (Table~\ref{tab:null})}. By a criterion fixed
-before this analysis, a defense closes the channel only if 18-path success and
-worst-path BPCER both fall with intervals excluding zero; this one trades.
+The trade persists on six storage paths outside the 18 (worst unseen-path BPCER
+\NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points lower, unseen-path
+acceptance \NuDinoBAugMinusOrigUnseenFakeAnyAbs{} higher).
 
 \paragraph{What the Defenses Buy.}
-Canonicalization at 112 pixels and training on all 18 paths reduce
-discrediting most, but both cost detection. At 224 pixels, canonicalizing lowers
+At 224 pixels, canonicalizing lowers
 both attacks on ViT-B/16 (18-path success
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPath{} points,
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPathCI{}; worst-path BPCER

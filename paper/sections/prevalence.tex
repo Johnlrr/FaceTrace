@@ -122,6 +122,20 @@ rule already rejects \NtNatNativeImdbBpcer{} of unprocessed genuine faces
 (\NtNatNativeImdbBpcerWorst{} on the worst path). At both thresholds the gain is
 positive on all six fake sets (one-sided sign test, $p=0.016$).
 
+\paragraph{Behind an Intake.}
+A gate that admits only files of at least 200 pixels with JPEG or WebP quality
+at least 75, and re-encodes them at 224 pixels, JPEG~90, before scoring
+(idealized, as quality is read from the path; threshold reset on validation
+reals after intake; post hoc), removes most of the gain. Probing this pipeline
+with 25 other fakes on all 24 paths (600 queries, rejections included), one
+submission raises the end-to-end acceptance of SDXL-Turbo fakes by only
+\NtInGainSdxlTwentyFive{} points (\NtInGainSdxlTwentyFiveCI{}; from
+\NtInSdxlUnch{}), of PixArt-$\Sigma$ fakes by \NtInGainPixartTwentyFive{}, and of
+no fake set by more than \NtInGainSganTwentyFive{}; even the admitted path best on
+SDXL-Turbo itself passes \NtInSdxlBest{}. The intake rejects \NtInImdbUnch{} of
+unchanged genuine IMDB-WIKI faces (\NtInImdbWorst{} on the worst admitted path).
+The 7B laundering thus needs a gate that admits degraded files.
+
 \paragraph{Generators Outside the Benchmark.}
 On SDXL-Turbo portraits, which no head saw, every frozen-backbone head keeps
 positive swap gaps (ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
@@ -176,11 +190,10 @@ the path transferred from other systems and one retry add at most
 \NtSganOneRetryMinusUnchanged{} points. The gain of one informed submission
 depends on the fake set, from \NtPixartInformedallMinusUnchanged{} points
 (PixArt-$\Sigma$) to \NtSganInformedallMinusUnchanged{} (StyleGAN3;
-SDXL-Turbo \NtSdxlInformedallMinusUnchanged{}), and on the intake policy: a
-high-assurance gate that admits only the eight mild paths, as a quality gate
-would, cuts it to between \NtPixartInformedMildMinusUnchanged{} and
-\NtSganInformedMildMinusUnchanged{} points (SDXL-Turbo
-\NtSdxlInformedMildMinusUnchanged{}, \NtSdxlInformedMildMinusUnchangedCI{}).
+SDXL-Turbo \NtSdxlInformedallMinusUnchanged{}), and on the intake: admitting
+only the eight mild paths cuts it to at most \NtSganInformedMildMinusUnchanged{}
+points (SDXL-Turbo \NtSdxlInformedMildMinusUnchanged{}), and also re-encoding
+them to at most \NtInGainSganTwentyFive{}.
 With 18 tries, fresh fakes catch up (\NuSpSdxlFreshEighteen{} if misses are
 independent), but not against NPR (\NuNprSdxlFreshEighteen{}, against
 \NuNprSdxlFakeAny{} by storage).

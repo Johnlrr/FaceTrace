@@ -62,7 +62,8 @@ The path costs the detector separability, not only calibration: at a threshold
 reset to 5\% false rejection on genuine faces processed the same way, it still adds
 \NtImdbSdxlStrongSepComp{} points on SDXL-Turbo with IMDB-WIKI reals and
 \NtFfhqSdxlStrongSepComp{} with FFHQ reals, and JPEG compression, not downscaling,
-drives the loss.
+drives the loss. Behind a simulated intake that refuses degraded files and
+re-encodes the rest, the gain falls to \NtInGainSdxlTwentyFive{} points.
 
 Defenses mostly trade one attack for the other. Canonicalizing inputs (downscale to
 112 pixels and re-encode before scoring) and training on all 18 paths cut the

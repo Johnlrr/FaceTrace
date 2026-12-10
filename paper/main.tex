@@ -38,6 +38,7 @@
 \InputIfFileExists{numbers/addendum10_defense}{}{}
 \InputIfFileExists{numbers/addendum10_probe}{}{}
 \InputIfFileExists{numbers/addendum10_intake}{}{}
+\InputIfFileExists{numbers/addendum10_refit}{}{}
 % \ex{Name}: số liệu khám phá; chưa có kết quả thì in dấu hỏi đỏ (phải hết trước khi nộp).
 \newcommand{\ex}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textcolor{red}{??}\fi}
 \input{numbers/bao}
@@ -72,8 +73,9 @@ from \ExSpOrigSdxlApcerNative{} and \NuSpPixartFakeApcerNative{}, against
 \NuSpSdxlNullFakeAny{} for 18 near-identity resubmissions. Compression costs
 the detector separability, not only calibration: at a threshold reset to 5\%
 false rejection on genuine faces processed the same way, the path still adds
-\NtImdbSdxlStrongSepComp{} points on SDXL-Turbo. The attacker's gain depends on
-the fake set and on which files the gate admits. Defenses that lower both attacks do
+\NtImdbSdxlStrongSepComp{} points on SDXL-Turbo. Behind a simulated intake that
+refuses degraded files and re-encodes the rest, the gain falls to
+\NtInGainSdxlTwentyFive{} points. Defenses that lower both attacks do
 so on one backbone only or at a cost in detection. Detectors should be tested against
 attacker-chosen storage at their deployment threshold.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
