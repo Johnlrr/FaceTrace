@@ -107,6 +107,26 @@ def build_jobs(job_sets: list[str]):
             chosen = chosen.iloc[k::n]
             late.append(chosen.merge(pd.DataFrame({"variant": canon18}), how="cross"))
             continue
+        if job_set == "intake7b":  # addendum 10/12 section 8: simulated intake (admit >= 200 px and quality >= 75,
+            # then re-encode at 224 px, JPEG 90 = canon224__) on the admitted paths, for the 7B detector
+            admitted = [f"canon224__{v}" for v in PARAMETERS.get("intake_paths", [])]
+            n_imdb = int(PARAMETERS.get("imdb_test_n", 4000))
+            imdb = images[images.source == "imdb_wiki"]
+            chosen = pd.concat([images[images.source != "imdb_wiki"], imdb.sample(n=min(n_imdb, len(imdb)), random_state=2026),
+                                val]).sort_values("image_id")
+            for source, directory in PARAMETERS.get("ext_dirs", {}).items():
+                root = Path(directory) if Path(directory).is_absolute() else find(directory, "dir")
+                files = sorted(root.glob("*.png"))
+                assert files, f"no PNGs for {source} under {root}"
+                chosen = pd.concat([chosen, pd.DataFrame({"image_id": [f"{source}/{f.name}" for f in files], "package": "file",
+                                                          "path": [str(f) for f in files], "source": source})])
+            k, n = PARAMETERS.get("intake_part", [0, 1])
+            chosen = chosen.iloc[k::n]
+            jobs_i = chosen.merge(pd.DataFrame({"variant": admitted}), how="cross")
+            # FFHQ has no original file in the design: its unchanged image is png244
+            jobs_i.loc[(jobs_i.source == "ffhq") & (jobs_i.variant == "canon224__orig"), "variant"] = "canon224__png244"
+            late.append(jobs_i)
+            continue
         if job_set == "main":
             parts.append(extraction_jobs(plan)[cols])
         elif job_set == "grid":
