@@ -36,6 +36,8 @@
 \InputIfFileExists{numbers/addendum}{}{}
 \InputIfFileExists{numbers/addendum10}{}{}
 \InputIfFileExists{numbers/addendum10_defense}{}{}
+\InputIfFileExists{numbers/addendum10_probe}{}{}
+\InputIfFileExists{numbers/addendum10_intake}{}{}
 % \ex{Name}: số liệu khám phá; chưa có kết quả thì in dấu hỏi đỏ (phải hết trước khi nộp).
 \newcommand{\ex}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textcolor{red}{??}\fi}
 \input{numbers/bao}
@@ -59,10 +61,10 @@ tests on AI-Face trace one route to training: for a linear detector on frozen
 DINOv3 features, AUROC differs by \ExDinoBOrigSizeFfhqGap{} between downscaling
 the reals and downscaling the fakes of held-out generators, and balancing only
 the resolution--label link in training shrinks this gap in every held-out
-group. This link lets one blind re-save discredit genuine photos, raising the
-head's false rejection of genuine faces from \ExDinoBOrigImdbBpcerNative{} to
-\ExDinoBBlindImdbBpcer{}. A small swap gap is no assurance, however. A
-published 7B detector has near-zero gaps and resists discrediting, yet in
+group. On that head, one blind re-save discredits genuine photos, raising its
+false rejection of genuine faces from \ExDinoBOrigImdbBpcerNative{} to
+\ExDinoBBlindImdbBpcer{}. Swap tests at mild settings can still reassure
+falsely. A published 7B detector has near-zero gaps and resists discrediting, yet in
 exploratory tests at its fixed threshold one storage path, chosen on its
 responses to other fakes, passes \ExSpOrigSdxlApcerWorst{} of SDXL-Turbo and
 \NuSpPixartFakeApcerWorst{} of PixArt-$\Sigma$ fakes in a single submission, up

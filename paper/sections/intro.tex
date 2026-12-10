@@ -41,8 +41,8 @@ storage and label. For a linear head on frozen DINOv3
 ViT-B/16 features, swapping which class is compressed changes AUROC by
 \ExDinoBOrigJpegFfhqGap{} on FFHQ reals, and swapping which class is downscaled
 changes it by \ExDinoBOrigSizeFfhqGap{}; balancing only the resolution--label
-link in training shrinks the latter in every held-out group. The link enables
-\emph{discrediting} with one re-save, and a given genuine photo has no
+link in training shrinks the latter in every held-out group. This head can be
+\emph{discredited} with one re-save, and a given genuine photo has no
 substitute: the path most damaging to the
 other systems raises the DINOv3 head's false-rejection rate from
 \ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}, against
@@ -50,7 +50,7 @@ other systems raises the DINOv3 head's false-rejection rate from
 published NPR detector~\cite{tan2024npr}, whose residual features change with
 resampling, downscaling alone flips \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
 
-The second is that a small swap gap gives no assurance. UnivFD~\cite{ojha2023univfd} and the
+The second is that swap tests at mild settings can reassure falsely. UnivFD~\cite{ojha2023univfd} and the
 7B-parameter DINOv3-Linear detector of Simplicity
 Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
 resists discrediting, yet the path most damaging on its AI-Face fakes gets

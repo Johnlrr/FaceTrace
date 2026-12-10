@@ -37,33 +37,24 @@ DINOv3-Lin.\ 7B~\cite{zhou2026simplicity} & \ex{ExSpOrigSizeFfhqGap} & \ex{ExSpO
 \endgroup
 \end{table}
 
-\paragraph{Frozen Backbones.}
-Every frozen backbone shows positive swap gaps for both factors. The large
-DINO backbones are less sensitive in AUROC (resolution gaps of
-\ExDinoTwoLOrigSizeFfhqGap{} for DINOv2 and \ExDinoThreeLOrigSizeFfhqGap{} for
-DINOv3 ViT-L), but AUROC understates the operational risk: at the threshold, the
-worst path still rejects \ExDinoTwoLOrigImdbBpcerWorst{} and
-\ExDinoThreeLOrigImdbBpcerWorst{} of genuine IMDB-WIKI faces, against 5\% on
-validation. In both cases the worst path is the same, downscaling followed by
-JPEG~75, so a discrediting attacker need not search. CLIP is the extreme
-case. Its head catches almost every unprocessed fake
+\paragraph{Frozen Backbones and Other Published Detectors.}
+Every frozen backbone shows positive swap gaps for both factors, and AUROC
+understates the operational risk: with resolution gaps of only
+\ExDinoTwoLOrigSizeFfhqGap{} (DINOv2) and \ExDinoThreeLOrigSizeFfhqGap{}
+(DINOv3 ViT-L), the worst path, downscaling then JPEG~75 for both, still rejects
+\ExDinoTwoLOrigImdbBpcerWorst{} and \ExDinoThreeLOrigImdbBpcerWorst{} of genuine
+IMDB-WIKI faces. CLIP catches almost every unprocessed fake
 (\ExClipLOrigFakeApcerNative{} APCER), but downscaling turns
-\ExClipLOrigImdbToFakeSize{} of genuine IMDB-WIKI faces into ``fake'', and it
-rejects \ExClipLOrigFfhqBpcerNative{} of unprocessed FFHQ photographs.
+\ExClipLOrigImdbToFakeSize{} of genuine faces into ``fake''. NPR moves most
+with storage (gaps \ExNprOrigSizeFfhqGap{} and \ExNprOrigJpegFfhqGap{}): JPEG~50
+lets \ExNprOrigFakeApcerJpegFifty{} of fakes through and downscaling flips
+\ExNprOrigImdbToFakeSize{} of genuine faces. It scores residuals between
+neighboring pixels, which processing alters directly, so its sensitivity need not
+come from a learned link. UnivFD has near-zero gaps but misses
+\ExUnivfdOrigFakeApcerNative{} of unprocessed AI-Face fakes and
+\ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo faces before any attack.
 
-\paragraph{Published Detectors.}
-NPR, trained on a different dataset with a different architecture, is the
-system whose decisions move most with storage (swap gaps \ExNprOrigSizeFfhqGap{} and
-\ExNprOrigJpegFfhqGap{}). Laundering needs no search: JPEG~50 lets
-\ExNprOrigFakeApcerJpegFifty{} of fakes through and WebP~90 \ExNprOrigFakeApcerWebpNinety{}. Discrediting is equally easy (downscaling
-flips \ExNprOrigImdbToFakeSize{} of genuine faces). NPR scores residuals between neighboring pixels, which resampling and lossy
-coding alter directly, so its sensitivity need not come from a learned link. UnivFD shows the opposite
-profile: its swap gaps are near zero (\ExUnivfdOrigSizeFfhqGap{} and
-\ExUnivfdOrigJpegFfhqGap{}) and its worst-path BPCER is
-\ExUnivfdOrigImdbBpcerWorst{}, but it misses \ExUnivfdOrigFakeApcerNative{} of
-unprocessed AI-Face fakes and \ExUnivfdOrigSdxlApcerNative{} of SDXL-Turbo
-faces, failing before any attack.
-
+\paragraph{The 7B Detector.}
 \begin{table}[t]
 \centering
 \caption{The 7B detector by fake set and attacker knowledge (post hoc): APCER (\%)
@@ -89,7 +80,7 @@ Fake set & Unchanged & Blind & One retry & mild & 18 paths & IMDB-WIKI & FFHQ \\
 \end{table}
 
 The DINOv3-Linear detector of Simplicity Prevails, a frozen ViT-7B/16 with a
-linear head trained on GenImage, behaves differently again. Its swap gaps are
+linear head trained on GenImage, behaves differently. Its swap gaps are
 close to zero or slightly negative
 (\ExSpOrigSizeFfhqGap{} for resolution, \ExSpOrigJpegFfhqGap{} for JPEG), and
 genuine faces are hard to discredit (worst-path BPCER
@@ -117,6 +108,19 @@ populations for StyleGAN3, commercial and PixArt-$\Sigma$ fakes; on the two
 Stable Diffusion sources the populations disagree. This matches the weakness to
 transmission its authors report~\cite{zhou2026simplicity}; the swap test misses
 it because JPEG~95 and 112 pixels alone barely move these scores.
+
+\paragraph{Attacker Cost and Threshold.}
+The informed attacker needs few probes. Choosing among the 18 paths by how many
+of $k$ fakes from other sources the detector accepts, with decision-only feedback
+(post hoc), $k=25$ (450 queries) passes \NtProbeSdxlAllTwentyFive{} of
+SDXL-Turbo fakes on average over draws (10th percentile
+\NtProbeSdxlAllTwentyFiveLow{}; $k=100$: \NtProbeSdxlAllHundred{}). At the
+detector's published rule (probability 0.5), the informed path still raises
+acceptance from \NtNatNativeSdxlUnch{} to \NtNatNativeSdxlStrong{} on SDXL-Turbo
+and from \NtNatNativeSganUnch{} to \NtNatNativeSganStrong{} on StyleGAN3; that
+rule already rejects \NtNatNativeImdbBpcer{} of unprocessed genuine faces
+(\NtNatNativeImdbBpcerWorst{} on the worst path). At both thresholds the gain is
+positive on all six fake sets (one-sided sign test, $p=0.016$).
 
 \paragraph{Generators Outside the Benchmark.}
 SDXL-Turbo portraits were never seen by any head, and their framing differs
