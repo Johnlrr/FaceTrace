@@ -9,7 +9,7 @@ systems (three heads fitted on AI-Face, and NPR) downscaling alone moves \ExDino
 (i)~Report swap tests next to cross-generator results, but do not read a small
 gap as robustness. (ii)~Report APCER and BPCER on processed inputs at the
 deployment threshold, per source, with a near-identity null. (iii)~Evaluate defenses against attackers who adapt to
-them~\cite{tramer2020adaptive}, as we did not, and on unseen paths. (iv)~Refuse degraded files and re-encode admitted ones before scoring; report the fakes any defense lets through.
+them~\cite{tramer2020adaptive}, as we did not, and on unseen paths; report the fakes a defense lets through. (iv)~Refuse degraded files, even upsampled ones, and re-encode the rest.
 
 \paragraph{Scope and Uncertainty.}
 Downscaling also
@@ -27,9 +27,10 @@ and informed the authors of the three published detectors before submission.
 
 
 \section{Conclusion}\label{sec:conclusion}
-Whoever submits a file controls its storage. A learned storage--label link,
-which training can set, enables discrediting; a loss of separability under
-compression launders fakes past a strong detector whose swap gaps are near zero,
-unless the gate refuses degraded files.
+Whoever submits a file controls its storage. Training can set a
+storage--label link, and heads whose scores track storage can be discredited
+with one re-save; a loss of separability under compression launders fakes past
+a strong detector whose swap gaps are near zero when the gate admits degraded
+files.
 Detectors and their defenses should be tested against attacker-chosen storage
 at their threshold.

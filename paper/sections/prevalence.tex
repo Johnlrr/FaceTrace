@@ -120,7 +120,7 @@ acceptance from \NtNatNativeSdxlUnch{} to \NtNatNativeSdxlStrong{} on SDXL-Turbo
 and from \NtNatNativeSganUnch{} to \NtNatNativeSganStrong{} on StyleGAN3; that
 rule already rejects \NtNatNativeImdbBpcer{} of unprocessed genuine faces
 (\NtNatNativeImdbBpcerWorst{} on the worst path). At both thresholds the gain is
-positive on all six fake sets (one-sided sign test, $p=0.016$).
+positive on all six fake sets (descriptive one-sided sign test, $p=0.016$).
 
 \paragraph{Behind an Intake.}
 A gate that admits only files of at least 200 pixels with JPEG or WebP quality
@@ -134,7 +134,8 @@ submission raises the end-to-end acceptance of SDXL-Turbo fakes by only
 no fake set by more than \NtInGainSganTwentyFive{}; even the admitted path best on
 SDXL-Turbo itself passes \NtInSdxlBest{}. The intake rejects \NtInImdbUnch{} of
 unchanged genuine IMDB-WIKI faces (\NtInImdbWorst{} on the worst admitted path).
-The 7B laundering thus needs a gate that admits degraded files.
+Under this rule and attacker, the 7B laundering needs a gate that admits
+degraded files; an idealized gate cannot see degradation disguised by upsampling.
 
 \paragraph{Generators Outside the Benchmark.}
 On SDXL-Turbo portraits, which no head saw, every frozen-backbone head keeps
@@ -179,7 +180,7 @@ not on FFHQ, which the null alone rejects at \NuNprNullFfhqAnyReject{}.
 
 \paragraph{Summary.}
 Two patterns emerge. The systems whose scores track storage (the fitted heads
-through a learned link, NPR through its pixel residuals) can be discredited
+and NPR, through its pixel residuals) can be discredited
 with one blind re-save, beyond the near-identity null and on mild paths. The 7B
 detector shows near-zero swap gaps and resists discrediting (worst path
 \ExSpOrigImdbBpcerWorst{}), yet loses separability under compression, so an
