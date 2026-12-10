@@ -114,14 +114,14 @@ def build_jobs(job_sets: list[str]):
             imdb = images[images.source == "imdb_wiki"]
             chosen = pd.concat([images[images.source != "imdb_wiki"], imdb.sample(n=min(n_imdb, len(imdb)), random_state=2026),
                                 val]).sort_values("image_id")
-            for source, directory in PARAMETERS.get("ext_dirs", {}).items():
+            k, n = PARAMETERS.get("intake_part", [0, 1])
+            chosen = chosen.iloc[k::n]
+            for source, directory in PARAMETERS.get("ext_dirs", {}).items():  # outside generators are not split
                 root = Path(directory) if Path(directory).is_absolute() else find(directory, "dir")
                 files = sorted(root.glob("*.png"))
                 assert files, f"no PNGs for {source} under {root}"
                 chosen = pd.concat([chosen, pd.DataFrame({"image_id": [f"{source}/{f.name}" for f in files], "package": "file",
                                                           "path": [str(f) for f in files], "source": source})])
-            k, n = PARAMETERS.get("intake_part", [0, 1])
-            chosen = chosen.iloc[k::n]
             jobs_i = chosen.merge(pd.DataFrame({"variant": admitted}), how="cross")
             # FFHQ has no original file in the design: its unchanged image is png244
             jobs_i.loc[(jobs_i.source == "ffhq") & (jobs_i.variant == "canon224__orig"), "variant"] = "canon224__png244"
