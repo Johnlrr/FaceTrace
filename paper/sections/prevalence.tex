@@ -123,35 +123,25 @@ rule already rejects \NtNatNativeImdbBpcer{} of unprocessed genuine faces
 positive on all six fake sets (one-sided sign test, $p=0.016$).
 
 \paragraph{Generators Outside the Benchmark.}
-SDXL-Turbo portraits were never seen by any head, and their framing differs
-from the benchmark's. Every frozen-backbone head keeps positive swap gaps on
-them (DINOv3 ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
-\ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG). Searching the 18 paths launders
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them past the DINOv3 ViT-B/16 head
-and every one past NPR, which misses only \ExNprOrigSdxlApcerNative{}
-unprocessed; CLIP detects almost all of them on every path. On
-PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces aligned with the FFHQ recipe
-(\withapp{Appendix~\ref{app:explore}, }post hoc), the resolution gap stays positive
-(\ExDinoBExtOrigSizeFfhqPixartGap{} on ViT-B/16) and JPEG~95 moves NPR's APCER from \ExNprExtOrigPixartApcerNative{} to
-\ExNprExtOrigPixartApcerJpegNinetyFive{}.
+On SDXL-Turbo portraits, which no head saw, every frozen-backbone head keeps
+positive swap gaps (ViT-B/16: \ExDinoBSdxlOrigSizeFfhqSdxlGap{} for resolution,
+\ExDinoBSdxlOrigJpegFfhqSdxlGap{} for JPEG); searching the 18 paths launders
+\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} of them past ViT-B/16 and every one past
+NPR. On aligned PixArt-$\Sigma$~\cite{chen2024pixartsigma} faces the resolution
+gap stays positive (\ExDinoBExtOrigSizeFfhqPixartGap{}).
 
 \paragraph{Attacker Knowledge and Gate Rules.}
-We vary the attacker's knowledge, the number of submissions, the storage
-strength and the threshold. A blind attacker applying the path most
-damaging on average over the other six systems matches the target's worst
-shared path for laundering on all four frozen-backbone heads and for
-discrediting on three (CLIP: \ExClipLBlindImdbBpcer{} against
-\ExClipLOrigImdbBpcerWorst{}); against NPR the blind paths reach
-\ExNprBlindFakeApcer{} and \ExNprBlindImdbBpcer{} (7B detector:
-Table~\ref{tab:sp}). With paths tried in an order fixed
-from the other six systems\withapp{ (Fig.~\ref{fig:retry})}, one retry raises
-the share of fakes the DINOv3 ViT-B/16 head accepts from
+A blind attacker applying the path most damaging over the other six systems
+matches the target's worst shared path for laundering on all four
+frozen-backbone heads and for discrediting on three; against NPR the blind
+paths reach \ExNprBlindFakeApcer{} and \ExNprBlindImdbBpcer{}. With paths tried
+in an order fixed from the other six systems\withapp{ (Fig.~\ref{fig:retry})},
+one retry raises the share of fakes the ViT-B/16 head accepts from
 \ExDinoBOrigFakeApcerNative{} to \ExDinoBOrigFakeAnyAcceptTwoTries{} and NPR's
-to \ExNprOrigFakeAnyAcceptTwoTries{}, an attack that fits a high-assurance gate\withapp{
-(outside generators: Table~\ref{tab:retry})}. On the eight mild paths alone,
-the worst path still rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine
-IMDB-WIKI faces on ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades one attack for the other\withapp{
-(Table~\ref{tab:thresholds})}.
+to \ExNprOrigFakeAnyAcceptTwoTries{}. On the eight mild paths alone, the worst
+path still rejects \ExDinoBOrigImdbBpcerWorstMild{} of genuine IMDB-WIKI faces on
+ViT-B/16 and \ExNprOrigImdbBpcerWorstMild{} on NPR. Moving the threshold trades
+one attack for the other\withapp{ (Table~\ref{tab:thresholds})}.
 
 \paragraph{Storage Paths and Near-Identity Edits.}
 Small pixel changes can flip decisions near the threshold. A null search
