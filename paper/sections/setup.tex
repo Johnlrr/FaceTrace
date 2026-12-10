@@ -9,11 +9,11 @@ identities together; perceptual hashes check cross-group near-duplicates. Fold
 $k$ tests group $k$, validates on $k+1$ (cyclically), and trains on four groups.
 Development uses fold five's validation data and \BaoFfhqDevImages{} FFHQ images.
 
-The swap test pairs four PNG-$244\times244$ sources---commercial tools
-(\BaoCommercialImages{} images), StyleGAN3
-(\BaoStyleganImages{}), Stable Diffusion 1.5 (\BaoDiffusionImages{}), and Stable
-Diffusion Inpainting (\BaoInpaintingImages{})---with \BaoFfhqPreregImages{}
-FFHQ photographs~\cite{karras2019style}, shared across folds. Each fake source
+The swap test pairs \BaoFfhqPreregImages{} FFHQ
+photographs~\cite{karras2019style}, shared across folds, with four sources stored
+as $244\times244$ PNG: commercial tools (\BaoCommercialImages{} images),
+StyleGAN3 (\BaoStyleganImages{}), Stable Diffusion 1.5 (\BaoDiffusionImages{})
+and Stable Diffusion Inpainting (\BaoInpaintingImages{}). Each fake source
 uses its held-out fold's head. Test IMDB-WIKI provides a resolution replication;
 FFHQ is never used for training.
 

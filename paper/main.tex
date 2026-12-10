@@ -56,24 +56,24 @@
 \maketitle
 
 \begin{abstract}
-Detectors of AI-generated faces generalize to unseen generators, but they score
-files, and whoever submits a file chooses how it is stored. We ask whether this
-choice, of JPEG quality and resolution, is an attack channel. On AI-Face,
-preregistered swap tests exchange the storage of real and fake images, and an
+Detectors of AI-generated faces can generalize to unseen generators, but they
+score files, and whoever submits a file chooses how it is stored. We ask whether
+these choices of compression and resolution form an attack channel. On AI-Face,
+preregistered tests swap storage conditions between real and fake images, and an
 intervention balances the resolution--label link during training; exploratory
 tests then attack seven detectors at their deployment thresholds through 18
 storage paths. Balancing the link reduces the resolution gap in every held-out
 generator group, so training data can create this dependence. Detectors whose
 scores track storage can be made to reject genuine photos with one re-save: a
 linear head on DINOv3 rejects \ExDinoBBlindImdbBpcer{} of them instead of
-\ExDinoBOrigImdbBpcerNative{}. A published 7B detector passes our swap tests, yet
-a storage path chosen by probing it with other fakes lets
-\ExSpOrigSdxlApcerWorst{} of SDXL-Turbo fakes through instead of
-\ExSpOrigSdxlApcerNative{}, because compression erodes its separability. An
-intake that refuses degraded files and re-encodes the rest removes most of this
-gain. The defenses we tested that lower both attacks do so on one backbone only
-or at a cost in detection. Detectors and their defenses should be evaluated
-against attacker-chosen storage at the threshold where they are deployed.
+\ExDinoBOrigImdbBpcerNative{}. A published 7B detector shows near-zero swap
+gaps, yet a storage path chosen by probing it with other fakes raises SDXL-Turbo
+fake acceptance from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{},
+because compression reduces class separability. An intake that refuses degraded
+files and re-encodes the rest removes most of this gain. The defenses we tested
+that lower both attacks do so on one backbone only or at the cost of detection
+performance. Detectors and their defenses should be evaluated against
+attacker-chosen storage at the threshold where they are deployed.
 \keywords{AI-generated faces \and Deepfake detection \and Evasion \and Image processing \and Foundation models}
 \end{abstract}
 
