@@ -90,7 +90,7 @@ genuine faces are hard to discredit (worst-path BPCER
 \ExSpOrigFakeApcerNative{} to \ExSpOrigFakeApcerWorst{} on AI-Face fakes and
 from \ExSpOrigSdxlApcerNative{} to \ExSpOrigSdxlApcerWorst{} on SDXL-Turbo.
 The path moves both classes towards ``real'' (median logit of IMDB-WIKI reals
-\NtImdbSdxlUnchMedReal{} to \NtImdbSdxlStrongMedReal{}, of SDXL-Turbo fakes
+$\NtImdbSdxlUnchMedReal{}$ to $\NtImdbSdxlStrongMedReal{}$, of SDXL-Turbo fakes
 \NtImdbSdxlUnchMedFake{} to \NtImdbSdxlStrongMedFake{}), the direction a
 JPEG--real association in its training data would predict, and at the fixed
 threshold it rejects only \NuSpSmallJpegImdbBpcerFixed{} of genuine faces.
@@ -127,7 +127,7 @@ A gate that admits only files of at least 200 pixels with JPEG or WebP quality
 at least 75, and re-encodes them at 224 pixels, JPEG~90, before scoring
 (idealized, as quality is read from the path; threshold reset on validation
 reals after intake; post hoc), removes most of the gain. Probing this pipeline
-with 25 other fakes on all 24 paths (600 queries, rejections included), one
+with 25 other fakes on all 24 paths (the 18 above plus six unseen below; 600 queries, rejections included), one
 submission raises the end-to-end acceptance of SDXL-Turbo fakes by only
 \NtInGainSdxlTwentyFive{} points (\NtInGainSdxlTwentyFiveCI{}; from
 \NtInSdxlUnch{}), of PixArt-$\Sigma$ fakes by \NtInGainPixartTwentyFive{}, and of
@@ -161,7 +161,7 @@ one attack for the other\withapp{ (Table~\ref{tab:thresholds})}.
 \paragraph{Storage Paths and Near-Identity Edits.}
 Small pixel changes can flip decisions near the threshold. A null search
 submits the unchanged input and 17 lossless edits (mirroring, 1--2 pixel shifts and
-$\pm$1--2 grey levels; post hoc\withapp{, Table~\ref{tab:null}}). On ViT-B/16 the
+$\pm$1--2 gray levels; post hoc\withapp{, Table~\ref{tab:null}}). On ViT-B/16 the
 null search launders \NuDinoBOrigNullFakeAny{} of fakes against
 \NuDinoBOrigFakeAny{} on the storage paths (\NuDinoBOrigSmnFakeAny{} points,
 \NuDinoBOrigSmnFakeAnyCI{}), so \NuDinoBOrigNullShareOfGain{} of the gain on
