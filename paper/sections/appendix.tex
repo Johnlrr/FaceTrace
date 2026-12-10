@@ -30,17 +30,17 @@ operating points) are omitted for space.
 
 \begin{table}[ht]
 \centering
-\caption{Full resolution-cell AUROC with FFHQ real images. Brackets give 95\% intervals.}
+\caption{Full resolution-cell AUROC with FFHQ real images. Brackets give 95\% intervals.}\label{tab:res-ffhq-auroc}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrrr@{}}
 \toprule Source & Cell & Original & Linked & Balanced \\\midrule
-\label{tab:cells-first}\input numbers/intervention_ffhq_rows.tex
+\input numbers/intervention_ffhq_rows.tex
 \bottomrule
 \end{tabular}\endgroup
 \end{table}
 \begin{table}[ht]
 \centering
-\caption{Full resolution-cell AUROC with IMDB-WIKI real images. Brackets give 95\% intervals.}
+\caption{Full resolution-cell AUROC with IMDB-WIKI real images. Brackets give 95\% intervals.}\label{tab:res-imdb-auroc}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrrr@{}}
 \toprule Source & Cell & Original & Linked & Balanced \\\midrule
@@ -51,7 +51,7 @@ operating points) are omitted for space.
 \begin{table}[ht]
 \centering
 \caption{Signed resolution swap gaps with FFHQ real images. Brackets give paired 95\% intervals;
-the equal group mean uses the joint resamples, not averaged interval endpoints.}
+the equal group mean uses the joint resamples, not averaged interval endpoints.}\label{tab:res-ffhq-gap}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule Source & Original & Linked & Balanced \\\midrule
@@ -61,11 +61,11 @@ the equal group mean uses the joint resamples, not averaged interval endpoints.}
 \end{table}
 \begin{table}[ht]
 \centering
-\caption{Signed resolution swap gaps with IMDB-WIKI real images. Brackets give paired 95\% intervals.}
+\caption{Signed resolution swap gaps with IMDB-WIKI real images. Brackets give paired 95\% intervals.}\label{tab:res-imdb-gap}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule Source & Original & Linked & Balanced \\\midrule
-\label{tab:cells-last}\input numbers/intervention_imdb_wiki_gap_ci_rows.tex
+\input numbers/intervention_imdb_wiki_gap_ci_rows.tex
 \bottomrule
 \end{tabular}\endgroup
 \end{table}
@@ -96,6 +96,8 @@ Linked-head comparisons, mild paths, target-blind order, alternative thresholds,
 Path augmentation, pooled18 threshold, gain, per-source maxima & Post hoc, addendum of 9 Dec., before extraction \\
 Near-identity null and unseen paths (DINOv3 heads; 7B detector and NPR) & Post hoc, addendum of 9 Dec.\ (two parts), before extraction \\
 7B detector: oracle per-storage recalibration and informed mild path & Post hoc, after reviewing 7B results \\
+7B detector: decision-only $k$-probe ($k=25, 100$) and simulated intake (24 paths, 600 queries) & Post hoc, after reviewing 7B results \\
+7B detector: size-split thresholds ($<200$/$\ge 200$\,px) and canonicalization & Post hoc, after reviewing 7B results \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -122,7 +124,7 @@ December addendum, fixed before extraction).} The null search submits the
 unchanged input and 17 near-identity edits saved as lossless 244-pixel PNGs.
 The edits include a horizontal mirror, shifts by 1 or 2 pixels in each direction with edge
 replication, the mirror shifted by 1 pixel in each direction, and $\pm1$ or
-$\pm2$ grey levels added to every pixel. The paired contrast subtracts the
+$\pm2$ gray levels added to every pixel. The paired contrast subtracts the
 null-search rate from the 18-path rate, with shared draws. The six unseen paths are
 JPEG~85, JPEG~40, WebP~60, WebP~30, 128 pixels, and 128 pixels followed by
 JPEG~65. Both were extracted for the test images of DINOv3 ViT-B/16 and
@@ -150,8 +152,9 @@ JPEG~75, the separability component is APCER at the threshold giving 5\% BPCER o
 reals processed the same way minus the same quantity on unprocessed files; the
 threshold component is APCER at the fixed threshold minus APCER at that
 matched threshold. Both are computed with IMDB-WIKI test reals and with FFHQ
-reals.}\label{tab:sp-ci}
-\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}
+reals. $^\dagger$Outside AI-Face; PixArt-$\Sigma$ faces are aligned, SDXL-Turbo
+faces are not.}\label{tab:sp-ci}
+\begingroup\scriptsize\setlength{\tabcolsep}{1.4pt}
 \begin{tabular}{@{}l rrr rr rr@{}}
 \toprule
 & \multicolumn{3}{c}{Gain over unchanged} & \multicolumn{2}{c}{Separability} & \multicolumn{2}{c}{Threshold} \\

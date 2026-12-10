@@ -222,7 +222,8 @@ def write_tex(d: pd.DataFrame) -> None:
     ci_rows = []
     def cell(sel):
         r = sel.iloc[0]
-        return f"\\st{{{100 * r.estimate:+.1f}}}{{[{100 * r.ci95_low:.1f}, {100 * r.ci95_high:.1f}]}}"
+        neg = lambda t: t.replace("-", "\\ensuremath{-}")  # typographic minus in text mode
+        return neg(f"\\st{{{100 * r.estimate:+.1f}}}{{[{100 * r.ci95_low:.1f}, {100 * r.ci95_high:.1f}]}}")
     for fk in (*AIFACE, *OUTSIDE):
         c = [cell(s2[(s2.fake == fk) & (s2.quantity == q)]) for q in
              ("one_retry_minus_unchanged", "informed_mild_minus_unchanged", "informed_18_minus_unchanged")]
