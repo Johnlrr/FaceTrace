@@ -2,39 +2,35 @@
 \section{Discussion and Limitations}\label{sec:discussion}
 \paragraph{Discrediting Through Storage Is Neglected.}
 Robustness work asks whether fakes survive processing, yet on four of seven
-systems downscaling alone moves \ExDinoThreeLOrigImdbToFakeSize{} to
-\ExClipLOrigImdbToFakeSize{} of genuine faces to ``fake''. A gate may abstain on a
-degraded copy; labelling it generated harms the people in it.
+systems (three heads fitted on AI-Face, and NPR) downscaling alone moves \ExDinoThreeLOrigImdbToFakeSize{} to
+\ExClipLOrigImdbToFakeSize{} of genuine faces to ``fake''.
 
 \paragraph{Recommendations.}
-(i)~Report swap tests next to cross-generator results. (ii)~Report APCER and
-BPCER on processed inputs at the deployment threshold, per source, with a
-near-identity null and with thresholds recalibrated per storage. (iii)~Evaluate defenses against
-attackers who adapt to them~\cite{tramer2020adaptive}, on unseen paths, outside
-generators and more than one backbone. (iv)~Where discrediting is the main risk,
-canonicalize or train on processed copies, and report the fakes this lets
-through. (v)~Document storage per class in benchmarks.
+(i)~Report swap tests next to cross-generator results, but do not read a small
+gap as robustness. (ii)~Report APCER and BPCER on processed inputs at the
+deployment threshold, per source, with a near-identity null. (iii)~Evaluate defenses against attackers who adapt to
+them~\cite{tramer2020adaptive}, as we did not, and on unseen paths; report the fakes a defense lets through. (iv)~Refuse degraded files, even upsampled ones, and re-encode the rest.
 
 \paragraph{Scope and Uncertainty.}
 Downscaling also
-removes facial detail, so resolution is not purely a file property. Intervals
-capture image sampling with fixed heads and thresholds, without multiplicity
-correction; the four groups of Sect.~\ref{sec:swap} describe between-group
-spread, not a population of generators. Other operations, such as sharpening or cropping, may
-launder more than our 18 paths.
+removes facial detail, so resolution is not purely a file property. Most intervals
+hold heads and thresholds fixed (refit variance: Sect.~\ref{sec:intervention}) and are not
+corrected for multiplicity; the four groups describe between-group spread.
 
 \paragraph{Ethics.}
-The attacks need only an image editor. We will release the code, the
-processing-path implementations, image identifiers and fold assignments, but
-not the images, whose licences forbid redistribution. We follow the datasets'
-research-use terms, have not tested commercial services,
+The attacks need only an image editor. We will release the code, path
+implementations, image identifiers and folds, but not the images, whose licenses
+forbid redistribution. We follow the datasets'
+terms, have not tested commercial services,
 and informed the authors of the three published detectors before submission.
 % Bảo gửi email cho tác giả NPR, UnivFD và Simplicity Prevails ngày 08/12/2026 (quy định đạo đức của WISTP).
 
 
 \section{Conclusion}\label{sec:conclusion}
-Whoever submits a file controls its storage, and storage attacks detectors
-through a learned storage--label link, which training can set and which enables
-discrediting, and through signal loss, which launders fakes past even a strong
-detector. Detectors and their defenses should be tested against
-attacker-chosen storage at their threshold before they are trusted as gates.
+Whoever submits a file controls its storage. Training can set a
+storage--label link, and heads whose scores track storage can be discredited
+with one re-save; a loss of separability under compression launders fakes past
+a strong detector whose swap gaps are near zero when the gate admits degraded
+files.
+Detectors and their defenses should be tested against attacker-chosen storage
+at their threshold.

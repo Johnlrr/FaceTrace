@@ -1,0 +1,29 @@
+# Addendum 10/12 section 8: simulated intake (canon224__ of the nine admitted paths) for the 7B detector, part 1 of 2.
+kernel:
+  id: dinhbaobao/facetrace-explore-intake7b-a
+  title: FaceTrace Explore Intake7b A
+  code_file: boot.py
+  kernel_type: script
+  enable_gpu: true
+  enable_internet: false
+  machine_shape: NvidiaRtxPro6000
+  competition_sources:
+    - generalist-gaming-agent
+  dataset_sources:
+    - dinhbaobao/aiface-v2-raw
+    - dinhbaobao/aiface-v2-raw-extra
+    - rahulbhalley/ffhq-1024x1024
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-sp-pack-a
+    - dinhbaobao/facetrace-sp-pack-b
+  parameters:
+    runs:
+      - {backbone: sp_dinov3lin, job_sets: intake7b, intake_paths: [orig, jpeg244, jpegq100, jpegq90, jpegq85, jpegq80, webpq90, webpq75, png200], intake_part: [0, 2], imdb_test_n: 4000, eval_only: true, batch_size: 128, out_subdir: intake_sp}
+  timeout_seconds: 21600
+  poll_interval_seconds: 60
+  expected_hardware_contains: "RTX PRO 6000"
+  required_outputs: [result.json, intake_sp/feats.npy, intake_sp/index.csv.gz]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

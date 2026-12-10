@@ -25,8 +25,7 @@ accuracy survives an adversary who controls the file.
 
 We treat storage format as an attack surface and measure it as one. An attacker
 has two moves (Sect.~\ref{sec:threat}). \emph{Laundering} re-saves a generated
-face so that it looks, as a file, like the real images the detector was trained
-on, and is accepted. \emph{Discrediting} re-saves a genuine photograph, for example downscaled, so that it is flagged as generated; this attacks
+face so that the detector accepts it as real. \emph{Discrediting} re-saves a genuine photograph, for example downscaled, so that it is flagged as generated; this attacks
 authentic evidence and the person in it. Both use operations that every image
 editor offers and platforms apply routinely.
 
@@ -37,22 +36,21 @@ resolution--label link; and an exploratory \emph{attack evaluation} of 18
 everyday processing paths at a fixed threshold, for seven systems and two
 generators outside AI-Face (Sect.~\ref{sec:prereg}).
 
-Storage acts through two mechanisms. The first is a \emph{learned link} between
+Storage reaches the decision in two ways. The first is a \emph{learned link} between
 storage and label. For a linear head on frozen DINOv3
 ViT-B/16 features, swapping which class is compressed changes AUROC by
 \ExDinoBOrigJpegFfhqGap{} on FFHQ reals, and swapping which class is downscaled
 changes it by \ExDinoBOrigSizeFfhqGap{}; balancing only the resolution--label
-link in training shrinks the latter in every held-out group. This link enables
-\emph{discrediting}, which matters because a given genuine photo has no
-substitute, with one re-save: the path most damaging to the
+link in training shrinks the latter in every held-out group. This head can be
+\emph{discredited} with one re-save, and a given genuine photo has no
+substitute: the path most damaging to the
 other systems raises the DINOv3 head's false-rejection rate from
 \ExDinoBOrigImdbBpcerNative{} to \ExDinoBBlindImdbBpcer{}, against
-\NuDinoBOrigNullImdbBpcerWorst{} for the most damaging near-identity edit, and
-storage-sensitive residual features let downscaling alone flip
-\ExNprOrigImdbToFakeSize{} of genuine faces to ``fake'' on the published NPR
-detector~\cite{tan2024npr}. The second mechanism is
-\emph{loss of signal under degradation}, which enables \emph{laundering} a
-specific fake even where no link exists. UnivFD~\cite{ojha2023univfd} and the
+\NuDinoBOrigNullImdbBpcerWorst{} for the most damaging near-identity edit. On the
+published NPR detector~\cite{tan2024npr}, whose residual features change with
+resampling, downscaling alone flips \ExNprOrigImdbToFakeSize{} of genuine faces to ``fake''.
+
+The second is that swap tests at mild settings can reassure falsely. UnivFD~\cite{ojha2023univfd} and the
 7B-parameter DINOv3-Linear detector of Simplicity
 Prevails~\cite{zhou2026simplicity} have near-zero swap gaps, and the latter
 resists discrediting, yet the path most damaging on its AI-Face fakes gets
@@ -60,16 +58,20 @@ resists discrediting, yet the path most damaging on its AI-Face fakes gets
 PixArt-$\Sigma$ fakes past it in one submission, up from
 \ExSpOrigSdxlApcerNative{} and \NuSpPixartFakeApcerNative{}, against
 \NuSpSdxlNullFakeAny{} of SDXL-Turbo fakes for 18 near-identity resubmissions.
-Resetting its threshold for that storage, with oracle knowledge of genuine faces,
-leaves \NuSpSdxlRecalApcer{} and \NuSpPixartRecalApcer{}: signal, not only the
-threshold, is lost.
+The path costs the detector separability, not only calibration: at a threshold
+reset to 5\% false rejection on genuine faces processed the same way, it still adds
+\NtImdbSdxlStrongSepComp{} points on SDXL-Turbo with IMDB-WIKI reals and
+\NtFfhqSdxlStrongSepComp{} with FFHQ reals, and JPEG compression, not downscaling,
+drives the loss. Behind a simulated intake that refuses degraded files and
+re-encodes the rest, the gain falls to \NtInGainSdxlTwentyFive{} points.
 
-Defenses trade one attack for the other. Canonicalizing inputs (downscale to
+Defenses mostly trade one attack for the other. Canonicalizing inputs (downscale to
 112 pixels and re-encode before scoring) and training on all 18 paths cut the
 DINOv3 head's worst-path false-rejection rate by
 \ExDinoBCanonDiffImdbBpcerWorstAbs{} and \AdDinoBAugMinusOrigImdbBpcerWorstAbs{}
 points, yet neither lowers the share of held-out fakes that the searching
-attacker gets accepted.
+attacker gets accepted. On the 7B detector, canonicalization lowers both
+attacks but misses more unprocessed fakes.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -80,11 +82,12 @@ storage beats repetition or fresh fakes (Sect.~\ref{sec:threat}).
 class--storage link in training is sufficient to set the resolution bias:
 balancing only that link shrinks a linked head's gap by \BaoReduction{}, in all
 four held-out groups (Sect.~\ref{sec:intervention}).
-\item An \emph{exploratory} map across seven systems and two outside
-generators that separates the two mechanisms: the learned link lets one blind
-re-save discredit genuine photos on the systems whose scores track storage, and
-signal loss lets one informed submission launder fakes past the 7B detector,
-which per-storage recalibration only partly repairs
+\item An \emph{exploratory} map across seven systems and six fake sets: on the
+systems whose scores track storage (fitted heads, NPR through its
+residuals), one blind re-save discredits genuine photos; on the 7B
+detector, whose swap gaps are near zero, one informed submission launders
+fakes, and the detector loses separability at its operating point on two real
+populations, so per-storage recalibration only partly repairs it
 (Sect.~\ref{sec:prevalence}).
 \item An \emph{exploratory} evaluation of defenses and their costs, and
 recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion}).
@@ -92,7 +95,8 @@ recommendations for evaluation (Sects.~\ref{sec:defense} and~\ref{sec:discussion
 JPEG and size biases in fake-image detection are known~\cite{grommelt2024fake,ricker2026biasid},
 and BIAS-ID already reversed which training class is compressed~\cite{ricker2026biasid};
 we claim neither these findings nor a new detector. We add the adversary's
-view: error rates at the deployment threshold, where swap gaps mislead;
+view: error rates at the deployment threshold, where a near-zero swap gap can
+reassure a gate operator while one storage choice launders fakes;
 discrediting as an attack; and controls (near-identity resubmissions, fresh
 fakes, one retry) that show when storage, rather than repetition or
 regeneration, is the attacker's best move.

@@ -5,8 +5,7 @@
 \paragraph{Storage Biases in Fake-Image Detection.}
 Grommelt et al.~\cite{grommelt2024fake} showed JPEG and size biases on
 GenImage: JPEG-compressing FFHQ raised ResNet-50 real accuracy. Their aligned
-training set, filtered to real images of 450--550\,px ($\sim$320k to
-$\sim$75k), adds JPEG~96 and crop/resize, for end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
+training set, filtered to real images of 450--550\,px, adds JPEG~96 and crop/resize, for end-to-end ResNet-50 and Swin-T. BIAS-ID~\cite{ricker2026biasid}
 separates transformation bias from low robustness and tracks per-image score
 shifts. In a synthetic RAISE-1k/FLUX example it trains detectors with either
 class compressed and reports accuracy at a 0.5 threshold over a grid of real
@@ -14,12 +13,10 @@ and fake JPEG qualities, the closest precedent for our swap test and for
 reversing the training link; it also studies resizing.
 Stay-Positive~\cite{rajan2025staypositive} shows that detectors exploit
 spurious real-image cues such as compression and proposes objectives that
-ignore real-image features. Beyond Grommelt et al.\ and BIAS-ID, we show on
-two of seven systems that a low AUROC swap gap coexists with high class-wise
-errors (APCER/BPCER, Sect.~\ref{sec:threat}) at a threshold calibrated to a
-target false-rejection rate, treat discrediting genuine photos via storage as a
-threat distinct from laundering, and evaluate defenses against an attacker who
-chooses storage paths rather than against static test processing.
+ignore real-image features. Beyond these, we show on two of
+seven systems that a near-zero swap gap coexists with high APCER at a
+deployment threshold, treat discrediting genuine photos as a threat of its own,
+and evaluate defenses against an attacker who chooses storage paths.
 
 \paragraph{Frozen Foundation-Model Detectors.}
 Linear probes on frozen foundation models are strong cross-generator

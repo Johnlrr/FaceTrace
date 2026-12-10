@@ -1,5 +1,61 @@
 # Tiến độ FaceTrace v2 (Bảo cập nhật)
 
+## Cập nhật thứ Năm 10/12/2026: bản v11 sẵn sàng nộp lại (bài chính và phụ lục riêng)
+
+**Tình hình chung.** Chủ tịch WISTP xác nhận bộ kiểm tra của EDAS chặt hơn CFP và mở thêm một mục để nộp phụ lục riêng. Từ tối 09/12 đến trưa 10/12, mình chạy thêm thí nghiệm và sửa bài theo ba vòng hội đồng phản biện mô phỏng. Hội đồng gồm hai reviewer qua Codex (`gpt-6.2-astra`) và một reviewer Opus. Bản v11 đã sẵn sàng nhưng **chưa nộp lại lên EDAS**; hạn là 18:59 ngày 10/12 giờ Việt Nam.
+
+### File để nộp
+
+| File | Đường dẫn | Ghi chú |
+|---|---|---|
+| Bài chính | `.work/paper_tools/submit_v11_main.pdf` (bản dựng `paper/main_noapp.pdf`) | 19 trang: thân bài và khai báo GenAI hết ở trang 16 |
+| Phụ lục | `.work/paper_tools/submit_v11_appendix.pdf` (cắt từ `paper/main.pdf`) | 14 trang; số bảng, số hình và tham chiếu khớp với bài chính |
+
+Kiểm tra của cả hai file: không có tham chiếu hỏng, không có `??`, không có font Type 3. Commit của bài là `172c2c2`.
+
+### Kết quả phản biện mô phỏng
+
+| Vòng | Astra (bảo mật ML) | Astra (sinh trắc học) | Opus (thống kê) |
+|---|---|---|---|
+| Bản đã nộp (09/12) | Weak Accept | Weak Accept | Weak Accept |
+| v9 (sáng 10/12) | Weak Accept, 65% | Weak Accept, 65% | Weak Accept, 50% |
+| v10 (trưa 10/12) | **Accept, 78%** | Weak Accept, 68% | **Accept (sát ngưỡng), 60%** |
+
+Góp ý vòng v10 đã sửa trong v11, đều bằng câu chữ. Astra sinh trắc học giữ Weak Accept, vì sau cổng tiếp nhận phần tăng thêm không đạt mức 10 điểm mà reviewer này đặt ra. Đây là kết quả thật của thí nghiệm.
+
+### Thí nghiệm và phân tích mới
+
+Tất cả đều post hoc và ghi trước khi tính trong `docs/ADDENDUM_20261210.md`.
+
+- **Detector 7B trên cùng một tập ảnh thật** (`scripts/sp_matched_analysis.py`). Ngưỡng được đặt lại để từ chối nhầm đúng 5% ảnh thật đã qua cùng đường xử lý. Ở ngưỡng đó, đường 112 px + JPEG 75 vẫn làm tỷ lệ lọt ảnh SDXL-Turbo tăng 32,3 điểm với ảnh thật IMDB-WIKI và 33,7 điểm với FFHQ. Vậy 7B mất khả năng phân tách chứ không chỉ lệch ngưỡng. Nguyên nhân chính là nén JPEG, không phải thu nhỏ. Bài đã bỏ các câu "has no such link", "một phần ba do ngưỡng" và "gấp 11 lần".
+- **Bảng 4 (mới): 7B theo tập ảnh giả và mức hiểu biết của kẻ tấn công.** Một lần nộp cộng thêm 11,6–57,9 điểm nếu kẻ tấn công được dùng đủ 18 đường. Nếu cổng chỉ nhận 8 đường nhẹ, mức cộng còn 0–32,0 điểm.
+- **Ngưỡng gốc của 7B (xác suất 0,5).** SDXL-Turbo tăng từ 1,3% lên 38,2%, StyleGAN3 từ 14,8% lên 71,4%. Ở ngưỡng này, 7B từ chối nhầm 12,6% ảnh thật chưa qua xử lý.
+- **Chi phí thăm dò** (`scripts/sp_probe_budget.py`). Với 25 ảnh thăm dò (450 lượt gửi, chỉ nhận về chấp nhận/từ chối), tỷ lệ lọt SDXL-Turbo là 42,5%.
+- **Phòng thủ trên chính 7B** (`scripts/sp_defense_analysis.py`).
+  - Ngưỡng tách theo kích thước file: mỗi tấn công giảm chưa tới 1 điểm.
+  - Chuẩn hóa đầu vào: tỷ lệ lọt qua ít nhất một trong 18 đường giảm 8,4 điểm, tỷ lệ từ chối nhầm ảnh thật ở đường tệ nhất giảm 5,2 điểm. Đổi lại, 7B bỏ sót nhiều ảnh giả chưa qua xử lý hơn: AI-Face tăng từ 26,9% lên 37,0%.
+- **Cổng tiếp nhận mô phỏng** (`scripts/sp_intake_analysis.py`). Cổng nhận file từ 200 px và chất lượng từ 75, rồi nén lại JPEG 90 ở 224 px. Kẻ tấn công thăm dò qua chính cổng này. Phần tăng thêm khi nộp một lần còn 2,5 điểm với SDXL-Turbo, 0 với PixArt, và tối đa 3,7 điểm trên mọi tập ảnh giả. Bài đã thu hẹp kết luận: tấn công 7B cần cổng chịu nhận file đã xuống cấp, và cổng lý tưởng hóa không phát hiện được file được phóng to để ngụy trang.
+- **Phương sai khi huấn luyện lại head** (`scripts/refit_variance.py`, 200 lượt trên Kaggle CPU). Mức giảm của phép can thiệp dương ở cả 4 nhóm trong mọi lượt. Các lần huấn luyện trên tập đã lấy mẫu lại cho mức giảm nhỏ hơn: [0,144; 0,171], so với 0,202.
+- **Câu chữ.** Tóm tắt, mở đầu, đóng góp và kết luận không còn quy nhân quả quá mức. Bảng 2 (kiểm toán metadata) và panel (a) của Hình 4 chuyển sang phụ lục. Mục 8 được rút gọn. Phần lớn góp ý trong bản review câu chữ của reviewer bên ngoài đã được áp dụng.
+
+### Kernel Kaggle đã chạy (đều private)
+
+| Kernel | Nội dung |
+|---|---|
+| `dinhbaobao/facetrace-explore-val7b` | Ảnh thật validation trên mọi đường, phục vụ phòng thủ trên 7B |
+| `boinhbo/facetrace-explore-defense7b` | Chuẩn hóa đầu vào trên 7B. 1.000 ảnh FFHQ lỗi vì thiết kế không có biến thể "file gốc"; đã ghi sai lệch vào addendum mục 6 |
+| `dinhbaobao/facetrace-explore-intake7b-a`, `boinhbo/facetrace-explore-intake7b-b` | Cổng tiếp nhận mô phỏng |
+| `dinhbaobao/facetrace-refit-{0,1}`, `boinhbo/facetrace-refit-{2,3}` | Huấn luyện lại 200 lượt |
+
+### Việc còn lại
+
+| Việc | Ghi chú |
+|---|---|
+| Nộp lại lên EDAS trước 18:59 ngày 10/12 | Thay file bài chính bằng bản v11 và tải phụ lục vào mục mới |
+| Kiểm tra ngày hết hạn embargo của OSF `fb4kx` | Phải sau 09/02/2027 |
+| Chuẩn bị gói code ẩn danh để phát hành | Đã cam kết trong bài |
+| Rebuttal | Mở sau 26/01/2027 |
+
 ## Cập nhật thứ Tư 09/12/2026: đã nộp bài lên EDAS
 
 **Tình hình chung.** Bài đầy đủ đã nộp lên EDAS lúc 13:54 ngày 09/12 (giờ Việt Nam), trước hạn 23:59 AoE ngày 09/12 (18:59 ngày 10/12 giờ Việt Nam). Bài số #58 (mã EDAS 1571390673), hạng mục **Full paper**, trạng thái "Active (has manuscript)". Vẫn nộp lại được đến hạn nếu cần.

@@ -1,0 +1,19 @@
+# Addendum 10/12 section 9: refit variance of the B/16 heads, replicates 51-100 (Kaggle CPU, 4 processes).
+kernel:
+  id: dinhbaobao/facetrace-refit-1
+  title: FaceTrace Refit 1
+  code_file: run.py
+  kernel_type: script
+  enable_gpu: false
+  enable_internet: false
+  dataset_sources:
+    - dinhbaobao/facetrace-code-explore
+  kernel_sources:
+    - dinhbaobao/facetrace-extract
+  parameters: {start: 51, stop: 101, procs: 4}
+  timeout_seconds: 32000
+  poll_interval_seconds: 60
+  required_outputs: [result.json]
+  metrics_file: result.json
+  json_checks:
+    - {path: stage, op: eq, value: done}

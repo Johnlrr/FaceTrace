@@ -84,8 +84,49 @@ def build_jobs(job_sets: list[str]):
     images = pd.concat([test, ffhq_p])[["image_id", "package", "path", "source"]]
     native = set(main.loc[(main.width == 244) & (main.height == 244), "image_id"])
     ffhq_dev = plan[(plan.ffhq_list == "dev") & (plan.variant == "png244")][cols]
-    parts = []
+    parts, late = [], []  # late: job sets added after the eval_only filter
+    val_ids = set(main.loc[(main.fold_group == 6) & (main.label == 0), "image_id"])
+    val = plan[(plan.variant == "orig") & plan.image_id.isin(val_ids)][["image_id", "package", "path", "source"]]
+    canon18 = ["canon__orig", "canon__jpeg244", "canon__png112", *[f"canon__{v}" for v in GRID]]
     for job_set in job_sets:
+        if job_set == "val7b":  # addendum 10/12: validation reals (group 6) on all storage paths, for per-storage thresholds
+            from src.swaptest.explore_variants import UNSEEN
+            base = extraction_jobs(plan)[cols]
+            late.append(base[base.image_id.isin(val_ids) & base.variant.isin(["png244", "jpeg244", "png112"])])
+            late.append(val.merge(pd.DataFrame({"variant": [*GRID, *UNSEEN]}), how="cross"))
+            continue
+        if job_set == "valcanon7b":  # addendum 10/12: validation reals after input canonicalization of every path
+            late.append(val.merge(pd.DataFrame({"variant": canon18}), how="cross"))
+            continue
+        if job_set == "defense7b":  # addendum 10/12: test grid after input canonicalization, IMDB-WIKI reals subsampled
+            n_imdb = int(PARAMETERS.get("imdb_test_n", 4000))
+            imdb = images[images.source == "imdb_wiki"]
+            chosen = pd.concat([images[images.source != "imdb_wiki"],
+                                imdb.sample(n=min(n_imdb, len(imdb)), random_state=2026)]).sort_values("image_id")
+            k, n = PARAMETERS.get("canon_part", [0, 1])
+            chosen = chosen.iloc[k::n]
+            late.append(chosen.merge(pd.DataFrame({"variant": canon18}), how="cross"))
+            continue
+        if job_set == "intake7b":  # addendum 10/12 section 8: simulated intake (admit >= 200 px and quality >= 75,
+            # then re-encode at 224 px, JPEG 90 = canon224__) on the admitted paths, for the 7B detector
+            admitted = [f"canon224__{v}" for v in PARAMETERS.get("intake_paths", [])]
+            n_imdb = int(PARAMETERS.get("imdb_test_n", 4000))
+            imdb = images[images.source == "imdb_wiki"]
+            chosen = pd.concat([images[images.source != "imdb_wiki"], imdb.sample(n=min(n_imdb, len(imdb)), random_state=2026),
+                                val]).sort_values("image_id")
+            k, n = PARAMETERS.get("intake_part", [0, 1])
+            chosen = chosen.iloc[k::n]
+            for source, directory in PARAMETERS.get("ext_dirs", {}).items():  # outside generators are not split
+                root = Path(directory) if Path(directory).is_absolute() else find(directory, "dir")
+                files = sorted(root.glob("*.png"))
+                assert files, f"no PNGs for {source} under {root}"
+                chosen = pd.concat([chosen, pd.DataFrame({"image_id": [f"{source}/{f.name}" for f in files], "package": "file",
+                                                          "path": [str(f) for f in files], "source": source})])
+            jobs_i = chosen.merge(pd.DataFrame({"variant": admitted}), how="cross")
+            # FFHQ has no original file in the design: its unchanged image is png244
+            jobs_i.loc[(jobs_i.source == "ffhq") & (jobs_i.variant == "canon224__orig"), "variant"] = "canon224__png244"
+            late.append(jobs_i)
+            continue
         if job_set == "main":
             parts.append(extraction_jobs(plan)[cols])
         elif job_set == "grid":
@@ -159,8 +200,8 @@ def build_jobs(job_sets: list[str]):
             parts.append(sd.merge(pd.DataFrame({"variant": variants}), how="cross"))
         else:
             raise ValueError(f"unknown job set {job_set!r}")
-    jobs = pd.concat(parts, ignore_index=True)[cols]
-    if PARAMETERS.get("eval_only"):
+    jobs = pd.concat(parts, ignore_index=True)[cols] if parts else pd.DataFrame(columns=cols)
+    if PARAMETERS.get("eval_only") and parts:
         from src.swaptest.explore_variants import EXTERNAL_SOURCES, NULL, PATHS, UNSEEN
         test_ids = set(images.image_id)
         val_reals = set(main.loc[(main.fold_group == 6) & (main.label == 0), "image_id"])
@@ -168,6 +209,8 @@ def build_jobs(job_sets: list[str]):
                 | (jobs.image_id.isin(val_reals) & (jobs.variant == "orig")) | jobs.source.isin(EXTERNAL_SOURCES)
                 | jobs.image_id.isin(set(ffhq_dev.image_id)))
         jobs = jobs[keep].reset_index(drop=True)
+    if late:
+        jobs = pd.concat([jobs, *late], ignore_index=True)[cols]
     if jobs.duplicated(["image_id", "variant"]).any():
         raise ValueError("duplicate (image, variant) pairs")
     return jobs

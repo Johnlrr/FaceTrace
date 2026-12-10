@@ -5,18 +5,16 @@ both on DINOv3 ViT-B/16, and the main defenses also on ViT-L/16, against the
 searching attacker of Sect.~\ref{sec:threat}, who picks per image the best of
 the same 18 paths whatever the defense, with canonicalization applied after
 the attacker's path
-(Fig.~\ref{fig:attack-defense}b\withapp{; Table~\ref{tab:defense} in Appendix~\ref{app:explore}}).
+(Fig.~\ref{fig:attack-defense}\withapp{; Table~\ref{tab:defense} in Appendix~\ref{app:explore}}).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figure_attack_defense}
-\caption{Attack and defense at fixed thresholds (post hoc). (a)~Share of AI-Face
-fakes accepted within the first $q$ submissions, with paths tried in a
-target-blind order fixed from the other six systems
-(Sect.~\ref{sec:prevalence}). (b)~Defense heads: worst shared-path BPCER on
-genuine IMDB-WIKI faces (discrediting) against 18-path success
-(laundering), with 95\% intervals (mostly smaller than the markers); open L/16 markers take the colour of the B/16 defense; lower
-left is better. The legend names the systems of panel~(a).}\label{fig:attack-defense}
+\includegraphics[width=\linewidth]{figure_defense}
+\caption{Defense heads at fixed thresholds (post hoc): worst shared-path BPCER on
+genuine IMDB-WIKI faces (discrediting) against 18-path success on AI-Face fakes
+(laundering), with 95\% intervals (mostly smaller than the markers). Filled:
+ViT-B/16; open: ViT-L/16, in the color of the B/16 defense. Lower left is
+better.}\label{fig:attack-defense}
 \end{figure}
 
 \paragraph{Changing What the Detector Learns.}
@@ -50,47 +48,39 @@ fakes are missed more often (\ExDinoBCanonFakeApcerNative{} against
 not fall (\ExDinoBCanonFakeAnyAcceptAnyPath{} against
 \ExDinoBOrigFakeAnyAcceptAnyPath{}). Canonicalizing to 224 pixels gives the
 lowest 18-path success (\ExDinoBCanonLargeFakeAnyAcceptAnyPath{}) but rejects
-more genuine faces (\ExDinoBCanonLargeImdbBpcerWorst{}); on ViT-L/16 even 224
-pixels raises 18-path success
-(\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPath{} points,
-\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPathCI{}).
-
-\paragraph{Generators Outside the Benchmark.}
-On SDXL-Turbo fakes, which no head saw, every ViT-B/16 defense we scored
-lowers evasion on jointly detected fakes\withapp{ (Table~\ref{tab:defense-pairs})}, and
-canonicalization lowers 18-path success from
-\ExDinoBSdxlOrigSdxlAnyAcceptAnyPath{} to \ExDinoBSdxlCanonSdxlAnyAcceptAnyPath{};
-on aligned PixArt-$\Sigma$ faces it does so only at 224 pixels.
+more genuine faces (\ExDinoBCanonLargeImdbBpcerWorst{}).
 
 \paragraph{Training on the Attack Paths.}
 A head trained on all 18 paths of every training image, weight $1/18$ each
-(\withapp{Appendix~\ref{app:explore}; }post hoc), nearly
-removes discrediting on the paths it saw: on ViT-B/16 the worst-path BPCER on
+(\withapp{Appendix~\ref{app:explore}; }post hoc), sharply
+cuts discrediting on the paths it saw: on ViT-B/16 the worst-path BPCER on
 IMDB-WIKI falls from \ExDinoBOrigImdbBpcerWorst{} to \AdDinoBAugImdbBpcerWorst{}
 (\AdDinoBAugMinusOrigImdbBpcerWorst{} points, \AdDinoBAugMinusOrigImdbBpcerWorstCI{}).
-Detection pays: unprocessed APCER rises from \ExDinoBOrigFakeApcerNative{} to
+Detection again suffers: unprocessed APCER rises from \ExDinoBOrigFakeApcerNative{} to
 \AdDinoBAugFakeApcerNative{} and 18-path success by
-\AdDinoBAugMinusOrigFakeAny{} points (\AdDinoBAugMinusOrigFakeAnyCI{}), and
-evasion on jointly detected fakes by \AdDinoBAugDiffFakeEvade{}
-(\AdDinoBAugDiffFakeEvadeCI{}).
+\AdDinoBAugMinusOrigFakeAny{} points (\AdDinoBAugMinusOrigFakeAnyCI{}).
 ViT-L/16 shows the same trade (BPCER \AdDinoThreeLAugMinusOrigImdbBpcerWorst{},
 18-path success \AdDinoThreeLAugMinusOrigFakeAny{} points,
 \AdDinoThreeLAugMinusOrigFakeAnyCI{}).
-On six storage paths outside the 18 the trade persists on ViT-B/16: the worst
-unseen-path BPCER falls by \NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points and
-the share of fakes accepted on some unseen path rises by
-\NuDinoBAugMinusOrigUnseenFakeAnyAbs{}\withapp{ (Table~\ref{tab:null})}. A defense closes
-the channel, by a rule fixed before extraction, only if 18-path success and
-worst-path BPCER both fall with intervals excluding zero; this one trades, and
-the trade carries to unseen paths.
+The trade persists on six storage paths outside the 18 (worst unseen-path BPCER
+\NuDinoBAugMinusOrigUnseenImdbBpcerWorstAbs{} points lower, unseen-path
+acceptance \NuDinoBAugMinusOrigUnseenFakeAnyAbs{} higher).
 
 \paragraph{What the Defenses Buy.}
-Canonicalization at 112 pixels and training on all 18 paths reduce
-discrediting most, but both cost detection. Canonicalizing at 224 pixels lowers
-both attacks on ViT-B/16 but not on ViT-L/16 (18-path success
+At 224 pixels, canonicalizing lowers
+both attacks on ViT-B/16 (18-path success
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPath{} points,
 \ExDinoBCanonLargeDiffFakeAnyAcceptAnyPathCI{}; worst-path BPCER
-\ExDinoBCanonLargeDiffImdbBpcerWorst{}). Removing the link, by data alignment
-in~\cite{grommelt2024fake} or by reweighting here, does not lower laundering on
-the benchmark's sources. No defense was attacked with operations chosen against
-it, such as sharpening or upscaling that survive canonicalization.
+\ExDinoBCanonLargeDiffImdbBpcerWorst{}) but not on ViT-L/16 (18-path success
+\ExDinoThreeLCanonLargeDiffFakeAnyAcceptAnyPath{}). Removing the
+link by reweighting does not lower laundering on the benchmark's sources; data
+alignment~\cite{grommelt2024fake}, which we did not test, targets the same link. On the released 7B detector (post hoc),
+separate thresholds for files under and over 200 pixels, set on validation
+reals, lower both attacks by under a point. Canonicalizing its inputs lowers
+both more (18-path success \NtDefCanonMinusFixedAnyEighteenAiface{} points,
+\NtDefCanonMinusFixedAnyEighteenAifaceCI{}; worst-path BPCER
+\NtDefCanonMinusFixedBpcerWorstImdb{}, \NtDefCanonMinusFixedBpcerWorstImdbCI{})
+but misses more unprocessed fakes (\NtDefFixedApcerUnchangedAiface{} to
+\NtDefCanonApcerUnchangedAiface{}; SDXL-Turbo \NtDefFixedApcerUnchangedSdxl{} to
+\NtDefCanonApcerUnchangedSdxl{}), and the informed path still passes
+\NtDefCanonApcerInformedSdxl{} of SDXL-Turbo fakes.
