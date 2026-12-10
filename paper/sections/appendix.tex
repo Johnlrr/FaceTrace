@@ -16,9 +16,6 @@ All also includes format, bytes, JPEG properties, and EXIF presence.}
 \end{table}
 
 \section{Full Resolution-Cell Tables}\label{app:tables}
-\setcounter{table}{0}
-\renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\theHtable}{S\arabic{table}}
 Resolution levels are $R=244$ and $F=112$ pixels. Benchmark is real $R$/fake $F$;
 reversed is real $F$/fake $R$; same\_R and same\_F match both classes.
 Local pooling (top-32 patch activations instead of CLS) gives
@@ -37,7 +34,7 @@ operating points) are omitted for space.
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrrr@{}}
 \toprule Source & Cell & Original & Linked & Balanced \\\midrule
-\input numbers/intervention_ffhq_rows.tex
+\label{tab:cells-first}\input numbers/intervention_ffhq_rows.tex
 \bottomrule
 \end{tabular}\endgroup
 \end{table}
@@ -68,7 +65,7 @@ the equal group mean uses the joint resamples, not averaged interval endpoints.}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule Source & Original & Linked & Balanced \\\midrule
-\input numbers/intervention_imdb_wiki_gap_ci_rows.tex
+\label{tab:cells-last}\input numbers/intervention_imdb_wiki_gap_ci_rows.tex
 \bottomrule
 \end{tabular}\endgroup
 \end{table}
